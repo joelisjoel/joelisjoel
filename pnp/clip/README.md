@@ -25,8 +25,16 @@ landscape. Kills in the stands are rings a little larger than the page's.
 - **Knot**: stays at the centre. The page moves it only when the P = NP search's target is proved;
   the page's toy odds only drive its hidden timeline. `render_clip.mjs` prints a note if the knot
   ever leaves the centre.
-- **Overlays**: captions in a band under the field, the gold date tag just above them, the markets
-  or X-posts panel over the middle of the field, and the end card.
+- **Score strip** (from Nov 28b): the bottom 108 px hold the page's own scorecard, its `.score`
+  section, refreshed by its `scoreboard()` on every frame so it follows the record clock: each side's
+  name, program targets proved (the big number) and chain steps, with that side's coaches next to it
+  (the page's face circles and initials, and each name from the page's coach data; no quotes). The
+  label in the middle is the first item of the scorecard's own label ("Score: program targets
+  proved, …"). Nothing is typed into the clip, so renames on the page carry over. `render_clip.mjs`
+  prints the strip's text at the first and last frame; `CLIP_SCORE=0` builds the clip without it.
+- **Overlays**: captions in a band between the field and the score strip (three lines fit), the gold
+  date tag just above them, the markets or X-posts panel over the middle of the field, and the end
+  card, which leaves the strip showing.
 - `render_clip.mjs` renders at 1920x1080 with device scale factor 2 (`--size`, `--dsf`);
   `encode_vo.sh` scales to 1920x1080 (`SIZE=`), and `make_version.sh` writes the site copy at
   1280x720.

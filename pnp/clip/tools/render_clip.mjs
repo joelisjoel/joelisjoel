@@ -50,7 +50,7 @@ for (let f = 0; f <= last; f++) {
   const tag = (TXT.tags || []).find(([a, b]) => v >= a && v < b), panel = (TXT.panels || []).find(([a, b]) => v >= a && v < b);
   const tagAlpha = tag ? Math.min(tag[0] === 0 ? 1 : (v - tag[0]) / 0.3, (tag[1] - v) / 0.3, 1) : 0;
   const panelAlpha = panel ? Math.min((v - panel[0]) / 0.4, (panel[1] - v) / 0.4, 1) : 0;
-  const knot = await page.evaluate(({ T, snap, cap, capAlpha, tag, tagAlpha, panel, panelAlpha, v, TXT }) => {
+  const { knot, score } = await page.evaluate(({ T, snap, cap, capAlpha, tag, tagAlpha, panel, panelAlpha, v, TXT }) => {
     const r = window.__clip.setT(T, snap), n = (x) => x.toLocaleString('en-US');
     const esc = (s) => s.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]);
     document.getElementById('clipClock').innerHTML = `${esc(r.when)}<small>hour ${Math.floor(r.hour)} of ${TXT.hours}</small>`;
@@ -75,9 +75,10 @@ for (let f = 0; f <= last; f++) {
       card.hidden = false; card.style.opacity = String(Math.min(1, (v - TXT.endStart) / 0.6));
       card.innerHTML = `<div><h2>${esc(TXT.endTitle)}</h2>${TXT.endLines.map((l) => `<p>${esc(l)}</p>`).join('')}<div class="src">${esc(TXT.source)}</div></div>`;
     } else card.hidden = true;
-    return r.knot || 0;
+    return { knot: r.knot || 0, score: r.score || '' };
   }, { T, snap: snap || f === 0, cap: cap?.[2], capAlpha, tag: tag?.[2], tagAlpha, panel: panel?.[2], panelAlpha, v, TXT });
   if (knot && knotAt < 0) knotAt = f;   // the v3 page moves the knot only when a proof settles the claim
+  if (score && (f === 0 || f === last)) console.log(`score strip at frame ${f}: ${score}`);   // the page's own scoreboard, at that record minute
   await page.screenshot({ path: path.join(ROOT, 'frames', `${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 });
   if (f % 150 === 0) console.log(`frame ${f}/${N}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
 }

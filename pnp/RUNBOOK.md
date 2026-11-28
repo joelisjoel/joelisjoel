@@ -82,12 +82,13 @@ toward P ≠ NP.
 ## 5. Build and look
 
 ```bash
-clip/tools/make_version.sh "$DATE" "$DATA"        # about 7 minutes; 1920x1080, drawn from the v3 page
+clip/tools/make_version.sh "$DATE" "$DATA"        # 1920x1080 from the v3 page; about 11 min on Nov 28 (53,000 lemmas), more as the record grows
 ```
 
 Then look at frames 0 (the thumbnail), one in the story so far, one in the new hours, the markets
-panel and the end card. Check that the captions fit and the voice lines up with the picture (the new
-kills fire during `n3`). `CLIP_PAGE=tug` still builds the older square clip from `pages/tug.html`.
+panel and the end card. Check that the captions fit, the voice lines up with the picture (the new
+kills fire during `n3`), and the score strip along the bottom (the page's scorecard and coaches)
+reads. `CLIP_PAGE=tug` still builds the older square clip from `pages/tug.html`.
 
 ## 6. Commit
 
