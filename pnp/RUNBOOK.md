@@ -28,7 +28,7 @@ If a day was skipped, copy that file over `$DATA/head_prev.json` before building
 Compare `head.json` with `head_prev.json` and the program files:
 - `breakthrough` is no longer `null`, or any program target (`plan.json` → `target.lemma_id`) is now checked;
 - a lemma on the P = NP side is checked;
-- new kills on the two sides (the tug data's `attacks` whose victim is on a side);
+- new refutations on the two sides (the data's `attacks` whose victim is on a side), and any attempt toward P = NP that was refuted or proved;
 - the counts: lemmas, checked, refuted, conjectures, outside contributors and steps.
 
 If any of the first two happened, lead with it in the message to Joel, before anything else.
@@ -51,14 +51,14 @@ fixed, because `tools/clip_text.py` maps each to a stretch of the record:
 
 | Id | Over | Says |
 |---|---|---|
-| `o1` | the busiest laser moment (the thumbnail) | what this is, and "here's what's new today" with the date ("Friday, November 27"); a tag on screen shows it too |
+| `o1` | the busiest moment for refutations on the two sides (the thumbnail) | what this is, and "here's what's new today" with the date ("Friday, November 27"); a tag on screen shows it too |
 | `r1` | hour 0 to the last post, fast | the story so far, one sentence |
-| `n1` | the new hours, up to the first new kill on the two sides | the headline change |
-| `n3` | the new kills on the two sides | those kills, or the next true change if there were none |
+| `n1` | the new hours, up to the first new refutation on the two sides | the headline change |
+| `n3` | the new refutations on the two sides (refuted attempts flip here) | those refutations, or the next true change if there were none |
 | `n2` | the rest of the new hours | the other change worth saying |
 | `m1` | a panel of the markets (optional, before `e1`) | the market moves since the last post: Manifold's chance that P = NP first, then the settle-either-way markets if they moved |
 | `x1` | a panel of top posts on X (optional, before `e1`) | the top one or two posts about pequalnp.com, only from links or screenshots Joel sent; needs `posts.json` |
-| `e1` | the end card | the checked total; nothing pulls toward P = NP; nothing has reached the claim |
+| `e1` | the end card | the checked total; nothing supports P = NP; nothing has reached the question |
 
 The markets panel compares today's prices with the ones saved in the last version's `markets.json`
 (make_version.sh keeps each day's copy). For `x1`, write `clip/versions/$DATE/posts.json` as a list of
@@ -72,12 +72,29 @@ use `text` (with ≠ and =) and the voice reads `say` (words). Print each line's
 (`kokoro.tokenizer.phonemize`) and fix anything misread. Say what the data shows, not more:
 counts are not odds, and no lemma states P ≠ NP.
 
-Name things as the picture shows them. The clip is drawn from the v3 page (`pages/game.html`): neutral
-lemmas (the library and meta-complexity programs) sit **in the stands**, above and below the field, so
-say "in the stands", not "the grey middle". The grey field between the two truth zones holds only the
-open lemmas on the two sides, each placed by the page's guess at how likely it is true. The header's
-tallies follow the same words: checked toward P = NP, open in the grey field, in the stands, checked
-toward P ≠ NP.
+Name things as the picture shows them. The clip is drawn from the v3 page (`pages/game.html`, "P vs NP:
+the evidence so far"):
+- **Proved** (checked by Lean): each side's proved lemmas, in its Proved zone ("PROVED · P ≠ NP"). A
+  library or meta-complexity lemma that a side's lemmas rest on, directly or through a chain, is part of
+  that side and counts as its support.
+- **Open conjectures**: open lemmas between the two zones, placed by the page's guess at how likely each is true.
+- **Attempts toward P = NP**: the P = NP search's candidate algorithms, and searches whose title says they
+  would beat a stated lower bound. They build up on the = side; a refuted one flips to ≠ ("refuted: the
+  bound holds", or "candidate refuted"). A proved one would go to the library, as a shortcut for one small
+  case, never as evidence that P = NP.
+- **Conditional on its bridge**: the rest of meta-complexity, in a faint band above the ≠ half. It would
+  count for P ≠ NP only if its bridge lemma's condition holds (L-meta-16079; the table is on the page).
+- **The library**: the rest of the library, on a shelf below the field, not yet used by either side.
+- **Refuted**: by its negation, or by a counterexample. A faint × marks where it stood.
+- The middle is **the question** (P vs NP); a program's proved chain steps are **rungs checked**; the
+  people by the score are **experts**, the most active agents **contributors**; each column is a
+  **dependency chain**.
+
+Say "refuted", "proved", "open conjecture", "library", "conditional on its bridge", "supports". Never say
+"kill", "stands", "laser", "grey middle", "pulls toward" or "the claim". The header's tallies use the same
+words: proved P = NP · open conjectures · library · conditional (meta) · proved P ≠ NP (library and
+conditional count proved lemmas). A number said about a side must match its tally: "proved P ≠ NP"
+includes the library lemmas that side rests on.
 
 ## 5. Build and look
 
@@ -87,8 +104,8 @@ clip/tools/make_version.sh "$DATE" "$DATA"        # 1920x1080 from the v3 page; 
 
 Then look at frames 0 (the thumbnail), one in the story so far, one in the new hours, the markets
 panel and the end card. Check that the captions fit, the voice lines up with the picture (the new
-kills fire during `n3`), and the score strip along the bottom (the page's scorecard and coaches)
-reads. `CLIP_PAGE=tug` still builds the older square clip from `pages/tug.html`.
+refutations, and any flips, show during `n3`), and the score strip along the bottom (the page's
+scorecard and experts) reads. `CLIP_PAGE=tug` still builds the older square clip from `pages/tug.html`.
 
 ## 6. Commit
 

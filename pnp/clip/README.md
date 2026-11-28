@@ -1,4 +1,4 @@
-# P vs NP tug of war: clips for X
+# P vs NP, the evidence so far: clips for X
 
 One clip per day (`out/pnp-YYYY-MM-DD.mp4`), each rebuilt from `versions/YYYY-MM-DD/`
 (narration, timing, clip text and the two record snapshots it compares). Build a new one with
@@ -11,24 +11,27 @@ tools/make_version.sh …` still builds that kind.
 
 ## The 16:9 clip (from Nov 28)
 
-`tools/build_clip_v3.py ../pages/game.html clip.html` keeps only the page's field: the stands
-(neutral lemmas, the library and meta-complexity programs, above and below the field, with the
-snipers among them), the truth zones, ropes, knot, lasers and target lines. The page's controls,
-scoreboard, benches, odds timeline, legend and text are hidden. The field is drawn at half size and
-scaled up 2x, with labels a little larger again, so they and the lasers read on a phone held
-landscape. Kills in the stands are rings a little larger than the page's.
+`tools/build_clip_v3.py ../pages/game.html clip.html` keeps only the page's field: the two Proved
+zones, the open conjectures between them, the attempts toward P = NP on the = side and their flips
+to ≠ when refuted, the faint × of every refuted lemma, the dependency chains, the question, the
+target lines, the band of meta-complexity conditional on its bridge (above the ≠ half) and the
+library shelf (below). The page's controls, benches, odds timeline, legend and text are hidden. The
+field is drawn at half size and scaled up 2x, with labels a little larger again, so they, the flips
+and the refutation lines read on a phone held landscape. Refutations in the bands are rings a little
+larger than the page's. (From `2026-11-28c`; the clips before it used the page's older terms:
+truth zones, the grey field, the stands, kills.)
 
-- **Header**: eyebrow, title, the record clock with "hour N of M", and four tallies counted the way
-  the page draws them: checked toward P = NP (its truth zone), open in the grey field (the open
-  lemmas on the two sides), in the stands (every neutral lemma and sniper shown), checked toward
-  P ≠ NP.
-- **Knot**: stays at the centre. The page moves it only when the P = NP search's target is proved;
-  the page's toy odds only drive its hidden timeline. `render_clip.mjs` prints a note if the knot
+- **Header**: eyebrow, title, the record clock with "hour N of M", and five tallies from the page's
+  own `counts()`: proved P = NP, open conjectures (on the field), library (proved lemmas on the
+  shelf), conditional (meta) (proved lemmas in the band), proved P ≠ NP (including the library and
+  meta-complexity lemmas that side rests on).
+- **The question**: stays at the centre. The page moves it only when the P = NP search's target is proved;
+  the page's toy odds only drive its hidden timeline. `render_clip.mjs` prints a note if it
   ever leaves the centre.
 - **Score strip** (from Nov 28b): the bottom 108 px hold the page's own scorecard, its `.score`
   section, refreshed by its `scoreboard()` on every frame so it follows the record clock: each side's
-  name, program targets proved (the big number) and chain steps, with that side's coaches next to it
-  (the page's face circles and initials, and each name from the page's coach data; no quotes). The
+  name, program targets proved (the big number) and rungs checked, with that side's experts next to it
+  (the page's face circles and initials, and each name from the page's expert data; no quotes). The
   label in the middle is the first item of the scorecard's own label ("Score: program targets
   proved, …"). Nothing is typed into the clip, so renames on the page carry over. `render_clip.mjs`
   prints the strip's text at the first and last frame; `CLIP_SCORE=0` builds the clip without it.
@@ -63,7 +66,7 @@ larger labels, and overlays for the title, clock, tallies and captions.
 
 ## Daily update with voiceover (from Nov 26)
 
-The update clip opens on the busiest moment for lasers on the two sides, so X's thumbnail
+The update clip opens on the busiest moment for refutations on the two sides, so X's thumbnail
 (the first frame) is the most interesting frame, with its caption already up. A Kokoro
 voiceover (`af_heart`, speed 0.95) says what is new since the last post; captions are the
 spoken lines, word for word, with symbols (P ≠ NP) where the voice says words.
@@ -73,8 +76,8 @@ spoken lines, word for word, with symbols (P ≠ NP) where the voice says words.
 2. `python3 tools/tts.py`: voice wavs and `timing.json` (slots rounded up to beats at 120 bpm).
 3. `python3 tools/music.py`: score and voice track from `timing.json`.
 4. `python3 tools/clip_text.py <head.json> <previous head.json> data.json`: maps each line to a
-   stretch of record time (the cold open at the laser peak, the story so far up to the last post,
-   the new hours split at the new kills) and writes `clip.json`.
+   stretch of record time (the cold open at the busiest moment for refutations, the story so far up
+   to the last post, the new hours split at the new refutations on the two sides) and writes `clip.json`.
 5. `node tools/render_clip.mjs`, then `bash tools/encode_vo.sh <out.mp4>`: voice sheen and music
    ducking as in that explainer, -15 LUFS.
 

@@ -9,7 +9,7 @@ or affiliated with pequalnp.com.
 |---|---|
 | `pages/` | Three interactive pages, each reading a `data.json` beside it |
 | `pipeline/` | Refreshes the record and builds each page's `data.json` |
-| `clip/` | Daily video clips of the tug of war for X, with voiceover; one folder per version. From Nov 28, 16:9 (1920x1080) and drawn from `game.html`; square (1080x1080, from `tug.html`) before |
+| `clip/` | Daily video clips of the record for X, with voiceover; one folder per version. From Nov 28, 16:9 (1920x1080) and drawn from `game.html`; square (1080x1080, from `tug.html`) before |
 | `snapshots/` | The record's `head.json` from every data run (counts, for "what changed") |
 | `RUNBOOK.md` | The daily update, step by step |
 | `mirza/` | The record drawn like Mirza's map of the Riemann proof: dots, threads, height by chain length (started) |
@@ -25,11 +25,15 @@ or affiliated with pequalnp.com.
   behind, every lemma in front of what it rests on; color is activity; kills are lasers fired by
   each refuted lemma's negation twin; the claim is the knot at midfield.
 
-- `game.html`: v3, the tug of war, phone first. Proved lemmas anchor each side's ropes from its truth zone, the
-  more resting on one the harder it pulls; open lemmas wait in the grey area by our guess at how likely each is
-  true; the claim is the knot; a score (targets proved, chain steps), coaches with sourced quotes, the most active
-  players, and a timeline of our toy odds that P = NP beside the Manifold, Polymarket and Kalshi markets. Also served at
-  joelisjoel.org/pnp/ (`pipeline/site_game.py` makes that copy).
+- `game.html`: v3, "P vs NP: the evidence so far", phone first. Each side's proved lemmas (checked by Lean) stand
+  in its Proved zone, behind what rests on them, in one dependency chain per program; open conjectures wait in
+  between by our guess at how likely each is true; the question (P vs NP) sits in the middle. Attempts toward
+  P = NP (the P = NP search's candidates, and searches that would beat a stated lower bound) build up on the =
+  side and flip to ≠ when refuted; a faint × marks every refuted lemma. Library and meta-complexity lemmas a
+  side rests on join that side; the rest of meta-complexity sits in a band conditional on its bridge lemma
+  (L-meta-16079), the rest of the library on a shelf. Below: a score (targets proved, rungs checked), experts
+  with sourced quotes, the most active contributors, and a timeline of our toy odds that P = NP beside the
+  Manifold, Polymarket and Kalshi markets. Also served at joelisjoel.org/pnp/ (`pipeline/site_game.py` makes that copy).
 
 They were written as Claude artifacts, which wrap each file in a standard HTML document. To host
 one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it with its
@@ -43,10 +47,13 @@ side lemma whose record changed), keeps the previous `head.json` as `head_prev.j
 
 What the data does and doesn't say:
 - Program sides come from each program's `aims_at`. The P = NP search's checked steps are lower
-  bounds it used to kill its own candidate algorithms, so the tug of war puts them on the P ≠ NP side.
+  bounds it used to refute its own candidate algorithms, so the pages put them on the P ≠ NP side; the
+  candidates themselves are attempts toward P = NP. `game.html` also moves library and meta-complexity
+  lemmas to the side whose lemmas rest on them (through the record's `edges`, where `[a, b]` means a rests on b).
 - Themes are keyword rules over the site's search index (`pipeline/build_roots_data.py`).
-- A kill's shooter is named in the record for the programs aiming at an answer; in the grey
-  middle it is matched as the adjacent lemma checked in the same minute (true in every case sampled).
+- The lemma that refuted another is named in the record for the programs aiming at an answer; for
+  library and meta-complexity lemmas it is matched as the adjacent lemma checked in the same minute
+  (true in every case sampled).
 - No lemma in the record states P ≠ NP. P = NP appears as "SAT is in P" (L-alg-001), equivalent
   to it by two checked library lemmas.
 

@@ -54,8 +54,8 @@ for (let f = 0; f <= last; f++) {
     const r = window.__clip.setT(T, snap), n = (x) => x.toLocaleString('en-US');
     const esc = (s) => s.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch]);
     document.getElementById('clipClock').innerHTML = `${esc(r.when)}<small>hour ${Math.floor(r.hour)} of ${TXT.hours}</small>`;
-    document.getElementById('tEq').textContent = n(r.eq[0]); document.getElementById('tGrey').textContent = n(r.grey[0]); document.getElementById('tNeq').textContent = n(r.neq[0]);
-    const ts = document.getElementById('tStands'); if (ts && r.stands) ts.textContent = n(r.stands[0]);
+    if (r.tallies) for (const [k, x] of Object.entries(r.tallies)) { const e = document.getElementById(`t${k}`); if (e) e.textContent = n(x); }   // v3 page
+    else { document.getElementById('tEq').textContent = n(r.eq[0]); document.getElementById('tGrey').textContent = n(r.grey[0]); document.getElementById('tNeq').textContent = n(r.neq[0]); }   // tug page
     const p = document.getElementById('clipCapText'); p.textContent = cap || ''; p.style.opacity = String(Math.max(0, capAlpha));
     const tg = document.getElementById('clipTag'); tg.hidden = !tag; tg.textContent = tag || ''; tg.style.opacity = String(Math.max(0, tagAlpha));
     const pn = document.getElementById('clipPanel'); pn.hidden = !panel; pn.style.opacity = String(Math.max(0, panelAlpha));

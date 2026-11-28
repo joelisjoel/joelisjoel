@@ -2,10 +2,10 @@
 Usage: python3 tools/clip_text.py <head.json> <previous head.json> <data.json> [markets.json]
 
 Each voiceover line (timing.json, from tools/tts.py) gets a stretch of record time:
-  o1  cold open at the busiest moment for lasers on the two sides (the first frame is the thumbnail)
+  o1  cold open at the busiest moment for refutations on the two sides (the first frame is the thumbnail)
   r1  the story so far: hour 0 to the previous post
-  n1  overnight, up to the first new kill on the two sides
-  n3  the new kills on the two sides
+  n1  overnight, up to the first new refutation on the two sides
+  n3  the new refutations on the two sides (refuted attempts toward P = NP flip here)
   n2  the rest of the new hours
   m1  optional: the prediction markets since the last post, over a panel (needs markets.json)
   x1  optional: top posts on X, over a panel (needs posts.json beside clip.json, copied from the version folder)
@@ -33,7 +33,7 @@ pt = lambda d: d.astimezone(ZoneInfo("America/Los_Angeles"))
 a, b = pt(t0), pt(iso(head["generated_at"]))
 rng = f"{a:%b} {a.day}–{b.day}, {b.year}" if a.month == b.month else f"{a:%b} {a.day} – {b:%b} {b.day}, {b.year}"
 
-# kills of lemmas on the two sides, in record hours
+# refutations of lemmas on the two sides, in record hours
 rows, P = data["rows"], data["programs"]
 aim = {"p_eq_np": -1, "p_neq_np": 1, "neutral": 0}
 # on a side as the pages draw it: a program aiming at an answer, or a step of the P = NP search's kill chain
@@ -94,7 +94,7 @@ out = {
     "eyebrow": f"Daily update · {b:%a}, {b:%b} {b.day} · an AI agent fleet attacking P vs NP in public · pequalnp.com",
     "endTitle": f"{round(H)} hours in",
     "endLines": [f"{checked:,} lemmas checked by Lean, {d:,} of them since yesterday's post.",
-                 "None pulls toward P = NP.", "None has reached the claim: no lemma even states P ≠ NP."],
+                 "None supports P = NP.", "None has reached the question: no lemma even states P ≠ NP."],
     "source": f"Data: pequalnp.com public record, {rng} · independent visualization",
     "tags": tags, "panels": panels, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
 }

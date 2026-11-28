@@ -1,5 +1,6 @@
-"""Build a 16:9 clip.html (1920x1080) from the v3 game page (pages/game.html, live at joelisjoel.org/pnp):
-the same drawing code with only the field showing (stands, truth zones, ropes, knot, lasers, target lines),
+"""Build a 16:9 clip.html (1920x1080) from the v3 page (pages/game.html, "P vs NP: the evidence so far", live at joelisjoel.org/pnp):
+the same drawing code with only the field showing (the Proved zones, open conjectures, the attempts and their flips, faint × marks,
+dependency chains, the question, target lines, the conditional meta-complexity band and the library shelf),
 and overlays for the title, clock, tallies, captions, the date tag, a markets or X-posts panel and the end card.
 Along the bottom (the last 108 px) runs the page's own scorecard, kept up to date by its scoreboard() as the clock
 moves, with each side's coaches (face, initials and name from the page's coach data) beside that side's score.
@@ -34,26 +35,24 @@ sub("canvas.style.height = `${H}px`;", "canvas.style.width = `${CLIP.w}px`; canv
 
 # labels a little larger again for a phone screen (on top of the 2x)
 sub("'500 9.5px \"IBM Plex Mono\", ui-monospace, monospace', c.muted", "'500 11.5px \"IBM Plex Mono\", ui-monospace, monospace', c.muted")   # likelier true
-sub("`600 ${geo.small ? 8.5 : 10}px \"IBM Plex Mono\"", "`600 10px \"IBM Plex Mono\"")                                                # truth zone (fills its zone)
-sub("`600 ${geo.small ? 9.5 : 10.5}px \"Inter\"", "`600 12.5px \"Inter\"")                                                             # rope names
-# what each target line is missing: the page's short phone wording, drawn over the lemmas and lasers so it stays readable
-sub("const [bx, by] = toXY(ballU, 0.5);\n", "const [bx, by] = toXY(ballU, 0.5), later = [];\n")
+sub("`600 ${small ? 8.5 : 10}px \"IBM Plex Mono\"", "`600 10px \"IBM Plex Mono\"")                                                # PROVED · … (fills its zone)
+sub("`600 ${small ? 9.5 : 10.5}px \"Inter\"", "`600 12.5px \"Inter\"")                                                             # column names
+sub("const f = small ? 8.5 : 10, [zx]", "const f = 11, [zx]")                                                                         # the bands' labels
+sub("const bt = Math.max(24, H * 0.1),", "const bt = Math.max(24, H * 0.12),")                                                        # room for two band labels
+# what each target line is missing: the page's short phone wording, drawn with the flip labels, over the lemmas and refutations
 sub("label(proves ? '≡ P = NP' : (geo.small ? GAPSHORT : GAPTXT)[id], mx, my, `600 ${geo.small ? 9 : 10.5}px \"Inter\", system-ui, sans-serif`, colr, 'center');",
-    "later.push([proves ? '≡ P = NP' : GAPSHORT[id], mx, my, colr]);")
-sub("    // the knot: the claim, tied into every rope\n",
-    "    for (const [txt, x, y, colr] of later) label(txt, x, y, '600 12px \"Inter\", system-ui, sans-serif', colr, 'center');\n    // the knot: the claim, tied into every rope\n")
-# "No checked evidence for P = NP" sits just below the P = NP rope instead of on it
-sub("{ const [x, y] = toXY(-0.55, 0.5), f =", "{ const [x, y] = toXY(-0.55, 0.62), f =")
-# rope names drawn after the ropes, so a thin row's rope doesn't strike through its name
+    "later.push([proves ? '≡ P = NP' : GAPSHORT[id], mx, my, colr, 1]);")
+sub("label(txt, x, y, `600 ${geo.small ? 9.5 : 11}px \"Inter\", system-ui, sans-serif`, colr, 'center');", "label(txt, x, y, '600 12px \"Inter\", system-ui, sans-serif', colr, 'center');")
+# column names drawn after the dependency chains, so a thin column's chain doesn't strike through its name
 ropes = next(l for l in s.split("\n") if "label(cl.name," in l) + "\n"
 sub(ropes, "")
 sub("    // links\n", ropes + "    // links\n")
-# kills in the stands: a ring that reads at phone size (the page draws it 2-7 px, 1 px thick)
-sub("ctx.globalAlpha = 0.6 * k; ctx.strokeStyle = c.nl; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X[at.v], Y[at.v], 2 + 5 * (1 - k), 0, 7);",
-    "ctx.globalAlpha = 0.85 * k; ctx.strokeStyle = c.nl; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(X[at.v], Y[at.v], 2.5 + 7 * (1 - k), 0, 7);")
+# refutations in the bands: a ring that reads at phone size (the page draws it 2-7 px, 1 px thick)
+sub("ctx.strokeStyle = c.nl; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X[at.v], Y[at.v], 2 + 5 * (1 - k), 0, 7);",
+    "ctx.strokeStyle = c.nl; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(X[at.v], Y[at.v], 2.5 + 6 * (1 - k), 0, 7);")
 sub("label('target', X[i] + radius(i) + 5, Y[i] - (portrait ? 9 : 0), '600 10px \"Inter\"",
     "label('target', X[i] + radius(i) + 5, Y[i] - (portrait ? 9 : 0), '600 12px \"Inter\"")
-sub("label('the claim', bx, by + 23, '600 11px \"Inter\"", "label('the claim', bx, by + 24, '600 12.5px \"Inter\"")
+sub("label('the question', bx, by + 23, '600 11px \"Inter\"", "label('the question', bx, by + 24, '600 12.5px \"Inter\"")
 
 # the knot: the page moves it only when a proof settles the claim; no odds model touches it
 if s.count("ballU =") != 2 or "odds(" in s.split("ballU = ag")[1].split(";")[0]:
@@ -64,11 +63,8 @@ sub("    if (document.fonts) document.fonts.ready.then(() => draw());\n  }",
     "    if (document.fonts) document.fonts.ready.then(() => draw());\n"
     "    window.__clip = { maxMin, height: () => geo.H * CLIP.sc, setT(t, snap) {\n"
     "      T = Math.max(0, Math.min(maxMin, t)); update(!!snap, 1 / 30); draw();" + (" scoreboard();" if SCORE else "") + "\n"
-    "      // tallies, as drawn: checked in each truth zone, open in the grey field, everything in the stands (neutral lemmas and snipers)\n"
-    "      const c = { eq: 0, grey: 0, stands: 0, neq: 0 };\n"
-    "      for (let i = 0; i < N; i++) { if (!visible[i]) continue; const st = statusAt(i, T);\n"
-    "        if (side[i] === 0 || sniper[i]) c.stands++; else if (st === 0) { if (side[i] < 0) c.eq++; else c.neq++; } else if (st === 1 || st === 2) c.grey++; }\n"
-    "      return { when: `${whenPT(t0 + T * 60000)} PT`, hour: T / 60, eq: [c.eq], grey: [c.grey], stands: [c.stands], neq: [c.neq], knot: ballU,\n"
+    "      const c = counts();   // the page's own tallies: proved on each side, open conjectures, proved in the library and in the conditional band\n"
+    "      return { when: `${whenPT(t0 + T * 60000)} PT`, hour: T / 60, tallies: { Eq: c.eq, Open: c.open, Lib: c.lib, Cond: c.cond, Neq: c.neq }, knot: ballU,\n"
     "        score: document.querySelector('.score .board')?.innerText.replace(/\\s+/g, ' ').trim() };\n"
     "    } };\n"
     + ("    // the score strip: each coach's name under the face, from the page's coach data, and the score's label from the scoreboard's own\n"
@@ -91,9 +87,9 @@ canvas {{ border-radius: 0; cursor: default; }}
 #clipHdr h1 {{ font: 800 64px/0.95 var(--f-display); margin: 0; letter-spacing: 0.01em; }}
 #clipHdr .clock {{ text-align: right; font: 600 30px/1.1 var(--f-mono); font-variant-numeric: tabular-nums; }}
 #clipHdr .clock small {{ display: block; font: 500 20px/1.3 var(--f-mono); color: var(--muted); }}
-#clipHdr .tal {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: baseline; font: 600 24px/1.1 var(--f-display); letter-spacing: 0.03em; white-space: nowrap; }}
-#clipHdr .tal span:nth-child(2), #clipHdr .tal span:nth-child(3) {{ text-align: center; color: var(--muted); }}
-#clipHdr .tal span:nth-child(4) {{ text-align: right; }}
+#clipHdr .tal {{ display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 16px; align-items: baseline; font: 600 24px/1.1 var(--f-display); letter-spacing: 0.03em; white-space: nowrap; }}
+#clipHdr .tal span:nth-child(n+2):nth-child(-n+4) {{ text-align: center; color: var(--muted); }}
+#clipHdr .tal span:nth-child(5) {{ text-align: right; }}
 #clipHdr .tal b {{ font-size: 34px; font-variant-numeric: tabular-nums; color: var(--fg); }}
 #clipHdr .tal .eq b {{ color: var(--eq); }} #clipHdr .tal .neq b {{ color: var(--neq); }}
 #clipCap {{ position: absolute; left: 0; bottom: {STRIP}px; width: 1920px; height: {CAP}px; display: grid; place-items: center; padding: 0 110px; z-index: 3; background: var(--bg); }}
@@ -142,7 +138,7 @@ html body .score .mid .slab {{ max-width: 270px; font: 600 19px/1.3 var(--f-mono
 <div id="clipHdr">
   <div class="eb">An AI agent fleet is attacking P vs NP in public · pequalnp.com record</div>
   <div class="row"><h1><span style="color:var(--eq)">P = NP</span> vs <span style="color:var(--neq)">P ≠ NP</span></h1><div class="clock" id="clipClock"></div></div>
-  <div class="tal"><span class="eq" style="color:var(--eq)">◀ checked toward P = NP <b id="tEq">0</b></span><span>open in the grey field <b id="tGrey">0</b></span><span>in the stands <b id="tStands">0</b></span><span class="neq" style="color:var(--neq)"><b id="tNeq">0</b> checked toward P ≠ NP ▶</span></div>
+  <div class="tal"><span class="eq" style="color:var(--eq)">◀ proved P = NP <b id="tEq">0</b></span><span>open conjectures <b id="tOpen">0</b></span><span>library <b id="tLib">0</b></span><span>conditional (meta) <b id="tCond">0</b></span><span class="neq" style="color:var(--neq)"><b id="tNeq">0</b> proved P ≠ NP ▶</span></div>
 </div>
 <div id="clipCap"><p id="clipCapText"></p></div>
 <div id="clipTag" hidden></div>
