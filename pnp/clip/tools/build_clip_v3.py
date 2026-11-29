@@ -72,7 +72,7 @@ sub("    if (document.fonts) document.fonts.ready.then(() => draw());\n  }",
     "      if (sp) { const i = byId.get(sp.focus);\n"
     "        if (!spotS || spotS.id !== sp.focus + sp.v0) spotS = { id: sp.focus + sp.v0, inV: pnpView.at(i, SPOT_K, SPOT_REGION) || ID, actV: null, card: false };\n"
     "        if (v >= sp.cardOff && !spotS.actV) { const a = killedBy[i], land = a >= 0 && X[a] != null ? [X[a], Y[a]] : toXY(1 + Z / 2, W_[i] ?? 0.5);\n"
-    "          spotS.actV = attempt[i] && rows[i][2] === 3 ? pnpView.fit([i, land, toXY(ballU, 0.5)], { x0: 0, y0: 0, w: geo.W, h: geo.H }, 50, 3) : pnpView.at(i, 2, { x0: 0, y0: 0, w: geo.W, h: geo.H }); }\n"
+    "          spotS.actV = attempt[i] && rows[i][2] === 3 ? pnpView.fit([i, land, toXY(ballU, 0.5)], { x0: 0, y0: 0, w: geo.W, h: geo.H }, 100, 2.5) : pnpView.at(i, 2, { x0: 0, y0: 0, w: geo.W, h: geo.H }); }\n"
     "        if (v < sp.zin) cam = lerpView(ID, spotS.inV, ease((v - sp.v0) / (sp.zin - sp.v0)));\n"
     "        else if (v < sp.cardOff) cam = spotS.inV;\n"
     "        else if (v < sp.zout) cam = lerpView(spotS.inV, spotS.actV, ease((v - sp.cardOff) / 0.7));\n"

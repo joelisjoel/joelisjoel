@@ -20,6 +20,11 @@ pipeline/update.sh "$DATA"                         # about 50 requests, plus cha
 cp "$DATA/head.json" "snapshots/$(date -u +%Y-%m-%dT%H%MZ).json"
 ```
 
+`update.sh` also refreshes the full records the page's lemma stories need (`pipeline/fetch_side.py`: the side
+programs, the library and meta-complexity lemmas a side rests on, and the plan's lemmas), one request at a
+time. A data dir without them fetches about 1,000 records once (about 15 minutes); after that, only the
+records that changed.
+
 `head_prev.json` must be the snapshot of the **last posted version** (`clip/versions/<last>/head.json`).
 If a day was skipped, copy that file over `$DATA/head_prev.json` before building.
 
@@ -56,9 +61,25 @@ fixed, because `tools/clip_text.py` maps each to a stretch of the record:
 | `n1` | the new hours, up to the first new refutation on the two sides | the headline change |
 | `n3` | the new refutations on the two sides (refuted attempts flip here) | those refutations, or the next true change if there were none |
 | `n2` | the rest of the new hours | the other change worth saying |
+| `s1`, `s2` | a spotlight on one lemma (optional, before `m1`; the line has `"focus": "<lemma id>"`) | what happened to it, then how to find it yourself |
 | `m1` | a panel of the markets (optional, before `e1`) | the market moves since the last post: Manifold's chance that P = NP first, then the settle-either-way markets if they moved |
 | `x1` | a panel of top posts on X (optional, before `e1`) | the top one or two posts about pequalnp.com, only from links or screenshots Joel sent; needs `posts.json` |
 | `e1` | the end card | the checked total; nothing supports P = NP; nothing has reached the question |
+
+**Spotlights** teach viewers to explore the page. During an s-line the camera zooms into the `focus`
+lemma, a tap opens its story card (the same card the page shows), the record replays over its key event
+(its proof or refutation; a refuted attempt flips across the question), the card closes and the camera
+zooms back out. By default the replay runs from just after the lemma's birth to a little after its key
+event; `"window": [from, to]` (record hours) overrides it. Choose one or two a day:
+- prefer today's events: a flip (a refuted attempt toward P = NP), a refutation on a side, an attempt at
+  a program's target, a newly proved rung;
+- otherwise a classic from the story so far, such as L-alg-002 (Candidate 1, refuted by a counterexample
+  forty-five minutes after it was proposed) or L-gct-181 (the bound search that flipped after 106 hours).
+
+Open the lemma's story on the page first and take every fact from it (when it was proposed, its attempts,
+how it was settled and by what). Write about 25 words, 8 to 10 seconds: what happened, then how to find
+it yourself, ending with a teaching phrase such as "Tap any lemma to read its story." or "Pinch to zoom,
+and explore." Numbers in words, as everywhere.
 
 The markets panel compares today's prices with the ones saved in the last version's `markets.json`
 (make_version.sh keeps each day's copy). For `x1`, write `clip/versions/$DATE/posts.json` as a list of
@@ -99,11 +120,11 @@ includes the library lemmas that side rests on.
 ## 5. Build and look
 
 ```bash
-clip/tools/make_version.sh "$DATE" "$DATA"        # 1920x1080 from the v3 page; about 11 min on Nov 28 (53,000 lemmas), more as the record grows
+clip/tools/make_version.sh "$DATE" "$DATA"        # 1920x1080 from the v3 page; about 11 min on Nov 28 (53,000 lemmas), more with spotlights and as the record grows
 ```
 
 Then look at frames 0 (the thumbnail), one in the story so far, one in the new hours, the markets
-panel and the end card. Check that the captions fit, the voice lines up with the picture (the new
+panel and the end card, and through each spotlight (zoom in, card open, the key event, zoom out). Check that the captions fit, the voice lines up with the picture (the new
 refutations, and any flips, show during `n3`), and the score strip along the bottom (the page's
 scorecard and experts) reads. `CLIP_PAGE=tug` still builds the older square clip from `pages/tug.html`.
 

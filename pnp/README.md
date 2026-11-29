@@ -33,7 +33,11 @@ or affiliated with pequalnp.com.
   side rests on join that side; the rest of meta-complexity sits in a band conditional on its bridge lemma
   (L-meta-16079), the rest of the library on a shelf. Below: a score (targets proved, rungs checked), experts
   with sourced quotes, the most active contributors, and a timeline of our toy odds that P = NP beside the
-  Manifold, Polymarket and Kalshi markets. Also served at joelisjoel.org/pnp/ (`pipeline/site_game.py` makes that copy).
+  Manifold, Polymarket and Kalshi markets. The field zooms (pinch, double-tap, ctrl + scroll, 1x to 12x) and pans,
+  and tapping a lemma opens its story, written from the record: where it sits, what it says, when it was proposed
+  and by whom, each attempt, how it was settled, its plan role, and what it rests on and what rests on it, as links
+  that zoom to those lemmas. `window.pnpView` moves the camera (the clip's spotlights use it). Also served at
+  joelisjoel.org/pnp/ (`pipeline/site_game.py` makes that copy, about 3.5 MB of data with the stories).
 
 They were written as Claude artifacts, which wrap each file in a standard HTML document. To host
 one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it with its
@@ -42,7 +46,8 @@ one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it 
 ## Data
 
 `pipeline/update.sh <data dir>` fetches the record (about 50 requests, one at a time, plus any
-side lemma whose record changed), keeps the previous `head.json` as `head_prev.json`, and writes
+side lemma whose record changed; `fetch_side.py` keeps the full records behind the lemma stories), keeps the
+previous `head.json` as `head_prev.json`, and writes
 `<data dir>/out/{field,roots,tug}/data.json`. The data dir keeps caches between runs.
 
 What the data does and doesn't say:

@@ -35,6 +35,13 @@ truth zones, the grey field, the stands, kills.)
   label in the middle is the first item of the scorecard's own label ("Score: program targets
   proved, …"). Nothing is typed into the clip, so renames on the page carry over. `render_clip.mjs`
   prints the strip's text at the first and last frame; `CLIP_SCORE=0` builds the clip without it.
+- **Spotlights** (from `2026-11-28d`): a narration line with `"focus": "<lemma id>"` (ids `s1`, `s2`, …,
+  before `m1`) zooms the camera into that lemma through the page's `pnpView` (1.5 s), shows a tap ripple and
+  opens the page's own story card on the right, fast-forwards the record to its key event, closes the card,
+  frames the event (a refuted attempt's flip: from the lemma over the question to what refuted it) and
+  zooms back out over the last 1.2 s. `clip_text.py` writes the record-time segments and the cues
+  (`spots` in `clip.json`); `"window": [from, to]` (record hours) overrides the default replay. Captions
+  teach how to explore ("Tap any lemma to read its story.").
 - **Overlays**: captions in a band between the field and the score strip (three lines fit), the gold
   date tag just above them, the markets or X-posts panel over the middle of the field, and the end
   card, which leaves the strip showing.

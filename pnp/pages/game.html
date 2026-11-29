@@ -710,7 +710,7 @@ footer { font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule)
   const dur = (m) => (m < 1 ? 'under a minute' : m < 90 ? `${Math.round(m)} min` : `${(m / 60).toFixed(m < 600 ? 1 : 0)} hours`);
   const restsOn = (i) => D.edges.filter(([a]) => a === i).map(([, b]) => b), restedOnBy = (i) => D.edges.filter(([, b]) => b === i).map(([a]) => a);
   function lemmaLink(j) {
-    const b = el('button', { type: 'button', class: 'lk' }, el('b', { text: idOf(j) }), (D.titles[idOf(j)] || `${P[rows[j][0]].title} lemma`).slice(0, 90));
+    const b = el('button', { type: 'button', class: 'lk' }, el('b', { text: idOf(j) }), ` ${(D.titles[idOf(j)] || `${P[rows[j][0]].title} lemma`).slice(0, 90)}`);
     b.addEventListener('click', () => { openStory(j); pnpView.focus(j, Math.max(view.k, 4), 700); }); return b;
   }
   function linkList(js, cap = 8) { const ul = el('ul', { class: 'lks' }); for (const j of js.slice(0, cap)) ul.append(el('li', {}, lemmaLink(j))); if (js.length > cap) ul.append(el('li', { class: 'more', text: `and ${n(js.length - cap)} more` })); return ul; }
