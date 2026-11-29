@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Sunday, November 29.",
+     "start": 0.0,
+     "speech": 7.914666666666666,
+     "dur": 8.5
+    }
+   ],
+   "dur": 8.5
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "start": 8.5,
+   "lines": [
+    {
+     "id": "r1",
+     "text": "First, the story so far. The P \u2260 NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "start": 8.5,
+     "speech": 9.429333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  },
+  {
+   "id": "new",
+   "title": "Since yesterday",
+   "start": 18.5,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since yesterday, the record grew by nearly nineteen thousand lemmas, to seventy-two thousand, almost all of them in meta-complexity.",
+     "start": 18.5,
+     "speech": 8.042666666666667,
+     "dur": 8.5
+    },
+    {
+     "id": "n3",
+     "text": "On the P \u2260 NP side, forty-one guesses that a small function needs more than some number of gates were refuted, each by a circuit that small.",
+     "start": 27.0,
+     "speech": 9.066666666666666,
+     "dur": 9.5
+    },
+    {
+     "id": "n2",
+     "text": "Overnight, outside contributors passed twelve hundred, and one hundred twenty-six more lemmas were proved on the P \u2260 NP side.",
+     "start": 36.5,
+     "speech": 7.8933333333333335,
+     "dur": 8.5
+    },
+    {
+     "id": "s1",
+     "text": "This guess said one small function and its complement need more than eighteen gates. About ninety minutes later, an eighteen-gate circuit was built. Tap any lemma to read its story.",
+     "start": 45.0,
+     "speech": 10.794666666666666,
+     "dur": 11.5
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold holds P = NP at fourteen percent, and the settle-either-way markets barely moved.",
+     "start": 56.5,
+     "speech": 6.933333333333334,
+     "dur": 7.5
+    }
+   ],
+   "dur": 45.5
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "start": 64.0,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Thirty-five thousand, four hundred seventy-nine lemmas checked by Lean. Still nothing supports P = NP, and nothing proved settles the question yet.",
+     "start": 64.0,
+     "speech": 9.621333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  }
+ ],
+ "total": 74.0,
+ "hold": 3.0
+}
