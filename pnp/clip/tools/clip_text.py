@@ -12,10 +12,19 @@ Each voiceover line (timing.json, from tools/tts.py) gets a stretch of record ti
   s1, s2, …  optional spotlights (a line with "focus": a lemma id, and optionally "window": [from, to] record hours):
       the camera zooms into the lemma, a tap opens its story card, the record replays to just after its key event
       (proved, refuted or retired; a refuted attempt flips), then the card closes and the camera zooms back out
-  e1  the end card
+  e1  the last line, over the field at the snapshot; then the end card (timing.json "hold", 3 s): the title, where the question
+      stands (render_clip.mjs takes it from the page), one line that invites a reply, and the source with "Narration: synthetic voice"
 Captions are the voiceover lines, word for word. A tag above the captions names the date or the stretch shown.
+
+Shots keep scenes to 2-5 s (style/video/20261128a): each line that isn't a spotlight is cut into shots of about 3.5 s that move
+the camera to where the action is and back. Defaults: o1 wide (the thumbnail), then the refutations at the busiest moment;
+n3 the new refutations and the question, then wide; e1 the Proved ≠ zone, then the empty = side as the voice says "nothing
+supports", then the question as it says "the question"; m1 and x1 stay wide behind their panel; every other line wide, then the parts of the
+field its words name (meta-complexity, P ≠ NP, P = NP, the library, the question), filled up with the busiest parts of its stretch
+of record (the page's busy()), then wide. A line can name its own: "shots": ["wide", "meta", ["question", "words it starts on"]],
+from wide, eq, eqzone, neq, neqzone, open, question, meta, shelf, busy, busy2, refuted (the line's refutations on the sides), peak.
 """
-import bisect, json, os, sys
+import bisect, json, os, re, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -73,6 +82,41 @@ def spot_parts(ln, sl):
     cue = {"focus": sl["focus"], "v0": v0, "v1": v1, "zin": zin, "tap": zin, "cardOn": zin + 0.3, "cardOff": vA - 0.1, "zout": zout}
     return segs, cue
 
+# shots: the camera's 2-5 s scenes (see the top of this file)
+idOf = lambda i: f"L-{key[rows[i][0]]}-{rows[i][1]:03d}"
+side_refuted = sorted((rows[v][3] / 60, v) for v, a_ in data["attacks"] if on_side(v))
+lines_by_id = {l["id"]: l for c in narr["chapters"] for l in c["lines"]}
+DEFAULT_SHOTS = {"o1": ["wide", "peak"], "n3": ["refuted", "wide"], "e1": [["neqzone", None], ["eq", "nothing supports"], ["question", "the question"]],
+                 "m1": ["wide"], "x1": ["wide"]}
+def shot_target(name, h0, h1):
+    if name == "busy": return {"busy": [h0, h1], "rank": 0}
+    if name == "busy2": return {"busy": [h0, h1], "rank": 1}
+    if name == "peak": return {"fit": [idOf(v) for h, v in side_refuted if peak - 0.2 <= h <= peak + 2.2], "k": 2.6, "or": "neq"}
+    if name == "refuted": return {"fit": [idOf(v) for h, v in side_refuted if h0 <= h <= h1 + 0.1], "q": True, "k": 2.4, "or": "question"}
+    return name
+def spoken_at(ln, words):
+    """when the voice reaches some words of a line (in proportion to the characters before them), or None"""
+    say = lines_by_id[ln["id"]].get("say", ln["text"]); k = say.lower().find(words.lower()) if words else -1
+    return None if k < 0 else ln["start"] + 0.08 + ln["speech"] * k / max(1, len(say)) - 0.25
+# where a line's words point: the parts of the field it names, in the order it names them
+KEYWORDS = [(r"meta-?complexity|meta complexity", "meta"), (r"P ≠ NP|not equal", "neq"), (r"P = NP", "eq"), (r"\blibrary\b", "shelf"), (r"\bthe question\b", "question")]
+def named(text):
+    return [n for _, n in sorted((m.start(), n) for rx, n in KEYWORDS for m in [re.search(rx, text, re.I)] if m)]
+def line_shots(ln, h0, h1, cut):
+    words = named(ln["text"])
+    spec = lines_by_id[ln["id"]].get("shots") or DEFAULT_SHOTS.get(ln["id"]) or (["wide"] + words[:2] + ["busy", "busy2"][:max(0, 2 - len(words))] + ["wide"])
+    items = [(x[0], x[1] if len(x) > 1 else None) if isinstance(x, list) else (x, None) for x in spec]
+    v0, v1 = ln["start"], ln["start"] + ln["dur"]
+    if any(a for _, a in items[1:]):          # shots that start on words
+        starts = [v0] + [spoken_at(ln, a) for _, a in items[1:]]
+        starts = [v0] + [min(v1 - 1.2, max(v0 + 1.2, t if t is not None else v0 + (v1 - v0) * k / len(items))) for k, t in enumerate(starts[1:], 1)]
+    else:
+        items = items[:max(1, min(len(items), round((v1 - v0) / 3.5)))]
+        starts = [v0 + (v1 - v0) * k / len(items) for k in range(len(items))]
+    ends = starts[1:] + [v1]
+    return [{"key": f"{ln['id']}:{k}", "v0": a, "v1": b, "target": shot_target(t, h0, h1), "cut": cut and k == 0}
+            for k, ((t, _), a, b) in enumerate(zip(items, starts, ends))]
+
 # the tag above the captions: the date for what's new, the stretch for the story so far
 pp = pt(iso(prev["generated_at"]))
 clock = lambda d: f"{d:%a} {d.hour % 12 or 12}{f':{d.minute:02d}' if d.minute else ''}{'am' if d.hour < 12 else 'pm'}"
@@ -95,7 +139,7 @@ if markets:
         market_rows.append({"source": s["source"], "question": s["question"], "kind": s["kind"], "money": s.get("money", ""),
                             "then": then, "now": s["now"]})
 
-segments, captions, tags, panels, spots, end_start = [], [], [], [], [], None
+segments, captions, tags, panels, spots, shots, end_start = [], [], [], [], [], [], None
 for ch in timing["chapters"]:
     for ln in ch["lines"]:
         if ln["id"] == "m1" and not market_rows: sys.exit("line m1 needs markets.json")
@@ -107,26 +151,29 @@ for ch in timing["chapters"]:
         else:
             h0, h1, snap = span[ln["id"]]
             segments.append({"v0": v0, "v1": v1, "h0": h0, "h1": h1, "snap": snap})
+            shots += line_shots(ln, h0, h1, snap or not shots)
         captions.append([v0, v1 - 0.15, ln["text"]])
         if ln["id"] in TAG:
             if tags and tags[-1][2] == TAG[ln["id"]] and abs(tags[-1][1] - v0) < 0.01: tags[-1][1] = v1   # one tag across lines
             else: tags.append([v0, v1, TAG[ln["id"]]])
-        if ln["id"] == "m1": panels.append([v0, v1, "markets"])
+        if ln["id"] == "m1":   # each market's row comes up as the voice names it, the newest outlined
+            reveal = [v0 if k == 0 else max(v0, spoken_at(ln, m["source"]) or v0) for k, m in enumerate(market_rows)]
+            panels.append([v0, v1, "markets", reveal])
         if ln["id"] == "x1": panels.append([v0, v1, "posts"])
-        if ln["id"] == "e1": end_start = ln["start"]
-captions = [c for c in captions if c[0] != end_start]          # the end card carries its own words
+end_start, hold = timing["total"], timing.get("hold", 3.0)   # the end card follows the last line
 
-checked, d = head["counters"]["checked"], head["counters"]["checked"] - prev["counters"]["checked"]
 out = {
-    "hours": round(H), "total": timing["total"], "segments": segments, "captions": captions, "endStart": end_start,
+    "hours": round(H), "total": timing["total"], "hold": hold, "segments": segments, "captions": captions, "endStart": end_start,
     "eyebrow": f"Daily update · {b:%a}, {b:%b} {b.day} · an AI agent fleet attacking P vs NP in public · pequalnp.com",
-    "endTitle": f"{round(H)} hours in",
-    "endLines": [f"{checked:,} lemmas checked by Lean, {d:,} of them since yesterday's post.",
-                 "None supports P = NP.", "None has reached the question: no lemma even states P ≠ NP."],
-    "source": f"Data: pequalnp.com public record, {rng} · independent visualization",
-    "tags": tags, "panels": panels, "spots": spots, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
+    # the end card: the title, where the question stands (render_clip.mjs writes it from the page's reach), one line inviting a reply
+    "endTitle": "P vs NP: the evidence so far",
+    "endInvite": "Which lemma should we zoom into tomorrow? Reply.",
+    "source": f"Data: pequalnp.com public record, {rng} · independent visualization · Narration: synthetic voice",
+    "tags": tags, "panels": panels, "spots": spots, "shots": shots, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
 }
 json.dump(out, open(os.path.join(ROOT, "clip.json"), "w"), ensure_ascii=False, indent=1)
 print(f"peak {peak:.1f}h ({live(peak)} lasers) · previous post at {Hprev:.1f}h · now {H:.1f}h · new side kills {[round(k, 1) for k in new_kills]}")
 for s in segments: print(f"  {s['v0']:5.1f}-{s['v1']:5.1f}s  hours {s['h0']:6.1f} -> {s['h1']:6.1f}{'  (cut)' if s['snap'] else ''}")
 for c in spots: print(f"  spotlight {c['focus']}: zoom in to {c['zin']:.1f}s, card {c['cardOn']:.1f}-{c['cardOff']:.1f}s, zoom out from {c['zout']:.1f}s")
+for c in shots: print(f"  shot {c['key']:5} {c['v0']:5.1f}-{c['v1']:5.1f}s ({c['v1'] - c['v0']:.1f}s){' cut' if c['cut'] else ''}: {json.dumps(c['target'])[:90]}")
+print(f"  end card {end_start:.1f}-{end_start + hold:.1f}s · total {end_start + hold:.1f}s")

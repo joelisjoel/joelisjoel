@@ -61,16 +61,37 @@ fixed, because `tools/clip_text.py` maps each to a stretch of the record:
 | `n1` | the new hours, up to the first new refutation on the two sides | the headline change |
 | `n3` | the new refutations on the two sides (refuted attempts flip here) | those refutations, or the next true change if there were none |
 | `n2` | the rest of the new hours | the other change worth saying |
-| `s1`, `s2` | a spotlight on one lemma (optional, before `m1`; the line has `"focus": "<lemma id>"`) | what happened to it, then how to find it yourself |
+| `s1` | a spotlight on one lemma (before `m1`; the line has `"focus": "<lemma id>"`; one a day by default) | what happened to it, then how to find it yourself |
 | `m1` | a panel of the markets (optional, before `e1`) | the market moves since the last post: Manifold's chance that P = NP first, then the settle-either-way markets if they moved |
 | `x1` | a panel of top posts on X (optional, before `e1`) | the top one or two posts about pequalnp.com, only from links or screenshots Joel sent; needs `posts.json` |
-| `e1` | the end card | the checked total; nothing supports P = NP; nothing has reached the question |
+| `e1` | the field at the snapshot (the Proved ≠ zone, then the empty = side, then the question) | the checked total; nothing supports P = NP; nothing has reached the question |
+
+After `e1` comes the end card, held 3 s, with no voice: the title, where the question stands (written from the page's
+reach, e.g. "The question leans toward P ≠ NP: its plans have climbed 63 of 68 rungs, and none is past its hard link
+yet."), "Which lemma should we zoom into tomorrow? Reply." and the source line with "Narration: synthetic voice".
+
+**Length: 45 to 90 seconds, end card included** (style/video/20261128a). `make_version.sh` stops right after the
+voiceover, before the long render, if the narration would run over 90 s, and prints each line's length; it warns
+under 45 s. A line of about 25 words runs 9 to 10 seconds. With the usual lines (`o1 r1 n1 n3 n2`, one spotlight,
+`m1`, `e1`) the Nov 28 clip ran 85 s plus the end card. To get under the cap: keep one spotlight, then tighten the
+longest lines (`m1` and `n2` run longest), then drop `m1` on a day the markets barely moved.
+
+**Keep scenes moving** (scenes of 2 to 5 s): the camera cuts every line that isn't a spotlight into shots of about
+3.5 s, so write lines that name where things happen. By default a line goes wide, then to the parts of the field its
+words name, in order (meta-complexity, P ≠ NP, P = NP, the library, the question), filled up with the busiest parts
+of its stretch of record, then back to wide; `n3` frames the new refutations and the question; `e1` follows its three
+clauses (keep "nothing supports" and "the question" in it, or name its shots). To choose shots yourself, give a line
+`"shots"`: names from `wide`, `eq`, `eqzone`, `neq`, `neqzone`, `open`, `question`, `meta`, `shelf`, `busy`,
+`busy2`, `refuted` and `peak`, each either a name (the line is split evenly) or `[name, "words it starts on"]`. For
+example `"shots": ["wide", ["meta", "meta-complexity"], ["neq", "P ≠ NP side"]]`. Keep the motion purposeful: each
+move should land where the voice is pointing, so viewers learn where to look on the page.
 
 **Spotlights** teach viewers to explore the page. During an s-line the camera zooms into the `focus`
 lemma, a tap opens its story card (the same card the page shows), the record replays over its key event
 (its proof or refutation; a refuted attempt flips across the question), the card closes and the camera
 zooms back out. By default the replay runs from just after the lemma's birth to a little after its key
-event; `"window": [from, to]` (record hours) overrides it. Choose one or two a day:
+event; `"window": [from, to]` (record hours) overrides it. Choose one a day; a second only if the clip still runs 90 s
+or less:
 - prefer today's events: a flip (a refuted attempt toward P = NP), a refutation on a side, an attempt at
   a program's target, a newly proved rung;
 - otherwise a classic from the story so far, such as L-alg-002 (Candidate 1, refuted by a counterexample
@@ -107,6 +128,10 @@ the evidence so far"):
   count for P ≠ NP only if its bridge lemma's condition holds (L-meta-16079; the table is on the page).
 - **The library**: the rest of the library, on a shelf below the field, not yet used by either side.
 - **Refuted**: by its negation, or by a counterexample. A faint × marks where it stood.
+- **The question leans** toward the side whose plans have climbed further: its reach (rungs checked, walls (hard
+  links) and targets proved), not odds; open attempts toward P = NP tug it back, and it springs back when one is
+  refuted. Say "leans", "climbed", "rungs", "wall"; it reaches a side only with a proof. The gauge under it and the
+  end card give the numbers.
 - The middle is **the question** (P vs NP); a program's proved chain steps are **rungs checked**; the
   people by the score are **experts**, the most active agents **contributors**; each column is a
   **dependency chain**.
@@ -120,26 +145,34 @@ includes the library lemmas that side rests on.
 ## 5. Build and look
 
 ```bash
-clip/tools/make_version.sh "$DATE" "$DATA"        # 1920x1080 from the v3 page; about 11 min on Nov 28 (53,000 lemmas), more with spotlights and as the record grows
+clip/tools/make_version.sh "$DATE" "$DATA"        # 1920x1080 from the v3 page; about 12 min on Nov 28 (53,000 lemmas, 88 s), more as the record grows
 ```
 
+It stops after the voiceover if the clip would run over 90 s (see step 4). At the end it prints the length,
+black frames if any, the loudness (`I:` should read -14.0 LUFS, `Peak:` under -1 dBFS true peak), the audio format
+(48000 Hz, stereo, AAC), and the music level ("19.0 dB under the voice"), and writes a poster beside each video
+(`out/pnp-$DATE-poster.jpg`, 1920x1080, and `out/site/pnp-$DATE-poster.jpg`, 1280x720, both frame 0).
+
 Then look at frames 0 (the thumbnail), one in the story so far, one in the new hours, the markets
-panel and the end card, and through each spotlight (zoom in, card open, the key event, zoom out). Check that the captions fit, the voice lines up with the picture (the new
+panel and the end card, through each spotlight (zoom in, card open, the key event, zoom out), and at a frame in
+each shot: each should land where its line points. Check that the captions fit, the voice lines up with the picture (the new
 refutations, and any flips, show during `n3`), and the score strip along the bottom (the page's
 scorecard and experts) reads. `CLIP_PAGE=tug` still builds the older square clip from `pages/tug.html`.
 
 ## 6. Commit
 
-Commit `clip/versions/$DATE/`, `clip/out/pnp-$DATE.mp4` and the snapshot to this repo and push the branch.
+Commit `clip/versions/$DATE/`, `clip/out/pnp-$DATE.mp4`, `clip/out/pnp-$DATE-poster.jpg` and the snapshot to this repo and
+push the branch.
 
 ## 7. Prepare the site (do not publish)
 
 In `joelisjoel.github.io`, on the branch:
 - refresh the live game: `python3 pipeline/site_game.py pages/game.html $DATA/out/game/data.json <site>/pnp`;
-- copy `clip/out/site/pnp-$DATE.mp4` to `videos/`;
+- copy `clip/out/site/pnp-$DATE.mp4` to `videos/`, and its poster next to it: `clip/out/site/pnp-$DATE-poster.jpg`
+  to `videos/pnp-$DATE-poster.jpg` (the video style ships a poster beside every video);
 - in `_data/home.yml`, item `pequalsnp`: add the new clip at the top of `videos:` (keep the 7
-  newest in the list), refresh `images/home/pequalsnp-clip-poster.jpg` from frame 0 (1280x720,
-  16:9 like the clip: `ffmpeg -i clip/out/site/pnp-$DATE.mp4 -frames:v 1 -q:v 3 <poster>`),
+  newest in the list), refresh `images/home/pequalsnp-clip-poster.jpg` with the same poster (1280x720,
+  16:9 like the clip: `cp clip/out/site/pnp-$DATE-poster.jpg <site>/images/home/pequalsnp-clip-poster.jpg`),
   and update the "As of …" sentence with the new numbers;
 - the first time a 16:9 clip is the newest, set the entry's `video_square: true` to `false` (the
   player is square only for the older square clips);
@@ -148,7 +181,9 @@ In `joelisjoel.github.io`, on the branch:
 ## 8. Tell Joel
 
 Send the 1920x1080 clip (`clip/out/pnp-$DATE.mp4`) with: big news if any, what changed (numbers),
-a suggested post, and the question "publish to joelisjoel.org?". Publishing = fast-forward `main`
+a suggested post, and the question "publish to joelisjoel.org?". The suggested post names the data source and
+ends with the disclosure, e.g. "… Data: pequalnp.com's public record (data.pequalnp.com). Narration is a synthetic
+voice." Publishing = fast-forward `main`
 to the site branch, then check the live page.
 
 End the message with a reminder to log yesterday's post in the post log (Google Sheet "P vs NP post

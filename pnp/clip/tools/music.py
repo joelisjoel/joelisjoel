@@ -5,6 +5,10 @@ Score: 120 bpm driving electronic pulse in A minor. Kick on every beat, offbeat
 hats, a 16th-note sawtooth bass arpeggio, and a pad. Each chapter changes the
 chord loop / adds layers so energy builds toward the record reveal; chapter
 starts get a riser + crash so the music "cuts" with the picture.
+
+Under narration the bed dips (DUCK dB) for each line and comes back up between lines and for the end card
+(style/audio/20261128a); tools/encode_vo.sh then sets the whole bed 19 dB under the voice while it speaks.
+The end card (timing.json "hold", 3 s) gets the last crash on its first beat and the closing chord.
 """
 import json, os
 import numpy as np
@@ -14,7 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = json.load(open(os.path.join(ROOT, "timing.json")))
 SR = 48000
 BEAT = T["beat"]
-TAIL = 3.0
+TAIL = float(T.get("hold", 3.0))      # the end card, after the last line
+DUCK = 12.0                            # dB the bed dips under each spoken line
 N = int((T["total"] + TAIL) * SR)
 rs = np.random.RandomState(7)
 
@@ -139,15 +144,24 @@ for ci, ch in enumerate(T["chapters"]):
         addst(riser(2 * BEAT), start - 2 * BEAT)
         addst(crash(), start)
 
-# ending: final chord ring-out + crash
+# ending: the end card opens on a crash and the closing chord rings out under it
 endt = T["total"]
-addst(crash() * 1.2, endt - 1.5)
-addst(pad([57, 64, 69, 72], TAIL + 1.5) * 1.4, endt - 1.5)
-addst(KICK, endt - 1.5)
+addst(crash() * 1.2, endt)
+addst(pad([57, 64, 69, 72], TAIL) * 1.4, endt)
+addst(KICK, endt)
 
 mix = np.stack([L, R], 1)
 mix *= 0.85 / np.max(np.abs(mix))
-fade = int(1.2 * SR); mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+fade = int(min(1.2, TAIL * 0.4) * SR); mix[-fade:] *= np.linspace(1, 0, fade)[:, None]
+# the bed dips under each spoken line (0.15 s down before it, 0.35 s back up after it) and returns between lines and for the end card
+env = np.ones(N); lo = 10 ** (-DUCK / 20); t = np.arange(N) / SR
+for ch in T["chapters"]:
+    for ln in ch["lines"]:
+        if not ln.get("speech"): continue
+        a, b = ln["start"] + 0.08, ln["start"] + 0.08 + ln["speech"]
+        g = np.clip(np.minimum((t - (a - 0.15)) / 0.15, ((b + 0.35) - t) / 0.35), 0, 1)
+        env = np.minimum(env, 1 - (1 - lo) * g)
+mix *= env[:, None]
 os.makedirs(os.path.join(ROOT, "audio"), exist_ok=True)
 sf.write(os.path.join(ROOT, "audio", "music.wav"), mix.astype(np.float32), SR)
 

@@ -53,7 +53,8 @@ for ch in cfg["chapters"]:
     cht["dur"] = t - cht["start"]
     timing["chapters"].append(cht)
 timing["total"] = t
+timing["hold"] = float(cfg.get("endCardSeconds", 3.0))   # the end card after the last line, rendered (render_clip.mjs) with the music's closing chord
 json.dump(timing, open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
 for c in timing["chapters"]:
     print(f'{c["id"]:4} {c["start"]:7.2f}s  {c["dur"]:6.2f}s  {c["title"]}')
-print(f"total {t:.2f}s")
+print(f"total {t:.2f}s + end card {timing['hold']:.1f}s = {t + timing['hold']:.2f}s")
