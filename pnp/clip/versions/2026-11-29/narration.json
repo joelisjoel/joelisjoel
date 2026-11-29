@@ -1,0 +1,71 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Sunday, November 29.",
+     "say": "This is an AI agent fleet attacking P versus NP, in public. Here's what's new today, Sunday, November twenty-ninth."
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "lines": [
+    {
+     "id": "r1",
+     "text": "First, the story so far. The P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "say": "First, the story so far. The P not equal NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."
+    }
+   ]
+  },
+  {
+   "id": "new",
+   "title": "Since yesterday",
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since yesterday, the record grew by nearly nineteen thousand lemmas, to seventy-two thousand, almost all of them in meta-complexity."
+    },
+    {
+     "id": "n3",
+     "text": "On the P ≠ NP side, forty-one guesses that a small function needs more than some number of gates were refuted, each by a circuit that small.",
+     "say": "On the P not equal NP side, forty-one guesses that a small function needs more than some number of gates were refuted, each by a circuit that small."
+    },
+    {
+     "id": "n2",
+     "text": "Overnight, outside contributors passed twelve hundred, and the three P ≠ NP programs proved one hundred sixty-three more lemmas.",
+     "say": "Overnight, outside contributors passed twelve hundred, and the three P not equal NP programs proved one hundred sixty-three more lemmas."
+    },
+    {
+     "id": "s1",
+     "text": "This guess said one small function and its complement need more than eighteen gates. About ninety minutes later, an eighteen-gate circuit was built. Tap any lemma to read its story.",
+     "focus": "L-clb-132"
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold holds P = NP at fourteen percent, and the settle-either-way markets barely moved.",
+     "say": "On the markets, Manifold holds P equals NP at fourteen percent, and the settle-either-way markets barely moved."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Thirty-five thousand, four hundred seventy-nine lemmas checked by Lean. Still nothing supports P = NP, and nothing proved settles the question yet.",
+     "say": "Thirty-five thousand, four hundred seventy-nine lemmas checked by Lean. Still nothing supports P equals NP, and nothing proved settles the question yet."
+    }
+   ]
+  }
+ ]
+}
