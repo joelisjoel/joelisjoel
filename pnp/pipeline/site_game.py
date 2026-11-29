@@ -14,7 +14,7 @@ CRUMBS_CSS = ('.crumbs { margin: 0 0 10px; font: 12px/1.4 var(--f-mono); color: 
               '.crumbs a:hover { color: var(--fg); }\n')
 CRUMBS = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span>'
           '<a href="/projects/">Projects</a><span aria-hidden="true"> / </span>'
-          '<a href="/projects/#pequalsnp">PequalsNP Lemma Visualizer</a></nav>')
+          '<a href="/projects/pequalsnp/">PequalsNP Lemma Visualizer</a></nav>')
 if 'class="crumbs"' not in html:
     html = html.replace('</style>', CRUMBS_CSS + '</style>', 1)
     html = re.sub(r'(<div class="wrap">\s*<header>\n)', lambda m: m.group(1) + '    ' + CRUMBS + '\n', html, count=1)
