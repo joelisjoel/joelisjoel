@@ -58,6 +58,10 @@ one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it 
 
 Style: viz/20261128a (`game.html`, from Nov 29); video and audio 20261128a (the clips, from `2026-11-28e`); voice
 20261128b, the narrator Medi (clips from Nov 29: `clip/tools/voice/` is a pinned copy of the style's engine and preset).
+Next: music style audio/20261129a, "Lantern" (recorded piano and strings; Joel picked it Nov 29). Adopt it at the clips'
+next substantial change, once `style/index.json` on joelisjoel.github.io lists it, not as a sweep. It needs a credit on
+the end card; the spec is in dendroslabs.github.io, branch `claude/adoring-volta-8f6a7s`,
+`video/score-lab/style/audio-20261129a/README.md`.
 The page starts from the pinned kit: `/style/viz/20261128a/viz-kit.css` copied in unchanged and `controls.ts` ported to
 plain JS, each marked with a comment naming the version (the page also runs as a private artifact, which can't load
 site paths). `field.html`, `roots.html` and `tug.html` keep their own style (older pages, not retrofitted).
