@@ -169,7 +169,9 @@ sf.write(os.path.join(ROOT, "audio", "music.wav"), mix.astype(np.float32), SR)
 vo = np.zeros(N)
 for ch in T["chapters"]:
     for ln in ch["lines"]:
-        x, sr = sf.read(os.path.join(ROOT, "audio", "vo", ln["id"] + ".wav"))
+        # the voice styled as Medi (style/voice/20261128b) when make_version.sh made it; the raw Kokoro line otherwise
+        styled = os.path.join(ROOT, "audio", "vo_medi", ln["id"] + ".wav")
+        x, sr = sf.read(styled if os.path.exists(styled) else os.path.join(ROOT, "audio", "vo", ln["id"] + ".wav"))
         if x.ndim > 1: x = x.mean(1)
         if sr != SR: x = np.interp(np.arange(int(len(x) * SR / sr)) * sr / SR, np.arange(len(x)), x)
         add(vo, x, ln["start"] + 0.08)

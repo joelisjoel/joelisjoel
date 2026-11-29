@@ -107,6 +107,10 @@ The markets panel compares today's prices with the ones saved in the last versio
 `{"name", "handle", "text", "metric"}`, the text copied word for word from the post; the card shows two at most.
 Claude can't read X, so skip `x1` unless Joel sent posts.
 
+Voice: the narrator is **Medi** (style/voice/20261128b): keep `"voice": "af_heart"` and set `"speed": 1.0` in
+narration.json (Medi's setting; nudge to 1.05 only to fit the 90 s cap). make_version.sh styles every line; add no
+other voice effects. The suggested post ends with "Narration is a synthetic voice."
+
 Rules: odds are always the chance that **P = NP** (the surprising answer): our toy odds, Manifold's
 "Does P = NP?" and the 2019 poll (12% said P = NP). Polymarket and Kalshi price whether the question
 gets settled, either way; say so whenever you quote them. Every number comes from the data and is checked; numbers are spelled as words; captions

@@ -26,6 +26,9 @@ cp "$DATA/out/$PAGE/data.json" data.json
 python3 "$BUILD" "../pages/$PAGE.html" clip.html
 cp "$V/narration.json" narration.json
 python3 tools/tts.py
+# the narrator Medi (style/voice/20261128b, pinned in tools/voice/): style each raw Kokoro line, no other voice effects later
+rm -rf audio/vo_medi
+node tools/voice/apply.mjs tools/voice/medi.json audio/vo_medi $(python3 -c "import json; print(' '.join('audio/vo/%s.wav' % l['id'] for c in json.load(open('timing.json'))['chapters'] for l in c['lines'] if l.get('speech', 1)))")
 # the length: 45-90 s with the end card (style/video/20261128a, viz clip)
 python3 - <<'EOF'
 import json, sys

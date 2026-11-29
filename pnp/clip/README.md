@@ -65,8 +65,11 @@ truth zones, the grey field, the stands, kills.)
   Reply.") and the source with "Narration: synthetic voice". It leaves the strip showing. The last line (`e1`) now
   plays over the field with its caption.
 - **Sound** (from `2026-11-28e`, audio/20261128a): `music.py` dips the bed 12 dB under each spoken line and lets it
-  back up between lines and for the end card (its closing crash and chord land on the end card); `encode_vo.sh`
-  treats the voice (the pi video's light digital sheen), sets the music 19 dB under the voice while it speaks
+  back up between lines and for the end card (its closing crash and chord land on the end card). The narrator is
+  **Medi** (voice/20261128b, from Nov 29): `make_version.sh` styles each raw Kokoro line with the pinned engine in
+  `tools/voice/` (`node tools/voice/apply.mjs tools/voice/medi.json audio/vo_medi ...`), `music.py` places the styled
+  lines (their extra ~0.47 s is near-silent padding, so timing is unchanged), and `encode_vo.sh` adds no voice effects
+  (up to `2026-11-28e` it added the pi video's chorus, echo and crush). `encode_vo.sh` sets the music 19 dB under the voice while it speaks
   (`tools/mixlevel.py` measures EBU R128 momentary loudness and prints the gain, then checks it), normalizes the mix to
   -14 LUFS integrated with true peak under -1 dBTP (two-pass loudnorm, target -1.5) and encodes AAC 48 kHz stereo.
   Stems stay in `audio/` (`vo_fx.wav`, `music.wav`, `premix.wav`, `mix.wav`).
@@ -111,7 +114,8 @@ spoken lines, word for word, with symbols (P ≠ NP) where the voice says words.
 4. `python3 tools/clip_text.py <head.json> <previous head.json> data.json`: maps each line to a
    stretch of record time (the cold open at the busiest moment for refutations, the story so far up
    to the last post, the new hours split at the new refutations on the two sides) and writes `clip.json`.
-5. `node tools/render_clip.mjs`, then `bash tools/encode_vo.sh <out.mp4>`: voice sheen as in that explainer; from
+5. `node tools/render_clip.mjs`, then `bash tools/encode_vo.sh <out.mp4>`: from Nov 29 the voice comes in styled as Medi
+   and gets no effects here (up to `2026-11-28e`, the pi explainer's voice sheen); from
    `2026-11-28e` the music 19 dB under the voice and -14 LUFS (see Sound, above; up to `2026-11-28d`, sidechain
    ducking at -15 LUFS).
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Encode frames/ (JPEGs at 2x, the end card already in them) + voiceover + music -> a clip for X: 1920x1080 by default (the v3 clip),
 # SIZE=1080x1080 for the square tug-of-war clip.
-# Sound follows style/audio/20261128a: the Kokoro voice with a light digital sheen (from video/pi/tools/encode.sh); the music,
+# Sound follows style/audio/20261128a and voice/20261128b: the voice arrives already styled as Medi (make_version.sh runs
+# tools/voice/apply.mjs on each line), so this adds no voice effects, only the stereo format; the music,
 # which music.py dips under each line, set 19 dB under the voice while it speaks (tools/mixlevel.py measures it); the mix
 # at -14 LUFS integrated with true peak under -1 dBTP (two-pass loudnorm, target -1.5); AAC 48 kHz stereo. Stems stay in audio/.
 set -euo pipefail
@@ -10,11 +11,7 @@ FF=${FFMPEG:-$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())
 OUT=${1:-out/pnp-tug-of-war.mp4}; SIZE=${SIZE:-1920x1080}; UNDER=${MUSIC_UNDER_DB:-19}
 mkdir -p out
 # 1. the voice stem
-"$FF" -hide_banner -loglevel error -y -i audio/vo_track.wav -af "highpass=f=80,equalizer=f=3500:t=q:w=1.2:g=3,
-     chorus=0.7:0.85:21|33:0.20|0.16:0.30|0.40:1.1|0.8,
-     aecho=0.85:0.6:19|41:0.16|0.08,
-     acrusher=bits=11:mode=log:aa=1:mix=0.10,
-     aformat=channel_layouts=stereo" -ar 48000 -c:a pcm_f32le audio/vo_fx.wav
+"$FF" -hide_banner -loglevel error -y -i audio/vo_track.wav -af "aformat=channel_layouts=stereo" -ar 48000 -c:a pcm_f32le audio/vo_fx.wav
 # 2. the music under it
 G=$(python3 tools/mixlevel.py "$FF" "$UNDER")
 "$FF" -hide_banner -loglevel error -y -i audio/vo_fx.wav -i audio/music.wav -filter_complex \
