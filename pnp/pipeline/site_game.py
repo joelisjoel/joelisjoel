@@ -1,5 +1,5 @@
-# Make the game page for joelisjoel.org/pnp/: a full HTML document with only the site's own files
-# (system fonts instead of Google Fonts), and a trimmed data.json (titles kept for the two sides and what they rest on;
+# Make the game page for joelisjoel.org/pnp/: a full HTML document with only the site's own files (a CSP that allows
+# nothing else; the page uses system fonts), with the data's size for the loading bar, and a trimmed data.json (titles kept for the two sides and what they rest on;
 # lemma stories and their plain statements kept).
 # Usage: site_game.py <pages/game.html> <game data.json> <out dir>
 import json, os, re, sys
@@ -8,27 +8,23 @@ os.makedirs(out, exist_ok=True)
 html = open(page, encoding='utf-8').read()
 html = re.sub(r'<link rel="(preconnect|stylesheet)"[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>\n?', '', html)
 html = html.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
-# the site's breadcrumb (joelisjoel.github.io added it on Nov 28 with the site menu): same markup as the other pages
-CRUMBS_CSS = ('.crumbs { margin: 0 0 10px; font: 12px/1.4 var(--f-mono); color: var(--muted); }\n'
-              '.crumbs a { color: var(--muted); text-decoration: none; }\n'
-              '.crumbs a:hover { color: var(--fg); }\n')
-CRUMBS = ('<nav class="crumbs" aria-label="Breadcrumb"><a href="/">joelisjoel</a><span aria-hidden="true"> / </span>'
-          '<a href="/projects/">Projects</a><span aria-hidden="true"> / </span>'
-          '<a href="/projects/pequalsnp/">PequalsNP Lemma Visualizer</a></nav>')
-if 'class="crumbs"' not in html:
-    html = html.replace('</style>', CRUMBS_CSS + '</style>', 1)
-    html = re.sub(r'(<div class="wrap">\s*<header>\n)', lambda m: m.group(1) + '    ' + CRUMBS + '\n', html, count=1)
-    assert 'class="crumbs"' in html, 'breadcrumb not placed: page header changed'
+# the breadcrumb is in the page (joelisjoel / Projects / PequalsNP Lemma Visualizer); on the site its links go root-relative
+assert 'class="crumbs vz-crumbs"' in html, 'breadcrumb missing: the page header changed'
+html = html.replace('href="https://joelisjoel.org/', 'href="/')
 title = re.search(r'<title>(.*?)</title>', html).group(1)
 html = re.sub(r'<title>.*?</title>\n?', '', html, count=1)
-head = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+# only the site's own files load (the viz style: no third-party requests); the page's script and styles are inline
+CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; "
+       "connect-src 'self'; base-uri 'none'; form-action 'none'")
+head = lambda size: ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n'
         f'<title>{title} · Joel is Joel</title>\n'
-        '<meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle.">\n'
+        '<meta name="description" content="An AI agent fleet is attacking P vs NP in public, and Lean checks every claim. Its record, sorted by the answer each result supports: proved lemmas at each end, open conjectures between, refuted attempts marked ×, and the question in the middle, leaning toward the side whose plans have climbed further.">\n'
         '<meta name="theme-color" content="#090c0b">\n'
-        '<style>:root{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>\n'
+        f'<meta name="pnp:data-bytes" content="{size}">\n'          # the loading bar's size (GitHub Pages compresses data.json)
+        '<style>body{margin:0}[hidden]{display:none!important}</style>\n'
         '</head>\n<body>\n')
-open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(head + html + '\n</body>\n</html>\n')
 d = json.load(open(data))
 keys = [p['key'] for p in d['programs']]
 aim = {p['key']: p['aims_at'] for p in d['programs']}
@@ -46,4 +42,5 @@ d['titles'] = {k: v for k, v in d['titles'].items() if aim.get(k.split('-')[1]) 
 # lemma stories: keep every story's fields, and the plain statement for the lemmas that have a story
 d['plain'] = {k: v for k, v in d.get('plain', {}).items() if k in d.get('story', {})}
 json.dump(d, open(os.path.join(out, 'data.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(head(os.path.getsize(os.path.join(out, 'data.json'))) + html + '\n</body>\n</html>\n')
 print('wrote', out, os.path.getsize(os.path.join(out, 'index.html')), os.path.getsize(os.path.join(out, 'data.json')))

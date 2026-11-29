@@ -25,23 +25,79 @@ or affiliated with pequalnp.com.
   behind, every lemma in front of what it rests on; color is activity; kills are lasers fired by
   each refuted lemma's negation twin; the claim is the knot at midfield.
 
-- `game.html`: v3, "P vs NP: the evidence so far", phone first. Each side's proved lemmas (checked by Lean) stand
-  in its Proved zone, behind what rests on them, in one dependency chain per program; open conjectures wait in
-  between by our guess at how likely each is true; the question (P vs NP) sits in the middle. Attempts toward
-  P = NP (the P = NP search's candidates, and searches that would beat a stated lower bound) build up on the =
-  side and flip to ≠ when refuted; a faint × marks every refuted lemma. Library and meta-complexity lemmas a
-  side rests on join that side; the rest of meta-complexity sits in a band conditional on its bridge lemma
-  (L-meta-16079), the rest of the library on a shelf. Below: a score (targets proved, rungs checked), experts
-  with sourced quotes, the most active contributors, and a timeline of our toy odds that P = NP beside the
-  Manifold, Polymarket and Kalshi markets. The field zooms (pinch, double-tap, ctrl + scroll, 1x to 12x) and pans,
-  and tapping a lemma opens its story, written from the record: where it sits, what it says, when it was proposed
-  and by whom, each attempt, how it was settled, its plan role, and what it rests on and what rests on it, as links
-  that zoom to those lemmas. `window.pnpView` moves the camera (the clip's spotlights use it). Also served at
-  joelisjoel.org/pnp/ (`pipeline/site_game.py` makes that copy, about 3.5 MB of data with the stories).
+- `game.html`: v3, "P vs NP: the evidence so far", phone first, in the house viz frame (Style, below). The field fills
+  the screen. Each side's proved lemmas (checked by Lean) stand in its Proved zone, behind what rests on them, in one
+  dependency chain per program; open conjectures wait in between by our guess at how likely each is true; the
+  question (P vs NP) sits in the middle and leans toward the side whose plans have climbed further (its reach, not
+  odds: rungs checked, walls (hard links) and targets proved, with a gauge under it and a red bar at each wall; open
+  attempts toward P = NP tug it back, refutations let go; only a proof takes it into a Proved zone; weights in the
+  page's `REACH` table and in About). Attempts toward P = NP (the P = NP search's candidates, and searches that would
+  beat a stated lower bound) build up on the = side and flip to ≠ when refuted; a faint × marks every refuted lemma.
+  Library and meta-complexity lemmas a side rests on join that side; the rest of meta-complexity sits in a band
+  conditional on its bridge lemma (L-meta-16079), the rest of the library on a shelf.
+  - **HUD** (top left): breadcrumb, eyebrow, the record clock and hour, the tallies (proved on each side, open
+    conjectures, refuted, library, conditional) and the score (targets proved, rungs checked).
+  - **Control bar**: play/pause, the record scrubber with a stop for each day, Reset view, and the hint line.
+  - **Menus**: Examples (four guided stories from the page's `EXAMPLES` table: Candidate 1 refuted; a bound search
+    open 106 hours flips; the circuits target's 4-day attempt; the record more than doubles in a day), Odds (our toy
+    odds that P = NP over the record beside the Manifold, Polymarket and Kalshi markets), People (the scorecard with
+    each side's experts, their sourced quotes, the most active contributors) and About (the legend, how to read it,
+    the bridge table, how the question leans, the toy odds' weights, sources, what isn't verified, keys).
+  - **Popover**: tapping a lemma opens its story, written from the record: where it sits, what it says, when it was
+    proposed and by whom, each attempt, how it was settled, its plan role, and what it rests on and what rests on it,
+    as links that fly to those lemmas; "Fly here", and "Watch … ▶" to replay its key event.
+  - `window.pnpView` moves the camera and exposes the pieces the clip uses (`at`, `fit`, `area`, `busy`,
+    `eventView`, `reach`). Also served at joelisjoel.org/pnp/ (`pipeline/site_game.py` makes that copy, about 3.5 MB
+    of data with the stories, with a CSP that allows only the site's own files).
 
 They were written as Claude artifacts, which wrap each file in a standard HTML document. To host
 one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it with its
-`data.json` (2 to 3 MB) beside it.
+`data.json` (2 to 7 MB) beside it.
+
+## Style
+
+Style: viz/20261128a (`game.html`, from Nov 29); video, voice and audio 20261128a (the clips, from `2026-11-28e`).
+The page starts from the pinned kit: `/style/viz/20261128a/viz-kit.css` copied in unchanged and `controls.ts` ported to
+plain JS, each marked with a comment naming the version (the page also runs as a private artifact, which can't load
+site paths). `field.html`, `roots.html` and `tug.html` keep their own style (older pages, not retrofitted).
+
+Style: viz/20261128a; known differences, kept on purpose:
+- **Palette**: its own near-black green ground (#090c0b) and grey-green structure (field lines, chains, links) instead of
+  a violet or cyan main hue, since blue (#4DA3FF) and red (#FF5F64) already mean the two sides. Amber (#FFB547) marks
+  "look here" (the focus ring, the spotlight ripple, example and story links). The activity scale runs olive to pale
+  yellow (#FFD46E), close to the amber; the focus ring is thicker, with a dark halo, so the two don't mix.
+- **2D**: no orbit and no idle auto-rotate; a one-finger drag pans (the kit's own fallback when there is no orbit); the
+  pick radius is 16px.
+- **Single tap**: the ring shows at once and the story opens 320 ms later, after the double-tap window, so the popover
+  can't land under a second tap.
+- **Camera**: zoom runs 1x to 12x and the field always covers its frame (the part of the screen the HUD, menus and
+  control bar leave free); zoomed in, it fills the screen behind them.
+- **Popover**: it is a lemma's whole story (timeline, context, links), so it is a 370px side panel on wide screens and
+  a sheet above the menus on phones rather than the kit's 340px box; during a replay on a phone it shrinks to a peek.
+- **Menus**: four (Examples, Odds, People, About) instead of an examples menu and an About box, to keep the odds
+  timeline, the scorecard with experts, the contributors and the long explanation the page had; About is still a
+  `<details>`.
+- **Scrubber**: raised from the kit's 28px to 44px (tap target); its stops are days, every 24 hours back from the
+  snapshot, and on a phone the labels thin out so each keeps a 44px hit area.
+- **Keys** beyond the kit: + and − zoom, 0 resets, Esc also works with a button focused.
+- **Type**: canvas labels name Big Shoulders Display, IBM Plex Mono and Inter first and fall back to system fonts; the
+  page loads no fonts (the clip loads them at render time).
+- **The question's lean** (reach gauge, walls) is the page's own; with the day stops and the peeking popover it is a
+  candidate for the next viz version.
+
+Style: video/20261128a, voice/20261128a, audio/20261128a (clips from `2026-11-28e`); known differences:
+- **Size**: the clip for X is 1920x1080 so labels read on a phone; the site copy is the style's 1280x720.
+- **Cold open**: a daily update, not an essay: no silent 5 s open; the first frame is the busiest moment for refutations,
+  with the voice and its caption already up, because it is X's thumbnail.
+- **Scenes**: one continuous render of the live page (each frame eases from the last), not one file per scene; scenes
+  of 2-5 s come from camera shots (eased moves within a line, hard cuts between lines). The markets line holds one
+  panel for its 15 s but builds it a row at a time as the voice names each market.
+- **End card**: the title, where the question stands (taken from the page), the line inviting a reply, and the source
+  with "Narration: synthetic voice"; the style asks for the title and one line.
+- **Voice**: Kokoro `af_heart` at speed 0.95 (slower than the essays' +5%: dense numbers), with the light digital
+  sheen from the pi video's chain.
+- **Stems**: kept in `clip/audio/` while building (voice, music, mix) but not committed; each version rebuilds them
+  from its narration and timing.
 
 ## Data
 
