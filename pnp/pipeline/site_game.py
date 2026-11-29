@@ -1,5 +1,6 @@
 # Make the game page for joelisjoel.org/pnp/: a full HTML document with only the site's own files
-# (system fonts instead of Google Fonts), and a trimmed data.json (titles kept only for the two sides).
+# (system fonts instead of Google Fonts), and a trimmed data.json (titles kept for the two sides and what they rest on;
+# lemma stories and their plain statements kept).
 # Usage: site_game.py <pages/game.html> <game data.json> <out dir>
 import json, os, re, sys
 page, data, out = sys.argv[1:4]
@@ -42,6 +43,7 @@ while stack:
     if x not in seen: seen.add(x); stack.extend(deps.get(x, []))
 used = {idOf(x) for x in seen}
 d['titles'] = {k: v for k, v in d['titles'].items() if aim.get(k.split('-')[1]) != 'neutral' or k in plan or k in used}
-d.pop('plain', None)
+# lemma stories: keep every story's fields, and the plain statement for the lemmas that have a story
+d['plain'] = {k: v for k, v in d.get('plain', {}).items() if k in d.get('story', {})}
 json.dump(d, open(os.path.join(out, 'data.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
 print('wrote', out, os.path.getsize(os.path.join(out, 'index.html')), os.path.getsize(os.path.join(out, 'data.json')))

@@ -36,6 +36,32 @@ d['players'] = players
 d['poll'] = {'source': 'William Gasarch, "The Third P =? NP Poll", SIGACT News 50(1), March 2019',
              'url': 'https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf', 'respondents': 124,
              'neq': 109, 'eq': 15, 'experts_neq_pct': 99, 'masses_neq_pct': 87}
+# lemma stories: compact fields from the full records fetch_side.py keeps (side lemmas, the library and meta-complexity
+# lemmas a side rests on, plan lemmas), in minutes from the record's start. The page writes each story from these and the row.
+#   p: proposed (min) · o: outside contributor · by: proposing fleet seat · a: attempts [start, end, by, outcome]
+#   r: who settled it [name, kind] · x: counterexample (when not its negation) · c: citation
+from datetime import datetime
+import re
+sp = os.path.join(D, 'side_lemmas.json'); recs = json.load(open(sp)) if os.path.exists(sp) else {}
+t0 = datetime.fromisoformat(d['source']['started_at'].replace('Z', '+00:00'))
+mins = lambda s: None if not s else round((datetime.fromisoformat(s.replace('Z', '+00:00')) - t0).total_seconds() / 60, 1)
+LABEL = re.compile(r'^\s*(?:(?:(?:OPEN|HARD|NEXT)\s+)?(?:TARGET|LINK|GAP|HARD LINK)(?:\s*\([^)]*\))?|NEW STEP[^:]*|OPEN)\s*:\s*')
+story = {}
+for lid, e in recs.items():
+    if lid not in byId or 'tries' not in e: continue
+    s = {}
+    if e.get('proposed_at'): s['p'] = mins(e['proposed_at'])
+    if e.get('by_outside'): s['o'] = e['by_outside']
+    elif e.get('seat'): s['by'] = e['seat']
+    if e.get('tries'): s['a'] = [[mins(a), mins(b), by, oc] for a, b, by, oc in e['tries']]
+    if e.get('result_by') and e['result_by'][0]: s['r'] = e['result_by']
+    if e.get('cx') and not e['cx'].startswith('Its literal negation'): s['x'] = e['cx']
+    if e.get('citation'): s['c'] = e['citation']
+    story[lid] = s
+    if e.get('plain') and lid not in d.setdefault('plain', {}): d['plain'][lid] = e['plain']
+    if e.get('title') and lid not in d['titles']: d['titles'][lid] = (LABEL.sub('', e['title']).strip() or e['title'])[:200]
+d['story'] = story
+print('stories', len(story))
 mp = os.path.join(D, 'markets.json')
 if os.path.exists(mp): d['markets'] = json.load(open(mp))   # from fetch_markets.py
 json.dump(d, open(OUT, 'w'), separators=(',', ':'), ensure_ascii=False)

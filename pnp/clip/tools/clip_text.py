@@ -9,6 +9,9 @@ Each voiceover line (timing.json, from tools/tts.py) gets a stretch of record ti
   n2  the rest of the new hours
   m1  optional: the prediction markets since the last post, over a panel (needs markets.json)
   x1  optional: top posts on X, over a panel (needs posts.json beside clip.json, copied from the version folder)
+  s1, s2, …  optional spotlights (a line with "focus": a lemma id, and optionally "window": [from, to] record hours):
+      the camera zooms into the lemma, a tap opens its story card, the record replays to just after its key event
+      (proved, refuted or retired; a refuted attempt flips), then the card closes and the camera zooms back out
   e1  the end card
 Captions are the voiceover lines, word for word. A tag above the captions names the date or the stretch shown.
 """
@@ -47,7 +50,28 @@ k_first = (new_kills[0] - 0.3) if new_kills else Hprev + (H - Hprev) / 3
 k_last = (new_kills[-1] + 0.6) if new_kills else Hprev + 2 * (H - Hprev) / 3
 
 span = {"o1": (peak - 0.2, peak + 2.2, True), "r1": (0, Hprev, True), "n1": (Hprev, k_first, False),
-        "n3": (k_first, k_last, False), "n2": (k_last, H, False), "m1": (H, H, False), "x1": (H, H, False), "e1": (H, H, False)}
+        "n3": (k_first, k_last, False), "n2": (k_last, H, False), "m1": (H, H, True), "x1": (H, H, True), "e1": (H, H, True)}
+
+# spotlights: the narration's s-lines name a lemma to zoom into ("focus") and optionally the record hours to replay ("window")
+narr = json.load(open(os.path.join(ROOT, "narration.json")))
+focus = {l["id"]: l for c in narr["chapters"] for l in c["lines"] if l.get("focus")}
+key = [p["key"] for p in P]
+byId = {f"L-{key[r[0]]}-{r[1]:03d}": i for i, r in enumerate(rows)}
+def spot_parts(ln, sl):
+    """record-time segments and camera cues for one spotlight line: hold while zooming in, fast-forward from its window's
+    start to just before its key event, slow over the event, hold while zooming out"""
+    i = byId.get(sl["focus"])
+    if i is None: sys.exit(f"spotlight {ln['id']}: no lemma {sl['focus']} in the data")
+    r = rows[i]; born = (min(r[15], r[3]) if r[15] >= 0 else r[3]) / 60
+    event = r[3] / 60 if r[2] in (0, 3, 4, 5) and r[3] / 60 <= H else None
+    w0, w1 = sl.get("window") or [born + 0.02, min(H, (event if event is not None else H) + 2.6)]   # from just after its birth
+    ev = event if event is not None and w0 < event < w1 else None
+    v0, D = ln["start"], ln["dur"]; v1 = v0 + D; zin, zout = v0 + 1.5, v1 - 1.2
+    vA = v0 + max(3.4, 0.5 * D)                                  # end of the fast-forward, where the card closes
+    hA = (ev - 0.15) if ev is not None else w0 + (w1 - w0) * 0.6
+    segs = [(v0, zin, w0, w0, True), (zin, vA, w0, hA, False), (vA, zout, hA, max(hA, w1 - 0.2), False), (zout, v1, max(hA, w1 - 0.2), w1, False)]
+    cue = {"focus": sl["focus"], "v0": v0, "v1": v1, "zin": zin, "tap": zin, "cardOn": zin + 0.3, "cardOff": vA - 0.1, "zout": zout}
+    return segs, cue
 
 # the tag above the captions: the date for what's new, the stretch for the story so far
 pp = pt(iso(prev["generated_at"]))
@@ -71,14 +95,18 @@ if markets:
         market_rows.append({"source": s["source"], "question": s["question"], "kind": s["kind"], "money": s.get("money", ""),
                             "then": then, "now": s["now"]})
 
-segments, captions, tags, panels, end_start = [], [], [], [], None
+segments, captions, tags, panels, spots, end_start = [], [], [], [], [], None
 for ch in timing["chapters"]:
     for ln in ch["lines"]:
         if ln["id"] == "m1" and not market_rows: sys.exit("line m1 needs markets.json")
         if ln["id"] == "x1" and not posts: sys.exit("line x1 needs posts.json in the version folder")
-        h0, h1, snap = span[ln["id"]]
         v0, v1 = ln["start"], ln["start"] + ln["dur"]
-        segments.append({"v0": v0, "v1": v1, "h0": h0, "h1": h1, "snap": snap})
+        if ln["id"] in focus:
+            segs, cue = spot_parts(ln, focus[ln["id"]]); spots.append(cue); TAG[ln["id"]] = f"Spotlight · {cue['focus']}"
+            segments += [{"v0": a, "v1": b, "h0": c, "h1": d_, "snap": e} for a, b, c, d_, e in segs]
+        else:
+            h0, h1, snap = span[ln["id"]]
+            segments.append({"v0": v0, "v1": v1, "h0": h0, "h1": h1, "snap": snap})
         captions.append([v0, v1 - 0.15, ln["text"]])
         if ln["id"] in TAG:
             if tags and tags[-1][2] == TAG[ln["id"]] and abs(tags[-1][1] - v0) < 0.01: tags[-1][1] = v1   # one tag across lines
@@ -96,8 +124,9 @@ out = {
     "endLines": [f"{checked:,} lemmas checked by Lean, {d:,} of them since yesterday's post.",
                  "None supports P = NP.", "None has reached the question: no lemma even states P ≠ NP."],
     "source": f"Data: pequalnp.com public record, {rng} · independent visualization",
-    "tags": tags, "panels": panels, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
+    "tags": tags, "panels": panels, "spots": spots, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
 }
 json.dump(out, open(os.path.join(ROOT, "clip.json"), "w"), ensure_ascii=False, indent=1)
 print(f"peak {peak:.1f}h ({live(peak)} lasers) · previous post at {Hprev:.1f}h · now {H:.1f}h · new side kills {[round(k, 1) for k in new_kills]}")
 for s in segments: print(f"  {s['v0']:5.1f}-{s['v1']:5.1f}s  hours {s['h0']:6.1f} -> {s['h1']:6.1f}{'  (cut)' if s['snap'] else ''}")
+for c in spots: print(f"  spotlight {c['focus']}: zoom in to {c['zin']:.1f}s, card {c['cardOn']:.1f}-{c['cardOff']:.1f}s, zoom out from {c['zout']:.1f}s")
