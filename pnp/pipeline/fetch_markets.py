@@ -27,7 +27,13 @@ try:
     ev = get('https://gamma-api.polymarket.com/events?slug=which-math-problems-will-ai-solve-in-2026')[0]
     mk = [x for x in ev['markets'] if 'P versus NP' in x['question']][0]
     tok = json.loads(mk['clobTokenIds'])[0]
-    hist = get(f'https://clob.polymarket.com/prices-history?market={tok}&startTs={start}&endTs={int(t1)}&fidelity=60')['history']
+    # the API refuses long windows ("interval is too long"), so ask in 6-day pieces
+    hist, a = [], start
+    while a < int(t1):
+        z = min(int(t1), a + 6 * 86400)
+        hist += get(f'https://clob.polymarket.com/prices-history?market={tok}&startTs={a}&endTs={z}&fidelity=60')['history']
+        a = z
+    hist = sorted({h['t']: h for h in hist}.values(), key=lambda h: h['t'])
     out['series'].append({'id': 'polymarket', 'source': 'Polymarket', 'question': mk['question'], 'kind': 'settled', 'money': f"${float(mk['volume']):,.0f} traded",
                           'url': f"https://polymarket.com/event/{ev['slug']}", 'now': float(json.loads(mk['outcomePrices'])[0]),
                           'points': clip([[mins(h['t']), h['p']] for h in hist])})
