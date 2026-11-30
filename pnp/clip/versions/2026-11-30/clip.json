@@ -1,0 +1,344 @@
+{
+ "hours": 192,
+ "total": 74.5,
+ "hold": 3.0,
+ "segments": [
+  {
+   "v0": 0.0,
+   "v1": 8.0,
+   "h0": 157.8,
+   "h1": 160.2,
+   "snap": true
+  },
+  {
+   "v0": 8.0,
+   "v1": 18.0,
+   "h0": 0,
+   "h1": 168.1141838888889,
+   "snap": true
+  },
+  {
+   "v0": 18.0,
+   "v1": 26.5,
+   "h0": 168.1141838888889,
+   "h1": 175.14999999999998,
+   "snap": false
+  },
+  {
+   "v0": 26.5,
+   "v1": 33.0,
+   "h0": 175.14999999999998,
+   "h1": 176.04999999999998,
+   "snap": false
+  },
+  {
+   "v0": 33.0,
+   "v1": 40.5,
+   "h0": 176.04999999999998,
+   "h1": 192.0542161111111,
+   "snap": false
+  },
+  {
+   "v0": 40.5,
+   "v1": 42.0,
+   "h0": 69.57,
+   "h1": 69.57,
+   "snap": true
+  },
+  {
+   "v0": 42.0,
+   "v1": 48.0,
+   "h0": 69.57,
+   "h1": 175.29999999999998,
+   "snap": false
+  },
+  {
+   "v0": 48.0,
+   "v1": 54.3,
+   "h0": 175.29999999999998,
+   "h1": 177.85,
+   "snap": false
+  },
+  {
+   "v0": 54.3,
+   "v1": 55.5,
+   "h0": 177.85,
+   "h1": 178.04999999999998,
+   "snap": false
+  },
+  {
+   "v0": 55.5,
+   "v1": 64.5,
+   "h0": 192.0542161111111,
+   "h1": 192.0542161111111,
+   "snap": true
+  },
+  {
+   "v0": 64.5,
+   "v1": 74.5,
+   "h0": 192.0542161111111,
+   "h1": 192.0542161111111,
+   "snap": true
+  }
+ ],
+ "captions": [
+  [
+   0.0,
+   7.85,
+   "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Monday, November 30."
+  ],
+  [
+   8.0,
+   17.85,
+   "First, the story so far. The P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."
+  ],
+  [
+   18.0,
+   26.35,
+   "Since yesterday, Lean checked more than fifteen thousand lemmas, passing fifty thousand in all. Almost all of them are meta-complexity."
+  ],
+  [
+   26.5,
+   32.85,
+   "On the P ≠ NP side, only one lemma was refuted, and fifty-nine more were proved."
+  ],
+  [
+   33.0,
+   40.35,
+   "Overnight, outside contributors passed thirteen hundred, and meta-complexity refuted eleven thousand of its own guesses."
+  ],
+  [
+   40.5,
+   55.35,
+   "This claim said refuting the four-pigeon, three-hole pigeonhole formula in one proof system takes more than sixty-three lines. After a hundred and six hours, a refutation that short was proved. Tap any lemma to read its story."
+  ],
+  [
+   55.5,
+   64.35,
+   "On the markets, Manifold holds P = NP at fourteen percent, and Kalshi's odds that it's settled by 2030 ticked up to eighty-three."
+  ],
+  [
+   64.5,
+   74.35,
+   "Fifty-one thousand, one hundred eighty-five lemmas checked by Lean. Still nothing supports P = NP, and nothing proved settles the question yet."
+  ]
+ ],
+ "endStart": 74.5,
+ "eyebrow": "Daily update · Mon, Nov 30 · an AI agent fleet attacking P vs NP in public · pequalnp.com",
+ "endTitle": "P vs NP: the evidence so far",
+ "endInvite": "Which lemma should we zoom into tomorrow? Reply.",
+ "source": "Data: pequalnp.com public record, Nov 22–30, 2026 · independent visualization · Narration: synthetic voice",
+ "tags": [
+  [
+   0.0,
+   8.0,
+   "New today · Mon, Nov 30"
+  ],
+  [
+   8.0,
+   18.0,
+   "The story so far · since Sun, Nov 22"
+  ],
+  [
+   18.0,
+   40.5,
+   "New since Sun 4:39am PT"
+  ],
+  [
+   40.5,
+   55.5,
+   "Spotlight · L-pcx-126"
+  ],
+  [
+   55.5,
+   64.5,
+   "The markets · Mon, Nov 30"
+  ]
+ ],
+ "panels": [
+  [
+   55.5,
+   64.5,
+   "markets",
+   [
+    55.5,
+    55.5,
+    59.4080979020979
+   ]
+  ]
+ ],
+ "spots": [
+  {
+   "focus": "L-pcx-126",
+   "v0": 40.5,
+   "v1": 55.5,
+   "zin": 42.0,
+   "tap": 42.0,
+   "cardOn": 42.3,
+   "cardOff": 47.9,
+   "zout": 54.3
+  }
+ ],
+ "shots": [
+  {
+   "key": "o1:0",
+   "v0": 0.0,
+   "v1": 4.0,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "o1:1",
+   "v0": 4.0,
+   "v1": 8.0,
+   "target": {
+    "fit": [
+     "L-clb-148",
+     "L-clb-144",
+     "L-clb-156",
+     "L-clb-178",
+     "L-clb-200",
+     "L-clb-134",
+     "L-clb-224",
+     "L-clb-216",
+     "L-clb-231"
+    ],
+    "k": 2.6,
+    "or": "neq"
+   },
+   "cut": false
+  },
+  {
+   "key": "r1:0",
+   "v0": 8.0,
+   "v1": 11.333333333333334,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "r1:1",
+   "v0": 11.333333333333334,
+   "v1": 14.666666666666668,
+   "target": "neq",
+   "cut": false
+  },
+  {
+   "key": "r1:2",
+   "v0": 14.666666666666668,
+   "v1": 18.0,
+   "target": {
+    "busy": [
+     0,
+     168.1141838888889
+    ],
+    "rank": 0
+   },
+   "cut": false
+  },
+  {
+   "key": "n1:0",
+   "v0": 18.0,
+   "v1": 22.25,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n1:1",
+   "v0": 22.25,
+   "v1": 26.5,
+   "target": "meta",
+   "cut": false
+  },
+  {
+   "key": "n3:0",
+   "v0": 26.5,
+   "v1": 29.75,
+   "target": {
+    "fit": [
+     "L-pcx-126"
+    ],
+    "q": true,
+    "k": 2.4,
+    "or": "question"
+   },
+   "cut": false
+  },
+  {
+   "key": "n3:1",
+   "v0": 29.75,
+   "v1": 33.0,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:0",
+   "v0": 33.0,
+   "v1": 36.75,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:1",
+   "v0": 36.75,
+   "v1": 40.5,
+   "target": "meta",
+   "cut": false
+  },
+  {
+   "key": "m1:0",
+   "v0": 55.5,
+   "v1": 64.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "e1:0",
+   "v0": 64.5,
+   "v1": 69.066,
+   "target": "neqzone",
+   "cut": true
+  },
+  {
+   "key": "e1:1",
+   "v0": 69.066,
+   "v1": 72.714,
+   "target": "eq",
+   "cut": false
+  },
+  {
+   "key": "e1:2",
+   "v0": 72.714,
+   "v1": 74.5,
+   "target": "question",
+   "cut": false
+  }
+ ],
+ "markets": [
+  {
+   "source": "Manifold",
+   "question": "Does P = NP?",
+   "kind": "truth",
+   "money": "play money",
+   "then": 0.1368629824078912,
+   "now": 0.14002400156179745
+  },
+  {
+   "source": "Polymarket",
+   "question": "Will AI solve P versus NP in 2026?",
+   "kind": "settled",
+   "money": "$584,805 traded",
+   "then": 0.0825,
+   "now": 0.0825
+  },
+  {
+   "source": "Kalshi",
+   "question": "Will P vs NP be resolved before 2030?",
+   "kind": "settled",
+   "money": "$15,540 traded",
+   "then": 0.82,
+   "now": 0.83
+  }
+ ],
+ "since": "Sun 4:39am PT",
+ "posts": []
+}

@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Monday, November 30.",
+     "start": 0.0,
+     "speech": 7.658666666666667,
+     "dur": 8.0
+    }
+   ],
+   "dur": 8.0
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "start": 8.0,
+   "lines": [
+    {
+     "id": "r1",
+     "text": "First, the story so far. The P \u2260 NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "start": 8.0,
+     "speech": 9.429333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  },
+  {
+   "id": "new",
+   "title": "Since yesterday",
+   "start": 18.0,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since yesterday, Lean checked more than fifteen thousand lemmas, passing fifty thousand in all. Almost all of them are meta-complexity.",
+     "start": 18.0,
+     "speech": 7.850666666666666,
+     "dur": 8.5
+    },
+    {
+     "id": "n3",
+     "text": "On the P \u2260 NP side, only one lemma was refuted, and fifty-nine more were proved.",
+     "start": 26.5,
+     "speech": 5.8453333333333335,
+     "dur": 6.5
+    },
+    {
+     "id": "n2",
+     "text": "Overnight, outside contributors passed thirteen hundred, and meta-complexity refuted eleven thousand of its own guesses.",
+     "start": 33.0,
+     "speech": 7.061333333333334,
+     "dur": 7.5
+    },
+    {
+     "id": "s1",
+     "text": "This claim said refuting the four-pigeon, three-hole pigeonhole formula in one proof system takes more than sixty-three lines. After a hundred and six hours, a refutation that short was proved. Tap any lemma to read its story.",
+     "start": 40.5,
+     "speech": 14.464,
+     "dur": 15.0
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold holds P = NP at fourteen percent, and Kalshi's odds that it's settled by 2030 ticked up to eighty-three.",
+     "start": 55.5,
+     "speech": 8.576,
+     "dur": 9.0
+    }
+   ],
+   "dur": 46.5
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "start": 64.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Fifty-one thousand, one hundred eighty-five lemmas checked by Lean. Still nothing supports P = NP, and nothing proved settles the question yet.",
+     "start": 64.5,
+     "speech": 9.472,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  }
+ ],
+ "total": 74.5,
+ "hold": 3.0
+}
