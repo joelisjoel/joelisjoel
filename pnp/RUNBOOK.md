@@ -49,6 +49,12 @@ Publish each page with its new `data.json` (Artifact tool, `url` set so the link
 | Field | `pages/field.html` | `$DATA/out/field/data.json` | https://claude.ai/artifact/MWgWvHaGkfp7HYa6zmKcJP |
 | Game (v3, phone first) | `pages/game.html` | `$DATA/out/game/data.json` | https://claude.ai/artifact/1RL4CUU5XgywQuixDDrMVn |
 
+**Size limit (from Dec 1):** an artifact file must be 16 MB or less, and the full data files passed that on Dec 1
+(16.5 to 18.2 MB at 119,000 lemmas). Publish the game page with the site's trimmed copy instead: run step 7's
+`site_game.py` first, then publish `pages/game.html` with `{"data.json": "<site>/pnp/data.json"}` (7.3 MB on Dec 1;
+it drops titles of lemmas no side uses and the plain statements). Skip the tug, roots and field pages while their
+data is over the limit, and say so in the message to Joel.
+
 ## 4. Script the clip
 
 Write `clip/versions/$DATE/narration.json`, starting from the last version's file. Line ids are

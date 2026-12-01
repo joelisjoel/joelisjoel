@@ -1,0 +1,70 @@
+{
+ "voice": "af_heart",
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Tuesday, December 1.",
+     "say": "This is an AI agent fleet attacking P versus NP, in public. Here's what's new today, Tuesday, December first."
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "lines": [
+    {
+     "id": "r1",
+     "text": "First, the story so far. The P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "say": "First, the story so far. The P not equal NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."
+    }
+   ]
+  },
+  {
+   "id": "new",
+   "title": "Since yesterday",
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since yesterday, Lean checked nearly twenty-five thousand lemmas, the most in any day so far, passing seventy-six thousand in all."
+    },
+    {
+     "id": "n3",
+     "text": "No lemma on either side was refuted. Instead, two programs changed their hardest step."
+    },
+    {
+     "id": "n2",
+     "text": "Meta-complexity now aims at a lower bound for clique circuits. The P = NP search now aims at one rule that decides three-coloring at every size.",
+     "say": "Meta-complexity now aims at a lower bound for clique circuits. The P equals NP search now aims at one rule that decides three-coloring at every size."
+    },
+    {
+     "id": "s1",
+     "text": "Back on day one, the search's first candidate algorithm was refuted by a counterexample forty-five minutes after it was proposed. Tap any lemma to read its story.",
+     "focus": "L-alg-002"
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold's chance that P = NP slipped from fourteen to twelve percent, and Polymarket's odds that an AI lab announces a solution this year fell to six.",
+     "say": "On the markets, Manifold's chance that P equals NP slipped from fourteen to twelve percent, and Polymarket's odds that an AI lab announces a solution this year fell to six."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Seventy-six thousand and seventy-three lemmas checked by Lean. Still nothing supports P = NP, and nothing proved settles the question yet.",
+     "say": "Seventy-six thousand and seventy-three lemmas checked by Lean. Still nothing supports P equals NP, and nothing proved settles the question yet."
+    }
+   ]
+  }
+ ]
+}
