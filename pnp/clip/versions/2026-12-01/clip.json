@@ -1,0 +1,355 @@
+{
+ "hours": 215,
+ "total": 76.5,
+ "hold": 3.0,
+ "segments": [
+  {
+   "v0": 0.0,
+   "v1": 8.5,
+   "h0": 157.8,
+   "h1": 160.2,
+   "snap": true
+  },
+  {
+   "v0": 8.5,
+   "v1": 18.5,
+   "h0": 0,
+   "h1": 192.0542161111111,
+   "snap": true
+  },
+  {
+   "v0": 18.5,
+   "v1": 27.0,
+   "h0": 192.0542161111111,
+   "h1": 199.8469360185185,
+   "snap": false
+  },
+  {
+   "v0": 27.0,
+   "v1": 33.0,
+   "h0": 199.8469360185185,
+   "h1": 207.6396559259259,
+   "snap": false
+  },
+  {
+   "v0": 33.0,
+   "v1": 43.5,
+   "h0": 207.6396559259259,
+   "h1": 215.4323758333333,
+   "snap": false
+  },
+  {
+   "v0": 43.5,
+   "v1": 45.0,
+   "h0": 0.6033333333333334,
+   "h1": 0.6033333333333334,
+   "snap": true
+  },
+  {
+   "v0": 45.0,
+   "v1": 49.0,
+   "h0": 0.6033333333333334,
+   "h1": 1.1833333333333333,
+   "snap": false
+  },
+  {
+   "v0": 49.0,
+   "v1": 53.3,
+   "h0": 1.1833333333333333,
+   "h1": 3.7333333333333334,
+   "snap": false
+  },
+  {
+   "v0": 53.3,
+   "v1": 54.5,
+   "h0": 3.7333333333333334,
+   "h1": 3.9333333333333336,
+   "snap": false
+  },
+  {
+   "v0": 54.5,
+   "v1": 66.5,
+   "h0": 215.4323758333333,
+   "h1": 215.4323758333333,
+   "snap": true
+  },
+  {
+   "v0": 66.5,
+   "v1": 76.5,
+   "h0": 215.4323758333333,
+   "h1": 215.4323758333333,
+   "snap": true
+  }
+ ],
+ "captions": [
+  [
+   0.0,
+   8.35,
+   "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Tuesday, December 1."
+  ],
+  [
+   8.5,
+   18.35,
+   "First, the story so far. The P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."
+  ],
+  [
+   18.5,
+   26.85,
+   "Since yesterday, Lean checked nearly twenty-five thousand lemmas, the most in any day so far, passing seventy-six thousand in all."
+  ],
+  [
+   27.0,
+   32.85,
+   "No lemma on either side was refuted. Instead, two programs changed their hardest step."
+  ],
+  [
+   33.0,
+   43.35,
+   "Meta-complexity now aims at a lower bound for clique circuits. The P = NP search now aims at one rule that decides three-coloring at every size."
+  ],
+  [
+   43.5,
+   54.35,
+   "Back on day one, the search's first candidate algorithm was refuted by a counterexample forty-five minutes after it was proposed. Tap any lemma to read its story."
+  ],
+  [
+   54.5,
+   66.35,
+   "On the markets, Manifold's chance that P = NP slipped from fourteen to twelve percent, and Polymarket's odds that an AI lab announces a solution this year fell to six."
+  ],
+  [
+   66.5,
+   76.35,
+   "Seventy-six thousand and seventy-three lemmas checked by Lean. Still nothing supports P = NP, and nothing proved settles the question yet."
+  ]
+ ],
+ "endStart": 76.5,
+ "eyebrow": "Daily update · Tue, Dec 1 · an AI agent fleet attacking P vs NP in public · pequalnp.com",
+ "endTitle": "P vs NP: the evidence so far",
+ "endInvite": "Which lemma should we zoom into tomorrow? Reply.",
+ "source": "Data: pequalnp.com public record, Nov 22 – Dec 1, 2026 · independent visualization · Narration: synthetic voice",
+ "tags": [
+  [
+   0.0,
+   8.5,
+   "New today · Tue, Dec 1"
+  ],
+  [
+   8.5,
+   18.5,
+   "The story so far · since Sun, Nov 22"
+  ],
+  [
+   18.5,
+   43.5,
+   "New since Mon 4:35am PT"
+  ],
+  [
+   43.5,
+   54.5,
+   "Spotlight · L-alg-002"
+  ],
+  [
+   54.5,
+   66.5,
+   "The markets · Tue, Dec 1"
+  ]
+ ],
+ "panels": [
+  [
+   54.5,
+   66.5,
+   "markets",
+   [
+    54.5,
+    60.68832558139535,
+    54.5
+   ]
+  ]
+ ],
+ "spots": [
+  {
+   "focus": "L-alg-002",
+   "v0": 43.5,
+   "v1": 54.5,
+   "zin": 45.0,
+   "tap": 45.0,
+   "cardOn": 45.3,
+   "cardOff": 48.9,
+   "zout": 53.3
+  }
+ ],
+ "shots": [
+  {
+   "key": "o1:0",
+   "v0": 0.0,
+   "v1": 4.25,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "o1:1",
+   "v0": 4.25,
+   "v1": 8.5,
+   "target": {
+    "fit": [
+     "L-clb-148",
+     "L-clb-144",
+     "L-clb-156",
+     "L-clb-178",
+     "L-clb-200",
+     "L-clb-134",
+     "L-clb-224",
+     "L-clb-216",
+     "L-clb-231"
+    ],
+    "k": 2.6,
+    "or": "neq"
+   },
+   "cut": false
+  },
+  {
+   "key": "r1:0",
+   "v0": 8.5,
+   "v1": 11.833333333333334,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "r1:1",
+   "v0": 11.833333333333334,
+   "v1": 15.166666666666668,
+   "target": "neq",
+   "cut": false
+  },
+  {
+   "key": "r1:2",
+   "v0": 15.166666666666668,
+   "v1": 18.5,
+   "target": {
+    "busy": [
+     0,
+     192.0542161111111
+    ],
+    "rank": 0
+   },
+   "cut": false
+  },
+  {
+   "key": "n1:0",
+   "v0": 18.5,
+   "v1": 22.75,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n1:1",
+   "v0": 22.75,
+   "v1": 27.0,
+   "target": {
+    "busy": [
+     192.0542161111111,
+     199.8469360185185
+    ],
+    "rank": 0
+   },
+   "cut": false
+  },
+  {
+   "key": "n3:0",
+   "v0": 27.0,
+   "v1": 30.0,
+   "target": {
+    "fit": [],
+    "q": true,
+    "k": 2.4,
+    "or": "question"
+   },
+   "cut": false
+  },
+  {
+   "key": "n3:1",
+   "v0": 30.0,
+   "v1": 33.0,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:0",
+   "v0": 33.0,
+   "v1": 36.5,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:1",
+   "v0": 36.5,
+   "v1": 40.0,
+   "target": "meta",
+   "cut": false
+  },
+  {
+   "key": "n2:2",
+   "v0": 40.0,
+   "v1": 43.5,
+   "target": "eq",
+   "cut": false
+  },
+  {
+   "key": "m1:0",
+   "v0": 54.5,
+   "v1": 66.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "e1:0",
+   "v0": 66.5,
+   "v1": 70.81805594405594,
+   "target": "neqzone",
+   "cut": true
+  },
+  {
+   "key": "e1:1",
+   "v0": 70.81805594405594,
+   "v1": 74.52558041958042,
+   "target": "eq",
+   "cut": false
+  },
+  {
+   "key": "e1:2",
+   "v0": 74.52558041958042,
+   "v1": 76.5,
+   "target": "question",
+   "cut": false
+  }
+ ],
+ "markets": [
+  {
+   "source": "Manifold",
+   "question": "Does P = NP?",
+   "kind": "truth",
+   "money": "play money",
+   "then": 0.14002400156179745,
+   "now": 0.12218493199748338
+  },
+  {
+   "source": "Polymarket",
+   "question": "AI lab announces P vs NP solution in 2026?",
+   "kind": "settled",
+   "money": "$640,592 traded",
+   "then": 0.0825,
+   "now": 0.0625
+  },
+  {
+   "source": "Kalshi",
+   "question": "Will P vs NP be resolved before 2030?",
+   "kind": "settled",
+   "money": "$15,565 traded",
+   "then": 0.83,
+   "now": 0.83
+  }
+ ],
+ "since": "Mon 4:35am PT",
+ "posts": []
+}

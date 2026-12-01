@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Tuesday, December 1.",
+     "start": 0.0,
+     "speech": 7.722666666666667,
+     "dur": 8.5
+    }
+   ],
+   "dur": 8.5
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "start": 8.5,
+   "lines": [
+    {
+     "id": "r1",
+     "text": "First, the story so far. The P \u2260 NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "start": 8.5,
+     "speech": 9.429333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  },
+  {
+   "id": "new",
+   "title": "Since yesterday",
+   "start": 18.5,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since yesterday, Lean checked nearly twenty-five thousand lemmas, the most in any day so far, passing seventy-six thousand in all.",
+     "start": 18.5,
+     "speech": 7.786666666666667,
+     "dur": 8.5
+    },
+    {
+     "id": "n3",
+     "text": "No lemma on either side was refuted. Instead, two programs changed their hardest step.",
+     "start": 27.0,
+     "speech": 5.546666666666667,
+     "dur": 6.0
+    },
+    {
+     "id": "n2",
+     "text": "Meta-complexity now aims at a lower bound for clique circuits. The P = NP search now aims at one rule that decides three-coloring at every size.",
+     "start": 33.0,
+     "speech": 9.898666666666667,
+     "dur": 10.5
+    },
+    {
+     "id": "s1",
+     "text": "Back on day one, the search's first candidate algorithm was refuted by a counterexample forty-five minutes after it was proposed. Tap any lemma to read its story.",
+     "start": 43.5,
+     "speech": 10.410666666666666,
+     "dur": 11.0
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold's chance that P = NP slipped from fourteen to twelve percent, and Polymarket's odds that an AI lab announces a solution this year fell to six.",
+     "start": 54.5,
+     "speech": 11.392,
+     "dur": 12.0
+    }
+   ],
+   "dur": 48.0
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "start": 66.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Seventy-six thousand and seventy-three lemmas checked by Lean. Still nothing supports P = NP, and nothing proved settles the question yet.",
+     "start": 66.5,
+     "speech": 9.301333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  }
+ ],
+ "total": 76.5,
+ "hold": 3.0
+}
