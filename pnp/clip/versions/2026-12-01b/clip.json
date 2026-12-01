@@ -1,0 +1,363 @@
+{
+ "hours": 221,
+ "total": 80.5,
+ "hold": 3.0,
+ "segments": [
+  {
+   "v0": 0.0,
+   "v1": 9.0,
+   "h0": 157.8,
+   "h1": 160.2,
+   "snap": true
+  },
+  {
+   "v0": 9.0,
+   "v1": 19.0,
+   "h0": 0,
+   "h1": 215.4323758333333,
+   "snap": true
+  },
+  {
+   "v0": 19.0,
+   "v1": 28.0,
+   "h0": 215.4323758333333,
+   "h1": 215.4323758333333,
+   "snap": false
+  },
+  {
+   "v0": 28.0,
+   "v1": 38.0,
+   "h0": 215.4323758333333,
+   "h1": 216.06666666666666,
+   "snap": false
+  },
+  {
+   "v0": 38.0,
+   "v1": 47.0,
+   "h0": 216.06666666666666,
+   "h1": 220.5812497222222,
+   "snap": false
+  },
+  {
+   "v0": 47.0,
+   "v1": 58.5,
+   "h0": 220.5812497222222,
+   "h1": 220.5812497222222,
+   "snap": true
+  },
+  {
+   "v0": 58.5,
+   "v1": 68.5,
+   "h0": 220.5812497222222,
+   "h1": 220.5812497222222,
+   "snap": true
+  },
+  {
+   "v0": 68.5,
+   "v1": 80.5,
+   "h0": 220.5812497222222,
+   "h1": 220.5812497222222,
+   "snap": true
+  }
+ ],
+ "captions": [
+  [
+   0.0,
+   8.85,
+   "This is an AI agent fleet attacking P vs NP, in public. Here's what's new since this morning, Tuesday, December 1."
+  ],
+  [
+   9.0,
+   18.85,
+   "First, the story so far. The P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."
+  ],
+  [
+   19.0,
+   27.85,
+   "Since this morning, the record grew by more than eight thousand lemmas, nearly all in meta-complexity, to over a hundred twenty-seven thousand."
+  ],
+  [
+   28.0,
+   37.85,
+   "On the P ≠ NP side, one claim was refuted by its negation: that a proof for one twenty-seven-point graph fits in three hundred lines."
+  ],
+  [
+   38.0,
+   46.85,
+   "And something new: the agents now cast a gut vote on whether P = NP. Their median is five percent, and it now places the question."
+  ],
+  [
+   47.0,
+   58.35,
+   "pequalnp.com's news desk reports contributors fencing in one proof's length, between three hundred and twelve hundred ninety-four lines, and new limits for small graphs."
+  ],
+  [
+   58.5,
+   68.35,
+   "On the markets, Manifold holds P = NP at twelve percent, and Kalshi's odds that it's settled by 2030 fell from eighty-three to seventy-eight."
+  ],
+  [
+   68.5,
+   80.35,
+   "Seventy-seven thousand, eight hundred twenty-two lemmas checked by Lean. Still nothing supports P = NP. Thanks to pequalnp.com for keeping it all in the open."
+  ]
+ ],
+ "endStart": 80.5,
+ "eyebrow": "Daily update · Tue, Dec 1 · an AI agent fleet attacking P vs NP in public · pequalnp.com",
+ "endTitle": "P vs NP: the evidence so far",
+ "endInvite": "Which lemma should we zoom into tomorrow? Reply.",
+ "credit": "Data and news: pequalnp.com, a project by Amichai & Lior (OpenGoat), made in Brilliant. Thank you.",
+ "source": "Data: pequalnp.com public record, Nov 22 – Dec 1, 2026 · independent visualization · Narration: synthetic voice",
+ "tags": [
+  [
+   0.0,
+   9.0,
+   "New today · Tue, Dec 1"
+  ],
+  [
+   9.0,
+   19.0,
+   "The story so far · since Sun, Nov 22"
+  ],
+  [
+   19.0,
+   47.0,
+   "New since Tue 3:58am PT"
+  ],
+  [
+   47.0,
+   58.5,
+   "pequalnp.com news · Tue, Dec 1"
+  ],
+  [
+   58.5,
+   68.5,
+   "The markets · Tue, Dec 1"
+  ]
+ ],
+ "panels": [
+  [
+   47.0,
+   58.5,
+   "news",
+   [
+    47.0,
+    50.285714285714285,
+    53.57142857142857
+   ]
+  ],
+  [
+   58.5,
+   68.5,
+   "markets",
+   [
+    58.5,
+    58.5,
+    62.29056774193548
+   ]
+  ]
+ ],
+ "spots": [],
+ "shots": [
+  {
+   "key": "o1:0",
+   "v0": 0.0,
+   "v1": 4.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "o1:1",
+   "v0": 4.5,
+   "v1": 9.0,
+   "target": {
+    "fit": [
+     "L-clb-148",
+     "L-clb-144",
+     "L-clb-156",
+     "L-clb-178",
+     "L-clb-200",
+     "L-clb-134",
+     "L-clb-224",
+     "L-clb-216",
+     "L-clb-231"
+    ],
+    "k": 2.6,
+    "or": "neq"
+   },
+   "cut": false
+  },
+  {
+   "key": "r1:0",
+   "v0": 9.0,
+   "v1": 12.333333333333334,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "r1:1",
+   "v0": 12.333333333333334,
+   "v1": 15.666666666666668,
+   "target": "neq",
+   "cut": false
+  },
+  {
+   "key": "r1:2",
+   "v0": 15.666666666666668,
+   "v1": 19.0,
+   "target": {
+    "busy": [
+     0,
+     215.4323758333333
+    ],
+    "rank": 0
+   },
+   "cut": false
+  },
+  {
+   "key": "n1:0",
+   "v0": 19.0,
+   "v1": 22.0,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n1:1",
+   "v0": 22.0,
+   "v1": 25.0,
+   "target": "meta",
+   "cut": false
+  },
+  {
+   "key": "n1:2",
+   "v0": 25.0,
+   "v1": 28.0,
+   "target": {
+    "busy": [
+     215.4323758333333,
+     215.4323758333333
+    ],
+    "rank": 0
+   },
+   "cut": false
+  },
+  {
+   "key": "n3:0",
+   "v0": 28.0,
+   "v1": 33.0,
+   "target": {
+    "fit": [
+     "L-pcx-719"
+    ],
+    "q": true,
+    "k": 2.4,
+    "or": "question"
+   },
+   "cut": false
+  },
+  {
+   "key": "n3:1",
+   "v0": 33.0,
+   "v1": 38.0,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:0",
+   "v0": 38.0,
+   "v1": 42.577693827160495,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:1",
+   "v0": 42.577693827160495,
+   "v1": 47.0,
+   "target": "question",
+   "cut": false
+  },
+  {
+   "key": "w1:0",
+   "v0": 47.0,
+   "v1": 58.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "m1:0",
+   "v0": 58.5,
+   "v1": 68.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "e1:0",
+   "v0": 68.5,
+   "v1": 73.71315294117647,
+   "target": "neqzone",
+   "cut": true
+  },
+  {
+   "key": "e1:1",
+   "v0": 73.71315294117647,
+   "v1": 75.75738823529412,
+   "target": "eq",
+   "cut": false
+  },
+  {
+   "key": "e1:2",
+   "v0": 75.75738823529412,
+   "v1": 80.5,
+   "target": "question",
+   "cut": false
+  }
+ ],
+ "markets": [
+  {
+   "source": "Manifold",
+   "question": "Does P = NP?",
+   "kind": "truth",
+   "money": "play money",
+   "then": 0.12218493199748338,
+   "now": 0.12
+  },
+  {
+   "source": "Polymarket",
+   "question": "AI lab announces P vs NP solution in 2026?",
+   "kind": "settled",
+   "money": "$641,571 traded",
+   "then": 0.0625,
+   "now": 0.05
+  },
+  {
+   "source": "Kalshi",
+   "question": "Will P vs NP be resolved before 2030?",
+   "kind": "settled",
+   "money": "$15,790 traded",
+   "then": 0.83,
+   "now": 0.78
+  }
+ ],
+ "since": "Tue 3:58am PT",
+ "posts": [],
+ "news": [
+  {
+   "id": "A-268",
+   "title": "More than 300 lines, at most 1,294: contributors fence in a proof's length for one 27-point graph",
+   "when": "Tue 8am PT",
+   "program": "Proof complexity"
+  },
+  {
+   "id": "A-271",
+   "title": "At fan-in two, a single NOT gate cannot shorten edge detection on two eight-vertex graphs",
+   "when": "Tue 9:02am PT",
+   "program": "Meta-complexity"
+  },
+  {
+   "id": "A-273",
+   "title": "What knowing the order of the points is worth, on small graphs: impossible at any length without it, at most 39 rules with it",
+   "when": "Tue 7am PT",
+   "program": "Meta-complexity"
+  }
+ ]
+}

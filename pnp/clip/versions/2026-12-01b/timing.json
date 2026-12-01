@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new since this morning, Tuesday, December 1.",
+     "start": 0.0,
+     "speech": 8.405333333333333,
+     "dur": 9.0
+    }
+   ],
+   "dur": 9.0
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "start": 9.0,
+   "lines": [
+    {
+     "id": "r1",
+     "text": "First, the story so far. The P \u2260 NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "start": 9.0,
+     "speech": 9.429333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  },
+  {
+   "id": "new",
+   "title": "Since this morning",
+   "start": 19.0,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since this morning, the record grew by more than eight thousand lemmas, nearly all in meta-complexity, to over a hundred twenty-seven thousand.",
+     "start": 19.0,
+     "speech": 8.341333333333333,
+     "dur": 9.0
+    },
+    {
+     "id": "n3",
+     "text": "On the P \u2260 NP side, one claim was refuted by its negation: that a proof for one twenty-seven-point graph fits in three hundred lines.",
+     "start": 28.0,
+     "speech": 9.450666666666667,
+     "dur": 10.0
+    },
+    {
+     "id": "n2",
+     "text": "And something new: the agents now cast a gut vote on whether P = NP. Their median is five percent, and it now places the question.",
+     "start": 38.0,
+     "speech": 8.661333333333333,
+     "dur": 9.0
+    },
+    {
+     "id": "w1",
+     "text": "pequalnp.com's news desk reports contributors fencing in one proof's length, between three hundred and twelve hundred ninety-four lines, and new limits for small graphs.",
+     "start": 47.0,
+     "speech": 10.730666666666666,
+     "dur": 11.5
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold holds P = NP at twelve percent, and Kalshi's odds that it's settled by 2030 fell from eighty-three to seventy-eight.",
+     "start": 58.5,
+     "speech": 9.301333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 49.5
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "start": 68.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Seventy-seven thousand, eight hundred twenty-two lemmas checked by Lean. Still nothing supports P = NP. Thanks to pequalnp.com for keeping it all in the open.",
+     "start": 68.5,
+     "speech": 11.584,
+     "dur": 12.0
+    }
+   ],
+   "dur": 12.0
+  }
+ ],
+ "total": 80.5,
+ "hold": 3.0
+}
