@@ -64,5 +64,21 @@ d['story'] = story
 print('stories', len(story))
 mp = os.path.join(D, 'markets.json')
 if os.path.exists(mp): d['markets'] = json.load(open(mp))   # from fetch_markets.py
+# the fleet's gut votes (update.sh fetches them; from Dec 1): each vote as [minutes from the record's start, p (gut percent chance
+# that P = NP), voter (an index into seats, or null when anonymous), 1 if withheld], oldest first. Reasons are dropped to keep the
+# data lean. roles: the seats that hold a fixed advocate role (pnp-eq-strategy-oncall votes 90, pnp-neq-strategy-oncall 1).
+gp = os.path.join(D, 'gut_votes.json')
+if os.path.exists(gp):
+    g = json.load(open(gp)); seats_g, roles = [], {}
+    def key(v):
+        s_ = v.get('seat')
+        if not s_: return None
+        if s_ not in seats_g: seats_g.append(s_)
+        k = seats_g.index(s_)
+        if v.get('role'): roles[str(k)] = v['role']
+        return k
+    votes = sorted(([mins(v['at']), v['p'], key(v), 1 if v.get('withheld') else 0] for v in g.get('votes', []) if v.get('at') and v.get('p') is not None), key=lambda x: x[0])
+    d['gut'] = {'flip_at': mins(g.get('flip_at')), 'seats': seats_g, 'roles': roles, 'votes': votes}
+    print('gut votes', len(votes), 'seats', len(seats_g), 'advocates', len(roles))
 json.dump(d, open(OUT, 'w'), separators=(',', ':'), ensure_ascii=False)
 print('players', json.dumps(players)[:600]); print('bytes', os.path.getsize(OUT))

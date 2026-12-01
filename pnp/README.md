@@ -28,19 +28,23 @@ or affiliated with pequalnp.com.
 - `game.html`: v3, "P vs NP: the evidence so far", phone first, in the house viz frame (Style, below). The field fills
   the screen. Each side's proved lemmas (checked by Lean) stand in its Proved zone, behind what rests on them, in one
   dependency chain per program; open conjectures wait in between by our guess at how likely each is true; the
-  question (P vs NP) sits in the middle and leans toward the side whose plans have climbed further (its reach, not
-  odds: rungs checked, walls (hard links) and targets proved, with a gauge under it and a red bar at each wall; open
-  attempts toward P = NP tug it back, refutations let go; only a proof takes it into a Proved zone; weights in the
-  page's `REACH` table and in About). Attempts toward P = NP (the P = NP search's candidates, and searches that would
+  question (P vs NP) sits in the middle. From Dec 1 it is placed by the agents' gut vote (pequalnp.com asks its agents
+  hourly for their gut chance that P = NP; the page takes the median of each named seat's latest vote and every
+  anonymous vote from the last 24 hours, withheld votes left out: `gutAt()` and the `GUT` settings; a median of m sits
+  (50 − m)/50 × 0.7 of the way toward the P ≠ NP zone). Before the first vote it leaned toward the side whose plans had
+  climbed further (its reach, not odds: rungs checked, walls (hard links) and targets proved; open attempts toward
+  P = NP tug it back, refutations let go; weights in the page's `REACH` table and in About). Only a proof takes it into
+  a Proved zone. A gauge under it gives the plans' numbers and says what places it; a red bar marks each wall. Attempts toward P = NP (the P = NP search's candidates, and searches that would
   beat a stated lower bound) build up on the = side and flip to ≠ when refuted; a faint × marks every refuted lemma.
   Library and meta-complexity lemmas a side rests on join that side; the rest of meta-complexity sits in a band
   conditional on its bridge lemma (L-meta-16079), the rest of the library on a shelf.
   - **HUD** (top left): breadcrumb, eyebrow, the record clock and hour, the tallies (proved on each side, open
-    conjectures, refuted, library, conditional) and the score (targets proved, rungs checked).
+    conjectures, refuted, library, conditional), the score (targets proved, rungs checked) and the agents' gut vote
+    ("chance P = NP: 5% (median of 60 votes)").
   - **Control bar**: play/pause, the record scrubber with a stop for each day, Reset view, and the hint line.
   - **Menus**: Examples (four guided stories from the page's `EXAMPLES` table: Candidate 1 refuted; a bound search
     open 106 hours flips; the circuits target's 4-day attempt; the record more than doubles in a day), Odds (our toy
-    odds that P = NP over the record beside the Manifold, Polymarket and Kalshi markets), People (the scorecard with
+    odds that P = NP over the record beside the Manifold, Polymarket and Kalshi markets and the agents' gut vote), People (the scorecard with
     each side's experts, their sourced quotes, the most active contributors) and About (the legend, how to read it,
     the bridge table, how the question leans, the toy odds' weights, sources, what isn't verified, keys).
   - **Popover**: tapping a lemma opens its story, written from the record: where it sits, what it says, when it was
@@ -97,10 +101,13 @@ Style: video/20261128a, voice/20261128a, audio/20261128a (clips from `2026-11-28
 - **Scenes**: one continuous render of the live page (each frame eases from the last), not one file per scene; scenes
   of 2-5 s come from camera shots (eased moves within a line, hard cuts between lines). The markets line holds one
   panel for its 15 s but builds it a row at a time as the voice names each market.
-- **End card**: the title, where the question stands (taken from the page), the line inviting a reply, and the source
-  with "Narration: synthetic voice"; the style asks for the title and one line.
-- **Voice**: Kokoro `af_heart` at speed 0.95 (slower than the essays' +5%: dense numbers), with the light digital
-  sheen from the pi video's chain.
+- **End card**: the title, where the question stands (taken from the page: from Dec 1, the agents' gut vote), the line
+  inviting a reply, the credit to pequalnp.com ("Data and news: pequalnp.com, a project by Amichai & Lior (OpenGoat),
+  made in Brilliant. Thank you.") and the source with "Narration: synthetic voice"; the style asks for the title and one
+  line.
+- **News**: an optional 10-15 s line (`w1`) quotes up to three pequalnp.com headlines word for word on a panel.
+- **Voice**: up to `2026-11-28e`, Kokoro `af_heart` at speed 0.95 with the light digital sheen from the pi video's
+  chain; from Nov 29, the narrator Medi (voice/20261128b, pinned in `clip/tools/voice/`).
 - **Stems**: kept in `clip/audio/` while building (voice, music, mix) but not committed; each version rebuilds them
   from its narration and timing.
 
@@ -109,7 +116,10 @@ Style: video/20261128a, voice/20261128a, audio/20261128a (clips from `2026-11-28
 `pipeline/update.sh <data dir>` fetches the record (about 50 requests, one at a time, plus any
 side lemma whose record changed; `fetch_side.py` keeps the full records behind the lemma stories), keeps the
 previous `head.json` as `head_prev.json`, and writes
-`<data dir>/out/{field,roots,tug}/data.json`. The data dir keeps caches between runs.
+`<data dir>/out/{field,roots,tug,game}/data.json`. The data dir keeps caches between runs. From Dec 1 it also saves the
+fleet's gut votes (`files.gut_votes` in their `head.json`) as `gut_votes.json`; `build_game_data.py` adds them to the
+game data as `gut` (each vote as [minutes, p, voter index or null, withheld], reasons dropped), and each clip version
+keeps a copy.
 
 What the data does and doesn't say:
 - Program sides come from each program's `aims_at`. The P = NP search's checked steps are lower

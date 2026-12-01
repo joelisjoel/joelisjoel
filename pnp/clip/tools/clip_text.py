@@ -1,5 +1,5 @@
 """Write clip.json: the clip's timeline, captions and words, from the voiceover timing and the record.
-Usage: python3 tools/clip_text.py <head.json> <previous head.json> <data.json> [markets.json]
+Usage: python3 tools/clip_text.py <head.json> <previous head.json> <data.json> [markets.json] [news.json]
 
 Each voiceover line (timing.json, from tools/tts.py) gets a stretch of record time:
   o1  cold open at the busiest moment for refutations on the two sides (the first frame is the thumbnail)
@@ -9,6 +9,9 @@ Each voiceover line (timing.json, from tools/tts.py) gets a stretch of record ti
   n2  the rest of the new hours
   m1  optional: the prediction markets since the last post, over a panel (needs markets.json)
   x1  optional: top posts on X, over a panel (needs posts.json beside clip.json, copied from the version folder)
+  w1  optional, before m1: pequalnp.com news, 10-15 s, over a panel "From pequalnp.com's news desk": up to three of their
+      headlines published since the last version's snapshot, word for word with their times, the two sides' programs first,
+      then the newest (needs news.json, the data dir's copy of their news index); the voice summarises them
   s1, s2, …  optional spotlights (a line with "focus": a lemma id, and optionally "window": [from, to] record hours):
       the camera zooms into the lemma, a tap opens its story card, the record replays to just after its key event
       (proved, refuted or retired; a refuted attempt flips), then the card closes and the camera zooms back out
@@ -31,6 +34,7 @@ from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 head, prev, data = (json.load(open(p)) for p in sys.argv[1:4])
 markets = json.load(open(sys.argv[4])) if len(sys.argv) > 4 and os.path.exists(sys.argv[4]) else None
+news = json.load(open(sys.argv[5])) if len(sys.argv) > 5 and os.path.exists(sys.argv[5]) else None
 posts_path = os.path.join(ROOT, "posts.json")
 posts = json.load(open(posts_path)) if os.path.exists(posts_path) else []
 # prices read at the last post (make_version.sh copies the previous version's markets.json here)
@@ -55,11 +59,11 @@ side_kills = sorted(rows[v][3] / 60 for v, a_ in data["attacks"] if on_side(v))
 live = lambda h: bisect.bisect_right(side_kills, h) - bisect.bisect_left(side_kills, h - 110 / 60)
 peak = max((k / 6 for k in range(int(H * 6))), key=live)      # busiest moment, to a tenth of an hour
 new_kills = [k for k in side_kills if k > Hprev]
-k_first = (new_kills[0] - 0.3) if new_kills else Hprev + (H - Hprev) / 3
+k_first = max(Hprev, new_kills[0] - 0.3) if new_kills else Hprev + (H - Hprev) / 3   # never before the last post (a refutation right after it)
 k_last = (new_kills[-1] + 0.6) if new_kills else Hprev + 2 * (H - Hprev) / 3
 
 span = {"o1": (peak - 0.2, peak + 2.2, True), "r1": (0, Hprev, True), "n1": (Hprev, k_first, False),
-        "n3": (k_first, k_last, False), "n2": (k_last, H, False), "m1": (H, H, True), "x1": (H, H, True), "e1": (H, H, True)}
+        "n3": (k_first, k_last, False), "n2": (k_last, H, False), "w1": (H, H, True), "m1": (H, H, True), "x1": (H, H, True), "e1": (H, H, True)}
 
 # spotlights: the narration's s-lines name a lemma to zoom into ("focus") and optionally the record hours to replay ("window")
 narr = json.load(open(os.path.join(ROOT, "narration.json")))
@@ -86,7 +90,7 @@ def spot_parts(ln, sl):
 idOf = lambda i: f"L-{key[rows[i][0]]}-{rows[i][1]:03d}"
 side_refuted = sorted((rows[v][3] / 60, v) for v, a_ in data["attacks"] if on_side(v))
 lines_by_id = {l["id"]: l for c in narr["chapters"] for l in c["lines"]}
-DEFAULT_SHOTS = {"o1": ["wide", "peak"], "n3": ["refuted", "wide"], "e1": [["neqzone", None], ["eq", "nothing supports"], ["question", "the question"]],
+DEFAULT_SHOTS = {"o1": ["wide", "peak"], "n3": ["refuted", "wide"], "w1": ["wide"], "e1": [["neqzone", None], ["eq", "nothing supports"], ["question", "the question"]],
                  "m1": ["wide"], "x1": ["wide"]}
 def shot_target(name, h0, h1):
     if name == "busy": return {"busy": [h0, h1], "rank": 0}
@@ -123,7 +127,7 @@ clock = lambda d: f"{d:%a} {d.hour % 12 or 12}{f':{d.minute:02d}' if d.minute el
 today = f"{b:%a}, {b:%b} {b.day}"
 TAG = {"o1": f"New today · {today}", "r1": f"The story so far · since {a:%a}, {a:%b} {a.day}",
        "n1": f"New since {clock(pp)} PT", "n3": f"New since {clock(pp)} PT", "n2": f"New since {clock(pp)} PT",
-       "m1": f"The markets · {today}", "x1": f"On X · {today}"}
+       "m1": f"The markets · {today}", "x1": f"On X · {today}", "w1": f"pequalnp.com news · {today}"}
 
 # market moves since the last post: value then (last point at or before it) and now
 def at_minute(points, m):
@@ -139,11 +143,20 @@ if markets:
         market_rows.append({"source": s["source"], "question": s["question"], "kind": s["kind"], "money": s.get("money", ""),
                             "then": then, "now": s["now"]})
 
+# pequalnp.com's news since the last post: up to three headlines, word for word, the two sides' programs first, then the newest
+sides = {p["id"] for p in P if p["aims_at"] in ("p_eq_np", "p_neq_np")}
+ptitle = {p["id"]: p["title"] for p in P}
+fresh = [x for x in (news or {}).get("articles", []) if x.get("published_at") and Hprev < hrs(x["published_at"]) <= H + 0.05]
+fresh.sort(key=lambda x: (x.get("program") not in sides, -iso(x["published_at"]).timestamp()))
+headlines = [{"id": x["id"], "title": x["title"], "when": f"{clock(pt(iso(x['published_at'])))} PT", "program": ptitle.get(x.get("program"), "")}
+             for x in fresh[:3]]
+
 segments, captions, tags, panels, spots, shots, end_start = [], [], [], [], [], [], None
 for ch in timing["chapters"]:
     for ln in ch["lines"]:
         if ln["id"] == "m1" and not market_rows: sys.exit("line m1 needs markets.json")
         if ln["id"] == "x1" and not posts: sys.exit("line x1 needs posts.json in the version folder")
+        if ln["id"] == "w1" and not headlines: sys.exit("line w1 needs pequalnp.com news published since the last post (news.json)")
         v0, v1 = ln["start"], ln["start"] + ln["dur"]
         if ln["id"] in focus:
             segs, cue = spot_parts(ln, focus[ln["id"]]); spots.append(cue); TAG[ln["id"]] = f"Spotlight · {cue['focus']}"
@@ -160,6 +173,8 @@ for ch in timing["chapters"]:
             reveal = [v0 if k == 0 else max(v0, spoken_at(ln, m["source"]) or v0) for k, m in enumerate(market_rows)]
             panels.append([v0, v1, "markets", reveal])
         if ln["id"] == "x1": panels.append([v0, v1, "posts"])
+        if ln["id"] == "w1":   # the headlines come up one at a time, a scene each
+            panels.append([v0, v1, "news", [v0 + (v1 - v0) * k / (len(headlines) + 0.5) for k in range(len(headlines))]])
 end_start, hold = timing["total"], timing.get("hold", 3.0)   # the end card follows the last line
 
 out = {
@@ -168,10 +183,14 @@ out = {
     # the end card: the title, where the question stands (render_clip.mjs writes it from the page's reach), one line inviting a reply
     "endTitle": "P vs NP: the evidence so far",
     "endInvite": "Which lemma should we zoom into tomorrow? Reply.",
+    # the credit, above the source line (the names as pequalnp.com's own footer gives them)
+    "credit": "Data and news: pequalnp.com, a project by Amichai & Lior (OpenGoat), made in Brilliant. Thank you.",
     "source": f"Data: pequalnp.com public record, {rng} · independent visualization · Narration: synthetic voice",
     "tags": tags, "panels": panels, "spots": spots, "shots": shots, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
+    "news": headlines,
 }
 json.dump(out, open(os.path.join(ROOT, "clip.json"), "w"), ensure_ascii=False, indent=1)
+for h_ in headlines: print(f"  news {h_['when']} · {h_['program'] or 'no program'} · {h_['title']}")
 print(f"peak {peak:.1f}h ({live(peak)} lasers) · previous post at {Hprev:.1f}h · now {H:.1f}h · new side kills {[round(k, 1) for k in new_kills]}")
 for s in segments: print(f"  {s['v0']:5.1f}-{s['v1']:5.1f}s  hours {s['h0']:6.1f} -> {s['h1']:6.1f}{'  (cut)' if s['snap'] else ''}")
 for c in spots: print(f"  spotlight {c['focus']}: zoom in to {c['zin']:.1f}s, card {c['cardOn']:.1f}-{c['cardOff']:.1f}s, zoom out from {c['zout']:.1f}s")

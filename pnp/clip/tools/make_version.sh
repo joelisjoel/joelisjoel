@@ -45,7 +45,7 @@ rm -f posts.json markets_prev.json; [ -f "$V/posts.json" ] && cp "$V/posts.json"
 # market prices at the last post: the newest earlier version's markets.json (PREV_MARKETS overrides)
 if [ -n "${PREV_MARKETS:-}" ]; then cp "$PREV_MARKETS" markets_prev.json
 else for pv in $(ls -d versions/*/ | sort -r); do pv=${pv%/}; if [[ "$pv" < "$V" && -f "$pv/markets.json" ]]; then cp "$pv/markets.json" markets_prev.json; break; fi; done; fi
-python3 tools/clip_text.py "$DATA/head.json" "$DATA/head_prev.json" data.json "$DATA/markets.json"
+python3 tools/clip_text.py "$DATA/head.json" "$DATA/head_prev.json" data.json "$DATA/markets.json" "$DATA/news.json"
 rm -rf frames && node tools/render_clip.mjs --size=$SIZE
 mkdir -p out/site
 SIZE=$SIZE bash tools/encode_vo.sh "out/pnp-$DATE.mp4"
@@ -54,7 +54,7 @@ SIZE=$SIZE bash tools/encode_vo.sh "out/pnp-$DATE.mp4"
 # posters: frame 0 (the thumbnail, with its caption up) at each video's size
 "$FF" -hide_banner -loglevel error -y -i frames/00000.jpg -vf "scale=${SIZE/x/:}:flags=lanczos" -q:v 2 "out/pnp-$DATE-poster.jpg"
 "$FF" -hide_banner -loglevel error -y -i frames/00000.jpg -vf "scale=$SITE:flags=lanczos" -q:v 3 "out/site/pnp-$DATE-poster.jpg"
-cp timing.json clip.json "$V/"; cp "$DATA/markets.json" "$V/markets.json" 2>/dev/null || true; cp "$DATA/head.json" "$V/head.json"; cp "$DATA/head_prev.json" "$V/head_prev.json"
+cp timing.json clip.json "$V/"; cp "$DATA/markets.json" "$V/markets.json" 2>/dev/null || true; cp "$DATA/gut_votes.json" "$V/gut_votes.json" 2>/dev/null || true; cp "$DATA/head.json" "$V/head.json"; cp "$DATA/head_prev.json" "$V/head_prev.json"
 # checks: black frames, length, loudness (-14 LUFS integrated, true peak under -1 dBTP), 48 kHz stereo AAC
 "$FF" -hide_banner -nostats -i "out/pnp-$DATE.mp4" -vf blackdetect=d=0.2:pix_th=0.02 -af ebur128=peak=true -f null - 2>&1 | grep -E "blackdetect|^ +(I|Peak):" || true
 "$FF" -hide_banner -i "out/pnp-$DATE.mp4" 2>&1 | grep -E "Duration|Audio:" || true

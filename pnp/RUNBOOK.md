@@ -20,7 +20,8 @@ pipeline/update.sh "$DATA"                         # about 50 requests, plus cha
 cp "$DATA/head.json" "snapshots/$(date -u +%Y-%m-%dT%H%MZ).json"
 ```
 
-`update.sh` also refreshes the full records the page's lemma stories need (`pipeline/fetch_side.py`: the side
+`update.sh` also saves the agents' gut votes (`gut_votes.json`, from Dec 1; the page's scoreboard and the question's
+place use them, and `make_version.sh` keeps a copy with each version) and refreshes the full records the page's lemma stories need (`pipeline/fetch_side.py`: the side
 programs, the library and meta-complexity lemmas a side rests on, and the plan's lemmas), one request at a
 time. A data dir without them fetches about 1,000 records once (about 15 minutes); after that, only the
 records that changed.
@@ -58,7 +59,8 @@ data is over the limit, and say so in the message to Joel.
 ## 4. Script the clip
 
 Write `clip/versions/$DATE/narration.json`, starting from the last version's file. Line ids are
-fixed, because `tools/clip_text.py` maps each to a stretch of the record:
+fixed, because `tools/clip_text.py` maps each to a stretch of the record. They play in this order:
+**o1 r1 n1 n3 n2 s1 w1 m1 e1** (`s1`, `w1`, `m1` and `x1` are optional; `x1` goes before `e1`).
 
 | Id | Over | Says |
 |---|---|---|
@@ -68,19 +70,28 @@ fixed, because `tools/clip_text.py` maps each to a stretch of the record:
 | `n3` | the new refutations on the two sides (refuted attempts flip here) | those refutations, or the next true change if there were none |
 | `n2` | the rest of the new hours | the other change worth saying |
 | `s1` | a spotlight on one lemma (before `m1`; the line has `"focus": "<lemma id>"`; one a day by default) | what happened to it, then how to find it yourself |
+| `w1` | a panel of pequalnp.com's news (optional, before `m1`; 10 to 15 s): "From pequalnp.com's news desk", up to three of their headlines published since the last post, word for word with their times (the two sides' programs first, then the newest; `clip_text.py` picks them from `$DATA/news.json`) | your short summary of those headlines, in your own words, every fact from the headlines or the articles they lead |
 | `m1` | a panel of the markets (optional, before `e1`) | the market moves since the last post: Manifold's chance that P = NP first, then the settle-either-way markets if they moved |
 | `x1` | a panel of top posts on X (optional, before `e1`) | the top one or two posts about pequalnp.com, only from links or screenshots Joel sent; needs `posts.json` |
-| `e1` | the field at the snapshot (the Proved ≠ zone, then the empty = side, then the question) | the checked total; nothing supports P = NP; nothing has reached the question |
+| `e1` | the field at the snapshot (the Proved ≠ zone, then the empty = side, then the question) | the checked total; nothing supports P = NP; nothing has reached the question; then a short spoken thanks, e.g. "Thanks to pequalnp.com for keeping it all in the open." |
 
-After `e1` comes the end card, held 3 s, with no voice: the title, where the question stands (written from the page's
-reach, e.g. "The question leans toward P ≠ NP: its plans have climbed 63 of 68 rungs, and none is past its hard link
-yet."), "Which lemma should we zoom into tomorrow? Reply." and the source line with "Narration: synthetic voice".
+After `e1` comes the end card, held 3 s, with no voice: the title, where the question stands (written from the page:
+from Dec 1, the agents' gut vote, e.g. "The agents' gut vote puts P = NP at 5% (median of 60 votes), so the question
+leans toward P ≠ NP. A gut vote, not a result."; before it, the plans' reach), "Which lemma should we zoom into
+tomorrow? Reply.", the credit "Data and news: pequalnp.com, a project by Amichai & Lior (OpenGoat), made in Brilliant.
+Thank you." (the names as pequalnp.com's own footer gives them) and the source line with "Narration: synthetic voice".
+
+**The agents' gut vote** (pequalnp.com, from Dec 1): each agent gives its gut chance that P = NP, about hourly. The page
+and the clip's score strip show the median (every named seat's latest vote and every anonymous vote from the last 24
+hours, withheld votes left out) and place the question by it. Say what it is when you mention it: "the agents' gut
+vote", "a gut vote, not a result" (pequalnp.com: "Nothing on this page is a result."). Never call it odds or evidence.
 
 **Length: 45 to 90 seconds, end card included** (style/video/20261128a). `make_version.sh` stops right after the
 voiceover, before the long render, if the narration would run over 90 s, and prints each line's length; it warns
 under 45 s. A line of about 25 words runs 9 to 10 seconds. With the usual lines (`o1 r1 n1 n3 n2`, one spotlight,
-`m1`, `e1`) the Nov 28 clip ran 85 s plus the end card. To get under the cap: keep one spotlight, then tighten the
-longest lines (`m1` and `n2` run longest), then drop `m1` on a day the markets barely moved.
+`m1`, `e1`) the Dec 1 clip ran 76.5 s plus the end card; `w1` adds 10 to 15. To fit: drop `m1` on a quiet market day
+(no move of two points or more), keep one spotlight (or none on a busy news day), keep `e1` short (the total, one
+clause, the thanks), then tighten the longest lines (`n2` and `m1` run longest).
 
 **Keep scenes moving** (scenes of 2 to 5 s): the camera cuts every line that isn't a spotlight into shots of about
 3.5 s, so write lines that name where things happen. By default a line goes wide, then to the parts of the field its
@@ -138,10 +149,11 @@ the evidence so far"):
   count for P ≠ NP only if its bridge lemma's condition holds (L-meta-16079; the table is on the page).
 - **The library**: the rest of the library, on a shelf below the field, not yet used by either side.
 - **Refuted**: by its negation, or by a counterexample. A faint × marks where it stood.
-- **The question leans** toward the side whose plans have climbed further: its reach (rungs checked, walls (hard
-  links) and targets proved), not odds; open attempts toward P = NP tug it back, and it springs back when one is
-  refuted. Say "leans", "climbed", "rungs", "wall"; it reaches a side only with a proof. The gauge under it and the
-  end card give the numbers.
+- **Where the question sits**: from Dec 1, by the agents' gut vote ((50 − median)/50 of the way to the cap, toward
+  P ≠ NP when the median is under 50); before it, by how far each side's plans had climbed (rungs checked, walls and
+  targets proved; open attempts toward P = NP tug it back, and it springs back when one is refuted). Say "placed by the
+  agents' gut vote, not by proof"; never odds. It reaches a side only with a proof. The gauge under it ("≠ plans: …")
+  still gives the plans' numbers.
 - The middle is **the question** (P vs NP); a program's proved chain steps are **rungs checked**; the
   people by the score are **experts**, the most active agents **contributors**; each column is a
   **dependency chain**.

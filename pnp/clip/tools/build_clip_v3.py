@@ -100,7 +100,7 @@ sub("    if (document.fonts) document.fonts.ready.then(() => draw());\n    ready
     f"        Object.assign(tp.style, {{ left: `${{x * CLIP.sc - z / 2}}px`, top: `${{{HDR} + y * CLIP.sc - z / 2}}px`, width: `${{z}}px`, height: `${{z}}px`, opacity: String(1 - tapAt.q) }}); }} }}\n"
     "      const c = counts();   // the page's own tallies: proved on each side, open conjectures, proved in the library and in the conditional band\n"
     "      return { when: `${whenPT(t0 + T * 60000)} PT`, hour: T / 60, tallies: { Eq: c.eq, Open: c.open, Lib: c.lib, Cond: c.cond, Neq: c.neq }, knot: ballU,\n"
-    "        reach: R && { neq: R.neq, eq: R.eq, goal: R.goal, rungs: R.rungs, rungsAll: R.rungsAll, walls: R.walls, wallsAll: R.wallsAll, targets: R.targets, targetsAll: R.targetsAll, open: R.open, longest: R.longest },\n"
+    "        reach: R && { neq: R.neq, eq: R.eq, goal: R.goal, by: R.by, gut: R.gut && { median: R.gut.median, n: R.gut.n }, rungs: R.rungs, rungsAll: R.rungsAll, walls: R.walls, wallsAll: R.wallsAll, targets: R.targets, targetsAll: R.targetsAll, open: R.open, longest: R.longest },\n"
     "        score: document.querySelector('.score .board')?.innerText.replace(/\\s+/g, ' ').trim() };\n"
     "    } };\n"
     + ("    // the score strip: the page's scorecard (in its People panel) moved out to the frame; each expert's name under the face,\n"
@@ -144,6 +144,10 @@ html, body {{ width: 1920px; height: 1080px; margin: 0; overflow: hidden; backgr
 #clipPanel .mk .q small {{ display: block; font: 500 22px/1.4 var(--f-mono); color: var(--muted); }}
 #clipPanel .mk .v {{ font: 800 62px/1 var(--f-display); font-variant-numeric: tabular-nums; text-align: right; }}
 #clipPanel .mk .v small {{ display: block; font: 600 23px/1.3 var(--f-mono); color: var(--muted); }}
+#clipPanel .news {{ margin: 0 0 20px; padding: 10px 16px; border-radius: 12px; border: 2px solid transparent; }}
+#clipPanel .news.on {{ border-color: var(--amber); }} #clipPanel .news.off {{ visibility: hidden; }}
+#clipPanel .news span {{ font: 500 22px/1.3 var(--f-mono); color: var(--muted); }}
+#clipPanel .news p {{ font: 600 33px/1.3 var(--f-body); margin: 6px 0 0; text-wrap: balance; }}
 #clipPanel .post {{ margin: 0 0 26px; }}
 #clipPanel .post b {{ font: 700 31px/1.3 var(--f-body); }}
 #clipPanel .post span {{ font: 500 23px/1.3 var(--f-mono); color: var(--muted); margin-left: 12px; }}
@@ -153,7 +157,8 @@ html, body {{ width: 1920px; height: 1080px; margin: 0; overflow: hidden; backgr
 #clipCard h2 .eq {{ color: var(--eq); }} #clipCard h2 .neq {{ color: var(--neq); }}
 #clipCard .lean {{ font: 500 40px/1.35 var(--f-body); margin: 0 0 30px; color: var(--fg); text-wrap: balance; }}
 #clipCard .invite {{ font: 700 46px/1.3 var(--f-body); margin: 0; color: var(--amber); text-wrap: balance; }}
-#clipCard .src {{ font: 500 23px/1.4 var(--f-mono); color: var(--muted); margin-top: 40px; }}
+#clipCard .credit {{ font: 500 30px/1.35 var(--f-body); margin: 34px 0 0; color: var(--fg); text-wrap: balance; }}
+#clipCard .src {{ font: 500 23px/1.4 var(--f-mono); color: var(--muted); margin-top: 22px; }}
 /* spotlights: the page's own story card, on the right of the field, scaled for 1920x1080; a tap ripple (amber: look here) where the finger lands */
 html body .story {{ position: absolute; top: {HDR + 14}px; right: 24px; left: auto; bottom: auto; width: {CARD_W}px; max-width: none; max-height: {FIELD_H - 28}px; overflow: hidden;
   padding: 24px 30px 20px; border-radius: 18px; font-size: 24px; line-height: 1.4; z-index: 5; background: rgba(17, 24, 21, 0.97); backdrop-filter: none; }}
@@ -181,8 +186,14 @@ html body .score .coach {{ display: grid; justify-items: center; gap: 5px; }}
 html body .score .face {{ width: 54px; height: 54px; border-width: 3px; font: 800 23px/1 var(--f-display); cursor: default; }}
 html body .score .coach .cn {{ font: 500 19px/1.1 var(--f-body); color: var(--muted); white-space: nowrap; }}
 html body .score .mid {{ display: grid; place-items: center; min-width: 0; padding: 0; }}
-html body .score .mid > :not(.slab) {{ display: none; }}
-html body .score .mid .slab {{ max-width: 270px; font: 600 19px/1.3 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; text-wrap: balance; }}
+html body .score .mid > :not(.slab):not(.gut) {{ display: none; }}
+html body .score .mid .slab {{ max-width: 300px; font: 600 15px/1.25 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-align: center; text-wrap: balance; }}
+/* the agents' gut vote, from the page's scorecard: the label, the median chance that P = NP, the count */
+html body .score .mid .slab {{ order: -1; white-space: nowrap; }}
+html body .score .mid .gut {{ display: grid; justify-items: center; margin-top: 5px; padding-top: 4px; border-top: 1px solid var(--rule); min-width: 280px; }}
+html body .score .mid .gut .gl {{ font: 600 14px/1.2 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }}
+html body .score .mid .gut b {{ font: 800 26px/1.05 var(--f-display); color: var(--mk-gut); letter-spacing: 0.02em; }}
+html body .score .mid .gut .gn {{ font: 500 14px/1.2 var(--f-mono); color: var(--muted); }}
 </style>""" if SCORE else "") + """
 <div id="clipHdr">
   <div class="eb">An AI agent fleet is attacking P vs NP in public · pequalnp.com record</div>

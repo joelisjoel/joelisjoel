@@ -40,7 +40,7 @@ await page.evaluate(() => document.fonts.ready);
 await page.evaluate((eb) => { const e = document.querySelector('#clipHdr .eb'); if (e) e.textContent = eb; }, TXT.eyebrow);
 console.log('size', `${VW}x${VH}@${DSF}`, 'canvas height', await page.evaluate(() => window.__clip.height()), 'frames', N);
 fs.mkdirSync(path.join(ROOT, 'frames'), { recursive: true });
-const t0 = Date.now(); let lastSeg = -1;
+const t0 = Date.now(); let lastSeg = -1, lastBy = null;
 const last = only.length ? Math.max(...only) : N - 1;
 for (let f = 0; f <= last; f++) {
   const v = f / FPS, [T, seg] = at(v), snap = seg !== lastSeg && TXT.segments[seg].snap; lastSeg = seg;
@@ -74,6 +74,10 @@ for (let f = 0; f <= last; f++) {
       const head = (list, txt) => `<h3${list.some((m) => shown[TXT.markets.indexOf(m)]) ? '' : ' class="off"'}>${txt}</h3>`;
       pn.innerHTML = (truth.length ? `${head(truth, `Chance that P = NP · since ${esc(TXT.since)}`)}${truth.map(rowAt).join('')}` : '')
         + (settled.length ? `${head(settled, 'Chance it gets settled, either way')}${settled.map(rowAt).join('')}` : '');
+    } else if (panel === 'news') {
+      // pequalnp.com's own headlines since the last post, word for word, one coming up at a time (reveal times from clip_text.py)
+      const shown = TXT.news.map((_, k) => !reveal || v >= reveal[k]), last = shown.lastIndexOf(true);
+      pn.innerHTML = `<h3>From pequalnp.com's news desk</h3>` + TXT.news.map((h, k) => `<div class="news${!shown[k] ? ' off' : k === last ? ' on' : ''}"><span>${esc(h.when)}${h.program ? ' · ' + esc(h.program) : ''}</span><p>${esc(h.title)}</p></div>`).join('');
     } else if (panel === 'posts') {
       pn.innerHTML = `<h3>Top posts on X</h3>` + TXT.posts.slice(0, 2).map((q) => `<div class="post"><b>${esc(q.name || q.handle)}</b><span>${esc(q.handle || '')}${q.metric ? ' · ' + esc(q.metric) : ''}</span><p>${esc(q.text)}</p></div>`).join('');
     }
@@ -81,14 +85,18 @@ for (let f = 0; f <= last; f++) {
     if (v >= TXT.endStart) {
       // the end card: the title, where the question stands (from the page's reach at the snapshot), the line inviting a reply, the source
       const R = r.reach, side = !R ? '' : R.goal > 0.02 ? 'toward P ≠ NP' : R.goal < -0.02 ? 'toward P = NP' : 'toward neither side';
-      const lean = !R ? '' : R.goal > 0.02 ? `The question leans ${side}: its plans have climbed ${n(R.rungs)} of ${n(R.rungsAll)} rungs, and ${R.walls ? `${R.walls} of ${R.wallsAll} are past their hard link` : 'none is past its hard link yet'}.`
+      const pc = (x) => `${Math.round(x * 10) / 10}%`;
+      const lean = !R ? '' : R.by === 'gut' ? `The agents' gut vote puts P = NP at ${pc(R.gut.median)} (median of ${n(R.gut.n)} votes), so the question leans ${side}. A gut vote, not a result.`
+        : R.goal > 0.02 ? `The question leans ${side}: its plans have climbed ${n(R.rungs)} of ${n(R.rungsAll)} rungs, and ${R.walls ? `${R.walls} of ${R.wallsAll} are past their hard link` : 'none is past its hard link yet'}.`
         : R.goal < -0.02 ? `The question leans ${side}: ${R.open === 1 ? 'an attempt toward P = NP is' : `${R.open} attempts toward P = NP are`} open.` : 'The question sits in the middle: neither side\'s plans lead.';
       card.hidden = false; card.style.opacity = String(Math.min(1, (v - TXT.endStart) / 0.25));
-      card.innerHTML = `<div><h2>${esc(TXT.endTitle)}</h2>${lean ? `<p class="lean">${esc(lean)}</p>` : ''}<p class="invite">${esc(TXT.endInvite || '')}</p><div class="src">${esc(TXT.source)}</div></div>`;
+      card.innerHTML = `<div><h2>${esc(TXT.endTitle)}</h2>${lean ? `<p class="lean">${esc(lean)}</p>` : ''}<p class="invite">${esc(TXT.endInvite || '')}</p>${TXT.credit ? `<p class="credit">${esc(TXT.credit)}</p>` : ''}<div class="src">${esc(TXT.source)}</div></div>`;
     } else card.hidden = true;
     return { knot: r.knot || 0, score: r.score || '', reach: r.reach || null };
   }, { T, snap: snap || f === 0, cap: cap?.[2], capAlpha, tag: tag?.[2], tagAlpha, panel: panel?.[2], panelAlpha, reveal: panel?.[3], v, TXT, sp, shot });
-  if (reach && (f === 0 || f === last)) console.log(`the question at frame ${f}: leans ${knot.toFixed(3)} (reach ≠ ${reach.neq.toFixed(2)}, = ${reach.eq.toFixed(2)}; ${reach.rungs}/${reach.rungsAll} rungs, ${reach.walls}/${reach.wallsAll} walls, ${reach.targets}/${reach.targetsAll} targets)`);
+  // where the question sits (the page places it: by the agents' gut vote once there is one, by the plans' reach before)
+  if (reach && (f === 0 || f === last || (lastBy && reach.by !== lastBy))) console.log(`the question at frame ${f} (${(f / FPS).toFixed(1)}s): leans ${knot.toFixed(3)}, placed by ${reach.by}${reach.gut ? ` (gut median ${reach.gut.median} of ${reach.gut.n})` : ''} (reach ≠ ${reach.neq.toFixed(2)}, = ${reach.eq.toFixed(2)}; ${reach.rungs}/${reach.rungsAll} rungs, ${reach.walls}/${reach.wallsAll} walls, ${reach.targets}/${reach.targetsAll} targets)`);
+  if (reach) lastBy = reach.by;
   if (score && (f === 0 || f === last)) console.log(`score strip at frame ${f}: ${score}`);   // the page's own scoreboard, at that record minute
   await page.screenshot({ path: path.join(ROOT, 'frames', `${String(f).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 90 });
   if (f % 150 === 0) console.log(`frame ${f}/${N}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);

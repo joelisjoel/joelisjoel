@@ -34,12 +34,16 @@ truth zones, the grey field, the stands, kills.)
   (the page's `REACH` table; not odds), tugged back toward = while an attempt toward P = NP is open and springing
   back when it is refuted, with the gauge under it ("≠ plans: 63 of 68 rungs · 0 of 4 walls · 0 of 4 targets") and a
   red bar at each wall. `render_clip.mjs` prints the lean and the reach at the first and last frame.
-- **Score strip** (from Nov 28b): the bottom 108 px hold the page's own scorecard, its `.score`
+- **The question's place** (from `2026-12-01b`): the page places it, the clip follows: by the agents' gut vote once
+  there is one (from Dec 1, 10:45 UTC), by the plans' reach before; nothing pins it. `render_clip.mjs` logs where it
+  sits, and what places it, at the first and last frame and when that changes.
+- **Score strip** (from Nov 28b; the gut vote from `2026-12-01b`): the bottom 108 px hold the page's own scorecard, its `.score`
   section (moved out of the page's People panel), refreshed by its `scoreboard()` on every frame so it follows the
   record clock: each side's name, program targets proved (the big number) and rungs checked, with that side's
   experts next to it (the page's face circles and initials, and each name from the page's expert data; no quotes).
   The label in the middle is the first item of the scorecard's own label ("Score: program targets
-  proved, …"). Nothing is typed into the clip, so renames on the page carry over. `render_clip.mjs`
+  proved, …"); under it, the agents' gut vote as the page's scorecard gives it (the median chance that P = NP and the
+  count, or "voting starts Dec 1" before the first vote). Nothing is typed into the clip, so renames on the page carry over. `render_clip.mjs`
   prints the strip's text at the first and last frame; `CLIP_SCORE=0` builds the clip without it.
 - **Shots** (from `2026-11-28e`): scenes of 2-5 s. `clip_text.py` cuts every line that isn't a spotlight into shots
   of about 3.5 s: wide, then the parts of the field the line's words name (meta-complexity, P ≠ NP, P = NP, the
@@ -57,12 +61,19 @@ truth zones, the grey field, the stands, kills.)
   writes the record-time segments and the cues (`spots` in `clip.json`); `"window": [from, to]` (record hours)
   overrides the default replay. Captions teach how to explore ("Tap any lemma to read its story.").
 - **Overlays**: captions in a band between the field and the score strip (three lines fit), the gold
-  date tag just above them, the markets panel (each market's row comes up, outlined in amber, as the voice names it)
-  or X-posts panel over the middle of the field.
+  date tag just above them, the markets panel (each market's row comes up, outlined in amber, as the voice names it),
+  the news panel or X-posts panel over the middle of the field.
+- **News** (from `2026-12-01b`): the optional line `w1` (before `m1`, 10 to 15 s) shows a panel "From pequalnp.com's
+  news desk": up to three of their headlines published since the last version's snapshot, word for word with their
+  times, the two sides' programs first, then the newest (`clip_text.py`, from the data dir's `news.json`); they come
+  up one at a time while the voice summarises them.
 - **End card** (from `2026-11-28e`): after the last line, held 3 s (`timing.json` "hold"): the title, where the
   question stands (from the page's reach: "The question leans toward P ≠ NP: its plans have climbed 63 of 68 rungs,
   and none is past its hard link yet."), the line inviting a reply ("Which lemma should we zoom into tomorrow?
-  Reply.") and the source with "Narration: synthetic voice". It leaves the strip showing. The last line (`e1`) now
+  Reply.") the credit "Data and news: pequalnp.com, a project by Amichai & Lior (OpenGoat), made in Brilliant. Thank you." (from
+  `2026-12-01b`; the names as pequalnp.com's footer gives them) and the source with "Narration: synthetic voice". From
+  `2026-12-01b` the line about the question says what places it ("The agents' gut vote puts P = NP at 5% …"). It
+  leaves the strip showing. The last line (`e1`) now
   plays over the field with its caption.
 - **Sound** (from `2026-11-28e`, audio/20261128a): `music.py` dips the bed 12 dB under each spoken line and lets it
   back up between lines and for the end card (its closing crash and chord land on the end card). The narrator is

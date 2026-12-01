@@ -10,6 +10,8 @@ get() { curl -sS -f -m 60 -o "$1" "$BASE/$2"; sleep 0.3; }
 get head.json head.json
 file() { python3 -I -c "import json,sys;print(json.load(open('head.json'))['files'][sys.argv[1]])" "$1"; }
 for k in map plan news papers contributors search; do get $k.json "$(file $k)"; done
+# the fleet's gut votes (from Dec 1): each agent's gut chance that P = NP, hourly; the page's scoreboard and the question's place
+if f=$(file gut_votes 2>/dev/null); then get gut_votes.json "$f" || echo "gut votes: fetch failed, continuing without them"; else echo "gut votes: none listed in head.json"; fi
 [ -n "$(ls prog/*.json 2>/dev/null)" ] && cp prog/*.json prev/
 for id in $(python3 -I -c "import json;print(' '.join(p['id'] for p in json.load(open('map.json'))['programs']))"); do
   get prog/$id.json "$(python3 -I -c "import json,sys;print([p['file'] for p in json.load(open('map.json'))['programs'] if p['id']==sys.argv[1]][0])" $id)"; done
