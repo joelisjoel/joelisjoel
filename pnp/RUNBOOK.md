@@ -124,6 +124,9 @@ The markets panel compares today's prices with the ones saved in the last versio
 `{"name", "handle", "text", "metric"}`, the text copied word for word from the post; the card shows two at most.
 Claude can't read X, so skip `x1` unless Joel sent posts.
 
+Say pequalnp.com as "P equal N P dot com" in `say` (Kokoro otherwise reads "peek-wal-np"). Pass `PREV_MARKETS` to
+`update.sh` as an absolute path (it runs from the data dir), e.g. `PREV_MARKETS=$PWD/clip/versions/<last>/markets.json`.
+
 Voice: the narrator is **Medi** (style/voice/20261128b): keep `"voice": "af_heart"` and set `"speed": 1.0` in
 narration.json (Medi's setting; nudge to 1.05 only to fit the 90 s cap). make_version.sh styles every line; add no
 other voice effects. The suggested post ends with "Narration is a synthetic voice."
