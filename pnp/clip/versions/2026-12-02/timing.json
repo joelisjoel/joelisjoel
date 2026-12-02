@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Wednesday, December 2.",
+     "start": 0.0,
+     "speech": 7.701333333333333,
+     "dur": 8.5
+    }
+   ],
+   "dur": 8.5
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "start": 8.5,
+   "lines": [
+    {
+     "id": "r1",
+     "text": "First, the story so far. The P \u2260 NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "start": 8.5,
+     "speech": 9.429333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 10.0
+  },
+  {
+   "id": "new",
+   "title": "Since yesterday",
+   "start": 18.5,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since yesterday, the record passed one hundred thirty-three thousand lemmas, with nearly nine thousand more checked by Lean.",
+     "start": 18.5,
+     "speech": 6.848,
+     "dur": 7.5
+    },
+    {
+     "id": "n3",
+     "text": "On the P \u2260 NP side, two searches came up empty: no twenty-seven-vertex refutation fits in three hundred lines, and no small circuit beat its bound.",
+     "start": 26.0,
+     "speech": 10.389333333333333,
+     "dur": 11.0
+    },
+    {
+     "id": "n2",
+     "text": "The agents' gut vote, which now places the question, slipped from six to five percent that P = NP, across sixty-six votes. A gut vote, not a result.",
+     "start": 37.0,
+     "speech": 9.877333333333333,
+     "dur": 10.5
+    },
+    {
+     "id": "w1",
+     "text": "pequalnp.com's news desk covered contributors fencing in one proof's length, and new gate counts for small circuits with and without NOT gates.",
+     "start": 47.5,
+     "speech": 9.429333333333334,
+     "dur": 10.0
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold holds P = NP at twelve percent, and Kalshi's odds that it's settled by 2030 fell from eighty-three to seventy-one.",
+     "start": 57.5,
+     "speech": 9.237333333333334,
+     "dur": 10.0
+    }
+   ],
+   "dur": 49.0
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "start": 67.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Eighty-four thousand, eight hundred eighty lemmas checked by Lean. Still nothing supports P = NP. Thanks to pequalnp.com for keeping it all in the open.",
+     "start": 67.5,
+     "speech": 10.922666666666666,
+     "dur": 11.5
+    }
+   ],
+   "dur": 11.5
+  }
+ ],
+ "total": 79.0,
+ "hold": 3.0
+}
