@@ -44,7 +44,10 @@ python3 tools/music.py
 rm -f posts.json markets_prev.json; [ -f "$V/posts.json" ] && cp "$V/posts.json" posts.json
 # market prices at the last post: the newest earlier version's markets.json (PREV_MARKETS overrides)
 if [ -n "${PREV_MARKETS:-}" ]; then cp "$PREV_MARKETS" markets_prev.json
-else for pv in $(ls -d versions/*/ | sort -r); do pv=${pv%/}; if [[ "$pv" < "$V" && -f "$pv/markets.json" ]]; then cp "$pv/markets.json" markets_prev.json; break; fi; done; fi
+else for pv in $(ls -d versions/*/ | sort -r); do pv=${pv%/}
+  # only daily versions (YYYY-MM-DD); test cuts such as 2026-12-01b are skipped
+  [[ "$(basename "$pv")" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || continue
+  if [[ "$pv" < "$V" && -f "$pv/markets.json" ]]; then cp "$pv/markets.json" markets_prev.json; break; fi; done; fi
 python3 tools/clip_text.py "$DATA/head.json" "$DATA/head_prev.json" data.json "$DATA/markets.json" "$DATA/news.json"
 rm -rf frames && node tools/render_clip.mjs --size=$SIZE
 mkdir -p out/site
