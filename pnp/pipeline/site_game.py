@@ -38,6 +38,7 @@ while stack:
     x = stack.pop()
     if x not in seen: seen.add(x); stack.extend(deps.get(x, []))
 used = {idOf(x) for x in seen}
+used |= {idOf(a) for v, a in d.get('attacks', []) if a >= 0 and idOf(v) in plan}   # what refuted a plan lemma (its card names it)
 d['titles'] = {k: v for k, v in d['titles'].items() if aim.get(k.split('-')[1]) != 'neutral' or k in plan or k in used}
 # lemma stories: keep every story's fields, and the plain statement for the lemmas that have a story
 d['plain'] = {k: v for k, v in d.get('plain', {}).items() if k in d.get('story', {})}

@@ -85,6 +85,9 @@ Thank you." (the names as pequalnp.com's own footer gives them) and the source l
 and the clip's score strip show the median (every named seat's latest vote and every anonymous vote from the last 24
 hours, withheld votes left out) and place the question by it. Say what it is when you mention it: "the agents' gut
 vote", "a gut vote, not a result" (pequalnp.com: "Nothing on this page is a result."). Never call it odds or evidence.
+From Dec 3 the export names a seat for every vote (the anonymous votes were re-attributed, most to one seat voting hourly), so
+a seat counts once and earlier moments read lower now (Dec 2's 66 votes read 42). Compare today's count with the last
+version's moment read from today's data, never with the number said in the last clip.
 
 **Length: 45 to 90 seconds, end card included** (style/video/20261128a). `make_version.sh` stops right after the
 voiceover, before the long render, if the narration would run over 90 s, and prints each line's length; it warns

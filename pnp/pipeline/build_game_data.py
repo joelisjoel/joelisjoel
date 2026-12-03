@@ -56,11 +56,17 @@ for lid, e in recs.items():
     if e.get('tries'): s['a'] = [[mins(a), mins(b), by, oc] for a, b, by, oc in e['tries']]
     if e.get('result_by') and e['result_by'][0]: s['r'] = e['result_by']
     if e.get('cx') and not e['cx'].startswith('Its literal negation'): s['x'] = e['cx']
+    elif e.get('cx'): s['n'] = 1                                   # n: refuted by its literal negation
     if e.get('citation'): s['c'] = e['citation']
     story[lid] = s
     if e.get('plain') and lid not in d.setdefault('plain', {}): d['plain'][lid] = e['plain']
     if e.get('title') and lid not in d['titles']: d['titles'][lid] = (LABEL.sub('', e['title']).strip() or e['title'])[:200]
 d['story'] = story
+# a literal negation the record gives no title for (e.g. a meta-complexity lemma outside the fetched set): name it by what it negates
+for v, a_ in d.get('attacks', []):
+    lv = idOf(v)
+    if a_ >= 0 and story.get(lv, {}).get('n') and idOf(a_) not in d['titles'] and lv in d['titles']:
+        d['titles'][idOf(a_)] = f"It is false that: {d['titles'][lv]}"[:200]
 print('stories', len(story))
 mp = os.path.join(D, 'markets.json')
 if os.path.exists(mp): d['markets'] = json.load(open(mp))   # from fetch_markets.py

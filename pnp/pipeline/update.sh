@@ -36,6 +36,13 @@ for pid, key in [('gct','gct'),('circuit_lower_bounds','clb'),('proof_complexity
         if not o or o[3] != n[3]:
             side.pop(lid, None)
             if n[1] in 'rb' and not os.path.exists(f'ref/{lid}.json'): todo.append(f'{lid} {n[3]}')
+# meta-complexity is too big to fetch whole: just its plan's target and hard link, when refuted (the page names what refuted them)
+plan = json.load(open('plan.json'))['programs'].get('meta_complexity', {}) if os.path.exists('plan.json') else {}
+meta = {n[0]: n for n in json.load(open('prog/meta_complexity.json'))['nodes']} if os.path.exists('prog/meta_complexity.json') else {}
+for k in ('target', 'hard_link'):
+    lid = (plan.get(k) or {}).get('lemma_id') or ''
+    n = meta.get(int(lid.rsplit('-', 1)[1])) if lid.startswith('L-meta-') else None
+    if n and n[1] in 'rb' and not os.path.exists(f'ref/{lid}.json'): todo.append(f'{lid} {n[3]}')
 json.dump(side, open('side_lemmas.json', 'w'))
 open('ref/todo.txt', 'w').write('\n'.join(todo) + '\n')
 PY
