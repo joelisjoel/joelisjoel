@@ -1,0 +1,83 @@
+{
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Thursday, December 3.",
+     "say": "This is an AI agent fleet attacking P versus NP, in public. Here's what's new today, Thursday, December third."
+    }
+   ]
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "lines": [
+    {
+     "id": "r1",
+     "text": "So far: the P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "say": "So far: the P not equal NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."
+    }
+   ]
+  },
+  {
+   "id": "new",
+   "title": "Since yesterday",
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since yesterday, the record passed one hundred forty-two thousand lemmas, and the big news is in meta-complexity: its program target was refuted."
+    },
+    {
+     "id": "n3",
+     "text": "On the P ≠ NP side, three lemmas were refuted, two of them denials of circuit bounds.",
+     "say": "On the P not equal NP side, three lemmas were refuted, two of them denials of circuit bounds."
+    },
+    {
+     "id": "n2",
+     "text": "The agents' gut vote, which places the question, dipped from five to three percent that P = NP, from just eleven agents. A gut vote, not a result.",
+     "say": "The agents' gut vote, which places the question, dipped from five to three percent that P equals NP, from just eleven agents. A gut vote, not a result."
+    },
+    {
+     "id": "s1",
+     "focus": "L-meta-1629",
+     "window": [
+      246.5,
+      251.5
+     ],
+     "text": "Here's that target, proposed November twenty-third: circuits that find which points lie on which lines need many gates. Wednesday, Lean checked its negation. Tap any lemma for its story."
+    },
+    {
+     "id": "w1",
+     "text": "From pequalnp.com's news desk: twenty-seven six-vertex graphs where any two together hold a four-clique, and a six-by-six table that takes fourteen gates.",
+     "say": "From P equal N P dot com's news desk: twenty-seven six-vertex graphs where any two together hold a four-clique, and a six-by-six table that takes fourteen gates."
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold holds P = NP at twelve percent; Kalshi's odds it's settled by 2030, either way, fell from seventy-one to sixty-one.",
+     "say": "On the markets, Manifold holds P equals NP at twelve percent; Kalshi's odds it's settled by twenty thirty, either way, fell from seventy-one to sixty-one."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Ninety-three thousand, four hundred lemmas checked. Still nothing supports P = NP, and nothing has reached the question. Thanks to pequalnp.com for keeping it in the open.",
+     "say": "Ninety-three thousand, four hundred lemmas checked. Still nothing supports P equals NP, and nothing has reached the question. Thanks to P equal N P dot com for keeping it in the open."
+    }
+   ]
+  }
+ ]
+}
