@@ -43,7 +43,7 @@ sub("ro.observe(canvas); ro.observe($('#hud')); ro.observe($('#controls'));", ""
 
 # labels a little larger again for a phone screen (on top of the 2x)
 sub("'500 9.5px \"IBM Plex Mono\", ui-monospace, monospace', c.muted", "'500 11.5px \"IBM Plex Mono\", ui-monospace, monospace', c.muted")   # likelier true
-sub("`600 ${small ? 8.5 : 10}px \"IBM Plex Mono\"", "`600 10px \"IBM Plex Mono\"")                                                # PROVED · … (fills its zone)
+sub("const zSmall = small,", "const zSmall = false,")                                                # PROVED / SUPPORTS …: two lines
 sub("`600 ${small ? 9.5 : 10.5}px \"Inter\"", "`600 12.5px \"Inter\"")                                                             # column names
 sub("const f = small ? 8.5 : 10, zw", "const f = 11, zw")                                                                         # the bands' labels
 sub("const bt = Math.max(24, H * 0.1),", "const bt = Math.max(24, H * 0.12),")                                                        # room for two band labels

@@ -145,7 +145,7 @@ counts are not odds, and no lemma states P ≠ NP.
 
 Name things as the picture shows them. The clip is drawn from the v3 page (`pages/game.html`, "P vs NP:
 the evidence so far"):
-- **Proved** (checked by Lean): each side's proved lemmas, in its Proved zone ("PROVED · P ≠ NP"). A
+- **Proved** (checked by Lean): each side's proved lemmas, in its Proved zone (labelled "PROVED / SUPPORTS P ≠ NP": proved lemmas that support a side; none proves it). A
   library or meta-complexity lemma that a side's lemmas rest on, directly or through a chain, is part of
   that side and counts as its support.
 - **Open conjectures**: open lemmas between the two zones, placed by the page's guess at how likely each is true.
@@ -168,8 +168,8 @@ the evidence so far"):
 
 Say "refuted", "proved", "open conjecture", "library", "conditional on its bridge", "supports". Never say
 "kill", "stands", "laser", "grey middle", "pulls toward" or "the claim". The header's tallies use the same
-words: proved P = NP · open conjectures · library · conditional (meta) · proved P ≠ NP (library and
-conditional count proved lemmas). A number said about a side must match its tally: "proved P ≠ NP"
+words: supports P = NP · open conjectures · library · conditional (meta) · supports P ≠ NP (all count proved
+lemmas). Never say a number of lemmas "proved P ≠ NP": none does; they support it. A number said about a side must match its tally: "supports P ≠ NP"
 includes the library lemmas that side rests on.
 
 ## 5. Build and look
