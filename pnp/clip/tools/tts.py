@@ -14,6 +14,14 @@ os.makedirs(vo_dir, exist_ok=True)
 beat = 60.0 / cfg["bpm"]
 kokoro = None
 
+def voice():
+    # a voice name ("af_heart"), or a style-vector blend such as {"af_alloy": 0.75, "af_heart": 0.25}
+    # (Medi 2026-12-02a, style/voice/20261202a)
+    v = cfg["voice"]
+    if isinstance(v, dict):
+        return sum(w * kokoro.get_voice_style(name) for name, w in v.items())
+    return v
+
 def synth(text):
     global kokoro
     if kokoro is None:
@@ -24,9 +32,9 @@ def synth(text):
     # bracketed word is replaced by the given IPA; everything else is phonemized.
     parts = re.split(r"\[[^\]]*\]\(/([^/]*)/\)", text)
     if len(parts) == 1:
-        return kokoro.create(text, voice=cfg["voice"], speed=cfg["speed"], lang="en-us")
+        return kokoro.create(text, voice=voice(), speed=cfg["speed"], lang="en-us")
     ph = "".join(p if i % 2 else kokoro.tokenizer.phonemize(p, "en-us") if p.strip() else p for i, p in enumerate(parts))
-    return kokoro.create(ph, voice=cfg["voice"], speed=cfg["speed"], lang="en-us", is_phonemes=True)
+    return kokoro.create(ph, voice=voice(), speed=cfg["speed"], lang="en-us", is_phonemes=True)
 
 timing = {"fps": 30, "bpm": cfg["bpm"], "beat": beat, "chapters": []}
 t = 0.0
@@ -39,7 +47,7 @@ for ch in cfg["chapters"]:
             t += slot; continue
         wav = os.path.join(vo_dir, ln["id"] + ".wav")
         say = ln.get("say", ln["text"])  # optional phonetic override; captions still use "text"
-        h = hashlib.sha1((cfg["voice"] + str(cfg["speed"]) + say).encode()).hexdigest()
+        h = hashlib.sha1((json.dumps(cfg["voice"], sort_keys=True) + str(cfg["speed"]) + say).encode()).hexdigest()
         hf = wav + ".sha1"
         if not (os.path.exists(wav) and os.path.exists(hf) and open(hf).read() == h):
             samples, sr = synth(say)

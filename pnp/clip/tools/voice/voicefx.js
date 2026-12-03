@@ -384,21 +384,36 @@ function psola(an, p) {
     let wl = left, wr = right;
     if (G.v) { wl = Math.min(left, G.L / f); wr = Math.min(right, G.R / f); }
     wl = Math.max(1, Math.floor(wl)); wr = Math.max(1, Math.floor(wr));
-    const fr = Math.min(tr.frames - 1, Math.max(0, Math.round(G.c / tr.hop)));
-    const e = G.v ? an.env[fr] : 0;
     for (let u = -wl; u < wr; u++) {
       const n = G.tau + u;
       if (n < 0 || n >= y.length) continue;
       const w = u < 0 ? 0.5 + 0.5 * Math.cos(Math.PI * u / wl) : 0.5 + 0.5 * Math.cos(Math.PI * u / wr);
       y[n] += readAt(x, G.c + f * u) * w * G.amp;
-      if (G.v) be[n] += e * w * (0.3 + 0.7 * w);
+    }
+    // breath envelope, one burst per glottal cycle: aspiration is strongest
+    // while the folds are open, i.e. in the later part of the cycle before the
+    // next closure (the pulse marks sit at closures). A small floor keeps a
+    // thread of air between bursts. Hermes (1991): noise pulsed with the voice
+    // fuses into breathiness; steady noise is heard as a separate hiss.
+    if (G.v) {
+      const fr = Math.min(tr.frames - 1, Math.max(0, Math.round(G.c / tr.hop)));
+      const e = an.env[fr], T = Math.min(right, Math.round(0.03 * sr));
+      for (let u = 0; u < T; u++) {
+        const n = G.tau + u;
+        if (n < 0 || n >= be.length) continue;
+        const d = (u / T - 0.62) / 0.3;
+        const burst = Math.abs(d) < 1 ? 0.5 + 0.5 * Math.cos(Math.PI * d) : 0;
+        be[n] = e * (0.18 + 0.82 * burst);
+      }
     }
   }
   return { y, be, alpha };
 }
 
-// Breath: white noise through the voice's own LPC resonances (lattice, per
-// frame), shaped by the pulse envelope, high-passed so it reads as air.
+// Breath (v2): white noise through the voice's own LPC resonances (lattice,
+// per frame), pulsed once per glottal cycle (see psola), at the voice's own
+// spectral colour. The voiced part gets the breathy source change in render().
+const BREATH_GAIN = 0.9;
 function breathNoise(an, be, alpha, amount, seed) {
   const { K, G, hop, order, frames } = an.lpc;
   const rand = mulberry32(seed * 7919 + 3), n = be.length;
@@ -417,15 +432,18 @@ function breathNoise(an, be, alpha, amount, seed) {
     b[0] = fcur;
     out[i] = fcur;
   }
-  // de-tilt and keep it above 900 Hz
+  // The lattice uses resonances fitted on a pre-emphasized (treble-boosted)
+  // copy, so mostly undo that tilt here: the noise then has close to the
+  // voice's own colour, a whispered copy of the vowel, not a bright hiss.
+  // Above 600 Hz only: below that the harmonics mask it and it reads as rumble.
   const sr = an.sr;
-  filt(out, biquad('hp', 900, sr, 0.6), out);
-  filt(out, biquad('lp', 9000, sr), out);
-  // level: unit-rms noise times the voice's own local rms (be), so
-  // breath = 1 sits about 12 dB under the voice wherever it is voiced
+  { let prev = 0; for (let i = 0; i < n; i++) { prev = out[i] + 0.75 * prev; out[i] = prev; } }
+  filt(out, biquad('hp', 600, sr, 0.6), out);
+  filt(out, biquad('lp', 10500, sr), out);
+  // level: unit-rms noise times the voice's local rms and the burst shape
   let s2 = 0, c = 0;
   for (let i = 0; i < n; i++) if (be[i] > 0) { s2 += out[i] * out[i]; c++; }
-  const gain = amount * 0.55 / (Math.sqrt(s2 / Math.max(1, c)) + 1e-9);
+  const gain = amount * BREATH_GAIN / (Math.sqrt(s2 / Math.max(1, c)) + 1e-9);
   for (let i = 0; i < n; i++) out[i] *= gain * be[i];
   return out;
 }
@@ -555,9 +573,22 @@ export function render(an, params = {}, opts = {}) {
   const { y: v, be, alpha } = psola(an, p);
   let y = v;
   if (p.breath > 0) {
-    // breathy phonation also loses some high harmonics
-    y = filt(y, biquad('highshelf', 3000, sr, 0.7, -3.5 * p.breath));
-    const nz = breathNoise(an, be, alpha, p.breath, p.seed | 0);
+    // Breathy phonation changes the source as well as adding air: the folds
+    // never close fully, so each pulse is softer. The fundamental grows
+    // against the 2nd harmonic (H1-H2 rises) and the upper harmonics fade,
+    // leaving room for the noise (Klatt & Klatt 1990). Voiced parts only.
+    const b = p.breath, beta = Math.pow(2, p.pitch / 12);
+    const vf = Array.from(an.tr.f0).filter((q) => q > 0).sort((q, r) => q - r);
+    const f0 = (vf.length ? vf[vf.length >> 1] : 200) * beta;
+    let t = filt(y, biquad('lowshelf', 1.3 * f0, sr, 0.7, 3 * b));
+    t = filt(t, biquad('peak', 2 * f0, sr, 0.9, -4 * b));
+    t = filt(t, biquad('highshelf', 1600, sr, 0.5, -7 * b));
+    const mask = new Float32Array(y.length), a = Math.exp(-1 / (0.008 * sr));
+    let m = 0;
+    for (let i = 0; i < y.length; i++) { m = a * m + (1 - a) * (be[i] > 0 ? 1 : 0); mask[i] = m; }
+    for (let i = y.length - 1, m2 = 0; i >= 0; i--) { m2 = a * m2 + (1 - a) * mask[i]; mask[i] = Math.min(1, 2 * m2); }
+    for (let i = 0; i < y.length; i++) y[i] = mask[i] * t[i] + (1 - mask[i]) * y[i];
+    const nz = breathNoise(an, be, alpha, b, p.seed | 0);
     for (let i = 0; i < y.length; i++) y[i] += nz[i];
   }
   y = filt(y, biquad('hp', 65, sr, 0.7));

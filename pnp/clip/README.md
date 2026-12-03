@@ -77,7 +77,7 @@ truth zones, the grey field, the stands, kills.)
   plays over the field with its caption.
 - **Sound** (from `2026-11-28e`, audio/20261128a): `music.py` dips the bed 12 dB under each spoken line and lets it
   back up between lines and for the end card (its closing crash and chord land on the end card). The narrator is
-  **Medi** (voice/20261128b, from Nov 29): `make_version.sh` styles each raw Kokoro line with the pinned engine in
+  **Medi** (voice/20261128b from Nov 29; **Medi 2026-12-02a**, voice/20261202a with a Kokoro blend 0.75 af_alloy + 0.25 af_heart, from Dec 3): `make_version.sh` styles each raw Kokoro line with the pinned engine in
   `tools/voice/` (`node tools/voice/apply.mjs tools/voice/medi.json audio/vo_medi ...`), `music.py` places the styled
   lines (their extra ~0.47 s is near-silent padding, so timing is unchanged), and `encode_vo.sh` adds no voice effects
   (up to `2026-11-28e` it added the pi video's chorus, echo and crush). `encode_vo.sh` sets the music 19 dB under the voice while it speaks

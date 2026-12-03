@@ -127,8 +127,10 @@ Claude can't read X, so skip `x1` unless Joel sent posts.
 Say pequalnp.com as "P equal N P dot com" in `say` (Kokoro otherwise reads "peek-wal-np"). Pass `PREV_MARKETS` to
 `update.sh` as an absolute path (it runs from the data dir), e.g. `PREV_MARKETS=$PWD/clip/versions/<last>/markets.json`.
 
-Voice: the narrator is **Medi** (style/voice/20261128b): keep `"voice": "af_heart"` and set `"speed": 1.0` in
-narration.json (Medi's setting; nudge to 1.05 only to fit the 90 s cap). make_version.sh styles every line; add no
+Voice: the narrator is **Medi 2026-12-02a** (style/voice/20261202a, from Dec 3): in narration.json set
+`"voice": {"af_alloy": 0.75, "af_heart": 0.25}` (a Kokoro style blend) and `"speed": 1.0` (nudge to 1.05 only to fit
+the 90 s cap); the pinned engine in `clip/tools/voice/` adds pace 1.06 and the rest. Clips up to Dec 2 used the first
+Medi (`"voice": "af_heart"`, `clip/tools/voice/20261128b/`). make_version.sh styles every line; add no
 other voice effects. The suggested post ends with "Narration is a synthetic voice."
 
 Rules: odds are always the chance that **P = NP** (the surprising answer): our toy odds, Manifold's
