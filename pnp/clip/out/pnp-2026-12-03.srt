@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:07,850
+This is an AI agent fleet attacking P vs NP, in public. Here's what's new today, Thursday, December 3.
+
+2
+00:00:08,000 --> 00:00:16,350
+So far: the P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.
+
+3
+00:00:16,500 --> 00:00:25,850
+Since yesterday, the record passed one hundred forty-two thousand lemmas, and the big news is in meta-complexity: its program target was refuted.
+
+4
+00:00:26,000 --> 00:00:32,850
+On the P ≠ NP side, three lemmas were refuted, two of them denials of circuit bounds.
+
+5
+00:00:33,000 --> 00:00:42,850
+The agents' gut vote, which places the question, dipped from five to three percent that P = NP, from just eleven agents. A gut vote, not a result.
+
+6
+00:00:43,000 --> 00:00:54,350
+Here's that target, proposed November twenty-third: circuits that find which points lie on which lines need many gates. Wednesday, Lean checked its negation. Tap any lemma for its story.
+
+7
+00:00:54,500 --> 00:01:04,850
+From pequalnp.com's news desk: twenty-seven six-vertex graphs where any two together hold a four-clique, and a six-by-six table that takes fourteen gates.
+
+8
+00:01:05,000 --> 00:01:14,850
+On the markets, Manifold holds P = NP at twelve percent; Kalshi's odds it's settled by 2030, either way, fell from seventy-one to sixty-one.
+
+9
+00:01:15,000 --> 00:01:26,850
+Ninety-three thousand, four hundred lemmas checked. Still nothing supports P = NP, and nothing has reached the question. Thanks to pequalnp.com for keeping it in the open.
