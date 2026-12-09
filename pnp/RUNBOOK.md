@@ -29,6 +29,17 @@ records that changed.
 `head_prev.json` must be the snapshot of the **last posted version** (`clip/versions/<last>/head.json`).
 If a day was skipped, copy that file over `$DATA/head_prev.json` before building.
 
+**The export changed on Dec 7.** pequalnp.com became OpenGoat (opengoat.com/pnp; the environment must also allow
+`opengoat.com`). `map.json` now lists three new programs, Equal, Not equal and Truth, whose units are `og-<hash>`
+and have no `aims_at`, so `build_viz_data` stops on it. The six programs this page draws froze at Dec 6 23:09Z; their
+list is in the map base (`data/map/overview.<hash>.json`). Until Joel decides how to show the new programs, build from a
+**legacy data dir**: symlink everything from `$DATA` except `head.json`, `map.json` and `out/`; write
+`map.json` = `{"programs": <overview's legacy programs>}` and a `head.json` dated at the freeze, then build the game
+data there. `contributors.json` is in the new format too, so merge titles and players from an earlier build's
+`out/game/data.json`. The Dec 8 catch-up clip (`CLIP_DATE=2026-12-08 clip/tools/make_version.sh 2026-12-08 <legacy dir>`)
+was made this way. The gut-vote file is live now (only the latest votes): `update.sh` keeps `gut_history.json`, every
+vote seen (seed it with `GUT_SEED=clip/versions/2026-12-03/gut_votes.json` in a fresh data dir).
+
 ## 2. Look for big news first
 
 Compare `head.json` with `head_prev.json` and the program files:
