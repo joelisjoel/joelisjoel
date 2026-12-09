@@ -77,7 +77,7 @@ for (let f = 0; f <= last; f++) {
     } else if (panel === 'news') {
       // pequalnp.com's own headlines since the last post, word for word, one coming up at a time (reveal times from clip_text.py)
       const shown = TXT.news.map((_, k) => !reveal || v >= reveal[k]), last = shown.lastIndexOf(true);
-      pn.innerHTML = `<h3>From pequalnp.com's news desk</h3>` + TXT.news.map((h, k) => `<div class="news${!shown[k] ? ' off' : k === last ? ' on' : ''}"><span>${esc(h.when)}${h.program ? ' · ' + esc(h.program) : ''}</span><p>${esc(h.title)}</p></div>`).join('');
+      pn.innerHTML = `<h3>From OpenGoat's news desk</h3>` + TXT.news.map((h, k) => `<div class="news${!shown[k] ? ' off' : k === last ? ' on' : ''}"><span>${esc(h.when)}${h.program ? ' · ' + esc(h.program) : ''}</span><p>${esc(h.title)}</p></div>`).join('');
     } else if (panel === 'posts') {
       pn.innerHTML = `<h3>Top posts on X</h3>` + TXT.posts.slice(0, 2).map((q) => `<div class="post"><b>${esc(q.name || q.handle)}</b><span>${esc(q.handle || '')}${q.metric ? ' · ' + esc(q.metric) : ''}</span><p>${esc(q.text)}</p></div>`).join('');
     }

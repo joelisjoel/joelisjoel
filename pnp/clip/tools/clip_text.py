@@ -124,10 +124,13 @@ def line_shots(ln, h0, h1, cut):
 # the tag above the captions: the date for what's new, the stretch for the story so far
 pp = pt(iso(prev["generated_at"]))
 clock = lambda d: f"{d:%a} {d.hour % 12 or 12}{f':{d.minute:02d}' if d.minute else ''}{'am' if d.hour < 12 else 'pm'}"
-today = f"{b:%a}, {b:%b} {b.day}"
-TAG = {"o1": f"New today · {today}", "r1": f"The story so far · since {a:%a}, {a:%b} {a.day}",
+# CLIP_DATE (the version's date, YYYY-MM-DD) dates a catch-up clip whose record ends earlier (Dec 8: the old record stops Dec 6)
+cd = datetime.strptime(os.environ["CLIP_DATE"], "%Y-%m-%d") if os.environ.get("CLIP_DATE") else b
+catchup = cd.date() != b.date()
+today = f"{cd:%a}, {cd:%b} {cd.day}"
+TAG = {"o1": f"New since {pp:%a}, {pp:%b} {pp.day} · {today}" if catchup else f"New today · {today}", "r1": f"The story so far · since {a:%a}, {a:%b} {a.day}",
        "n1": f"New since {clock(pp)} PT", "n3": f"New since {clock(pp)} PT", "n2": f"New since {clock(pp)} PT",
-       "m1": f"The markets · {today}", "x1": f"On X · {today}", "w1": f"pequalnp.com news · {today}"}
+       "m1": f"The markets · {today}", "x1": f"On X · {today}", "w1": f"OpenGoat news · {today}"}
 
 # market moves since the last post: value then (last point at or before it) and now
 def at_minute(points, m):
@@ -148,6 +151,13 @@ sides = {p["id"] for p in P if p["aims_at"] in ("p_eq_np", "p_neq_np")}
 ptitle = {p["id"]: p["title"] for p in P}
 fresh = [x for x in (news or {}).get("articles", []) if x.get("published_at") and Hprev < hrs(x["published_at"]) <= H + 0.05]
 fresh.sort(key=lambda x: (x.get("program") not in sides, -iso(x["published_at"]).timestamp()))
+# a w1 line may name its headlines ("news": [article ids], in order) instead
+pick = next((ln.get("news") for ch in narr["chapters"] for ln in ch["lines"] if ln["id"] == "w1" and ln.get("news")), None)
+if pick:
+    byid = {x["id"]: x for x in (news or {}).get("articles", [])}
+    missing = [i for i in pick if i not in byid]
+    if missing: sys.exit(f"w1 names news that isn't in news.json: {missing}")
+    fresh = [byid[i] for i in pick]
 headlines = [{"id": x["id"], "title": x["title"], "when": f"{clock(pt(iso(x['published_at'])))} PT", "program": ptitle.get(x.get("program"), "")}
              for x in fresh[:3]]
 
@@ -179,13 +189,13 @@ end_start, hold = timing["total"], timing.get("hold", 3.0)   # the end card foll
 
 out = {
     "hours": round(H), "total": timing["total"], "hold": hold, "segments": segments, "captions": captions, "endStart": end_start,
-    "eyebrow": f"Daily update · {b:%a}, {b:%b} {b.day} · an AI agent fleet attacking P vs NP in public · pequalnp.com",
+    "eyebrow": f"{'Update' if catchup else 'Daily update'} · {today} · an AI agent fleet attacking P vs NP in public · opengoat.com/pnp",
     # the end card: the title, where the question stands (render_clip.mjs writes it from the page's reach), one line inviting a reply
     "endTitle": "P vs NP: the evidence so far",
     "endInvite": "Which lemma should we zoom into tomorrow? Reply.",
     # the credit, above the source line (the names as pequalnp.com's own footer gives them)
-    "credit": "Data and news: pequalnp.com, a project by Amichai & Lior (OpenGoat), made in Brilliant. Thank you.",
-    "source": f"Data: pequalnp.com public record, {rng} · independent visualization · Narration: synthetic voice",
+    "credit": "Data and news: OpenGoat (opengoat.com/pnp, formerly pequalnp.com), a project by Ami & Lior. Thank you.",
+    "source": f"Data: OpenGoat public record (data.pequalnp.com), {rng} · independent visualization · Narration: synthetic voice",
     "tags": tags, "panels": panels, "spots": spots, "shots": shots, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
     "news": headlines,
 }

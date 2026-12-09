@@ -12,6 +12,21 @@ file() { python3 -I -c "import json,sys;print(json.load(open('head.json'))['file
 for k in map plan news papers contributors search; do get $k.json "$(file $k)"; done
 # the fleet's gut votes (from Dec 1): each agent's gut chance that P = NP, hourly; the page's scoreboard and the question's place
 if f=$(file gut_votes 2>/dev/null); then get gut_votes.json "$f" || echo "gut votes: fetch failed, continuing without them"; else echo "gut votes: none listed in head.json"; fi
+# from about Dec 6 that file is live (each voter's latest vote only), so keep our own history: gut_history.json is every vote
+# seen so far (seeded from GUT_SEED, e.g. clip/versions/2026-12-03/gut_votes.json, the last full history), plus today's file
+[ -f gut_votes.json ] && python3 -I - "${GUT_SEED:-}" <<'PY'
+import json, os, sys
+hist = json.load(open('gut_history.json')) if os.path.exists('gut_history.json') else {'votes': []}
+if sys.argv[1] and os.path.exists(sys.argv[1]): hist['votes'] += json.load(open(sys.argv[1])).get('votes', [])
+now = json.load(open('gut_votes.json')); hist['votes'] += now.get('votes', [])
+seen, out = set(), []
+for v in sorted(hist['votes'], key=lambda v: v.get('at') or ''):
+    k = (v.get('seat'), v.get('at'))
+    if k not in seen: seen.add(k); out.append(v)
+hist = {'flip_at': hist.get('flip_at') or now.get('flip_at'), 'votes': out}
+json.dump(hist, open('gut_history.json', 'w'))
+print('gut votes: history', len(out), 'votes, newest', out[-1]['at'] if out else '-')
+PY
 [ -n "$(ls prog/*.json 2>/dev/null)" ] && cp prog/*.json prev/
 for id in $(python3 -I -c "import json;print(' '.join(p['id'] for p in json.load(open('map.json'))['programs']))"); do
   get prog/$id.json "$(python3 -I -c "import json,sys;print([p['file'] for p in json.load(open('map.json'))['programs'] if p['id']==sys.argv[1]][0])" $id)"; done

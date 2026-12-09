@@ -73,7 +73,8 @@ if os.path.exists(mp): d['markets'] = json.load(open(mp))   # from fetch_markets
 # the fleet's gut votes (update.sh fetches them; from Dec 1): each vote as [minutes from the record's start, p (gut percent chance
 # that P = NP), voter (an index into seats, or null when anonymous), 1 if withheld], oldest first. Reasons are dropped to keep the
 # data lean. roles: the seats that hold a fixed advocate role (pnp-eq-strategy-oncall votes 90, pnp-neq-strategy-oncall 1).
-gp = os.path.join(D, 'gut_votes.json')
+gp = os.path.join(D, 'gut_history.json')                     # update.sh's history of every vote seen (the export's file is live)
+if not os.path.exists(gp): gp = os.path.join(D, 'gut_votes.json')
 if os.path.exists(gp):
     g = json.load(open(gp)); seats_g, roles = [], {}
     def key(v):

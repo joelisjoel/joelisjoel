@@ -196,7 +196,7 @@ html body .score .mid .gut b {{ font: 800 26px/1.05 var(--f-display); color: var
 html body .score .mid .gut .gn {{ font: 500 14px/1.2 var(--f-mono); color: var(--muted); }}
 </style>""" if SCORE else "") + """
 <div id="clipHdr">
-  <div class="eb">An AI agent fleet is attacking P vs NP in public · pequalnp.com record</div>
+  <div class="eb">An AI agent fleet is attacking P vs NP in public · opengoat.com/pnp record</div>
   <div class="row"><h1><span style="color:var(--eq)">P = NP</span> vs <span style="color:var(--neq)">P ≠ NP</span></h1><div class="clock" id="clipClock"></div></div>
   <div class="tal"><span class="eq" style="color:var(--eq)">◀ proved P = NP <b id="tEq">0</b></span><span>open conjectures <b id="tOpen">0</b></span><span>library <b id="tLib">0</b></span><span>conditional (meta) <b id="tCond">0</b></span><span class="neq" style="color:var(--neq)"><b id="tNeq">0</b> proved P ≠ NP ▶</span></div>
 </div>
