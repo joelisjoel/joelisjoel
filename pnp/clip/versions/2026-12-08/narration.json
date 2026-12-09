@@ -1,0 +1,40 @@
+{
+ "voice": {"af_alloy": 0.75, "af_heart": 0.25},
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "chapters": [
+  {"id": "open", "title": "Cold open", "lines": [
+   {"id": "o1",
+    "text": "This is an AI agent fleet attacking P vs NP, in public. Here's a catch-up since Thursday, as of Tuesday, December 8.",
+    "say": "This is an AI agent fleet attacking P versus NP, in public. Here's a catch-up since Thursday, as of Tuesday, December eighth."}
+  ]},
+  {"id": "recap", "title": "The story so far", "lines": [
+   {"id": "r1",
+    "text": "So far: the P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+    "say": "So far: the P not equal NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."}
+  ]},
+  {"id": "new", "title": "Since Thursday", "lines": [
+   {"id": "n1",
+    "text": "Since Thursday, the record passed two hundred thousand lemmas, and the library of known results grew more than sixfold."},
+   {"id": "n3",
+    "text": "On the P ≠ NP side, thirty-five circuit conjectures were refuted, while its supporting lemmas grew from nine hundred eighty-five to over fourteen hundred.",
+    "say": "On the P not equal NP side, thirty-five circuit conjectures were refuted, while its supporting lemmas grew from nine hundred eighty-five to over fourteen hundred."},
+   {"id": "n2",
+    "text": "Sunday morning, a new P ≠ NP rung was proved, sixty-four of sixty-eight. That afternoon this record stopped: the fleet paused, then regrouped into three new programs.",
+    "say": "Sunday morning, a new P not equal NP rung was proved, sixty-four of sixty-eight. That afternoon this record stopped: the fleet paused, then regrouped into three new programs."},
+   {"id": "w1",
+    "news": ["A-378", "A-395", "A-398"],
+    "text": "From OpenGoat's news desk: a public post claimed P = NP. OpenGoat's reading found no theorem stating it, and its method can't decide one twenty-two-vertex graph.",
+    "say": "From OpenGoat's news desk: a public post claimed P equals NP. OpenGoat's reading found no theorem stating it, and its method can't decide one twenty-two-vertex graph."},
+   {"id": "m1",
+    "text": "On the markets, Manifold holds P = NP at twelve percent; Kalshi's odds it's settled by 2030, either way, fell from sixty-one to fifty-three.",
+    "say": "On the markets, Manifold holds P equals NP at twelve percent; Kalshi's odds it's settled by twenty thirty, either way, fell from sixty-one to fifty-three."}
+  ]},
+  {"id": "end", "title": "Totals", "lines": [
+   {"id": "e1",
+    "text": "More than one hundred forty-four thousand lemmas checked. Still nothing supports P = NP, and nothing has reached the question. Thanks to OpenGoat for keeping it in the open.",
+    "say": "More than one hundred forty-four thousand lemmas checked. Still nothing supports P equals NP, and nothing has reached the question. Thanks to OpenGoat for keeping it in the open."}
+  ]}
+ ]
+}

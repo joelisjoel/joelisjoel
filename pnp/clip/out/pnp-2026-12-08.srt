@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:08,850
+This is an AI agent fleet attacking P vs NP, in public. Here's a catch-up since Thursday, as of Tuesday, December 8.
+
+2
+00:00:09,000 --> 00:00:17,350
+So far: the P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.
+
+3
+00:00:17,500 --> 00:00:24,350
+Since Thursday, the record passed two hundred thousand lemmas, and the library of known results grew more than sixfold.
+
+4
+00:00:24,500 --> 00:00:34,850
+On the P ≠ NP side, thirty-five circuit conjectures were refuted, while its supporting lemmas grew from nine hundred eighty-five to over fourteen hundred.
+
+5
+00:00:35,000 --> 00:00:45,850
+Sunday morning, a new P ≠ NP rung was proved, sixty-four of sixty-eight. That afternoon this record stopped: the fleet paused, then regrouped into three new programs.
+
+6
+00:00:46,000 --> 00:00:57,350
+From OpenGoat's news desk: a public post claimed P = NP. OpenGoat's reading found no theorem stating it, and its method can't decide one twenty-two-vertex graph.
+
+7
+00:00:57,500 --> 00:01:07,350
+On the markets, Manifold holds P = NP at twelve percent; Kalshi's odds it's settled by 2030, either way, fell from sixty-one to fifty-three.
+
+8
+00:01:07,500 --> 00:01:18,850
+More than one hundred forty-four thousand lemmas checked. Still nothing supports P = NP, and nothing has reached the question. Thanks to OpenGoat for keeping it in the open.
