@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "open",
+   "title": "Cold open",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "o1",
+     "text": "This is an AI agent fleet attacking P vs NP, in public. Here's a catch-up since Thursday, as of Tuesday, December 8.",
+     "start": 0.0,
+     "speech": 8.32,
+     "dur": 9.0
+    }
+   ],
+   "dur": 9.0
+  },
+  {
+   "id": "recap",
+   "title": "The story so far",
+   "start": 9.0,
+   "lines": [
+    {
+     "id": "r1",
+     "text": "So far: the P \u2260 NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link.",
+     "start": 9.0,
+     "speech": 7.786666666666667,
+     "dur": 8.5
+    }
+   ],
+   "dur": 8.5
+  },
+  {
+   "id": "new",
+   "title": "Since Thursday",
+   "start": 17.5,
+   "lines": [
+    {
+     "id": "n1",
+     "text": "Since Thursday, the record passed two hundred thousand lemmas, and the library of known results grew more than sixfold.",
+     "start": 17.5,
+     "speech": 6.677333333333333,
+     "dur": 7.0
+    },
+    {
+     "id": "n3",
+     "text": "On the P \u2260 NP side, thirty-five circuit conjectures were refuted, while its supporting lemmas grew from nine hundred eighty-five to over fourteen hundred.",
+     "start": 24.5,
+     "speech": 9.728,
+     "dur": 10.5
+    },
+    {
+     "id": "n2",
+     "text": "Sunday morning, a new P \u2260 NP rung was proved, sixty-four of sixty-eight. That afternoon this record stopped: the fleet paused, then regrouped into three new programs.",
+     "start": 35.0,
+     "speech": 10.56,
+     "dur": 11.0
+    },
+    {
+     "id": "w1",
+     "text": "From OpenGoat's news desk: a public post claimed P = NP. OpenGoat's reading found no theorem stating it, and its method can't decide one twenty-two-vertex graph.",
+     "start": 46.0,
+     "speech": 10.922666666666666,
+     "dur": 11.5
+    },
+    {
+     "id": "m1",
+     "text": "On the markets, Manifold holds P = NP at twelve percent; Kalshi's odds it's settled by 2030, either way, fell from sixty-one to fifty-three.",
+     "start": 57.5,
+     "speech": 9.578666666666667,
+     "dur": 10.0
+    }
+   ],
+   "dur": 50.0
+  },
+  {
+   "id": "end",
+   "title": "Totals",
+   "start": 67.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "More than one hundred forty-four thousand lemmas checked. Still nothing supports P = NP, and nothing has reached the question. Thanks to OpenGoat for keeping it in the open.",
+     "start": 67.5,
+     "speech": 10.709333333333333,
+     "dur": 11.5
+    }
+   ],
+   "dur": 11.5
+  }
+ ],
+ "total": 79.0,
+ "hold": 3.0
+}

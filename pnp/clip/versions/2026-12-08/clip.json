@@ -1,0 +1,384 @@
+{
+ "hours": 347,
+ "total": 79.0,
+ "hold": 3.0,
+ "segments": [
+  {
+   "v0": 0.0,
+   "v1": 9.0,
+   "h0": 157.8,
+   "h1": 160.2,
+   "snap": true
+  },
+  {
+   "v0": 9.0,
+   "v1": 17.5,
+   "h0": 0,
+   "h1": 264.1517611111111,
+   "snap": true
+  },
+  {
+   "v0": 17.5,
+   "v1": 24.5,
+   "h0": 264.1517611111111,
+   "h1": 276.91666666666663,
+   "snap": false
+  },
+  {
+   "v0": 24.5,
+   "v1": 35.0,
+   "h0": 276.91666666666663,
+   "h1": 343.53333333333336,
+   "snap": false
+  },
+  {
+   "v0": 35.0,
+   "v1": 46.0,
+   "h0": 343.53333333333336,
+   "h1": 346.6233136111111,
+   "snap": false
+  },
+  {
+   "v0": 46.0,
+   "v1": 57.5,
+   "h0": 346.6233136111111,
+   "h1": 346.6233136111111,
+   "snap": true
+  },
+  {
+   "v0": 57.5,
+   "v1": 67.5,
+   "h0": 346.6233136111111,
+   "h1": 346.6233136111111,
+   "snap": true
+  },
+  {
+   "v0": 67.5,
+   "v1": 79.0,
+   "h0": 346.6233136111111,
+   "h1": 346.6233136111111,
+   "snap": true
+  }
+ ],
+ "captions": [
+  [
+   0.0,
+   8.85,
+   "This is an AI agent fleet attacking P vs NP, in public. Here's a catch-up since Thursday, as of Tuesday, December 8."
+  ],
+  [
+   9.0,
+   17.35,
+   "So far: the P ≠ NP plans climbed sixty-three of sixty-eight rungs in the first day; none has passed its hard link."
+  ],
+  [
+   17.5,
+   24.35,
+   "Since Thursday, the record passed two hundred thousand lemmas, and the library of known results grew more than sixfold."
+  ],
+  [
+   24.5,
+   34.85,
+   "On the P ≠ NP side, thirty-five circuit conjectures were refuted, while its supporting lemmas grew from nine hundred eighty-five to over fourteen hundred."
+  ],
+  [
+   35.0,
+   45.85,
+   "Sunday morning, a new P ≠ NP rung was proved, sixty-four of sixty-eight. That afternoon this record stopped: the fleet paused, then regrouped into three new programs."
+  ],
+  [
+   46.0,
+   57.35,
+   "From OpenGoat's news desk: a public post claimed P = NP. OpenGoat's reading found no theorem stating it, and its method can't decide one twenty-two-vertex graph."
+  ],
+  [
+   57.5,
+   67.35,
+   "On the markets, Manifold holds P = NP at twelve percent; Kalshi's odds it's settled by 2030, either way, fell from sixty-one to fifty-three."
+  ],
+  [
+   67.5,
+   78.85,
+   "More than one hundred forty-four thousand lemmas checked. Still nothing supports P = NP, and nothing has reached the question. Thanks to OpenGoat for keeping it in the open."
+  ]
+ ],
+ "endStart": 79.0,
+ "eyebrow": "Update · Tue, Dec 8 · an AI agent fleet attacking P vs NP in public · opengoat.com/pnp",
+ "endTitle": "P vs NP: the evidence so far",
+ "endInvite": "Which lemma should we zoom into next? Reply.",
+ "credit": "Data and news: OpenGoat (opengoat.com/pnp, formerly pequalnp.com), a project by Ami & Lior. Thank you.",
+ "source": "Data: OpenGoat public record (data.pequalnp.com), Nov 22 – Dec 6, 2026 · independent visualization · Narration: synthetic voice",
+ "tags": [
+  [
+   0.0,
+   9.0,
+   "New since Thu, Dec 3 · Tue, Dec 8"
+  ],
+  [
+   9.0,
+   17.5,
+   "The story so far · since Sun, Nov 22"
+  ],
+  [
+   17.5,
+   46.0,
+   "New since Thu 4:41am PT"
+  ],
+  [
+   46.0,
+   57.5,
+   "OpenGoat news · Tue, Dec 8"
+  ],
+  [
+   57.5,
+   67.5,
+   "The markets · Tue, Dec 8"
+  ]
+ ],
+ "panels": [
+  [
+   46.0,
+   57.5,
+   "news",
+   [
+    46.0,
+    49.285714285714285,
+    52.57142857142857
+   ]
+  ],
+  [
+   57.5,
+   67.5,
+   "markets",
+   [
+    57.5,
+    57.5,
+    61.18634632034632
+   ]
+  ]
+ ],
+ "spots": [],
+ "shots": [
+  {
+   "key": "o1:0",
+   "v0": 0.0,
+   "v1": 4.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "o1:1",
+   "v0": 4.5,
+   "v1": 9.0,
+   "target": {
+    "fit": [
+     "L-clb-148",
+     "L-clb-144",
+     "L-clb-156",
+     "L-clb-178",
+     "L-clb-200",
+     "L-clb-134",
+     "L-clb-224",
+     "L-clb-216",
+     "L-clb-231"
+    ],
+    "k": 2.6,
+    "or": "neq"
+   },
+   "cut": false
+  },
+  {
+   "key": "r1:0",
+   "v0": 9.0,
+   "v1": 13.25,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "r1:1",
+   "v0": 13.25,
+   "v1": 17.5,
+   "target": "neq",
+   "cut": false
+  },
+  {
+   "key": "n1:0",
+   "v0": 17.5,
+   "v1": 21.0,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n1:1",
+   "v0": 21.0,
+   "v1": 24.5,
+   "target": "shelf",
+   "cut": false
+  },
+  {
+   "key": "n3:0",
+   "v0": 24.5,
+   "v1": 29.75,
+   "target": {
+    "fit": [
+     "L-clb-145",
+     "L-clb-615",
+     "L-clb-596",
+     "L-clb-597",
+     "L-clb-616",
+     "L-clb-626",
+     "L-clb-628",
+     "L-clb-598",
+     "L-clb-662",
+     "L-clb-655",
+     "L-clb-638",
+     "L-clb-654",
+     "L-clb-639",
+     "L-clb-637",
+     "L-clb-640",
+     "L-clb-660",
+     "L-clb-661",
+     "L-clb-623",
+     "L-clb-624",
+     "L-clb-708",
+     "L-clb-704",
+     "L-clb-688",
+     "L-clb-710",
+     "L-clb-557",
+     "L-clb-681",
+     "L-clb-705",
+     "L-clb-767",
+     "L-clb-696",
+     "L-clb-766",
+     "L-clb-698",
+     "L-clb-807",
+     "L-clb-873",
+     "L-clb-862",
+     "L-clb-864",
+     "L-clb-804"
+    ],
+    "q": true,
+    "k": 2.4,
+    "or": "question"
+   },
+   "cut": false
+  },
+  {
+   "key": "n3:1",
+   "v0": 29.75,
+   "v1": 35.0,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:0",
+   "v0": 35.0,
+   "v1": 38.666666666666664,
+   "target": "wide",
+   "cut": false
+  },
+  {
+   "key": "n2:1",
+   "v0": 38.666666666666664,
+   "v1": 42.333333333333336,
+   "target": "neq",
+   "cut": false
+  },
+  {
+   "key": "n2:2",
+   "v0": 42.333333333333336,
+   "v1": 46.0,
+   "target": {
+    "busy": [
+     343.53333333333336,
+     346.6233136111111
+    ],
+    "rank": 0
+   },
+   "cut": false
+  },
+  {
+   "key": "w1:0",
+   "v0": 46.0,
+   "v1": 57.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "m1:0",
+   "v0": 57.5,
+   "v1": 67.5,
+   "target": "wide",
+   "cut": true
+  },
+  {
+   "key": "e1:0",
+   "v0": 67.5,
+   "v1": 71.18054681647939,
+   "target": "neqzone",
+   "cut": true
+  },
+  {
+   "key": "e1:1",
+   "v0": 71.18054681647939,
+   "v1": 74.42944569288389,
+   "target": "eq",
+   "cut": false
+  },
+  {
+   "key": "e1:2",
+   "v0": 74.42944569288389,
+   "v1": 79.0,
+   "target": "question",
+   "cut": false
+  }
+ ],
+ "markets": [
+  {
+   "source": "Manifold",
+   "question": "Does P = NP?",
+   "kind": "truth",
+   "money": "play money",
+   "then": 0.12000000000000002,
+   "now": 0.11991273412154316
+  },
+  {
+   "source": "Polymarket",
+   "question": "AI lab announces P vs NP solution in 2026?",
+   "kind": "settled",
+   "money": "$939,705 traded",
+   "then": 0.056,
+   "now": 0.0295
+  },
+  {
+   "source": "Kalshi",
+   "question": "Will P vs NP be resolved before 2030?",
+   "kind": "settled",
+   "money": "$19,567 traded",
+   "then": 0.61,
+   "now": 0.53
+  }
+ ],
+ "since": "Thu 4:41am PT",
+ "posts": [],
+ "news": [
+  {
+   "id": "A-378",
+   "title": "A posted claim that P = NP: what it says, what our record says, and what we found in its files",
+   "when": "Sat 4:57pm PT",
+   "program": "Library of known results"
+  },
+  {
+   "id": "A-395",
+   "title": "The posted claim that P = NP: what its Lean proves, and a 22-vertex graph its method cannot decide",
+   "when": "Sun 11am PT",
+   "program": "Library of known results"
+  },
+  {
+   "id": "A-398",
+   "title": "Deep research overnight: new units and checks are paused until morning, and nothing is lost",
+   "when": "Sun 3:02pm PT",
+   "program": "Library of known results"
+  }
+ ]
+}
