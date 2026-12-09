@@ -59,7 +59,7 @@ for (let f = 0; f <= last; f++) {
     document.getElementById('clipClock').innerHTML = `${esc(r.when)}<small>hour ${Math.floor(r.hour)} of ${TXT.hours}</small>`;
     if (r.tallies) for (const [k, x] of Object.entries(r.tallies)) { const e = document.getElementById(`t${k}`); if (e) e.textContent = n(x); }   // v3 page
     else { document.getElementById('tEq').textContent = n(r.eq[0]); document.getElementById('tGrey').textContent = n(r.grey[0]); document.getElementById('tNeq').textContent = n(r.neq[0]); }   // tug page
-    const p = document.getElementById('clipCapText'); p.textContent = cap || ''; p.style.opacity = String(Math.max(0, capAlpha));
+    const p = document.getElementById('clipCapText'); p.textContent = (cap || '').replace(/P ([=≠]) NP/g, 'P\u00a0$1\u00a0NP'); p.style.opacity = String(Math.max(0, capAlpha));   // no-break spaces keep "P = NP" on one line
     const tg = document.getElementById('clipTag'); tg.hidden = !tag; tg.textContent = tag || ''; tg.style.opacity = String(Math.max(0, tagAlpha));
     const pn = document.getElementById('clipPanel'); pn.hidden = !panel; pn.style.opacity = String(Math.max(0, panelAlpha));
     if (panel === 'markets') {

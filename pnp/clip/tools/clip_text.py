@@ -192,7 +192,7 @@ out = {
     "eyebrow": f"{'Update' if catchup else 'Daily update'} · {today} · an AI agent fleet attacking P vs NP in public · opengoat.com/pnp",
     # the end card: the title, where the question stands (render_clip.mjs writes it from the page's reach), one line inviting a reply
     "endTitle": "P vs NP: the evidence so far",
-    "endInvite": "Which lemma should we zoom into tomorrow? Reply.",
+    "endInvite": f"Which lemma should we zoom into {'next' if catchup else 'tomorrow'}? Reply.",
     # the credit, above the source line (the names as pequalnp.com's own footer gives them)
     "credit": "Data and news: OpenGoat (opengoat.com/pnp, formerly pequalnp.com), a project by Ami & Lior. Thank you.",
     "source": f"Data: OpenGoat public record (data.pequalnp.com), {rng} · independent visualization · Narration: synthetic voice",
