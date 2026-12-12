@@ -4,7 +4,7 @@ import collections, json, os, sys
 D, IN, OUT = sys.argv[1:4]
 d = json.load(open(IN)); rows, P = d['rows'], d['programs']
 key = [p['key'] for p in P]; pid = [p['id'] for p in P]
-idOf = lambda i: f"L-{key[rows[i][0]]}-{rows[i][1]:03d}"
+idOf = lambda i: P[rows[i][0]]['ids'][rows[i][1] - 1] if P[rows[i][0]].get('v2') else f"L-{key[rows[i][0]]}-{rows[i][1]:03d}"   # v2 units keep their og id
 byId = {idOf(i): i for i in range(len(rows))}
 aim = {'p_eq_np': -1, 'p_neq_np': 1, 'neutral': 0}
 alg = pid.index('p_eq_np_search'); algP = P[alg]
@@ -23,10 +23,12 @@ for s in seats:
     if a in (-1, 1) and s['counts']['checked'] > 0:
         fleet[a].append({'name': s['id'], 'kind': 'fleet', 'program': s['program'], 'checked': s['counts']['checked'], 'refuted': s['counts']['refuted']})
 outside = {-1: collections.Counter(), 1: collections.Counter()}
-for cb in json.load(open(os.path.join(D, 'contributors.json')))['contributors']:
+cbs = [cb for f in ('contributors.json', 'contributors_base.json') if os.path.exists(os.path.join(D, f))
+       for cb in json.load(open(os.path.join(D, f)))['contributors']]   # v2's live list, and its frozen base (before Dec 7)
+for cb in cbs:
     for l in cb['lemmas']:
         i = byId.get(l['id'])
-        if i is not None and i not in twins and side[i] in (-1, 1): outside[side[i]][cb['github']] += 1
+        if i is not None and i not in twins and side[i] in (-1, 1): outside[side[i]][cb.get('github') or cb.get('first_hub') or '?'] += 1
 players = {}
 for s in (-1, 1):
     f = sorted(fleet[s], key=lambda x: -x['checked'])[:3]

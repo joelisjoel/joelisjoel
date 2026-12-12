@@ -3,7 +3,8 @@
 import glob, json, os, re, sys
 D, IN, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 d = json.load(open(IN)); rows = d['rows']; P = d['programs']; key = [p['key'] for p in P]
-idOf = lambda i: f"L-{key[rows[i][0]]}-{rows[i][1]:03d}"
+idOf = lambda i: P[rows[i][0]]['ids'][rows[i][1] - 1] if P[rows[i][0]].get('v2') else f"L-{key[rows[i][0]]}-{rows[i][1]:03d}"   # v2 units keep their og id
+at = {(r[0], r[1]): i for i, r in enumerate(rows)}
 byId = {idOf(i): i for i in range(len(rows))}
 known = {}
 for f in glob.glob(os.path.join(D, 'ref', 'L-*.json')):
@@ -20,7 +21,7 @@ for i, r in enumerate(rows):
         a = byId.get(known[lid], -1); stats['known' if a >= 0 else 'anon'] += 1
     else:
         for dn in (-1, 1):
-            j = byId.get(f"L-{key[r[0]]}-{r[1] + dn:03d}")
+            j = at.get((r[0], r[1] + dn))
             if j is not None and rows[j][2] == 0 and abs(rows[j][3] - r[3]) <= 2: a = j; break
         stats['twin' if a >= 0 else 'anon'] += 1
     attack.append([i, a])

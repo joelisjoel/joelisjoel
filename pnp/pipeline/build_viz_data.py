@@ -12,6 +12,8 @@ KIND = {'open': 0, 'helper': 1, 'known': 2}
 LABEL = re.compile(r'^\s*(?:(?:(?:OPEN|HARD|NEXT)\s+)?(?:TARGET|LINK|GAP|HARD LINK)(?:\s*\([^)]*\))?|NEW STEP[^:]*|OPEN)\s*:\s*')
 clean = lambda t: (LABEL.sub('', t or '').strip() or (t or '')).strip()
 progs = m['programs']; pidx = {p['id']: i for i, p in enumerate(progs)}; kidx = {p['key']: i for i, p in enumerate(progs)}
+# a lemma's id: L-<key>-<n> for the record before OpenGoat v2 (Dec 7); a v2 unit keeps its own og-<hash> (merge_map.py)
+uid = lambda p, n: p['ids'][n - 1] if p.get('v2') else f"L-{p['key']}-{n:03d}"
 role, titles = {}, {}
 for pid, pl in plan['programs'].items():
     for r in pl['chain']:
@@ -24,17 +26,20 @@ for pid, pl in plan['programs'].items():
 import collections
 news = collections.Counter(c for a in J('news.json')['articles'] for c in a.get('covers', []))
 paper = {c.get('lemma_id') for pp in J('papers.json')['papers'] for sec in pp.get('sections', []) for c in sec.get('claims', []) if c.get('lemma_id')}
-for cb in J('contributors.json')['contributors']:
-    for l in cb['lemmas']:
-        if l.get('title'): titles.setdefault(l['id'], clean(l['title'])[:200])
+# titles: the live contributors file (v2) and, from Dec 7, its frozen base (the record before v2)
+for f in ('contributors.json', 'contributors_base.json'):
+    if not os.path.exists(os.path.join(D, f)): continue
+    for cb in J(f)['contributors']:
+        for l in cb['lemmas']:
+            if l.get('title'): titles.setdefault(l['id'], clean(l['title'])[:200])
 rows, index, deps = [], {}, []
 for p in progs:
     for n in J('prog', p['id'] + '.json')['nodes']:
-        lid = f"L-{p['key']}-{n[0]:03d}"
+        lid = uid(p, n[0])
         index[lid] = len(rows)
-        for d in n[2]: deps.append((lid, d if isinstance(d, str) else f"L-{p['key']}-{d:03d}"))
+        for d in n[2]: deps.append((lid, d if isinstance(d, str) else uid(p, d)))
         s = side.get(lid, {})
-        kind = KIND.get(s.get('kind'), 2 if p['id'] == 'library' else -1)
+        kind = KIND.get(s.get('kind'), 2 if p['id'] == 'library' or p['key'] == 'tru' else -1)
         rows.append([pidx[p['id']], n[0], ST[n[1]], round((n[4] - t0) / 60), n[5], len(n[2]), 0, role.get(lid, 0), kind, 1 if len(n) > 7 else 0,
                      news.get(lid, 0), 1 if lid in paper else 0, s.get('attempts', -1), s.get('died', -1)])
         if s.get('title'): titles[lid] = clean(s['title'])
@@ -49,7 +54,8 @@ out = {
                 'target': plan['programs'].get(p['id'], {}).get('target', {}).get('lemma_id'),
                 'hard': (plan['programs'].get(p['id'], {}).get('hard_link') or {}).get('lemma_id'),
                 'why_hard': (plan['programs'].get(p['id'], {}).get('hard_link') or {}).get('plain'),
-                'chain': [r.get('lemma_id') for r in plan['programs'].get(p['id'], {}).get('chain', [])]} for p in progs],
+                'chain': [r.get('lemma_id') for r in plan['programs'].get(p['id'], {}).get('chain', [])],
+                **({'v2': 1, 'ids': p['ids']} if p.get('v2') else {})} for p in progs],
   'cols': ['program', 'n', 'status', 'minutes', 'layer', 'deps', 'used_by', 'role', 'kind', 'outside', 'news', 'paper', 'attempts', 'attempts_died'],
   'rows': rows, 'edges': edges, 'titles': titles, 'plain': plain,
 }

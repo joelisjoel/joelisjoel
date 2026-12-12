@@ -10,6 +10,12 @@ get() { curl -sS -f -m 60 -o "$1" "$BASE/$2"; sleep 0.3; }
 get head.json head.json
 file() { python3 -I -c "import json,sys;print(json.load(open('head.json'))['files'][sys.argv[1]])" "$1"; }
 for k in map plan news papers contributors search; do get $k.json "$(file $k)"; done
+# OpenGoat v2 (from Dec 7): the live map and contributors list cover only v2; the record before it is frozen in each file's
+# `base`, fetched once. merge_map.py joins the two maps (the six programs before v2, plus v2's Equal, Not equal and Truth).
+base() { python3 -I -c "import json,sys;print(json.load(open(sys.argv[1])).get('base') or '')" "$1"; }
+once() { [ -z "$2" ] || { [ -f "$1" ] && [ "$(cat "$1.src" 2>/dev/null)" = "$2" ]; } || { get "$1" "$2" && echo "$2" > "$1.src"; }; }
+mv map.json map_live.json; once map_base.json "$(base map_live.json)"; once contributors_base.json "$(base contributors.json)"
+python3 -I "$HERE/merge_map.py" map_live.json map_base.json map.json
 # the fleet's gut votes (from Dec 1): each agent's gut chance that P = NP, hourly; the page's scoreboard and the question's place
 if f=$(file gut_votes 2>/dev/null); then get gut_votes.json "$f" || echo "gut votes: fetch failed, continuing without them"; else echo "gut votes: none listed in head.json"; fi
 # from about Dec 6 that file is live (each voter's latest vote only), so keep our own history: gut_history.json is every vote
@@ -29,7 +35,7 @@ print('gut votes: history', len(out), 'votes, newest', out[-1]['at'] if out else
 PY
 [ -n "$(ls prog/*.json 2>/dev/null)" ] && cp prog/*.json prev/
 for id in $(python3 -I -c "import json;print(' '.join(p['id'] for p in json.load(open('map.json'))['programs']))"); do
-  get prog/$id.json "$(python3 -I -c "import json,sys;print([p['file'] for p in json.load(open('map.json'))['programs'] if p['id']==sys.argv[1]][0])" $id)"; done
+  once prog/$id.json "$(python3 -I -c "import json,sys;print([p['file'] for p in json.load(open('map.json'))['programs'] if p['id']==sys.argv[1]][0])" $id)"; done
 python3 -I -c "import json;[print(k,v) for k,v in json.load(open('search.json'))['shards'].items()]" > search/list.txt
 while read -r k f || [ -n "$k" ]; do get search/$k.json "$f"; done < search/list.txt
 python3 -I -c "

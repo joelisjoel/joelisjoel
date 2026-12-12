@@ -509,7 +509,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     P.forEach((p, i) => (pk[p.id] = i)); alg = pk.p_eq_np_search; algP = P[alg];
     t0 = Date.parse(data.source.started_at);
     maxMin = Math.ceil((Date.parse(data.source.generated_at) - t0) / 60000); for (const r of rows) if (r[3] > maxMin) maxMin = r[3];   // a loop: spreading 120,000 rows into Math.max overflows the stack
-    idOf = (i) => `L-${P[rows[i][0]].key}-${String(rows[i][1]).padStart(3, '0')}`;
+    idOf = (i) => { const p = P[rows[i][0]]; return p.ids ? p.ids[rows[i][1] - 1] : `L-${p.key}-${String(rows[i][1]).padStart(3, '0')}`; };   // v2 units (from Dec 7) keep their og id
     byId = new Map(rows.map((r, i) => [idOf(i), i]));
     const aim = P.map((p) => (p.aims_at === 'p_eq_np' ? -1 : p.aims_at === 'p_neq_np' ? 1 : 0)), algChain = new Set(algP.chain.filter(Boolean));
     for (let i = 0; i < N; i++) {

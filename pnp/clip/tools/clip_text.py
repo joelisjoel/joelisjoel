@@ -54,7 +54,8 @@ rows, P = data["rows"], data["programs"]
 aim = {"p_eq_np": -1, "p_neq_np": 1, "neutral": 0}
 # on a side as the pages draw it: a program aiming at an answer, or a step of the P = NP search's kill chain
 alg_chain = {x for p in P if p["id"] == "p_eq_np_search" for x in p.get("chain", []) if x}
-on_side = lambda v: aim[P[rows[v][0]]["aims_at"]] != 0 or f"L-{P[rows[v][0]]['key']}-{rows[v][1]:03d}" in alg_chain
+uid = lambda i: P[rows[i][0]]["ids"][rows[i][1] - 1] if P[rows[i][0]].get("v2") else f"L-{P[rows[i][0]]['key']}-{rows[i][1]:03d}"   # v2 units keep their og id
+on_side = lambda v: aim[P[rows[v][0]]["aims_at"]] != 0 or uid(v) in alg_chain
 side_kills = sorted(rows[v][3] / 60 for v, a_ in data["attacks"] if on_side(v))
 live = lambda h: bisect.bisect_right(side_kills, h) - bisect.bisect_left(side_kills, h - 110 / 60)
 peak = max((k / 6 for k in range(int(H * 6))), key=live)      # busiest moment, to a tenth of an hour
@@ -69,7 +70,7 @@ span = {"o1": (peak - 0.2, peak + 2.2, True), "r1": (0, Hprev, True), "n1": (Hpr
 narr = json.load(open(os.path.join(ROOT, "narration.json")))
 focus = {l["id"]: l for c in narr["chapters"] for l in c["lines"] if l.get("focus")}
 key = [p["key"] for p in P]
-byId = {f"L-{key[r[0]]}-{r[1]:03d}": i for i, r in enumerate(rows)}
+byId = {uid(i): i for i in range(len(rows))}
 def spot_parts(ln, sl):
     """record-time segments and camera cues for one spotlight line: hold while zooming in, fast-forward from its window's
     start to just before its key event, slow over the event, hold while zooming out"""
@@ -87,7 +88,7 @@ def spot_parts(ln, sl):
     return segs, cue
 
 # shots: the camera's 2-5 s scenes (see the top of this file)
-idOf = lambda i: f"L-{key[rows[i][0]]}-{rows[i][1]:03d}"
+idOf = uid
 side_refuted = sorted((rows[v][3] / 60, v) for v, a_ in data["attacks"] if on_side(v))
 lines_by_id = {l["id"]: l for c in narr["chapters"] for l in c["lines"]}
 DEFAULT_SHOTS = {"o1": ["wide", "peak"], "n3": ["refuted", "wide"], "w1": ["wide"], "e1": [["neqzone", None], ["eq", "nothing supports"], ["question", "the question"]],

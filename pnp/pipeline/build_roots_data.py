@@ -27,22 +27,22 @@ THEMES = {
 P = out['programs']; keyOf = [p['key'] for p in P]
 assign = {}
 for pi, key in enumerate(keyOf):
-    for ti, (name, words) in enumerate(THEMES[key]):
+    for ti, (name, words) in enumerate(THEMES.get(key, [])):
         for w in words.split():
             for n in tok.get(w, {}).get(key, []):
                 assign.setdefault((pi, n), ti)
 iso = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp()
 for r in out['rows']:
     pi, n = r[0], r[1]
-    lid = f"L-{keyOf[pi]}-{n:03d}"
+    lid = P[pi]['ids'][n - 1] if P[pi].get('v2') else f"L-{keyOf[pi]}-{n:03d}"
     s = side.get(lid, {})
     born = round((iso(s['proposed_at']) - t0) / 60) if s.get('proposed_at') else -1
-    r += [assign.get((pi, n), len(THEMES[keyOf[pi]])), born, 1 if s.get('cited') else 0, s.get('corrections', 0)]
+    r += [assign.get((pi, n), len(THEMES.get(keyOf[pi], []))), born, 1 if s.get('cited') else 0, s.get('corrections', 0)]
 out['cols'] += ['theme', 'born', 'cited', 'corrections']
-out['themes'] = {k: [{'name': nm, 'words': w.split()} for nm, w in v] + [{'name': 'Other', 'words': []}] for k, v in THEMES.items()}
+out['themes'] = {k: [{'name': nm, 'words': w.split()} for nm, w in THEMES.get(k, [])] + [{'name': 'Other', 'words': []}] for k in keyOf}
 json.dump(out, open(OUT, 'w'), separators=(',', ':'), ensure_ascii=False)
 import collections
 for pi, key in enumerate(keyOf):
     c = collections.Counter(r[14] for r in out['rows'] if r[0] == pi)
-    print(key, [(out['themes'][key][t]['name'], c[t]) for t in sorted(c)])
+    print(key, [(out['themes'][key][t]['name'], c[t]) for t in sorted(c)][:8])
 print('bytes', os.path.getsize(OUT))

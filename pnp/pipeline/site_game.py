@@ -30,7 +30,9 @@ keys = [p['key'] for p in d['programs']]
 aim = {p['key']: p['aims_at'] for p in d['programs']}
 plan = {i for p in d['programs'] for i in [*p.get('chain', []), p.get('hard'), p.get('target')] if i}
 # keep titles for the two sides, the plan, and neutral lemmas a side rests on (the page moves those onto that side)
-rows = d['rows']; idOf = lambda i: f"L-{keys[rows[i][0]]}-{rows[i][1]:03d}"
+rows = d['rows']; P_ = d['programs']
+idOf = lambda i: P_[rows[i][0]]['ids'][rows[i][1] - 1] if P_[rows[i][0]].get('v2') else f"L-{keys[rows[i][0]]}-{rows[i][1]:03d}"
+progOf = {idOf(i): keys[r[0]] for i, r in enumerate(rows)}
 deps = {}
 for a, b in d.get('edges', []): deps.setdefault(a, []).append(b)          # [a, b]: a rests on b
 stack = [b for a, b in d.get('edges', []) if aim[keys[rows[a][0]]] != 'neutral']; seen = set()
@@ -39,7 +41,7 @@ while stack:
     if x not in seen: seen.add(x); stack.extend(deps.get(x, []))
 used = {idOf(x) for x in seen}
 used |= {idOf(a) for v, a in d.get('attacks', []) if a >= 0 and idOf(v) in plan}   # what refuted a plan lemma (its card names it)
-d['titles'] = {k: v for k, v in d['titles'].items() if aim.get(k.split('-')[1]) != 'neutral' or k in plan or k in used}
+d['titles'] = {k: v for k, v in d['titles'].items() if (k in progOf and aim[progOf[k]] != 'neutral') or k in plan or k in used}
 # lemma stories: keep every story's fields, and the plain statement for the lemmas that have a story
 d['plain'] = {k: v for k, v in d.get('plain', {}).items() if k in d.get('story', {})}
 json.dump(d, open(os.path.join(out, 'data.json'), 'w'), separators=(',', ':'), ensure_ascii=False)

@@ -2,7 +2,7 @@
 # Polymarket "Will AI solve P versus NP in 2026?" and Kalshi "resolved before 2030?" (whether it gets settled).
 # Writes <data dir>/markets.json with each market's price history over the record (hourly) and its price now.
 # Usage: fetch_markets.py <data dir>      (needs api.manifold.markets, gamma-api.polymarket.com,
-#                                          clob.polymarket.com and api.elections.kalshi.com reachable)
+#                                          data-api.polymarket.com and api.elections.kalshi.com reachable)
 import json, os, re, subprocess, sys, time
 from datetime import datetime
 D = sys.argv[1]
@@ -28,11 +28,12 @@ try:
     # the event and its questions were reworded on Nov 30 ("AI lab announces P vs NP solution in 2026?"); match either form
     mk = [x for x in ev['markets'] if re.search(r'\bP (vs\.?|versus) NP\b', x['question'])][0]
     tok = json.loads(mk['clobTokenIds'])[0]
-    # the API refuses long windows ("interval is too long"), so ask in 6-day pieces
+    # price history moved on Dec 12 from clob.polymarket.com (retired) to data-api.polymarket.com, at most 15 days a request
     hist, a = [], start
     while a < int(t1):
-        z = min(int(t1), a + 6 * 86400)
-        hist += get(f'https://clob.polymarket.com/prices-history?market={tok}&startTs={a}&endTs={z}&fidelity=60')['history']
+        z = min(int(t1), a + 14 * 86400)
+        hist += [{'t': h['timestamp'], 'p': h['price']} for h in
+                 get(f'https://data-api.polymarket.com/v2/prices-history?tokenId={tok}&start={a}&end={z}&bucketSeconds=3600')['data']]
         a = z; time.sleep(1)
     hist = sorted({h['t']: h for h in hist}.values(), key=lambda h: h['t'])
     out['series'].append({'id': 'polymarket', 'source': 'Polymarket', 'question': mk['question'], 'kind': 'settled', 'money': f"${float(mk['volume']):,.0f} traded",
