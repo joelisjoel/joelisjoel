@@ -1,9 +1,13 @@
-# P vs NP: the tug of war (explainer, about 3 minutes)
+# P vs NP: the tug of war (explainer, 3:12)
 
 A narrated 1920x1080 explainer of the v2 tug-of-war view (`../pages/tug_v2.html`, live at joelisjoel.org/projects/pnp/tug/):
 OpenGoat's two attack programs, Equal (P = NP) and Not equal (P ≠ NP), pulling on the question; open lemmas on
 the field, proved lemmas still in service in the end zones, retired ones in the stands, and Truth's re-checked
-library below. Record as of December 12, 2026.
+library below; then what the prediction markets say. Record as of December 12, 2026.
+
+"Strength" was called "hope" until Dec 12 (Joel's rename; a team's pull is the sum of its strength). The market
+segment (lines m1 and m2, 2:52–3:04) and the end card's thanks to the OpenGoat team (Amichai & Lior, who began it as
+pequalnp.com) were added the same day at Joel's request.
 
 Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`), audio 20261129a's mix.
 Known differences, on purpose: the view's own palette and type rather than the TRON default (as a viz clip does),
@@ -51,4 +55,8 @@ MUSIC=house LUFS=-15 ABR=256k bash tools/encode_vo.sh out/pnp-tug-explainer-2026
 - The record: OpenGoat's public data (data.pequalnp.com), head of December 12, 2026: 244,311 lemmas; Equal
   13,224 units, Not equal 12,332, Truth 22,567.
 - P vs NP open since Cook (1971); a Clay Mathematics Institute Millennium Prize Problem (2000), $1,000,000.
-- Hope, pull and service are this project's own scores (`../pipeline/build_tug_v2.py`), not probabilities.
+- Strength, pull and service are this project's own scores (`../pipeline/build_tug_v2.py`), not probabilities.
+- Markets (`src/markets.json`, fetched Dec 12 23:00 UTC with `../pipeline/fetch_markets.py`): Manifold "Does P = NP?"
+  (play money) 14.5% on Nov 22, 13.8% on Dec 12; Polymarket "AI lab announces P vs NP solution in 2026?" ($996,047
+  traded) 5.3% on Nov 22, peak 18.3% on Nov 25, 3.4% on Dec 12. Kalshi's "resolved before 2030?" history failed to
+  fetch (rate limit) and is left out.
