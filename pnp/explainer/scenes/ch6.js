@@ -104,7 +104,7 @@ function tap(g, s) {
   g.dot(x, y, 9, { color: C.amber, glow: 0, alpha: easeOut(seg(s.t, 0.5, 0.7)) });
   F.card(g, x > W / 2 ? 120 : 1000, 220, 800, TAP.id, { rows: 4, alpha: easeOut(seg(s.t, 1.2, 1.6)), foot: ['tap any dot to read it'] });
   box(g, W / 2 - 330, 86, 660, 64, 1);
-  g.text('joelisjoel.org/pnp/tug', W / 2, 118, { size: 40, font: 'mono', weight: 700, color: C.amber });
+  g.text('joelisjoel.org/projects/pnp/tug', W / 2, 118, { size: 40, font: 'mono', weight: 700, color: C.amber });
 }
 
 export default {

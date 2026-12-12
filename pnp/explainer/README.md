@@ -1,6 +1,6 @@
 # P vs NP: the tug of war (explainer, about 3 minutes)
 
-A narrated 1920x1080 explainer of the v2 tug-of-war view (`../pages/tug_v2.html`, live at joelisjoel.org/pnp/tug/):
+A narrated 1920x1080 explainer of the v2 tug-of-war view (`../pages/tug_v2.html`, live at joelisjoel.org/projects/pnp/tug/):
 OpenGoat's two attack programs, Equal (P = NP) and Not equal (P ≠ NP), pulling on the question; open lemmas on
 the field, proved lemmas still in service in the end zones, retired ones in the stands, and Truth's re-checked
 library below. Record as of December 12, 2026.

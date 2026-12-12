@@ -4,10 +4,10 @@ import { seg, easeOut } from '../src/ease.js';
 import * as F from '../src/field.js';
 
 function draw(g, s) {
-  F.draw(g, { a: { labels: 0 }, dim: 0.78 });
+  F.draw(g, { a: { labels: 0, rope: 0 }, dim: 0.78 });
   g.text('P vs NP: the tug of war', W / 2, 300, { size: 110, font: 'title', weight: 700, color: C.fg });
   g.text('Which lemma should we zoom into next? Reply.', W / 2, 440, { size: 50, font: 'sans', weight: 700, color: C.amber });
-  g.text('joelisjoel.org/pnp/tug', W / 2, 530, { size: 40, font: 'mono', weight: 700, color: C.fg });
+  g.text('joelisjoel.org/projects/pnp/tug', W / 2, 530, { size: 40, font: 'mono', weight: 700, color: C.fg });
   const rows = [
     "Data: OpenGoat's public record (opengoat.com/pnp), a project by Amichai & Lior, made in Brilliant. Thank you.",
     'Hope, pull and service are our own scores, not probabilities. Record as of December 12, 2026.',

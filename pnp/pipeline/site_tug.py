@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write the site copy of the v2 tug of war: joelisjoel.org/pnp/tug/.
+"""Write the site copy of the v2 tug of war: joelisjoel.org/projects/pnp/tug/.
 
-    site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/pnp/tug
+    site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/projects/pnp/tug
 
 The page source runs as a Claude artifact, which wraps it in a document; the site copy gets its own
 document head with the same Content-Security-Policy as /pnp/ (only the site's own files load), no web
