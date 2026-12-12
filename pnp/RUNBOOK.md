@@ -216,8 +216,8 @@ push the branch.
 In `joelisjoel.github.io`, on the branch:
 - (until Dec 8) refresh the live game: `python3 pipeline/site_game.py pages/game.html $DATA/out/game/data.json <site>/pnp`;
   it now lives frozen at `<site>/projects/pnp/tug1/`, so skip this;
-- copy `clip/out/site/pnp-$DATE.mp4` to `videos/`, and its poster next to it: `clip/out/site/pnp-$DATE-poster.jpg`
-  to `videos/pnp-$DATE-poster.jpg` (the video style ships a poster beside every video);
+- copy `clip/out/site/pnp-$DATE.mp4` to `projects/pnp/videos/` (`videos/` until Dec 12), and its poster next to it:
+  `clip/out/site/pnp-$DATE-poster.jpg` to `projects/pnp/videos/pnp-$DATE-poster.jpg` (the video style ships a poster beside every video);
 - in `_data/home.yml`, item `pnp` (item `pequalsnp` until Dec 12): add the new clip at the top of its version's `videos:` (keep the 7
   newest in the list), refresh `images/home/pequalsnp-clip-poster.jpg` with the same poster (1280x720,
   16:9 like the clip: `cp clip/out/site/pnp-$DATE-poster.jpg <site>/images/home/pequalsnp-clip-poster.jpg`),
