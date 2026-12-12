@@ -102,7 +102,8 @@ for s, sd in sides.items():
         val = u['h'] if u['cat'] in ('field', 'parked') else u['v']
         rows.append([CAT.index(u['cat']), STC[u['st']], round(val * 1000), round(u['a'] * 1000),
                      u['deps'] if u['cat'] in ('field', 'parked') else 0])
-        keep = u['cat'] in ('field', 'parked', 'endzone') or (u['cat'] == 'stands' and s) or s == 0 and u['st'] != 'c'
+        # titles: every open, parked and in-service unit, the retired ones, Truth's unsettled ones and one in 60 of its checked ones
+        keep = u['cat'] in ('field', 'parked', 'endzone') or (u['cat'] == 'stands' and s) or s == 0 and (u['st'] != 'c' or k % 60 == 0)
         if keep and titles.get(u['id']): res['titles'][u['id']] = titles[u['id']][:180]
         if u['cat'] in ('field', 'parked'): res['notes'][u['id']] = [*u['parts'], u['fails'], u['below'], 1 if u['settles'] else 0]
     pull = sum(u['h'] for u in us if u['cat'] in ('field', 'parked'))

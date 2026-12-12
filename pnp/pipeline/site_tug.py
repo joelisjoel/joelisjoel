@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Write the site copy of the v2 tug of war: joelisjoel.org/pnp/tug/.
+
+    site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/pnp/tug
+
+The page source runs as a Claude artifact, which wraps it in a document; the site copy gets its own
+document head with the same Content-Security-Policy as /pnp/ (only the site's own files load), no web
+fonts (system fonts show, as on /pnp/), and a footer link back to the live view.
+"""
+import os, re, shutil, sys
+
+src, data, out = sys.argv[1:4]
+page = open(src, encoding='utf-8').read()
+page = re.sub(r'<meta charset="utf-8">\s*', '', page)
+title = re.search(r'<title>(.*?)</title>', page).group(1)
+desc = re.search(r'<meta name="claude:search" content="([^"]*)">', page).group(1)
+page = re.sub(r'<title>.*?</title>\s*', '', page, count=1)
+page = re.sub(r'<meta name="claude:[^>]*>\s*', '', page)
+page = re.sub(r'<link rel="(?:preconnect|stylesheet)"[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', page)
+assert 'googleapis' not in page and 'gstatic' not in page
+foot = '<footer class="band foot"><p>'
+assert page.count(foot) == 1
+page = page.replace(foot, foot + 'Part of <a href="/pnp/">P vs NP: the evidence so far</a> on '
+                    '<a href="/projects/pequalsnp/">Joel is Joel</a>. ', 1)
+head = f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>{title} · Joel is Joel</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#090c0b">
+<style>body{{margin:0}}[hidden]{{display:none!important}}</style>
+</head>
+<body>
+'''
+os.makedirs(out, exist_ok=True)
+with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
+    f.write(head + page.strip() + '\n</body>\n</html>\n')
+shutil.copyfile(data, os.path.join(out, 'tug_v2.json'))
+print('site tug:', os.path.join(out, 'index.html'), os.path.getsize(data), 'bytes of data')

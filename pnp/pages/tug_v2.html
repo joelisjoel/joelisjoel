@@ -46,7 +46,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 .tops h3{margin:0 0 8px;font:800 20px/1.1 var(--disp)}
 .foot{color:var(--muted);font-size:13px}
 .foot a{color:var(--muted)}
-@media(max-width:720px){.grid,.tops{grid-template-columns:minmax(0,1fr)}.fig{height:auto;aspect-ratio:9/16;max-height:none}}
+@media(max-width:720px){.grid,.tops{grid-template-columns:minmax(0,1fr)}.fig{height:auto;aspect-ratio:4/5;max-height:none}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}td.n,th.n{font-size:13px}}
 </style>
 
@@ -110,7 +110,7 @@ function init(d) {
     `<tr><td colspan="3"><span class="sw" style="background:var(--tru)"></span>Truth, in the stands below: ${n(T.count.truth)} units. ${n(T.rows.filter((r) => r[1] === 0).length)} checked (pale); the rest still open, doubted or withdrawn (amber)</td></tr>`;
   const top = (s, name, cls) => { const sd = d.sides[s];
     return `<div><h3 style="color:var(--${cls})">${name}: pulling hardest</h3><ol>${sd.top.map((id) => { const r = sd.rows[sd.ids.indexOf(id)];
-      return `<li>${esc(d.titles[id] || 'Untitled in the export')} <span>hope ${(r[2] / 1000).toFixed(2)} · <a href="https://opengoat.com/lemma#${esc(id)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(id)}</a></span></li>`; }).join('')}</ol></div>`; };
+      return `<li>${esc(d.titles[id] || 'Statement not loaded in this view')} <span>hope ${(r[2] / 1000).toFixed(2)} · <a href="https://opengoat.com/lemma#${esc(id)}" target="_blank" rel="noopener noreferrer" style="color:inherit">${esc(id)}</a></span></li>`; }).join('')}</ol></div>`; };
   $('#tops').innerHTML = top('-1', 'Equal', 'eq') + top('1', 'Not equal', 'neq');
   $('#load').hidden = true;
   const ro = new ResizeObserver(() => draw()); ro.observe(fig);
@@ -128,17 +128,17 @@ function draw() {
   if (!D) return;
   const W = fig.clientWidth, H = fig.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const up = H > W * 1.05, pad = 14, fieldEnd = up ? H * 0.82 : H * 0.77, lab = up ? 0 : 34;
+  const narrow = W < 900, pad = narrow ? 8 : 14, fieldEnd = H * 0.77, lab = narrow ? 22 : 34;
   // along: 0 = Equal's far stands, 1 = Not equal's; cross: 0..1 across the field
-  const P = up ? (A, c) => [pad + c * (W - 2 * pad), pad + A * (fieldEnd - 2 * pad)] : (A, c) => [pad + A * (W - 2 * pad), pad + lab + c * (fieldEnd - pad - lab - 6)];
-  const truthXY = (u) => (up ? [pad + u.j1 * (W - 2 * pad), fieldEnd + 14 + u.j2 * (H - fieldEnd - 22)] : [pad + u.j1 * (W - 2 * pad), fieldEnd + 18 + u.j2 * (H - fieldEnd - 26)]);
+  const P = (A, c) => [pad + A * (W - 2 * pad), pad + lab + c * (fieldEnd - pad - lab - 6)];
+  const truthXY = (u) => [pad + u.j1 * (W - 2 * pad), fieldEnd + 18 + u.j2 * (H - fieldEnd - 26)];
   const along = (s, d) => 0.5 + s * 0.5 * d;
-  geo = { W, H, up };
+  geo = { W, H };
   ctx.fillStyle = '#0c100e'; ctx.fillRect(0, 0, W, H);
   // zones
   const zone = (s, [d0, d1], fill) => { const [x0, y0] = P(along(s, d0), 0), [x1, y1] = P(along(s, d1), 1); ctx.fillStyle = fill; ctx.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)); };
   for (const s of [-1, 1]) { zone(s, [0, 0.545], '#141a17'); zone(s, [0.545, 0.805], s < 0 ? '#0f1c2b' : '#2a1416'); zone(s, [0.805, 1], '#0b0f0d'); }
-  ctx.fillStyle = '#10150f'; ctx.fillRect(0, fieldEnd + (up ? 6 : 8), W, H - fieldEnd);
+  ctx.fillStyle = '#10150f'; ctx.fillRect(0, fieldEnd + 8, W, H - fieldEnd);
   // centre line
   ctx.strokeStyle = 'rgba(238,241,239,.18)'; ctx.setLineDash([4, 6]); ctx.beginPath(); { const [a, b] = P(0.5, 0), [c, e] = P(0.5, 1); ctx.moveTo(a, b); ctx.lineTo(c, e); } ctx.stroke(); ctx.setLineDash([]);
   // positions
@@ -158,19 +158,20 @@ function draw() {
   ctx.strokeStyle = 'rgba(255,181,71,.75)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(r0x, r0y); ctx.lineTo(r1x, r1y); ctx.stroke();
   ctx.fillStyle = '#090c0b'; ctx.strokeStyle = '#ffb547'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(kx - 38, ky - 14, 76, 28, 14); ctx.fill(); ctx.stroke();
   label('P ?= NP', kx, ky + 1, '800 17px "Big Shoulders Display", sans-serif', '#eef1ef', 'center');
-  if (!up) label('leans by pull, not proof', kx, ky + 26, '12px ui-monospace, monospace', '#98a59e', 'center');
+  if (!narrow) label('leans by pull, not proof', kx, ky + 26, '12px ui-monospace, monospace', '#98a59e', 'center');
   // zone labels
   const zl = (s, d, top, sub, colr) => { const [x, y] = P(along(s, d), 0);
-    if (up) { label(`${top} · ${sub}`, pad + 6, y, '600 12px ui-monospace, monospace', colr, 'left'); return; }
+    if (narrow) { label(`${top} · ${sub}`, x, pad + lab + 6, '600 11px ui-monospace, monospace', colr, 'right', true); return; }
     ctx.font = '600 12px ui-monospace, monospace'; const half = Math.max(ctx.measureText(top).width, ctx.measureText(sub).width) / 2 + 4, cx = Math.max(half, Math.min(W - half, x));
     label(top, cx, 12, '600 12px ui-monospace, monospace', colr, 'center'); label(sub, cx, 27, '12px ui-monospace, monospace', colr, 'center'); };
   const names = { '-1': ['EQUAL', E], '1': ['NOT EQUAL', N] };
   for (const s of [-1, 1]) { const [nm, sd] = names[s], colr = COL[s];
-    zl(s, up ? 0.17 : 0.28, `${nm} · FIELD`, `${n(sd.count.field)} open`, colr);
-    zl(s, 0.675, 'END ZONE', `${n(sd.count.endzone)} in service`, colr);
-    zl(s, 0.905, 'STANDS', `${n(sd.count.stands)} retired`, 'rgba(238,241,239,.62)');
-    const [px, py] = P(along(s, 0.5), 0.5); label(`pull ${n(sd.pull)}`, px, py - 10, '600 13px ui-monospace, monospace', colr, 'center'); }
-  label(W < 700 ? `TRUTH · ${n(D.sides['0'].count.truth)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(D.sides['0'].count.truth)} RE-CHECKED RESULTS, SUPPORTING NEITHER SIDE`, W / 2, fieldEnd + (up ? 4 : 2) + 8, '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
+    zl(s, 0.28, narrow ? 'FIELD' : `${nm} · FIELD`, `${n(sd.count.field)} open`, colr);
+    zl(s, 0.675, 'END ZONE', narrow ? n(sd.count.endzone) : `${n(sd.count.endzone)} in service`, colr);
+    zl(s, 0.905, 'STANDS', narrow ? n(sd.count.stands) : `${n(sd.count.stands)} retired`, 'rgba(238,241,239,.62)');
+    if (narrow) { const [tx] = P(along(s, 0.5), 0); label(`${nm} · pull ${n(sd.pull)}`, tx, pad + 7, '600 11px ui-monospace, monospace', colr, 'center'); }
+    else { const [px, py] = P(along(s, 0.5), 0.5); label(`pull ${n(sd.pull)}`, px, py - 10, '600 13px ui-monospace, monospace', colr, 'center'); } }
+  label(narrow ? `TRUTH · ${n(D.sides['0'].count.truth)} · SUPPORTS NEITHER SIDE` : `TRUTH · IN THE STANDS BELOW · ${n(D.sides['0'].count.truth)} RE-CHECKED RESULTS, SUPPORTING NEITHER SIDE`, W / 2, fieldEnd + 10, '600 12px ui-monospace, monospace', 'rgba(214,221,217,.8)', 'center');
   // hit grid
   grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i], key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
   if (pinned >= 0) ring(U[pinned]);
@@ -189,7 +190,7 @@ function dot(u) {
 }
 function label(t, x, y, font, colr, align, vertical) {
   ctx.save(); ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(9,12,11,.85)'; ctx.fillStyle = colr;
-  if (vertical) { ctx.translate(x + 6, y); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.strokeText(t, 0, 0); ctx.fillText(t, 0, 0); } else { ctx.strokeText(t, x, y); ctx.fillText(t, x, y); }
+  if (vertical) { ctx.translate(x, y); ctx.rotate(-Math.PI / 2); ctx.strokeText(t, 0, 0); ctx.fillText(t, 0, 0); } else { ctx.strokeText(t, x, y); ctx.fillText(t, x, y); }
   ctx.restore();
 }
 function ring(u) { ctx.strokeStyle = '#ffb547'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(u.x, u.y, 8, 0, 7); ctx.stroke(); }
@@ -205,7 +206,7 @@ function show(i, x, y) {
   let fig2 = '';
   if (nt) fig2 = `Hope ${u.v.toFixed(2)}: ready ${Math.round(nt[0] * 100)}%, reach ${nt[1].toFixed(2)}${nt[6] ? ' (names P vs NP)' : ''}, momentum ${nt[2].toFixed(2)}, grit ${nt[3].toFixed(2)}${nt[4] ? ` (${nt[4]} failed attempt${nt[4] > 1 ? 's' : ''})` : ''}. Rests on ${n(nt[5])} proved.`;
   else if (u.cat === 'endzone' || u.cat === 'stands') fig2 = u.v > 0 ? `Service ${u.v.toFixed(2)}: the best hope it supports, fading with each step.` : 'Serves nothing open now.';
-  card.innerHTML = `<div class="k">${esc(u.id)} · ${esc(side)} · ${STW[u.st]}</div><p><b>${esc(CATW[u.cat])}</b></p><p>${esc(t || 'Untitled in the export.')}</p>${fig2 ? `<p class="k">${esc(fig2)}</p>` : ''}<a href="https://opengoat.com/lemma#${esc(u.id)}" target="_blank" rel="noopener noreferrer">Open on OpenGoat ↗</a>`;
+  card.innerHTML = `<div class="k">${esc(u.id)} · ${esc(side)} · ${STW[u.st]}</div><p><b>${esc(CATW[u.cat])}</b></p><p>${esc(t || 'Statement not loaded in this view; open it on OpenGoat.')}</p>${fig2 ? `<p class="k">${esc(fig2)}</p>` : ''}<a href="https://opengoat.com/lemma#${esc(u.id)}" target="_blank" rel="noopener noreferrer">Open on OpenGoat ↗</a>`;
   card.hidden = false;
   const W = fig.clientWidth, H = fig.clientHeight, cw = card.offsetWidth, ch = card.offsetHeight;
   card.style.left = `${Math.max(8, Math.min(W - cw - 8, x + 14))}px`; card.style.top = `${Math.max(8, Math.min(H - ch - 8, y + 14 > H - ch - 8 ? y - ch - 14 : y + 14))}px`;

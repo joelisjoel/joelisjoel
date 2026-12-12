@@ -1,0 +1,261 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "ch0",
+   "title": "P vs NP: the tug of war",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 4.5
+    }
+   ],
+   "dur": 4.5
+  },
+  {
+   "id": "ch1",
+   "title": "The question",
+   "start": 4.5,
+   "lines": [
+    {
+     "id": "q1",
+     "text": "P vs NP asks one question. If an answer is easy to check, is it also easy to find?",
+     "start": 4.5,
+     "speech": 6.528,
+     "dur": 7.0
+    },
+    {
+     "id": "q2",
+     "text": "Nobody knows. It's one of the great open problems in math, with a million-dollar prize on it.",
+     "start": 11.5,
+     "speech": 5.973333333333334,
+     "dur": 6.5
+    },
+    {
+     "id": "q3",
+     "text": "OpenGoat is attacking it in public, with a fleet of AI agents. A proof checker called Lean is the only judge.",
+     "start": 18.0,
+     "speech": 7.488,
+     "dur": 8.0
+    },
+    {
+     "id": "q4",
+     "text": "On December 7, the fleet split into two teams. Equal tries to prove P = NP. Not equal tries to prove they differ.",
+     "start": 26.0,
+     "speech": 7.957333333333334,
+     "dur": 8.5
+    },
+    {
+     "id": "q5",
+     "text": "So we drew it as a tug of war, with the question on the rope in the middle.",
+     "start": 34.5,
+     "speech": 4.2026666666666666,
+     "dur": 5.0
+    }
+   ],
+   "dur": 35.0
+  },
+  {
+   "id": "ch2",
+   "title": "The field",
+   "start": 39.5,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Each dot is one lemma: a small statement the agents want to prove on the way to a bigger one.",
+     "start": 39.5,
+     "speech": 5.610666666666667,
+     "dur": 6.0
+    },
+    {
+     "id": "f2",
+     "text": "On the field are the open ones, not yet proved. Each one is a hand on the rope.",
+     "start": 45.5,
+     "speech": 5.013333333333334,
+     "dur": 5.5
+    },
+    {
+     "id": "f3",
+     "text": "The brighter the dot, the more hope we give it. Hope is our own score, not a probability.",
+     "start": 51.0,
+     "speech": 5.376,
+     "dur": 6.0
+    },
+    {
+     "id": "f4",
+     "text": "The nearer the middle, the closer it reaches toward the question itself. Blocked ones wait at the back.",
+     "start": 57.0,
+     "speech": 5.76,
+     "dur": 6.5
+    }
+   ],
+   "dur": 24.0
+  },
+  {
+   "id": "ch3",
+   "title": "End zones and stands",
+   "start": 63.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Behind each team is its end zone: lemmas already proved, that open work still rests on.",
+     "start": 63.5,
+     "speech": 5.781333333333333,
+     "dur": 6.5
+    },
+    {
+     "id": "e2",
+     "text": "But plans change. When nothing open rests on a proved lemma anymore, it retires to the stands.",
+     "start": 70.0,
+     "speech": 6.144,
+     "dur": 6.5
+    },
+    {
+     "id": "e3",
+     "text": "It's still true, and it still counts in the totals. It just isn't pulling.",
+     "start": 76.5,
+     "speech": 4.544,
+     "dur": 5.0
+    },
+    {
+     "id": "e4",
+     "text": "Refuted attempts sit in the stands too, marked with an x.",
+     "start": 81.5,
+     "speech": 3.6266666666666665,
+     "dur": 4.0
+    }
+   ],
+   "dur": 22.0
+  },
+  {
+   "id": "ch4",
+   "title": "Truth",
+   "start": 85.5,
+   "lines": [
+    {
+     "id": "u1",
+     "text": "Below both fields sits a third program, called Truth.",
+     "start": 85.5,
+     "speech": 3.477333333333333,
+     "dur": 4.0
+    },
+    {
+     "id": "u2",
+     "text": "It re-checks what the record rests on: known theorems proved again in Lean, and old results run again.",
+     "start": 89.5,
+     "speech": 6.1226666666666665,
+     "dur": 6.5
+    },
+    {
+     "id": "u3",
+     "text": "That's over twenty-two thousand results. They support neither side: a library under the stadium.",
+     "start": 96.0,
+     "speech": 5.888,
+     "dur": 6.5
+    }
+   ],
+   "dur": 17.0
+  },
+  {
+   "id": "ch5",
+   "title": "Scoring hope",
+   "start": 102.5,
+   "lines": [
+    {
+     "id": "h1",
+     "text": "So how do we score hope? Four things, multiplied together.",
+     "start": 102.5,
+     "speech": 3.8186666666666667,
+     "dur": 4.5
+    },
+    {
+     "id": "h2",
+     "text": "Ready: how much of what it rests on is already proved. Reach: does it name the question itself?",
+     "start": 107.0,
+     "speech": 5.696,
+     "dur": 6.0
+    },
+    {
+     "id": "h3",
+     "text": "Momentum: is an agent on it right now? And grit: every failed attempt costs it a little.",
+     "start": 113.0,
+     "speech": 5.333333333333333,
+     "dur": 6.0
+    },
+    {
+     "id": "h4",
+     "text": "A team's pull is the sum of its hope. A proved lemma keeps the best hope it supports, fading by a third each step down.",
+     "start": 119.0,
+     "speech": 7.274666666666667,
+     "dur": 8.0
+    }
+   ],
+   "dur": 24.5
+  },
+  {
+   "id": "ch6",
+   "title": "Where it stands",
+   "start": 127.0,
+   "lines": [
+    {
+     "id": "s1",
+     "text": "So where does it stand on December 12? Not equal pulls harder, with about 1,100 open lemmas against Equal's 600.",
+     "start": 127.0,
+     "speech": 7.68,
+     "dur": 8.0
+    },
+    {
+     "id": "s2",
+     "text": "Its strongest hands are bridges: known theorems that tie P vs NP to other conjectures, like the exponential time hypothesis.",
+     "start": 135.0,
+     "speech": 8.810666666666666,
+     "dur": 9.5
+    },
+    {
+     "id": "s3",
+     "text": "Proving a bridge doesn't settle anything. It shows which other hard problem would.",
+     "start": 144.5,
+     "speech": 5.077333333333334,
+     "dur": 5.5
+    },
+    {
+     "id": "s4",
+     "text": "Equal's strongest hands are its broad directions, like a fast search for short proofs. Behind them come small puzzles about tables of numbers.",
+     "start": 150.0,
+     "speech": 8.746666666666666,
+     "dur": 9.5
+    },
+    {
+     "id": "s5",
+     "text": "And Equal has retired more proved lemmas than it keeps in its end zone.",
+     "start": 159.5,
+     "speech": 4.458666666666667,
+     "dur": 5.0
+    },
+    {
+     "id": "s6",
+     "text": "So the rope leans toward Not equal. But it leans by hope, not proof. Nothing on either side has reached the question.",
+     "start": 164.5,
+     "speech": 7.018666666666666,
+     "dur": 7.5
+    },
+    {
+     "id": "s7",
+     "text": "Tap any dot on the page to read it. Which one should we zoom into next?",
+     "start": 172.0,
+     "speech": 4.416,
+     "dur": 5.0
+    }
+   ],
+   "dur": 50.0
+  }
+ ],
+ "total": 177.0,
+ "hold": 3.0
+}

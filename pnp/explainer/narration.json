@@ -1,0 +1,55 @@
+{
+ "voice": {"af_alloy": 0.75, "af_heart": 0.25},
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 3.0,
+ "chapters": [
+  {"id": "ch0", "title": "P vs NP: the tug of war", "lines": [
+   {"id": "t0", "text": "", "silent": 4.5}
+  ]},
+  {"id": "ch1", "title": "The question", "lines": [
+   {"id": "q1", "text": "P vs NP asks one question. If an answer is easy to check, is it also easy to find?",
+    "say": "P versus NP asks one question. If an answer is easy to check, is it also easy to find?"},
+   {"id": "q2", "text": "Nobody knows. It's one of the great open problems in math, with a million-dollar prize on it."},
+   {"id": "q3", "text": "OpenGoat is attacking it in public, with a fleet of AI agents. A proof checker called Lean is the only judge."},
+   {"id": "q4", "text": "On December 7, the fleet split into two teams. Equal tries to prove P = NP. Not equal tries to prove they differ.",
+    "say": "On December seventh, the fleet split into two teams. Equal tries to prove P equals NP. Not equal tries to prove they differ."},
+   {"id": "q5", "text": "So we drew it as a tug of war, with the question on the rope in the middle."}
+  ]},
+  {"id": "ch2", "title": "The field", "lines": [
+   {"id": "f1", "text": "Each dot is one lemma: a small statement the agents want to prove on the way to a bigger one."},
+   {"id": "f2", "text": "On the field are the open ones, not yet proved. Each one is a hand on the rope."},
+   {"id": "f3", "text": "The brighter the dot, the more hope we give it. Hope is our own score, not a probability."},
+   {"id": "f4", "text": "The nearer the middle, the closer it reaches toward the question itself. Blocked ones wait at the back."}
+  ]},
+  {"id": "ch3", "title": "End zones and stands", "lines": [
+   {"id": "e1", "text": "Behind each team is its end zone: lemmas already proved, that open work still rests on."},
+   {"id": "e2", "text": "But plans change. When nothing open rests on a proved lemma anymore, it retires to the stands."},
+   {"id": "e3", "text": "It's still true, and it still counts in the totals. It just isn't pulling."},
+   {"id": "e4", "text": "Refuted attempts sit in the stands too, marked with an x."}
+  ]},
+  {"id": "ch4", "title": "Truth", "lines": [
+   {"id": "u1", "text": "Below both fields sits a third program, called Truth."},
+   {"id": "u2", "text": "It re-checks what the record rests on: known theorems proved again in Lean, and old results run again."},
+   {"id": "u3", "text": "That's over twenty-two thousand results. They support neither side: a library under the stadium."}
+  ]},
+  {"id": "ch5", "title": "Scoring hope", "lines": [
+   {"id": "h1", "text": "So how do we score hope? Four things, multiplied together."},
+   {"id": "h2", "text": "Ready: how much of what it rests on is already proved. Reach: does it name the question itself?"},
+   {"id": "h3", "text": "Momentum: is an agent on it right now? And grit: every failed attempt costs it a little."},
+   {"id": "h4", "text": "A team's pull is the sum of its hope. A proved lemma keeps the best hope it supports, fading by a third each step down."}
+  ]},
+  {"id": "ch6", "title": "Where it stands", "lines": [
+   {"id": "s1", "text": "So where does it stand on December 12? Not equal pulls harder, with about 1,100 open lemmas against Equal's 600.",
+    "say": "So where does it stand on December twelfth? Not equal pulls harder, with about eleven hundred open lemmas against Equal's six hundred."},
+   {"id": "s2", "text": "Its strongest hands are bridges: known theorems that tie P vs NP to other conjectures, like the exponential time hypothesis.",
+    "say": "Its strongest hands are bridges: known theorems that tie P versus NP to other conjectures, like the exponential time hypothesis."},
+   {"id": "s3", "text": "Proving a bridge doesn't settle anything. It shows which other hard problem would."},
+   {"id": "s4", "text": "Equal's strongest hands are its broad directions, like a fast search for short proofs. Behind them come small puzzles about tables of numbers."},
+   {"id": "s5", "text": "And Equal has retired more proved lemmas than it keeps in its end zone."},
+   {"id": "s6", "text": "So the rope leans toward Not equal. But it leans by hope, not proof. Nothing on either side has reached the question."},
+   {"id": "s7", "text": "Tap any dot on the page to read it. Which one should we zoom into next?"}
+  ]}
+ ]
+}

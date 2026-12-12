@@ -1,0 +1,19 @@
+// END CARD (held after the last line): the title, the invitation, the credit and the sources.
+import { W, H, C } from '../src/tokens.js';
+import { seg, easeOut } from '../src/ease.js';
+import * as F from '../src/field.js';
+
+function draw(g, s) {
+  F.draw(g, { a: { labels: 0 }, dim: 0.78 });
+  g.text('P vs NP: the tug of war', W / 2, 300, { size: 110, font: 'title', weight: 700, color: C.fg });
+  g.text('Which lemma should we zoom into next? Reply.', W / 2, 440, { size: 50, font: 'sans', weight: 700, color: C.amber });
+  g.text('joelisjoel.org/pnp/tug', W / 2, 530, { size: 40, font: 'mono', weight: 700, color: C.fg });
+  const rows = [
+    "Data: OpenGoat's public record (opengoat.com/pnp), a project by Amichai & Lior, made in Brilliant. Thank you.",
+    'Hope, pull and service are our own scores, not probabilities. Record as of December 12, 2026.',
+    'Narration: synthetic voice. An independent visualization, not made by OpenGoat.',
+  ];
+  rows.forEach((r, i) => g.text(r, W / 2, 700 + i * 52, { size: 30, font: 'sans', color: C.muted }));
+}
+
+export default { draw };
