@@ -11,9 +11,11 @@ function draw(g, s) {
   const rows = [
     "Data: OpenGoat's public record (opengoat.com/pnp), a project by Amichai & Lior, made in Brilliant. Thank you.",
     'Hope, pull and service are our own scores, not probabilities. Record as of December 12, 2026.',
-    'Narration: synthetic voice. An independent visualization, not made by OpenGoat.',
+    'An independent visualization, not made by OpenGoat. Narration: synthetic voice.',
+    'Music: "Seven Eighths", written in code by Claude. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
+    'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',
   ];
-  rows.forEach((r, i) => g.text(r, W / 2, 700 + i * 52, { size: 30, font: 'sans', color: C.muted }));
+  rows.forEach((r, i) => g.text(r, W / 2, 680 + i * 46, { size: 28, font: 'sans', color: C.muted }));
 }
 
 export default { draw };

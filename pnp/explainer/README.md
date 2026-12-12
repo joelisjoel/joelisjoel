@@ -5,9 +5,23 @@ OpenGoat's two attack programs, Equal (P = NP) and Not equal (P ≠ NP), pulling
 the field, proved lemmas still in service in the end zones, retired ones in the stands, and Truth's re-checked
 library below. Record as of December 12, 2026.
 
-Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`). Known differences, on purpose:
-the view's own palette and type rather than the TRON default (as a viz clip does), and no score yet: the first cut
-is narration only (`MUSIC=0`), waiting on the new music options.
+Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`), audio 20261129a's mix.
+Known differences, on purpose: the view's own palette and type rather than the TRON default (as a viz clip does),
+and the score is **Seven Eighths**, not Lantern: Joel picked it for P vs NP on Dec 12 ("use 78 for the pnp scores
+for now"). Credit on the end card.
+
+## Music
+
+- Stem: repo `dendroslabs.github.io`, `video/score-lab/out/pnp_tug.flac` (cue `video/score-lab/cues/pnp_tug.py`,
+  laid onto this `timing.json` by the score-lab session; 48 kHz stereo, 180.0 s, -16 LUFS, unducked). Copy it to
+  `audio/score_78.flac`.
+- Mix (`MUSIC=house`): voice at -26.8 LUFS, music at -24 LUFS then x0.7, ducked by the voice
+  (`sidechaincompress=threshold=0.017:ratio=6:attack=25:release=700:knee=4`); final -15 LUFS, true peak -1.5 dB.
+  Measured: the voice sits 9.2 dB over the ducked music while she speaks; the music rises 7.8 dB between lines.
+- AAC at 256 kb/s: at 160 or 192 the encoder lifts one voice transient (51.7 s) to -0.1 dBTP; at 256 it stays
+  at -1.5.
+- Credit: Music "Seven Eighths", written in code by Claude. Piano: Salamander Grand Piano by Alexander Holm
+  (CC BY 3.0). Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).
 
 ## How it's made
 
@@ -25,10 +39,11 @@ The framework is the `video/pi` explainer's (dendroslabs/dendroslabs.github.io):
 ```bash
 python3 tools/tts.py
 rm -rf audio/vo_medi && node tools/voice/apply.mjs tools/voice/medi.json audio/vo_medi audio/vo/[a-z]*.wav
-python3 tools/music.py          # also assembles audio/vo_track.wav (the score itself is unused while MUSIC=0)
+python3 tools/music.py          # assembles audio/vo_track.wav (its synth score is unused)
 node tools/preview.mjs --chapter ch3 --n 12
 node tools/render.mjs --workers 3
-MUSIC=0 bash tools/encode_vo.sh out/pnp-tug-explainer-2026-12-12.mp4
+MUSIC=house LUFS=-15 ABR=256k bash tools/encode_vo.sh out/pnp-tug-explainer-2026-12-12.mp4
+# narration only: MUSIC=0 bash tools/encode_vo.sh
 ```
 
 ## Sources

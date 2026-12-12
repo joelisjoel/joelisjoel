@@ -3,5 +3,5 @@ frames/
 audio/
 out/preview-*
 data/
-# the narration-only draft stays out of git; the scored cut is committed when it's made
+# the scored cut is committed once Joel has listened to it
 out/pnp-tug-explainer-2026-12-12.mp4
