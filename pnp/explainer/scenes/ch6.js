@@ -1,5 +1,5 @@
 // WHERE IT STANDS (Dec 12): Not equal pulls harder; its strongest hands are bridges; Equal's are small puzzles and
-// it has retired more than it keeps; the rope leans by hope, not proof; go and tap a dot.
+// it has retired more than it keeps; the rope leans by pull, not proof; what the markets say; go and tap a dot.
 import { W, H, C } from '../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp, lerp, beatPulse } from '../src/ease.js';
 import * as F from '../src/field.js';
@@ -30,7 +30,7 @@ function bridge(i) {
     const u = BR[i], cam = F.camAt(u.wx + 220 / 3, u.wy, 3);
     F.draw(g, { cam, a: { labels: 0 }, hi: BR.map((b) => ({ id: b.id, r: 18, alpha: b === u ? 1 : 0.35 })) });
     const nt = F.notes(u.id);
-    F.card(g, 110, 150, 860, u.id, { rows: 6, size: 30, alpha: easeOut(seg(s.t, 0.1, 0.4)), foot: [`hope ${u.v.toFixed(2)}${nt && nt[6] ? ' · names the question' : ''}`] });
+    F.card(g, 110, 150, 860, u.id, { rows: 6, size: 30, alpha: easeOut(seg(s.t, 0.1, 0.4)), foot: [`strength ${u.v.toFixed(2)}${nt && nt[6] ? ' · names the question' : ''}`] });
     if (i === 0) g.text('BRIDGES', 1500, 170, { size: 64, font: 'title', weight: 700, color: C.amber, alpha: easeOut(seg(s.t, 0.4, 0.8)) });
   };
 }
@@ -59,7 +59,7 @@ function equalCard(u, label, from) {
     const cam = from ? F.camMix(F.HOME, F.camAt(u.wx - 220 / 3, u.wy, 3), easeInOut(seg(s.t, 0, 1.2))) : F.camAt(u.wx - 220 / 3, u.wy, 3);
     const t0 = from ? 1.2 : 0.1;
     F.draw(g, { cam, a: { labels: 0 }, hi: [{ id: u.id, r: 18, alpha: easeOut(seg(s.t, t0 - 0.2, t0 + 0.2)) }] });
-    F.card(g, 950, 170, 860, u.id, { rows: 6, alpha: easeOut(seg(s.t, t0, t0 + 0.4)), foot: [`hope ${u.v.toFixed(2)}`] });
+    F.card(g, 950, 170, 860, u.id, { rows: 6, alpha: easeOut(seg(s.t, t0, t0 + 0.4)), foot: [`strength ${u.v.toFixed(2)}`] });
     g.text(label, 1380, 120, { size: 56, font: 'title', weight: 700, color: C.eq, alpha: easeOut(seg(s.t, t0, t0 + 0.4)) });
   };
 }
@@ -87,13 +87,73 @@ function gap(g, s) {
   box(g, (xa + xb) / 2 - 300, y - 92, 600, 56, a);
   g.text('no lemma has reached the question', (xa + xb) / 2, y - 64, { size: 32, font: 'sans', weight: 700, color: C.fg, alpha: a });
 }
-function byHope(g, s) {
+function byPull(g, s) {
   const cam = F.camMix(F.HOME, { x: F.knotWorld(1)[0], y: F.Y(0.5), z: 2.2 }, easeInOut(seg(s.t, 0, 1.4)));
   F.draw(g, { cam, a: { labels: 0 } });
   const [kx, ky] = F.toScreen(cam, ...F.knotWorld(1)), a = easeOut(seg(s.t, 1.0, 1.5));
   box(g, kx - 380, ky + 70, 760, 80, a);
-  g.text('LEANS BY HOPE, NOT PROOF', kx, ky + 110, { size: 48, font: 'title', weight: 700, color: C.amber, alpha: a });
+  g.text('LEANS BY PULL, NOT PROOF', kx, ky + 110, { size: 48, font: 'title', weight: 700, color: C.amber, alpha: a });
 }
+
+// m1, m2: what the prediction markets say, Nov 22 – Dec 12 (src/markets.json, from ../pipeline/fetch_markets.py).
+// m1 draws Manifold's "Does P = NP?" (the tug leans the same way); m2 adds Polymarket's "AI lab announces a P vs NP
+// solution in 2026?", its peak and its fall. Every number on screen is read from the file.
+const MK = await (await fetch('markets.json', { cache: 'no-store' })).json();
+const T0 = Date.parse('2026-11-22T12:32:28.476Z'), TN = (Date.parse(MK.asof) - T0) / 60000;
+const SER = Object.fromEntries(MK.series.map((x) => [x.id, x]));
+const MAN = SER.manifold, POLY = SER.polymarket;
+const ptMin = (iso) => (Date.parse(iso) - T0) / 60000;                       // minutes since the record began
+const CH = { x0: 230, x1: 1540, y0: 300, y1: 820, top: 0.2 };              // the plot box; 0 to 20%
+const cx = (m) => CH.x0 + (CH.x1 - CH.x0) * m / TN, cy = (p) => CH.y1 - (CH.y1 - CH.y0) * p / CH.top;
+const pct = (p) => `${Math.round(p * 100)}%`;
+const steps = (pts) => { const o = []; pts.forEach(([m, p], i) => { if (i) o.push([cx(m), cy(pts[i - 1][1])]); o.push([cx(m), cy(p)]); }); o.push([cx(TN), cy(pts[pts.length - 1][1])]); return o; };
+const MAN_PTS = steps(MAN.points);
+const POLY_PTS = [...POLY.points.map(([m, p]) => [cx(m), cy(p)]), [cx(TN), cy(POLY.now)]];
+const PEAK = POLY.points.reduce((a, b) => (b[1] > a[1] ? b : a));
+const day = (iso) => new Date(Date.parse(iso)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
+function marketChart(g, s, stage) {
+  g.clear(C.bg);
+  const a0 = stage ? 1 : easeOut(seg(s.t, 0, 0.5));
+  g.text('WHAT THE MARKETS SAY', CH.x0 - 40, 110, { size: 72, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: a0 });
+  g.text(`Prediction-market prices, ${day('2026-11-22T20:00:00Z')} to ${day(MK.asof)}, 2026`, CH.x0 - 40, 172, { size: 30, font: 'sans', color: C.muted, align: 'left', alpha: a0 });
+  // the tug's own lean, for comparison
+  const at = stage ? 1 : easeOut(seg(s.t, 0.9, 1.4));
+  g.text(`The tug: Not equal pulls ${F.fmt(F.N.pull)} to ${F.fmt(F.E.pull)}`, CH.x1 + 330, 110, { size: 34, font: 'mono', weight: 700, color: C.neq, align: 'right', alpha: at });
+  g.text('our own score, not a probability', CH.x1 + 330, 160, { size: 26, font: 'sans', color: C.muted, align: 'right', alpha: at });
+  // axes: 0, 5, 10, 15, 20%; weekly date ticks; the day the fleet regrouped
+  const ax = stage ? 1 : easeOut(seg(s.t, 0.2, 0.8));
+  for (let p = 0; p <= CH.top + 1e-9; p += 0.05) {
+    g.line(CH.x0, cy(p), CH.x1, cy(p), { color: C.rule, width: p ? 1.5 : 2.5, glow: 0, alpha: ax });
+    g.text(pct(p), CH.x0 - 20, cy(p), { size: 26, font: 'mono', color: C.muted, align: 'right', alpha: ax });
+  }
+  for (const iso of ['2026-11-22T20:00:00Z', '2026-11-29T08:00:00Z', '2026-12-06T08:00:00Z', MK.asof]) {
+    const m = Math.min(TN, Math.max(0, ptMin(iso)));
+    g.text(day(iso), cx(m), CH.y1 + 40, { size: 26, font: 'mono', color: C.muted, alpha: ax });
+  }
+  const r7 = cx(ptMin('2026-12-07T08:00:00Z'));
+  g.with((c) => { c.globalAlpha = 0.7 * ax; c.setLineDash([8, 10]); c.strokeStyle = C.muted; c.lineWidth = 2; c.beginPath(); c.moveTo(r7, CH.y0 - 10); c.lineTo(r7, CH.y1); c.stroke(); });
+  g.text('Dec 7: the fleet regroups', r7 + 12, CH.y0 + 8, { size: 24, font: 'sans', color: C.muted, align: 'left', alpha: ax });
+  // Manifold: is P = NP true?
+  const pm = stage ? 1 : easeInOut(seg(s.t, 0.6, 2.8)), dimM = stage ? 1 - 0.45 * easeOut(seg(s.t, 0, 0.6)) : 1;
+  g.path(MAN_PTS, { color: C.eq, width: 5, glow: 0, progress: pm, alpha: dimM });
+  const lm = stage ? dimM : easeOut(seg(s.t, 2.7, 3.1));
+  g.text(pct(MAN.now), CH.x1 + 24, cy(MAN.now) - 14, { size: 44, font: 'mono', weight: 700, color: C.eq, align: 'left', alpha: lm });
+  g.text('P = NP is true', CH.x1 + 24, cy(MAN.now) + 26, { size: 26, font: 'sans', color: C.eq, align: 'left', alpha: lm });
+  g.text(`Blue: Manifold, "${MAN.question}" (${MAN.money})`, CH.x0, 905, { size: 26, font: 'sans', color: C.muted, align: 'left', alpha: lm });
+  if (!stage) return;
+  // Polymarket: an AI lab announces a solution in 2026
+  const pp = easeInOut(seg(s.t, 0.3, 3.0));
+  g.path(POLY_PTS, { color: C.amber, width: 5, glow: 0, progress: pp });
+  const ap = easeOut(seg(pp, 0.18, 0.3));                                 // the peak, as the line passes it
+  const [kx, ky] = [cx(PEAK[0]), cy(PEAK[1])];
+  g.circle(kx, ky, 12, { color: C.amber, width: 4, glow: 0, alpha: ap });
+  g.text(`${pct(PEAK[1])} on ${day(new Date(T0 + PEAK[0] * 60000).toISOString())}`, kx + 24, ky - 26, { size: 36, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: ap });
+  const lp = easeOut(seg(s.t, 2.9, 3.3));
+  g.text(pct(POLY.now), CH.x1 + 24, cy(POLY.now) - 14, { size: 44, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: lp });
+  g.text('solved in 2026', CH.x1 + 24, cy(POLY.now) + 26, { size: 26, font: 'sans', color: C.amber, align: 'left', alpha: lp });
+  g.text(`Amber: Polymarket, "${POLY.question}" (${POLY.money.replace(/^\$([\d,]+) traded$/, (_, n) => `$${Math.round(+n.replace(/,/g, '') / 1000)}K traded`)})`, CH.x0, 945, { size: 26, font: 'sans', color: C.muted, align: 'left', alpha: lp });
+}
+const markets1 = (g, s) => marketChart(g, s, 0), markets2 = (g, s) => marketChart(g, s, 1);
 
 // s7: go and tap a dot on the page
 const TAP = F.pick((u) => u.s === 1 && u.cat === 'field' && F.title(u.id).length > 40 && F.title(u.id).length < 120, 1, (u) => u.j3)[0];
@@ -115,7 +175,9 @@ export default {
     s3: [ifthen],
     s4: [{ draw: equalCard(DIR, 'A DIRECTION', true), w: 1.2 }, { draw: equalCard(PUZ, 'A PUZZLE', false), w: 1 }],
     s5: [retired],
-    s6: [{ draw: gap, w: 1 }, { draw: byHope, w: 1 }],
+    s6: [{ draw: gap, w: 1 }, { draw: byPull, w: 1 }],
+    m1: [markets1],
+    m2: [markets2],
     s7: [tap],
   },
 };

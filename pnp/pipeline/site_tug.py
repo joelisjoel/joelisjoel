@@ -38,5 +38,6 @@ head = f'''<!doctype html>
 os.makedirs(out, exist_ok=True)
 with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(head + page.strip() + '\n</body>\n</html>\n')
-shutil.copyfile(data, os.path.join(out, 'tug_v2.json'))
+if os.path.abspath(data) != os.path.abspath(os.path.join(out, 'tug_v2.json')):   # regenerating in place
+    shutil.copyfile(data, os.path.join(out, 'tug_v2.json'))
 print('site tug:', os.path.join(out, 'index.html'), os.path.getsize(data), 'bytes of data')

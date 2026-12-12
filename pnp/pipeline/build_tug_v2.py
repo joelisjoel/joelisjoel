@@ -1,6 +1,6 @@
 # The v2 tug of war, one snapshot: OpenGoat v2's two attacks (Equal, Not equal) pulling on the question, and Truth in the
 # stands below. Every unit gets a place by what it does for its side now:
-#   field     open (conjecture or in work): pulling. Its HOPE (0..1, a fuzzy score of ours, below) sets its glow; how far it
+#   field     open (conjecture or in work): pulling. Its HOPE (shown as "strength" from Dec 12) (0..1, a fuzzy score of ours, below) sets its glow; how far it
 #             reaches toward the question sets how far up the field it stands.
 #   parked    blocked: open but set aside; at the back of the field, dim, pulling at a sixth of its hope.
 #   endzone   proved and still in service: some open unit rests on it. Its SERVICE is the best hope it serves, fading

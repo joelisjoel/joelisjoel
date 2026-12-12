@@ -1,9 +1,9 @@
-// SCORING HOPE: four factors multiplied, shown on one real lemma; a team's pull; how service fades down a chain.
+// SCORING STRENGTH: four factors multiplied, shown on one real lemma; a team's pull; how service fades down a chain.
 import { W, H, C } from '../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp, lerp } from '../src/ease.js';
 import * as F from '../src/field.js';
 
-// the example: Not equal's open lemma with the most hope
+// the example: Not equal's open lemma with the most strength
 const EX = F.byId.get(F.N.top[0]);
 const NT = F.notes(EX.id);                         // [share, reach, momentum, grit, fails, below, settles]
 // the four factors exactly as build_tug_v2.py multiplies them
@@ -19,14 +19,14 @@ const PROD = FAC.reduce((a, f) => a * f[1], 1);
 function formula(g, s) {
   F.draw(g, { cam: F.camAt(EX.wx, EX.wy, 3.4), a: { labels: 0 }, hi: [{ id: EX.id, r: 22 }], dim: 0.55 });
   F.card(g, 120, 170, 820, EX.id, { rows: 5, alpha: easeOut(seg(s.t, 0.1, 0.5)) });
-  g.type('HOPE = READY × REACH × MOMENTUM × GRIT', W / 2, 820, seg(s.t, 0.6, 2.6), { size: 54, font: 'title', weight: 700, color: C.amber });
+  g.type('STRENGTH = READY × REACH × MOMENTUM × GRIT', W / 2, 820, seg(s.t, 0.6, 2.6), { size: 54, font: 'title', weight: 700, color: C.amber });
 }
 
 // h2/h3: the four bars fill in, two per line; the product glows at the end
 function bars(from, to) {
   return (g, s) => {
     g.clear(C.bg);
-    g.text('HOPE = READY × REACH × MOMENTUM × GRIT', W / 2, 130, { size: 46, font: 'title', weight: 700, color: C.amber });
+    g.text('STRENGTH = READY × REACH × MOMENTUM × GRIT', W / 2, 130, { size: 46, font: 'title', weight: 700, color: C.amber });
     const x0 = 520, bw = 900;
     FAC.forEach(([name, v, why], i) => {
       const y = 260 + i * 150, live = i >= from && i < to, done = i < from;
@@ -42,10 +42,10 @@ function bars(from, to) {
   };
 }
 
-// h4a: a team's pull is the sum of its hope
+// h4a: a team's pull is the sum of its strength
 function pull(g, s) {
   g.clear(C.bg);
-  g.text("A TEAM'S PULL = THE SUM OF ITS HOPE", W / 2, 170, { size: 54, font: 'title', weight: 700, color: C.fg });
+  g.text("A TEAM'S PULL = THE SUM OF ITS STRENGTH", W / 2, 170, { size: 54, font: 'title', weight: 700, color: C.fg });
   const max = Math.max(F.E.pull, F.N.pull), bw = 1100;
   [[F.E, 'EQUAL', C.eq, 360], [F.N, 'NOT EQUAL', C.neq, 520]].forEach(([sd, nm, col, y], i) => {
     const p = easeOut(seg(s.t, 0.3 + i * 0.4, 1.6 + i * 0.4));
@@ -56,7 +56,7 @@ function pull(g, s) {
   });
 }
 
-// h4b: a proved lemma keeps the best hope it supports, fading by a third each step down; below the line it retires
+// h4b: a proved lemma keeps the best strength it supports, fading by a third each step down; below the line it retires
 const H0 = 0.5, STEPS = 5, SMIN = F.D.service_min;
 function fade(g, s) {
   g.clear(C.bg);
@@ -69,7 +69,7 @@ function fade(g, s) {
     if (k === 0) { g.dot(x, y, 34, { color: C.neq, glow: 0, alpha: 0.3 * p }); g.dot(x, y, 18, { color: '#ffffff', glow: 0, alpha: p }); }
     else g.dot(x, y, 22, { color: col, glow: 0, alpha: p * (out ? 0.5 : 0.9) });
     g.text(v.toFixed(2), x, y - 80, { size: 44, font: 'mono', weight: 700, color: out ? C.muted : C.fg, alpha: p });
-    g.text(k === 0 ? 'open: hope' : out ? 'to the stands' : 'proved: in service', x, y + 76, { size: 28, font: 'sans', color: out ? C.amber : C.muted, alpha: p });
+    g.text(k === 0 ? 'open: strength' : out ? 'to the stands' : 'proved: in service', x, y + 76, { size: 28, font: 'sans', color: out ? C.amber : C.muted, alpha: p });
   }
   const ly = 700, a = easeOut(seg(s.t, 2.6, 3.0));
   g.text(`below ${SMIN.toFixed(2)}, a proved lemma retires to the stands`, W / 2, ly, { size: 36, font: 'sans', color: C.fg, alpha: a });

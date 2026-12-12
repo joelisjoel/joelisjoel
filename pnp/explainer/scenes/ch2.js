@@ -1,4 +1,4 @@
-// THE FIELD: each dot is a lemma; the open ones are hands on the rope; brightness is hope; nearness to the middle is reach.
+// THE FIELD: each dot is a lemma; the open ones are hands on the rope; brightness is strength; nearness to the middle is reach.
 import { W, H, C } from '../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp } from '../src/ease.js';
 import * as F from '../src/field.js';
@@ -29,7 +29,7 @@ function hands(g, s) {
   g.text('OPEN: NOT YET PROVED', W / 2, 150, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: a });
 }
 
-// f3: brightness is hope: a dim dot and a bright one, side by side
+// f3: brightness is strength: a dim dot and a bright one, side by side
 const NF = F.U.filter((u) => u.s === 1 && u.cat === 'field');
 const BRIGHT = F.pick((u) => u.s === 1 && u.cat === 'field' && u.d < 0.3, 1)[0];
 const DULL = NF.filter((u) => u.v < 0.12 && Math.abs(u.wx - BRIGHT.wx) < 140 && Math.abs(u.wy - BRIGHT.wy) > 60 && Math.abs(u.wy - BRIGHT.wy) < 170).sort((a, b) => a.v - b.v)[0] || NF.sort((a, b) => a.v - b.v)[0];
@@ -38,10 +38,10 @@ function bright(g, s) {
   F.draw(g, { cam, a: { labels: 0 }, hi: [{ id: BRIGHT.id, alpha: easeOut(seg(s.t, 1.5, 1.9)), r: 26 }, { id: DULL.id, alpha: easeOut(seg(s.t, 2.2, 2.6)), r: 18, color: C.muted }] });
   for (const [u, t0, col] of [[BRIGHT, 1.5, C.amber], [DULL, 2.2, C.muted]]) {
     const [x, y] = F.at(u.id, cam), right = x < W - 420;
-    g.text(`hope ${u.v.toFixed(2)}`, x + (right ? 60 : -60), y, { size: 44, font: 'mono', weight: 700, color: col, align: right ? 'left' : 'right', alpha: easeOut(seg(s.t, t0, t0 + 0.4)) });
+    g.text(`strength ${u.v.toFixed(2)}`, x + (right ? 60 : -60), y, { size: 44, font: 'mono', weight: 700, color: col, align: right ? 'left' : 'right', alpha: easeOut(seg(s.t, t0, t0 + 0.4)) });
   }
   g.with((c) => { c.globalAlpha = easeOut(seg(s.t, 3.2, 3.7)); c.fillStyle = 'rgba(9,12,11,0.85)'; c.fillRect(W / 2 - 520, 120, 1040, 76); });
-  g.text('HOPE: OUR OWN SCORE, NOT A PROBABILITY', W / 2, 160, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 3.2, 3.7)) });
+  g.text('STRENGTH: OUR OWN SCORE, NOT A PROBABILITY', W / 2, 160, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 3.2, 3.7)) });
 }
 
 // f4a: nearer the middle, closer to the question
