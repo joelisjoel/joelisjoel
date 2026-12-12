@@ -1,4 +1,5 @@
-# Make the game page for joelisjoel.org/pnp/: a full HTML document with only the site's own files (a CSP that allows
+# Make the game page for joelisjoel.org/pnp/ (until Dec 8; frozen since as Tug 1, /projects/pnp/tug1/, edited in place, so
+# do not re-run it there): a full HTML document with only the site's own files (a CSP that allows
 # nothing else; the page uses system fonts), with the data's size for the loading bar, and a trimmed data.json (titles kept for the two sides and what they rest on;
 # lemma stories and their plain statements kept).
 # Usage: site_game.py <pages/game.html> <game data.json> <out dir>

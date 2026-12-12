@@ -4,6 +4,12 @@ One run a day, early morning Pacific time. A scheduled task resumes the Claude C
 built this and points it here. The run **prepares** everything and sends Joel the clip; nothing
 goes on joelisjoel.org and nothing is posted until Joel says so.
 
+**Paused since Dec 8 (status Dec 12).** OpenGoat's export changed shape on Dec 7, and the view this runbook
+refreshed is now **Tug 1**, frozen at the record of Dec 6 at joelisjoel.org/projects/pnp/tug1/: never write to
+it (its source, `pages/game.html`, has moved on). The current view is the tug of war at `/projects/pnp/tug/`
+(`pipeline/build_tug_v2.py`, then `pipeline/site_tug.py pages/tug_v2.html <tug_v2.json> <site>/projects/pnp/tug`).
+Rewrite steps 1–7 for it before the scheduled task is re-enabled; the paths below are the old run's.
+
 Repos and branches: this folder is in `joelisjoel/joelisjoel`, the site is `joelisjoel/joelisjoel.github.io`;
 both use branch `claude/p-np-project-overview-vf39gz`. The environment must allow `pequalnp.com`
 and `data.pequalnp.com` (the "Joelisjoel" cloud environment does).
@@ -63,7 +69,7 @@ Publish each page with its new `data.json` (Artifact tool, `url` set so the link
 
 **Size limit (from Dec 1):** an artifact file must be 16 MB or less, and the full data files passed that on Dec 1
 (16.5 to 18.2 MB at 119,000 lemmas). Publish the game page with the site's trimmed copy instead: run step 7's
-`site_game.py` first, then publish `pages/game.html` with `{"data.json": "<site>/pnp/data.json"}` (7.3 MB on Dec 1;
+`site_game.py` first, then publish `pages/game.html` with `{"data.json": "<site>/projects/pnp/tug1/data.json"}` (7.3 MB on Dec 1;
 it drops titles of lemmas no side uses and the plain statements). Skip the tug, roots and field pages while their
 data is over the limit, and say so in the message to Joel.
 
@@ -208,10 +214,11 @@ push the branch.
 ## 7. Prepare the site (do not publish)
 
 In `joelisjoel.github.io`, on the branch:
-- refresh the live game: `python3 pipeline/site_game.py pages/game.html $DATA/out/game/data.json <site>/pnp`;
+- (until Dec 8) refresh the live game: `python3 pipeline/site_game.py pages/game.html $DATA/out/game/data.json <site>/pnp`;
+  it now lives frozen at `<site>/projects/pnp/tug1/`, so skip this;
 - copy `clip/out/site/pnp-$DATE.mp4` to `videos/`, and its poster next to it: `clip/out/site/pnp-$DATE-poster.jpg`
   to `videos/pnp-$DATE-poster.jpg` (the video style ships a poster beside every video);
-- in `_data/home.yml`, item `pequalsnp`: add the new clip at the top of `videos:` (keep the 7
+- in `_data/home.yml`, item `pnp` (item `pequalsnp` until Dec 12): add the new clip at the top of its version's `videos:` (keep the 7
   newest in the list), refresh `images/home/pequalsnp-clip-poster.jpg` with the same poster (1280x720,
   16:9 like the clip: `cp clip/out/site/pnp-$DATE-poster.jpg <site>/images/home/pequalsnp-clip-poster.jpg`),
   and update the "As of …" sentence with the new numbers;

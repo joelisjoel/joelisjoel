@@ -20,8 +20,8 @@ page = re.sub(r'<link rel="(?:preconnect|stylesheet)"[^>]*fonts\.(?:googleapis|g
 assert 'googleapis' not in page and 'gstatic' not in page
 foot = '<footer class="band foot"><p>'
 assert page.count(foot) == 1
-page = page.replace(foot, foot + 'Part of <a href="/pnp/">P vs NP: the evidence so far</a> on '
-                    '<a href="/projects/pequalsnp/">Joel is Joel</a>. ', 1)
+page = page.replace(foot, foot + 'Version 2 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel; version 1 is '
+                    '<a href="/projects/pnp/tug1/">the evidence so far</a> (the record to Dec 6). ', 1)
 head = f'''<!doctype html>
 <html lang="en">
 <head>

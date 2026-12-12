@@ -51,7 +51,7 @@ or affiliated with pequalnp.com.
     proposed and by whom, each attempt, how it was settled, its plan role, and what it rests on and what rests on it,
     as links that fly to those lemmas; "Fly here", and "Watch … ▶" to replay its key event.
   - `window.pnpView` moves the camera and exposes the pieces the clip uses (`at`, `fit`, `area`, `busy`,
-    `eventView`, `reach`). Also served at joelisjoel.org/pnp/ (`pipeline/site_game.py` makes that copy, about 3.5 MB
+    `eventView`, `reach`). Also served, frozen at the record of Dec 6, as Tug 1 at joelisjoel.org/projects/pnp/tug1/ (`pipeline/site_game.py` made that copy, about 3.5 MB
     of data with the stories, with a CSP that allows only the site's own files).
 
 They were written as Claude artifacts, which wrap each file in a standard HTML document. To host
