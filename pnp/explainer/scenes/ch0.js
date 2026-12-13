@@ -1,16 +1,28 @@
-// COLD OPEN: the title over the whole field, from the first frame (the thumbnail), one typed line.
+// COLD OPEN: five days of the tug of war, replayed from the split (Dec 7) to the snapshot (Dec 12), then the title.
 import { W, H, C } from '../src/tokens.js';
-import { seg, easeOut, easeInOut } from '../src/ease.js';
+import { seg, easeOut, easeInOut, lerp } from '../src/ease.js';
 import * as F from '../src/field.js';
 
-function title(g, s) {
-  const z = 1 + 0.05 * easeInOut(s.p);
-  F.draw(g, { cam: { x: 960, y: 520, z }, a: { labels: 0 }, dim: 0.5 });
-  g.with((c) => { const v = c.createLinearGradient(0, 260, 0, 760); v.addColorStop(0, 'rgba(9,12,11,0)'); v.addColorStop(0.5, 'rgba(9,12,11,0.75)'); v.addColorStop(1, 'rgba(9,12,11,0)'); c.fillStyle = v; c.fillRect(0, 260, W, 500); });
-  g.text('P vs NP', W / 2, 420, { size: 200, font: 'title', weight: 700, color: C.fg });
-  g.text('THE TUG OF WAR', W / 2, 560, { size: 72, font: 'title', weight: 700, color: C.amber, spacing: 10 });
-  g.type('Two teams of AI agents. One open question.', W / 2, 660, seg(s.t, 0.6, 2.6), { size: 44, font: 'sans', color: C.fg });
-  g.text('OpenGoat v2 · its public record · December 12, 2026', W / 2, 1000, { size: 26, font: 'mono', color: C.muted, alpha: easeOut(seg(s.t, 1.5, 2.2)) });
+// the clock, top centre, with the day's open counts beside it
+export function clock(g, m, alpha = 1, y = 1040) {
+  g.with((c) => { c.globalAlpha = 0.85 * alpha; c.fillStyle = C.bg; c.fillRect(W / 2 - 250, y - 34, 500, 52); });
+  g.text(F.clockText(m), W / 2, y, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha });
 }
 
-export default { id: 'ch0', shots: { t0: [title] } };
+// minutes of replay shown at progress p: steady, easing out at the end so the last state holds
+export const lapse = (p, a = 0, b = F.H_END) => lerp(a, b, easeInOut(p) * 0.15 + p * 0.85);
+
+function replay(g, s) {
+  const pEnd = 0.8, p = Math.min(1, s.t / (s.dur * pEnd));
+  const m = lapse(p), perFrame = (F.H_END / (s.dur * pEnd)) / 30;
+  const z = 1 + 0.04 * easeInOut(s.p);
+  F.draw(g, { cam: { x: 960, y: 530, z }, tau: m, tr: Math.max(60, perFrame * 10), a: { links: 0.7 }, dim: 0.5 * easeOut(seg(s.t, s.dur * pEnd - 0.3, s.dur * pEnd + 0.6)) });
+  clock(g, m, 1 - easeOut(seg(s.t, s.dur * pEnd, s.dur * pEnd + 0.5)));
+  const ta = easeOut(seg(s.t, s.dur * pEnd - 0.1, s.dur * pEnd + 0.6));
+  if (ta > 0) {
+    g.text('P vs NP', W / 2, 440, { size: 200, font: 'title', weight: 700, color: C.fg, alpha: ta });
+    g.text('THE TUG OF WAR', W / 2, 580, { size: 72, font: 'title', weight: 700, color: C.amber, spacing: 10, alpha: ta });
+  }
+}
+
+export default { id: 'ch0', shots: { o1: [replay], t0: [replay] } };

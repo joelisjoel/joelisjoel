@@ -24,7 +24,7 @@ export const HOME = { x: 960, y: 540, z: 1 };
 function depth(u) {
   if (u.cat === 'field') return 0.04 + 0.49 * (1 - u.a) * (0.92 + 0.08 * u.j1);
   if (u.cat === 'parked') return 0.47 + 0.06 * u.j1;
-  if (u.cat === 'endzone') return 0.56 + 0.23 * (1 - Math.min(1, u.v / 0.6)) * (0.85 + 0.15 * u.j1);
+  if (u.cat === 'endzone') return 0.575 + 0.215 * (1 - Math.min(1, u.v / 0.6)) * (0.85 + 0.15 * u.j1) - 0.015 * u.j3;
   return 0.82 + 0.17 * u.j1;
 }
 export const U = [], byId = new Map();
@@ -37,9 +37,70 @@ for (const s of ['-1', '1', '0']) {
     U.push(u); byId.set(u.id, u);
   });
 }
-const bySideK = { '-1': [], '1': [] };
-for (const u of U) if (u.s) bySideK[u.s][u.k] = u;
+const bySideK = { '-1': [], '1': [], '0': [] };
+for (const u of U) bySideK[u.s][u.k] = u;
 for (const u of U) u.deps = u.cat === 'field' ? u.dk.map((k) => bySideK[u.s][k]).filter((w) => w && w.cat !== 'stands') : [];
+
+// ---- the replay (data/tug_hist.json, pipeline/build_tug_history.py): every unit's moves from the split to the snapshot.
+// A moment is given in minutes since HI.start (Dec 7, 07:00 UTC). setTime(m, tr) puts every unit where it was then; a
+// unit that changed place less than tr minutes before m is shown on its way. setTime(null) restores the snapshot.
+export const HI = await (await fetch('../data/tug_hist.json', { cache: 'no-store' })).json();
+const HC = HI.cats;                                  // unborn field parked endzone stands refuted withdrawn truth
+export const H_END = Math.round((HI.end - HI.start) / 60);
+const KEYM = HI.keys.map((t) => (t - HI.start) / 60);
+for (const s of ['-1', '1']) HI.sides[s].track.forEach((tr, k) => { const u = bySideK[s][k]; u.tr = tr; const d = HI.sides[s].deps[k]; u.hd = d ? d.map((i) => bySideK[s][i]) : null; });
+HI.sides['0'].born.forEach((b, k) => { bySideK['0'][k].bm = b; });
+for (const u of U) Object.assign(u, { fcat: u.cat, fv: u.v, fa: u.a, fwx: u.wx, fwy: u.wy, fdeps: u.deps, age: 1e9, from: -1 });
+function posFor(u, c, val) {
+  const cat = HC[c], v = val / 100;
+  const d = cat === 'field' ? 0.04 + 0.49 * (1 - v) * (0.92 + 0.08 * u.j1) : cat === 'parked' ? 0.47 + 0.06 * u.j1
+    : cat === 'endzone' ? 0.575 + 0.215 * (1 - Math.min(1, v / 0.6)) * (0.85 + 0.15 * u.j1) - 0.015 * u.j3 : 0.82 + 0.17 * u.j1;
+  return [X(along(u.s, d)), Y(0.04 + 0.92 * u.j2)];
+}
+export let NOW = null;                               // minute shown, or null for the snapshot
+export const CNT = { '-1': {}, '1': {}, '0': {} };
+const smooth = (t) => t * t * (3 - 2 * t);
+export function setTime(m, tr = 90) {
+  if (m == null) {
+    if (NOW === null) return;
+    for (const u of U) Object.assign(u, { cat: u.fcat, v: u.fv, a: u.fa, wx: u.fwx, wy: u.fwy, deps: u.fdeps, age: 1e9, from: -1 });
+    NOW = null; return;
+  }
+  NOW = m;
+  for (const s of ['-1', '1', '0']) for (const c of HC) CNT[s][c] = 0;
+  for (const u of U) {
+    if (!u.s) { u.cat = u.bm <= m ? 'truth' : 'unborn'; u.age = m - u.bm; CNT['0'][u.cat]++; continue; }
+    const t = u.tr; let lo = 0, hi = t.length / 4 - 1, i = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (t[mid * 4] <= m) { i = mid; lo = mid + 1; } else hi = mid - 1; }
+    if (i < 0 || t[i * 4 + 1] === 0) { u.cat = 'unborn'; CNT[u.s].unborn++; continue; }
+    const c = t[i * 4 + 1], val = t[i * 4 + 2], h = t[i * 4 + 3];
+    u.cat = HC[c]; CNT[u.s][u.cat]++;
+    if (c === 1 || c === 2) { u.v = h / 100; u.a = val / 100; } else { u.v = c === 3 ? val / 100 : 0; }
+    let [x, y] = posFor(u, c, val);
+    u.age = m - t[i * 4]; u.from = i > 0 ? t[(i - 1) * 4 + 1] : 0;
+    if (u.age < tr && i > 0 && u.from !== 0) {
+      const [x0, y0] = posFor(u, u.from, t[(i - 1) * 4 + 2]), p = smooth(Math.min(1, u.age / tr));
+      x = x0 + (x - x0) * p; y = y0 + (y - y0) * p;
+    }
+    u.wx = x; u.wy = y;
+  }
+  for (const u of U) if (u.s) u.deps = u.cat === 'field' && u.hd ? u.hd.filter((w) => w.cat === 'field' || w.cat === 'parked' || w.cat === 'endzone') : [];
+}
+// pull per side at minute m, between the hourly keyframes
+export function pullAt(s, m) {
+  const P = HI.sides[s].pull; let k = 0;
+  while (k < KEYM.length - 2 && KEYM[k + 1] <= m) k++;
+  const p = clamp((m - KEYM[k]) / (KEYM[k + 1] - KEYM[k]));
+  return lerp(P[k], P[Math.min(k + 1, P.length - 1)], p);
+}
+export const leanAt = (m) => { const e = pullAt('-1', m), n = pullAt('1', m); return e + n > 0 ? (n - e) / (n + e) : 0; };
+// "DEC 9 · 14:00 UTC"
+export function clockText(m, hours = true) {
+  const d = new Date((HI.start + m * 60) * 1000), mo = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][d.getUTCMonth()];
+  return hours ? `${mo} ${d.getUTCDate()} · ${String(d.getUTCHours()).padStart(2, '0')}:00 UTC` : `${mo} ${d.getUTCDate()}`;
+}
+// minutes since the replay's start for a UTC time like '2026-12-12T08:00:00Z'
+export const minOf = (iso) => (Date.parse(iso) / 1000 - HI.start) / 60;
 export const title = (id) => D.titles[id] || '';
 export const notes = (id) => D.notes[id] || null;
 export const statusWord = (u) => STW[u.st];
@@ -62,6 +123,8 @@ export function draw(g, o = {}) {
   const A = { zones: 1, truth: 1, stands: 1, refuted: 1, withdrawn: 1, endzone: 1, parked: 1, field: 1, links: 1, labels: 1, rope: 1, ...o.a };
   const S = { '-1': 1, '1': 1, '0': 1, ...o.side };
   const grow = o.grow ?? 1;
+  setTime(o.tau ?? null, o.tr ?? 90);
+  const live = NOW !== null, TR = o.tr ?? 90;
   const sx = (wx) => (wx - cam.x) * z + W / 2, sy = (wy) => (wy - cam.y) * z + H / 2;
   g.clear(C.bg);
   c.save();
@@ -130,10 +193,34 @@ export function draw(g, o = {}) {
     if (h > 0.3) { c.globalAlpha = al * (0.1 + 0.25 * h); c.fillStyle = col; c.beginPath(); c.arc(x, y, (4 + 10 * h) * k * 0.8, 0, 6.2832); c.fill(); }
     c.globalAlpha = al * (0.55 + 0.45 * h); c.fillStyle = h > 0.5 ? '#ffffff' : col; c.beginPath(); c.arc(x, y, (1.4 + 3.8 * h) * k * 0.8, 0, 6.2832); c.fill();
   }
+  // the replay's moments: a ring where a lemma is born, a flash where one is proved, a red ring where one is refuted
+  if (live && (o.flash ?? 1) > 0) {
+    const fl = o.flash ?? 1;
+    for (const [test, color, r0, r1, a0] of [
+      [(u) => u.from === 0 && (u.cat === 'field' || u.cat === 'parked'), null, 2, 9, 0.7],
+      [(u) => (u.from === 1 || u.from === 2) && (u.cat === 'endzone' || u.cat === 'stands'), '#ffffff', 2, 7, 0.8],
+      [(u) => (u.from === 1 || u.from === 2) && u.cat === 'refuted', C.refuted, 3, 14, 0.9],
+      [(u) => (u.from === 1 || u.from === 2) && u.cat === 'withdrawn', C.muted, 2, 6, 0.5]]) {
+      for (const s of [-1, 1]) {
+        const sideA = S[s] * fl; if (sideA <= 0) continue;
+        c.strokeStyle = color || (s < 0 ? C.eq : C.neq); c.lineWidth = 1.2 * Math.sqrt(z);
+        const steps = 4;
+        for (let b = 0; b < steps; b++) {
+          c.globalAlpha = a0 * sideA * (1 - (b + 0.5) / steps); c.beginPath(); let any = false;
+          for (const u of bySideK[s]) {
+            if (!u || u.age >= TR || !test(u) || !vis(u)) continue;
+            const q = u.age / TR; if (Math.floor(q * steps) !== b) continue;
+            const x = sx(u.wx), y = sy(u.wy), r = (r0 + (r1 - r0) * q) * k * 0.8; c.moveTo(x + r, y); c.arc(x, y, r, 0, 6.2832); any = true;
+          }
+          if (any) c.stroke();
+        }
+      }
+    }
+  }
   c.restore();
   // rope and knot
   if (A.rope > 0) {
-    const [kx, ky] = knotWorld(o.lean ?? 1), x0 = sx(X(along(-1, 0.545))), x1 = sx(X(along(1, 0.545))), y = sy(ky), X0 = sx(kx);
+    const [kx, ky] = knotWorld(live ? (o.lean ?? 1) * leanAt(NOW) / LEAN : (o.lean ?? 1)), x0 = sx(X(along(-1, 0.545))), x1 = sx(X(along(1, 0.545))), y = sy(ky), X0 = sx(kx);
     g.with((c) => { c.globalAlpha = 0.8 * A.rope; c.strokeStyle = C.amber; c.lineWidth = 3 * Math.sqrt(z); c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
       const kw = 58 * Math.sqrt(z), kh = 22 * Math.sqrt(z); c.globalAlpha = A.rope; c.fillStyle = C.bg; c.lineWidth = 2.5; c.beginPath(); c.roundRect(X0 - kw, y - kh, kw * 2, kh * 2, kh); c.fill(); c.stroke(); });
     g.text('P ?= NP', X0, y + 2, { size: 30 * Math.sqrt(z), font: 'title', weight: 700, color: C.fg, alpha: A.rope });
@@ -144,11 +231,12 @@ export function draw(g, o = {}) {
     for (const s of [-1, 1]) {
       const sd = D.sides[s], col = s < 0 ? C.eq : C.neq, nm = s < 0 ? 'EQUAL' : 'NOT EQUAL', ys = sy(L.y0) - 44;
       const at = (d) => Math.max(110, Math.min(W - 110, sx(X(along(s, d)))));
-      lab(`${nm} · FIELD`, at(0.28), ys, col, 22); lab(`${fmt(sd.count.field)} open`, at(0.28), ys + 26, col, 20, 400);
-      lab('END ZONE', at(0.675), ys, col, 22); lab(`${fmt(sd.count.endzone)} in service`, at(0.675), ys + 26, col, 20, 400);
-      lab('STANDS', at(0.905), ys, C.muted, 22); lab(`${fmt(sd.count.stands)} retired`, at(0.905), ys + 26, C.muted, 20, 400);
+      const cn = live ? CNT[s] : sd.count;
+      lab(`${nm} · FIELD`, at(0.28), ys, col, 22); lab(`${fmt(cn.field)} open`, at(0.28), ys + 26, col, 20, 400);
+      lab('END ZONE', at(0.675), ys, col, 22); lab(`${fmt(cn.endzone)} in service`, at(0.675), ys + 26, col, 20, 400);
+      lab('STANDS', at(0.905), ys, C.muted, 22); lab(`${fmt(cn.stands)} retired`, at(0.905), ys + 26, C.muted, 20, 400);
     }
-    lab(`TRUTH · ${fmt(T.count.truth)} RE-CHECKED RESULTS · SUPPORTS NEITHER SIDE`, sx(960), sy(L.ty0) - 18, C.tru, 22);
+    lab(`TRUTH · ${fmt(live ? CNT['0'].truth : T.count.truth)} RE-CHECKED RESULTS · SUPPORTS NEITHER SIDE`, sx(960), sy(L.ty0) - 18, C.tru, 22);
   }
   // highlight rings
   for (const h of o.hi || []) { const u = byId.get(h.id); if (!u) continue; const x = sx(u.wx), y = sy(u.wy), r = (h.r || 16) * Math.sqrt(z);
