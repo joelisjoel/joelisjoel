@@ -36,9 +36,10 @@ for now"). Credit on the end card.
 
 ## Music
 
-- Stem: repo `dendroslabs.github.io`, `video/score-lab/out/pnp_tug.flac` (cue `video/score-lab/cues/pnp_tug.py`,
-  laid onto this `timing.json` by the score-lab session; 48 kHz stereo, 180.0 s, -16 LUFS, unducked). Copy it to
-  `audio/score_78.flac`.
+- Stem: repo `dendroslabs.github.io`, `video/score-lab/out/pnp_tug.flac` at 2bee6c9 (branch
+  `claude/adoring-volta-8f6a7s`), rendered by the music department from its cue in `joelisjoel/Saga`
+  (`talent/music/cues/pnp_tug.py`, on `claude/music-department` until it merges) onto this `timing.json`; 48 kHz
+  stereo, 190.5 s, -16 LUFS, unducked. Copy it to `audio/score_78.flac`.
 - Mix (`MUSIC=house`): voice at -26.8 LUFS, music at -24 LUFS then x0.7, ducked by the voice
   (`sidechaincompress=threshold=0.017:ratio=6:attack=25:release=700:knee=4`); final -15 LUFS, true peak -1.5 dB.
   Measured: the voice sits 9.2 dB over the ducked music while she speaks; the music rises 7.8 dB between lines.
