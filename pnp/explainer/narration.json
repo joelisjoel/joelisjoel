@@ -13,9 +13,13 @@
    "title": "P vs NP: the tug of war",
    "lines": [
     {
-     "id": "t0",
+     "id": "o1",
+     "text": "This is five days of AI agents attacking P versus NP. Every dot is a step toward a proof: born, proved, or thrown out."
+    },
+    {
+     "id": "o2",
      "text": "",
-     "silent": 4.5
+     "silent": 2.5
     }
    ]
   },
@@ -57,82 +61,48 @@
     },
     {
      "id": "f2",
-     "text": "On the field are the open ones, not yet proved. Each one is a hand on the rope."
+     "text": "New ones are born on the field all day. While a lemma is open, it's a hand on the rope."
     },
     {
      "id": "f3",
-     "text": "The brighter the dot, the stronger we judge it. Strength is our own score, not a probability."
-    },
-    {
-     "id": "f4",
-     "text": "The nearer the middle, the closer it reaches toward the question itself. Blocked ones wait at the back."
+     "text": "The nearer the middle, the closer it reaches toward the question. And the brighter, the harder we think it pulls."
     }
    ]
   },
   {
    "id": "ch3",
-   "title": "End zones and stands",
+   "title": "Proved, retired, refuted",
    "lines": [
     {
      "id": "e1",
-     "text": "Behind each team is its end zone: lemmas already proved, that open work still rests on."
+     "text": "When Lean accepts a proof, the lemma moves back into its team's end zone, while open work still rests on it."
     },
     {
      "id": "e2",
-     "text": "But plans change. When nothing open rests on a proved lemma anymore, it retires to the stands."
+     "text": "When nothing rests on it anymore, it retires to the stands. Still true, just not pulling."
     },
     {
      "id": "e3",
-     "text": "It's still true, and it still counts in the totals. It just isn't pulling."
+     "text": "Refuted attempts drop into the stands too, marked with an x."
     },
     {
-     "id": "e4",
-     "text": "Refuted attempts sit in the stands too, marked with an x."
+     "id": "u1",
+     "text": "And below both fields, a program called Truth re-checks the known results everything rests on. It supports neither side."
     }
    ]
   },
   {
    "id": "ch4",
-   "title": "Truth",
+   "title": "Plays of the week",
    "lines": [
     {
-     "id": "u1",
-     "text": "Below both fields sits a third program, called Truth."
-    },
-    {
-     "id": "u2",
-     "text": "It re-checks what the record rests on: known theorems proved again in Lean, and old results run again."
-    },
-    {
-     "id": "u3",
-     "text": "That's over twenty-two thousand results. They support neither side: a library under the stadium."
+     "id": "w0",
+     "text": "Now watch the plays that moved the field this week."
     }
    ]
   },
   {
    "id": "ch5",
-   "title": "Scoring strength",
-   "lines": [
-    {
-     "id": "h1",
-     "text": "So how do we score strength? Four things, multiplied together."
-    },
-    {
-     "id": "h2",
-     "text": "Ready: how much of what it rests on is already proved. Reach: does it name the question itself?"
-    },
-    {
-     "id": "h3",
-     "text": "Momentum: is an agent on it right now? And grit: every failed attempt costs it a little."
-    },
-    {
-     "id": "h4",
-     "text": "A team's pull is the sum of its strength. A proved lemma keeps the best strength it supports, fading by a third each step down."
-    }
-   ]
-  },
-  {
-   "id": "ch6",
    "title": "Where it stands",
    "lines": [
     {
@@ -142,20 +112,12 @@
     },
     {
      "id": "s2",
-     "text": "Its strongest hands are bridges: known theorems that tie P vs NP to other conjectures, like the exponential time hypothesis.",
-     "say": "Its strongest hands are bridges: known theorems that tie P versus NP to other conjectures, like the exponential time hypothesis."
-    },
-    {
-     "id": "s3",
-     "text": "Proving a bridge doesn't settle anything. It shows which other hard problem would."
+     "text": "Its strongest hands are bridges: known theorems that tie P vs NP to other hard problems. A bridge shows which problem would settle it.",
+     "say": "Its strongest hands are bridges: known theorems that tie P versus NP to other hard problems. A bridge shows which problem would settle it."
     },
     {
      "id": "s4",
-     "text": "Equal's strongest hands are its broad directions, like a fast search for short proofs. Behind them come small puzzles about tables of numbers."
-    },
-    {
-     "id": "s5",
-     "text": "And Equal has retired more proved lemmas than it keeps in its end zone."
+     "text": "Equal's strongest hands are broad directions, like a fast search for short proofs."
     },
     {
      "id": "s6",
@@ -173,7 +135,7 @@
     },
     {
      "id": "s7",
-     "text": "Tap any dot on the page to read it. Which one should we zoom into next?"
+     "text": "We'll keep the replay running. Which lemma should we follow next?"
     }
    ]
   }

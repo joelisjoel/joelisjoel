@@ -1,53 +1,59 @@
-// THE FIELD: each dot is a lemma; the open ones are hands on the rope; brightness is strength; nearness to the middle is reach.
+// THE FIELD, in motion (Dec 8 to Dec 9): a lemma is born; the open ones are hands on the rope; nearer the middle reaches
+// further toward the question; brighter pulls harder.
 import { W, H, C } from '../src/tokens.js';
-import { seg, easeOut, easeInOut, clamp } from '../src/ease.js';
+import { seg, easeOut, easeInOut, lerp, clamp } from '../src/ease.js';
 import * as F from '../src/field.js';
+import { clock } from './ch0.js';
 
-const len = (u) => F.title(u.id).length;
-const EX = F.pick((u) => u.s === -1 && u.cat === 'field' && len(u) > 50 && len(u) < 130 && F.notes(u.id), 1)[0];
-const DIM = { truth: 0.2, stands: 0.25, withdrawn: 0.25, refuted: 0.25, endzone: 0.3, parked: 0.4, links: 0.5, labels: 0.4 };
+export const banner = (g, txt, a, y = 160, w = 980, sub = null) => {
+  if (a <= 0) return;
+  g.with((c) => { c.globalAlpha = a * 0.88; c.fillStyle = C.bg; c.fillRect(W / 2 - w / 2, y - 40, w, sub ? 116 : 76); });
+  g.text(txt, W / 2, y, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: a });
+  if (sub) g.text(sub, W / 2, y + 48, { size: 28, font: 'mono', color: C.muted, alpha: a });
+};
+// where a unit stands at minutes m0 and m1
+export function path(u, m0, m1) { F.setTime(m0, 1); const a = [u.wx, u.wy]; F.setTime(m1, 1); const b = [u.wx, u.wy]; F.setTime(null); return [a, b]; }
+const birthOf = (u) => F.moves(u).find((e) => e.cat !== 'unborn').m;
+const hhmm = (m) => F.clockText(m, 'exact').replace(/^\w+ \d+ · /, '');
 
-// f1: zoom to one lemma and read it
-function one(g, s) {
-  const zc = F.camAt(EX.wx, EX.wy, 4.2), cam = F.camMix(F.HOME, zc, easeInOut(seg(s.t, 0, 1.6)));
-  F.draw(g, { cam, a: { labels: 1 - seg(s.t, 0, 0.6) }, hi: [{ id: EX.id, alpha: easeOut(seg(s.t, 1.4, 1.8)), r: 14 }] });
-  const [x] = F.at(EX.id, zc), cx = x < W / 2 ? 1040 : 120;
-  F.card(g, cx, 170, 760, EX.id, { alpha: easeOut(seg(s.t, 1.8, 2.3)), rows: 5, foot: ['one lemma: a statement to prove in Lean'] });
+// f1: one lemma is born, and we read it
+const B = F.unit('og-24f6dd5190b9'), MB = birthOf(B);   // B2-04: parity is not in AC0 (a known theorem, re-proved), born Dec 8 22:03
+const [B0] = path(B, MB + 5, MB + 5);
+function born(g, s) {
+  const m = lerp(MB - 100, MB + 140, s.p), zc = F.camAt(B0[0] - 140, B0[1], 3.6);
+  const cam = F.camMix(F.HOME, zc, easeInOut(seg(s.t, 0, 1.6)));
+  F.draw(g, { cam, tau: m, tr: 40, a: { labels: 1 - seg(s.t, 0, 0.6) }, hi: [{ id: B.id, alpha: m > MB ? easeOut(seg(m, MB + 15, MB + 40)) : 0, r: 14 }] });
+  clock(g, m);
+  F.card(g, 120, 190, 800, B.id, { alpha: easeOut(seg(m, MB + 30, MB + 60)), rows: 4, status: 'open', foot: [`born ${hhmm(MB)} · one lemma: a statement to prove in Lean`] });
 }
 
 // f2: the open lemmas, each a hand on the rope
-const HANDS = [...F.pick((u) => u.s === -1 && u.cat === 'field', 36), ...F.pick((u) => u.s === 1 && u.cat === 'field', 36)];
+const M2a = F.minOf('2026-12-09T00:30:00Z'), M2b = F.minOf('2026-12-09T10:00:00Z');
 function hands(g, s) {
-  F.draw(g, { a: { ...DIM, field: 1, labels: 0 } });
-  const [, ry] = F.toScreen(F.HOME, 0, F.Y(0.5));
+  const m = lerp(M2a, M2b, s.p);
+  F.draw(g, { tau: m, tr: 90, a: { stands: 0.3, withdrawn: 0.3, refuted: 0.3, endzone: 0.45, truth: 0.3, links: 0.4, labels: 0.5 } });
+  clock(g, m);
+  const ky = F.toScreen(F.HOME, 0, F.Y(0.5))[1];
   g.with((c) => {
-    HANDS.forEach((u, i) => { const p = easeOut(seg(s.t, 0.8 + (i % 36) * 0.03, 1.6 + (i % 36) * 0.03)); if (p <= 0) return;
-      const [x, y] = F.at(u.id); c.globalAlpha = 0.55 * p; c.strokeStyle = C.amber; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + (ry - y) * p); c.stroke(); });
+    c.strokeStyle = C.amber; c.lineWidth = 1.2;
+    const grow = easeOut(seg(s.t, 0.6, 2.0));
+    for (const u of F.U) {
+      if (u.cat !== 'field' || u.j3 > 0.18) continue;
+      const [x, y] = F.toScreen(F.HOME, u.wx, u.wy), p = clamp(grow * 1.4 - u.j1 * 0.4);
+      if (p <= 0) continue;
+      c.globalAlpha = 0.5 * p; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + (ky - y) * p); c.stroke();
+    }
   });
-  const a = easeOut(seg(s.t, 0.3, 0.8));
-  g.with((c) => { c.globalAlpha = a; c.fillStyle = 'rgba(9,12,11,0.85)'; c.fillRect(W / 2 - 330, 110, 660, 76); });
-  g.text('OPEN: NOT YET PROVED', W / 2, 150, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: a });
+  banner(g, 'OPEN: NOT YET PROVED · A HAND ON THE ROPE', easeOut(seg(s.t, 0.3, 0.8)), 160, 1100);
 }
 
-// f3: brightness is strength: a dim dot and a bright one, side by side
-const NF = F.U.filter((u) => u.s === 1 && u.cat === 'field');
-const BRIGHT = F.pick((u) => u.s === 1 && u.cat === 'field' && u.d < 0.3, 1)[0];
-const DULL = NF.filter((u) => u.v < 0.12 && Math.abs(u.wx - BRIGHT.wx) < 140 && Math.abs(u.wy - BRIGHT.wy) > 60 && Math.abs(u.wy - BRIGHT.wy) < 170).sort((a, b) => a.v - b.v)[0] || NF.sort((a, b) => a.v - b.v)[0];
-function bright(g, s) {
-  const mid = F.camAt((BRIGHT.wx + DULL.wx) / 2, (BRIGHT.wy + DULL.wy) / 2, 3.2), cam = F.camMix(F.zoneCam(1, 'field', 1.6), mid, easeInOut(seg(s.t, 0, 1.4)));
-  F.draw(g, { cam, a: { labels: 0 }, hi: [{ id: BRIGHT.id, alpha: easeOut(seg(s.t, 1.5, 1.9)), r: 26 }, { id: DULL.id, alpha: easeOut(seg(s.t, 2.2, 2.6)), r: 18, color: C.muted }] });
-  for (const [u, t0, col] of [[BRIGHT, 1.5, C.amber], [DULL, 2.2, C.muted]]) {
-    const [x, y] = F.at(u.id, cam), right = x < W - 420;
-    g.text(`strength ${u.v.toFixed(2)}`, x + (right ? 60 : -60), y, { size: 44, font: 'mono', weight: 700, color: col, align: right ? 'left' : 'right', alpha: easeOut(seg(s.t, t0, t0 + 0.4)) });
-  }
-  g.with((c) => { c.globalAlpha = easeOut(seg(s.t, 3.2, 3.7)); c.fillStyle = 'rgba(9,12,11,0.85)'; c.fillRect(W / 2 - 520, 120, 1040, 76); });
-  g.text('STRENGTH: OUR OWN SCORE, NOT A PROBABILITY', W / 2, 160, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 3.2, 3.7)) });
-}
-
-// f4a: nearer the middle, closer to the question
+// f3: nearer the middle reaches further toward the question; brighter pulls harder (our own score)
+const M3a = M2b, M3b = F.minOf('2026-12-09T18:00:00Z');
 function reach(g, s) {
-  F.draw(g, { a: { ...DIM, field: 1 } });
-  const [kx, ky] = F.toScreen(F.HOME, ...F.knotWorld(1));
+  const m = lerp(M3a, M3b, s.p);
+  F.draw(g, { tau: m, tr: 90, a: { stands: 0.3, withdrawn: 0.3, refuted: 0.3, endzone: 0.45, truth: 0.3, links: 0.5 } });
+  clock(g, m);
+  const [kx, ky] = F.toScreen(F.HOME, ...F.knotWorld(F.leanAt(m) / F.LEAN));
   for (const sd of [-1, 1]) {
     const x0 = F.X(F.along(sd, 0.5)), x1 = kx - sd * 90, p = easeInOut(seg(s.t, 0.3, 1.6)), y = ky - 150;
     const xe = x0 + (x1 - x0) * p, col = sd < 0 ? C.eq : C.neq;
@@ -55,22 +61,14 @@ function reach(g, s) {
     if (p > 0.05) g.path([[xe + sd * 18, y - 16], [xe, y], [xe + sd * 18, y + 16]], { color: col, width: 5, glow: 0 });
   }
   g.text('closer to the question', kx, ky - 210, { size: 40, font: 'title', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 1.2, 1.7)) });
-}
-// f4b: blocked lemmas wait at the back of the field
-function parked(g, s) {
-  const cam = F.camMix(F.HOME, F.camAt(F.X(F.along(-1, 0.5)), F.Y(0.5), 2.4), easeInOut(seg(s.t, 0, 1.2)));
-  F.draw(g, { cam, a: { ...DIM, field: 0.3, parked: 1 + 0.6 * seg(s.t, 1.0, 1.6), labels: 0 } });
-  g.with((c) => { c.globalAlpha = easeOut(seg(s.t, 1.0, 1.5)); c.fillStyle = 'rgba(9,12,11,0.85)'; c.fillRect(W / 2 - 430, 120, 860, 76); });
-  g.text('BLOCKED: PARKED AT THE BACK', W / 2, 160, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 1.0, 1.5)) });
-  g.text(`${F.fmt(F.E.count.parked)} on Equal's side · ${F.fmt(F.N.count.parked)} on Not equal's`, W / 2, 230, { size: 30, font: 'mono', color: C.muted, alpha: easeOut(seg(s.t, 1.5, 2.0)) });
+  banner(g, 'BRIGHTER: PULLS HARDER, BY OUR OWN SCORE', easeOut(seg(s.t, s.dur * 0.55, s.dur * 0.55 + 0.5)), 876, 1060);
 }
 
 export default {
   id: 'ch2',
   shots: {
-    f1: [one],
+    f1: [born],
     f2: [hands],
-    f3: [bright],
-    f4: [{ draw: reach, w: 1.1 }, { draw: parked, w: 1 }],
+    f3: [reach],
   },
 };

@@ -2,6 +2,7 @@
 import { W, H, C } from '../src/tokens.js';
 import { seg, easeOut, easeInOut, backOut, lerp, clamp, rng } from '../src/ease.js';
 import * as F from '../src/field.js';
+import { clock } from './ch0.js';
 
 // a 4x4 grid where each row and column holds 1-4 once (a small Latin square)
 const SOL = [[1, 2, 3, 4], [3, 4, 1, 2], [2, 1, 4, 3], [4, 3, 2, 1]];
@@ -85,31 +86,26 @@ function fleet(g, s) {
   g.text(`${F.fmt(F.D.counters.lemmas)} lemmas in the record`, 120, 960, { size: 34, font: 'mono', color: C.fg, align: 'left', alpha: easeOut(seg(s.lt, 2.0, 2.6)) });
 }
 
-// q4: December 7: the fleet splits into two teams
-const SPLIT = Array.from({ length: 260 }, (_, i) => { const R = rng(500 + i); return { s: i % 2 ? 1 : -1, x: 760 + R() * 400, y: 300 + R() * 440, tx: R(), ty: R() }; });
-const nE = Object.values(F.E.count).reduce((a, b) => a + b, 0), nN = Object.values(F.N.count).reduce((a, b) => a + b, 0);
+// q4: December 7: the fleet splits into two teams. The replay from the split: Equal starts with what it carried over,
+// Not equal with a handful.
+export const M_SPLIT = F.minOf('2026-12-07T07:40:00Z'), M_Q5 = F.minOf('2026-12-07T20:00:00Z'), M_F1 = F.minOf('2026-12-08T06:00:00Z');
 function split(g, s) {
-  g.clear(C.bg);
-  const p = easeInOut(seg(s.lt, 1.2, 3.4));
-  for (const d of SPLIT) {
-    const tx = d.s < 0 ? 140 + d.tx * 560 : 1220 + d.tx * 560, ty = 330 + d.ty * 420;
-    g.dot(lerp(d.x, tx, p), lerp(d.y, ty, p), 5, { color: p < 0.05 ? C.muted : d.s < 0 ? C.eq : C.neq, glow: 0, alpha: 0.9 });
+  const m = lerp(M_SPLIT, M_Q5, s.p);
+  F.draw(g, { tau: m, tr: 120, a: { labels: 0, rope: 0, links: 0.6 } });
+  clock(g, m, easeOut(seg(s.t, 0, 0.5)));
+  const a1 = easeOut(seg(s.lt, 2.6, 3.2)), a2 = easeOut(seg(s.lt, 4.6, 5.2));
+  for (const [x, nm, sub, col, a] of [[480, 'EQUAL', 'tries to prove P = NP', C.eq, a1], [1440, 'NOT EQUAL', 'tries to prove P ≠ NP', C.neq, a2]]) {
+    g.with((c) => { c.globalAlpha = 0.85 * a; c.fillStyle = C.bg; c.fillRect(x - 300, 330, 600, 190); });
+    g.text(nm, x, 410, { size: 92, font: 'title', weight: 700, color: col, alpha: a });
+    g.text(sub, x, 480, { size: 40, font: 'sans', color: C.fg, alpha: a });
   }
-  g.with((c) => { c.globalAlpha = easeOut(seg(s.lt, 0, 0.5)); c.fillStyle = C.amber; c.fillRect(W / 2 - 110, 120, 220, 70); });
-  g.text('DEC 7', W / 2, 158, { size: 48, font: 'title', weight: 700, color: C.bg, alpha: easeOut(seg(s.lt, 0, 0.5)) });
-  const a1 = easeOut(seg(s.lt, 3.0, 3.6)), a2 = easeOut(seg(s.lt, 5.0, 5.6));
-  g.text('EQUAL', 420, 250, { size: 80, font: 'title', weight: 700, color: C.eq, alpha: a1 });
-  g.text('tries to prove P = NP', 420, 820, { size: 40, font: 'sans', color: C.fg, alpha: a1 });
-  g.text(`${F.fmt(nE)} lemmas`, 420, 875, { size: 30, font: 'mono', color: C.muted, alpha: a1 });
-  g.text('NOT EQUAL', 1500, 250, { size: 80, font: 'title', weight: 700, color: C.neq, alpha: a2 });
-  g.text('tries to prove P ≠ NP', 1500, 820, { size: 40, font: 'sans', color: C.fg, alpha: a2 });
-  g.text(`${F.fmt(nN)} lemmas`, 1500, 875, { size: 30, font: 'mono', color: C.muted, alpha: a2 });
 }
 
-// q5: the tug of war: the field fills in, the rope and the question appear
+// q5: the tug of war: the rope and the question appear over the replay
 function field(g, s) {
-  const p = easeOut(seg(s.t, 0, 2.6));
-  F.draw(g, { cam: F.camMix({ x: 960, y: 470, z: 1.25 }, F.HOME, easeInOut(seg(s.t, 0, 3.5))), grow: p, a: { rope: easeOut(seg(s.t, 1.6, 2.4)), labels: easeOut(seg(s.t, 2.4, 3.2)), truth: 0.25, zones: 0.5 + 0.5 * p }, lean: 0 });
+  const m = lerp(M_Q5, M_F1, s.p);
+  F.draw(g, { tau: m, tr: 120, a: { rope: easeOut(seg(s.t, 0.4, 1.2)), labels: easeOut(seg(s.t, 1.4, 2.2)) } });
+  clock(g, m);
 }
 
 export default {

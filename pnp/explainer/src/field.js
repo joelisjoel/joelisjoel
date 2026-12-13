@@ -58,6 +58,7 @@ function posFor(u, c, val) {
   return [X(along(u.s, d)), Y(0.04 + 0.92 * u.j2)];
 }
 export let NOW = null;                               // minute shown, or null for the snapshot
+let lastTR = null;
 export const CNT = { '-1': {}, '1': {}, '0': {} };
 const smooth = (t) => t * t * (3 - 2 * t);
 export function setTime(m, tr = 90) {
@@ -66,7 +67,8 @@ export function setTime(m, tr = 90) {
     for (const u of U) Object.assign(u, { cat: u.fcat, v: u.fv, a: u.fa, wx: u.fwx, wy: u.fwy, deps: u.fdeps, age: 1e9, from: -1 });
     NOW = null; return;
   }
-  NOW = m;
+  if (m === NOW && tr === lastTR) return;
+  NOW = m; lastTR = tr;
   for (const s of ['-1', '1', '0']) for (const c of HC) CNT[s][c] = 0;
   for (const u of U) {
     if (!u.s) { u.cat = u.bm <= m ? 'truth' : 'unborn'; u.age = m - u.bm; CNT['0'][u.cat]++; continue; }
@@ -86,6 +88,17 @@ export function setTime(m, tr = 90) {
   }
   for (const u of U) if (u.s) u.deps = u.cat === 'field' && u.hd ? u.hd.filter((w) => w.cat === 'field' || w.cat === 'parked' || w.cat === 'endzone') : [];
 }
+// a unit's moves, and the units that moved from one of `from` into `to` between minutes m0 and m1 (first such move)
+export const moves = (u) => { const t = u.tr || [], out = []; for (let i = 0; i < t.length; i += 4) out.push({ m: t[i], cat: HC[t[i + 1]], val: t[i + 2], h: t[i + 3] }); return out; };
+export function movers(side, from, to, m0, m1, f = () => true) {
+  const res = [];
+  for (const u of bySideK[side]) {
+    if (!u || !u.tr) continue; const t = u.tr;
+    for (let i = 4; i < t.length; i += 4) if (HC[t[i + 1]] === to && from.includes(HC[t[i - 3]]) && t[i] >= m0 && t[i] <= m1 && f(u, t[i])) { res.push({ u, m: t[i] }); break; }
+  }
+  return res;
+}
+export const unit = (id) => byId.get(id);
 // pull per side at minute m, between the hourly keyframes
 export function pullAt(s, m) {
   const P = HI.sides[s].pull; let k = 0;
@@ -97,7 +110,8 @@ export const leanAt = (m) => { const e = pullAt('-1', m), n = pullAt('1', m); re
 // "DEC 9 · 14:00 UTC"
 export function clockText(m, hours = true) {
   const d = new Date((HI.start + m * 60) * 1000), mo = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][d.getUTCMonth()];
-  return hours ? `${mo} ${d.getUTCDate()} · ${String(d.getUTCHours()).padStart(2, '0')}:00 UTC` : `${mo} ${d.getUTCDate()}`;
+  const hh = String(d.getUTCHours()).padStart(2, '0'), mm = hours === 'exact' ? String(d.getUTCMinutes()).padStart(2, '0') : '00';
+  return hours ? `${mo} ${d.getUTCDate()} · ${hh}:${mm} UTC` : `${mo} ${d.getUTCDate()}`;
 }
 // minutes since the replay's start for a UTC time like '2026-12-12T08:00:00Z'
 export const minOf = (iso) => (Date.parse(iso) / 1000 - HI.start) / 60;
@@ -257,13 +271,13 @@ export function wrapRows(g, text, maxW, size, font = 'sans', weight = 400, maxRo
 }
 
 // a lemma's card: id, side and status, then its statement word for word (cut with … when long), then optional notes
-export function card(g, x, y, w, id, { alpha = 1, rows = 5, foot = [], size = 30, reveal = 1 } = {}) {
+export function card(g, x, y, w, id, { alpha = 1, rows = 5, foot = [], size = 30, reveal = 1, status = null } = {}) {
   const u = byId.get(id), col = u.s < 0 ? C.eq : u.s > 0 ? C.neq : C.tru;
   const text = title(id) || 'Statement not loaded in this view.';
   const lines = wrapRows(g, text, w - 56, size, 'sans', 400, rows);
   const lh = size * 1.3, h = 70 + lines.length * lh + foot.length * 34 + 22;
   g.with((c) => { c.globalAlpha = alpha; c.fillStyle = 'rgba(17,24,21,0.96)'; c.fillRect(x, y, w, h); c.fillStyle = col; c.fillRect(x, y, 6, h); c.strokeStyle = C.rule; c.lineWidth = 1.5; c.strokeRect(x, y, w, h); });
-  g.text(`${id} · ${SIDE[u.s]} · ${statusWord(u)}`, x + 28, y + 36, { size: 22, font: 'mono', color: C.muted, align: 'left', alpha });
+  g.text(`${id} · ${SIDE[u.s]} · ${status ?? statusWord(u)}`, x + 28, y + 36, { size: 22, font: 'mono', color: C.muted, align: 'left', alpha });
   const n = Math.ceil(lines.length * clamp(reveal));
   lines.slice(0, n).forEach((r, i) => g.text(r, x + 28, y + 76 + i * lh, { size, font: 'sans', color: C.fg, align: 'left', alpha }));
   foot.forEach((f, i) => g.text(f, x + 28, y + 76 + lines.length * lh + 6 + i * 34, { size: 22, font: 'mono', color: C.amber, align: 'left', alpha }));
