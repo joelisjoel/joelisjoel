@@ -10,9 +10,9 @@
    "lines": [
     {
      "id": "o1",
-     "text": "This is five days of AI agents attacking P versus NP. Every dot is a step toward a proof: born, proved, or thrown out.",
+     "text": "Five days of AI agents attacking P versus NP. Every dot is a step toward a proof: born, proved, or thrown out.",
      "start": 0.0,
-     "speech": 8.405333333333333,
+     "speech": 8.085333333333333,
      "dur": 9.0
     },
     {
@@ -147,30 +147,30 @@
     },
     {
      "id": "w1",
-     "text": "December 11, a success: an outside prover proved a bridge. If some puzzles take time that multiplies with each piece you add, as most experts believe, then P is not NP. That belief is still unproved.",
+     "text": "December 11: a known bridge, now checked by Lean. If some puzzles take time that multiplies with each piece you add, as most experts believe, then P is not NP. That belief is still unproved.",
      "start": 93.5,
-     "speech": 12.650666666666666,
+     "speech": 12.053333333333333,
      "dur": 13.0
     },
     {
      "id": "w2",
-     "text": "That afternoon, Equal pulled more than 1,200 small questions about coloring networks, most of them born that same day. Nearly three in four sat under questions that got answered anyway: scaffolding coming down.",
+     "text": "That afternoon, Equal withdrew over 1,200 small questions about coloring networks, most born that same day. Nearly three in four sat under questions answered anyway: scaffolding coming down.",
      "start": 106.5,
-     "speech": 12.586666666666666,
+     "speech": 11.52,
      "dur": 13.0
     },
     {
      "id": "w3",
-     "text": "Then, on December 12, Not equal poured over 5,600 lemmas onto the field in under eleven hours, many of them pieces of one puzzle: can fourteen rectangles cover a grid? Outside provers proved most of them within hours.",
+     "text": "On December 12, Not equal poured over 5,600 lemmas onto the field in under eleven hours, many of them pieces of one puzzle: can fourteen rectangles cover a grid? Outside provers proved most within hours.",
      "start": 119.5,
-     "speech": 13.888,
+     "speech": 13.184,
      "dur": 14.5
     },
     {
      "id": "w4",
-     "text": "Not every swing lands. On that grid, Not equal bet that after one big rectangle, the next could add at most 52 squares, in six cases. By midday, outside provers had broken all six: 54 fit every time.",
+     "text": "Not every swing lands. Not equal bet that after one big rectangle, the next could add at most 52 squares, in six cases. By midday, outside provers broke all six: 54 fit every time.",
      "start": 134.0,
-     "speech": 13.12,
+     "speech": 12.224,
      "dur": 13.5
     }
    ],
@@ -204,16 +204,16 @@
     },
     {
      "id": "m1",
-     "text": "Betting markets lean the same way: about 14% that P equals NP.",
+     "text": "A play-money market agrees: about 14% that P equals NP.",
      "start": 171.0,
-     "speech": 5.077333333333334,
+     "speech": 4.928,
      "dur": 5.5
     },
     {
      "id": "m2",
-     "text": "And the odds an AI lab announces a solution this year fell from 18% to 3%.",
+     "text": "The odds an AI lab announces a solution this year: 3%, down from 18% in November.",
      "start": 176.5,
-     "speech": 5.738666666666667,
+     "speech": 6.1226666666666665,
      "dur": 6.5
     },
     {

@@ -36,13 +36,20 @@ def synth(text):
     ph = "".join(p if i % 2 else kokoro.tokenizer.phonemize(p, "en-us") if p.strip() else p for i, p in enumerate(parts))
     return kokoro.create(ph, voice=voice(), speed=cfg["speed"], lang="en-us", is_phonemes=True)
 
+# PIN_TIMING=<timing.json>: keep every slot as it was there (so a score laid to that timing still fits);
+# a line whose new speech no longer fits its old slot is reported and the run fails.
+pinned = {}
+if os.environ.get("PIN_TIMING"):
+    for c in json.load(open(os.environ["PIN_TIMING"]))["chapters"]:
+        for l in c["lines"]: pinned[l["id"]] = l["dur"]
+over = []
 timing = {"fps": 30, "bpm": cfg["bpm"], "beat": beat, "chapters": []}
 t = 0.0
 for ch in cfg["chapters"]:
     cht = {"id": ch["id"], "title": ch["title"], "start": t, "lines": []}
     for ln in ch["lines"]:
         if "silent" in ln:  # music-only slot (e.g. a title card): no wav, no caption
-            slot = math.ceil(ln["silent"] / beat) * beat
+            slot = pinned.get(ln["id"], math.ceil(ln["silent"] / beat) * beat)
             cht["lines"].append({"id": ln["id"], "text": "", "start": t, "speech": 0.0, "dur": slot})
             t += slot; continue
         wav = os.path.join(vo_dir, ln["id"] + ".wav")
@@ -56,12 +63,17 @@ for ch in cfg["chapters"]:
             print("tts", ln["id"], file=sys.stderr)
         speech = sf.info(wav).duration
         slot = math.ceil((speech + cfg["gapSeconds"]) / beat) * beat
+        if ln["id"] in pinned:
+            if slot > pinned[ln["id"]] + 1e-6: over.append(f'{ln["id"]}: speech {speech:.2f} s needs {slot} s, pinned {pinned[ln["id"]]} s')
+            slot = pinned[ln["id"]]
         cht["lines"].append({"id": ln["id"], "text": ln["text"], "start": t, "speech": speech, "dur": slot})
         t += slot
     cht["dur"] = t - cht["start"]
     timing["chapters"].append(cht)
 timing["total"] = t
 timing["hold"] = float(cfg.get("endCardSeconds", 3.0))   # the end card after the last line, rendered (render_clip.mjs) with the music's closing chord
+if over:
+    sys.exit("these lines no longer fit their pinned slots:\n  " + "\n  ".join(over))
 json.dump(timing, open(os.path.join(ROOT, "timing.json"), "w"), indent=1)
 for c in timing["chapters"]:
     print(f'{c["id"]:4} {c["start"]:7.2f}s  {c["dur"]:6.2f}s  {c["title"]}')

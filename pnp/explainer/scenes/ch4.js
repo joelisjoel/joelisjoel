@@ -30,7 +30,7 @@ function wake(g, s) {
 }
 
 // w1: the ETH bridge, proved and moved into Not equal's end zone; the open question above it highlighted
-const bridge = follow({ id: 'og-d2582ed96c67', to: 'endzone', z: 2.0, before: 200, after: 120, title: 'A BRIDGE: IF THE GUESS HOLDS, THEN P ≠ NP',
+const bridge = follow({ id: 'og-d2582ed96c67', to: 'endzone', z: 2.0, before: 200, after: 120, title: 'A KNOWN BRIDGE: IF THE GUESS HOLDS, P ≠ NP',
   sub: 'the guess (the exponential time hypothesis) is still unproved', foot: 'proved in Lean Dec 11, 15:17 UTC, by an outside prover' });
 
 // w2: Equal takes down its scaffolding: withdrawals counted from 15:00

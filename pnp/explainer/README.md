@@ -25,6 +25,10 @@ Equal withdrawing 1,245 lemmas 15:03–18:58 UTC, three in four under questions 
 on Dec 12 (5,661 lemmas born in under eleven hours, most proved by outside provers); and six "at most 52 new squares"
 ceilings refuted 10:02–12:01 UTC, their "reaches 54" twins proved.
 
+Quality's notes (Saga #84), Dec 12: w2 says "withdrew" ("pulled" read as strength), m1 names its one play-money
+market, m2 dates the 18% peak to November, w1 calls the bridge "known, now checked by Lean" rather than a success,
+and about 25 words came out for pace. Every slot kept its length (`PIN_TIMING`), so the score still fits.
+
 Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`), audio 20261129a's mix.
 Known differences, on purpose: the view's own palette and type rather than the TRON default (as a viz clip does),
 and the score is **Seven Eighths**, not Lantern: Joel picked it for P vs NP on Dec 12 ("use 78 for the pnp scores
@@ -77,3 +81,20 @@ MUSIC=house LUFS=-15 ABR=256k bash tools/encode_vo.sh out/pnp-tug-explainer-2026
   (play money) 14.5% on Nov 22, 13.8% on Dec 12; Polymarket "AI lab announces P vs NP solution in 2026?" ($996,047
   traded) 5.3% on Nov 22, peak 18.3% on Nov 25, 3.4% on Dec 12. Kalshi's "resolved before 2030?" history failed to
   fetch (rate limit) and is left out.
+- **The lemmas behind each shot**, so anyone can check them against the record. Statements for the ones that aren't in
+  the snapshot are in `data/titles_extra.json`. Records are at `data.pequalnp.com/data/lemma/<id>.<ref>.json`, with the
+  ref taken from the program's node list.
+  - f1, a lemma is born: og-24f6dd5190b9. e1, proved into the end zone: og-be90c2b6a6d3. e2, retired to the stands:
+    og-6256506480e9.
+  - w1, the bridge: og-d2582ed96c67 (ETH-IMPLIES-P-NE-NP; Impagliazzo-Paturi 2001 per its own statement), checked
+    Dec 11, 15:17:42 UTC by an outside prover.
+  - w2, Equal withdraws: Equal units whose status is withdrawn with a status change between 15:03 and 18:58 UTC on
+    Dec 11 (1,245). "Answered anyway" means the question they serve was proved: 912 of the 1,245. Examples:
+    og-16d429687d4d and og-0055db5a0277, two answered questions with 109 and 123 withdrawn lemmas under them.
+  - w3, the grid rush: Not equal units born Dec 12, 00:00 to 10:34 UTC (5,661; births estimated as in "How it's made").
+    At least 1,721 of them sit under questions about the 25-by-30 grid. The fourteen-rectangle question is in the
+    grid lemmas' own statements, for example og-36024e6916f4 and og-9b227b2a42bc (AG25-COVER-AREA49 and -AREA50).
+    Card: og-e69ce9fa40a1.
+  - w4, the ceilings: "at most 52" og-8b58d4fbab4a, og-5107325b117a, og-f51002300a4c, og-68c735c7d4ae,
+    og-03d1c0cf55cc, og-cacc8b2000ec, all refuted 10:02 to 12:01 UTC Dec 12; their "reaches 54" twins og-d8353f5ead3e,
+    og-24cb6a2ceb02, og-71c81d5fedc1, og-b6c66d8b610b, og-f9d78161e9bc, og-7b345bb372d4, all proved.
