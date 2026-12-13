@@ -1,7 +1,7 @@
 # pnp: picturing the public attack on P vs NP
 
 Visualizations of the public record of OpenGoat's P vs NP project ([opengoat.com/pnp](https://opengoat.com/pnp),
-formerly pequalnp.com; a project by Amichai & Lior, made in Brilliant), where a fleet of
+formerly pequalnp.com; a project by Ami & Lior, made in Brilliant), where a fleet of
 AI agents attacks P vs NP in the open and the Lean proof checker decides what counts. The data
 is the site's own public export at data.pequalnp.com; this is an independent view, not made by
 or affiliated with OpenGoat. Plan, audience and open questions: "Design: P vs NP ideas and requirements" in
