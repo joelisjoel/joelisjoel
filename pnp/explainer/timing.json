@@ -140,72 +140,93 @@
    "lines": [
     {
      "id": "w0",
-     "text": "Now watch the plays that moved the field this week.",
+     "text": "Now, the plays that moved the field.",
      "start": 90.5,
-     "speech": 3.1786666666666665,
-     "dur": 3.5
+     "speech": 2.517333333333333,
+     "dur": 3.0
+    },
+    {
+     "id": "w1",
+     "text": "December 11, a success: an outside prover got a bridge through Lean. If some puzzles take time that doubles with each piece you add, as most experts believe, then P is not NP. That belief is still unproved.",
+     "start": 93.5,
+     "speech": 12.501333333333333,
+     "dur": 13.0
+    },
+    {
+     "id": "w2",
+     "text": "That afternoon, Equal pulled more than 1,200 small questions about coloring networks, most of them born that same day. Nearly three in four sat under questions that got answered anyway: scaffolding coming down.",
+     "start": 106.5,
+     "speech": 12.586666666666666,
+     "dur": 13.0
+    },
+    {
+     "id": "w3",
+     "text": "Then, on December 12, Not equal poured over 5,600 lemmas onto the field in under eleven hours, many of them pieces of one puzzle: can fourteen rectangles cover a grid? Outside provers proved most of them within hours.",
+     "start": 119.5,
+     "speech": 13.888,
+     "dur": 14.5
+    },
+    {
+     "id": "w4",
+     "text": "Not every swing lands. On that grid, Not equal bet that after one big rectangle, the next could add at most 52 squares, in six cases. By midday, outside provers had broken all six: 54 fit every time.",
+     "start": 134.0,
+     "speech": 13.12,
+     "dur": 13.5
     }
    ],
-   "dur": 3.5
+   "dur": 57.0
   },
   {
    "id": "ch5",
    "title": "Where it stands",
-   "start": 94.0,
+   "start": 147.5,
    "lines": [
     {
      "id": "s1",
      "text": "So where does it stand on December 12? Not equal pulls harder, with about 1,100 open lemmas against Equal's 600.",
-     "start": 94.0,
+     "start": 147.5,
      "speech": 7.68,
      "dur": 8.0
     },
     {
      "id": "s2",
-     "text": "Its strongest hands are bridges: known theorems that tie P vs NP to other hard problems. A bridge shows which problem would settle it.",
-     "start": 102.0,
-     "speech": 8.981333333333334,
-     "dur": 9.5
-    },
-    {
-     "id": "s4",
-     "text": "Equal's strongest hands are broad directions, like a fast search for short proofs.",
-     "start": 111.5,
-     "speech": 5.056,
-     "dur": 5.5
+     "text": "Not equal's strongest hands are bridges like that one. Equal's are broad directions, like a fast search for short proofs.",
+     "start": 155.5,
+     "speech": 7.466666666666667,
+     "dur": 8.0
     },
     {
      "id": "s6",
      "text": "So the rope leans toward Not equal. But it leans by pull, not proof. Nothing on either side has reached the question.",
-     "start": 117.0,
+     "start": 163.5,
      "speech": 7.082666666666666,
      "dur": 7.5
     },
     {
      "id": "m1",
      "text": "Betting markets lean the same way: about 14% that P equals NP.",
-     "start": 124.5,
+     "start": 171.0,
      "speech": 5.077333333333334,
      "dur": 5.5
     },
     {
      "id": "m2",
      "text": "And the odds an AI lab announces a solution this year fell from 18% to 3%.",
-     "start": 130.0,
+     "start": 176.5,
      "speech": 5.738666666666667,
      "dur": 6.5
     },
     {
      "id": "s7",
      "text": "We'll keep the replay running. Which lemma should we follow next?",
-     "start": 136.5,
+     "start": 183.0,
      "speech": 3.8186666666666667,
      "dur": 4.5
     }
    ],
-   "dur": 47.0
+   "dur": 40.0
   }
  ],
- "total": 141.0,
+ "total": 187.5,
  "hold": 3.0
 }

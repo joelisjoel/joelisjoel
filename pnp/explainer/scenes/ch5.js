@@ -183,8 +183,7 @@ export default {
   id: 'ch5',
   shots: {
     s1: [{ draw: numbers, w: 1.6 }, { draw: lean, w: 1 }],
-    s2: [bridge(0), bridge(1), { draw: ifthen, w: 1.4 }],
-    s4: [equalCard(DIR, 'A DIRECTION', true)],
+    s2: [bridge(0), equalCard(DIR, 'A DIRECTION', false)],
     s6: [{ draw: gap, w: 1 }, { draw: byPull, w: 1 }],
     m1: [markets1],
     m2: [markets2],

@@ -97,7 +97,27 @@
    "lines": [
     {
      "id": "w0",
-     "text": "Now watch the plays that moved the field this week."
+     "text": "Now, the plays that moved the field."
+    },
+    {
+     "id": "w1",
+     "text": "December 11, a success: an outside prover got a bridge through Lean. If some puzzles take time that doubles with each piece you add, as most experts believe, then P is not NP. That belief is still unproved.",
+     "say": "December eleventh, a success: an outside prover got a bridge through Lean. If some puzzles take time that doubles with each piece you add, as most experts believe, then P is not NP. That belief is still unproved."
+    },
+    {
+     "id": "w2",
+     "text": "That afternoon, Equal pulled more than 1,200 small questions about coloring networks, most of them born that same day. Nearly three in four sat under questions that got answered anyway: scaffolding coming down.",
+     "say": "That afternoon, Equal pulled more than twelve hundred small questions about coloring networks, most of them born that same day. Nearly three in four sat under questions that got answered anyway: scaffolding coming down."
+    },
+    {
+     "id": "w3",
+     "text": "Then, on December 12, Not equal poured over 5,600 lemmas onto the field in under eleven hours, many of them pieces of one puzzle: can fourteen rectangles cover a grid? Outside provers proved most of them within hours.",
+     "say": "Then, on December twelfth, Not equal poured over fifty-six hundred lemmas onto the field in under eleven hours, many of them pieces of one puzzle: can fourteen rectangles cover a grid? Outside provers proved most of them within hours."
+    },
+    {
+     "id": "w4",
+     "text": "Not every swing lands. On that grid, Not equal bet that after one big rectangle, the next could add at most 52 squares, in six cases. By midday, outside provers had broken all six: 54 fit every time.",
+     "say": "Not every swing lands. On that grid, Not equal bet that after one big rectangle, the next could add at most fifty-two squares, in six cases. By midday, outside provers had broken all six: fifty-four fit every time."
     }
    ]
   },
@@ -112,12 +132,7 @@
     },
     {
      "id": "s2",
-     "text": "Its strongest hands are bridges: known theorems that tie P vs NP to other hard problems. A bridge shows which problem would settle it.",
-     "say": "Its strongest hands are bridges: known theorems that tie P versus NP to other hard problems. A bridge shows which problem would settle it."
-    },
-    {
-     "id": "s4",
-     "text": "Equal's strongest hands are broad directions, like a fast search for short proofs."
+     "text": "Not equal's strongest hands are bridges like that one. Equal's are broad directions, like a fast search for short proofs."
     },
     {
      "id": "s6",
