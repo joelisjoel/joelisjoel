@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Write the site copy of the v2 tug of war: joelisjoel.org/projects/pnp/tug/.
 
-    site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/projects/pnp/tug
+    site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/projects/pnp/tug [<tug_hist.json>]
+
+Tag Manager (the site's container, see Analytics in the site's root CLAUDE.md): by default the new page keeps
+whatever the page it replaces has, so a rebuild neither drops nor adds it (Saga #47). GTM=on or GTM=off changes it.
 
 The page source runs as a Claude artifact, which wraps it in a document; the site copy gets its own
 document head with the same Content-Security-Policy as /pnp/ (only the site's own files load), no web
@@ -23,17 +26,30 @@ foot = '<footer class="band foot"><p>'
 assert page.count(foot) == 1
 page = page.replace(foot, foot + 'Version 2 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel; version 1 is '
                     '<a href="/projects/pnp/tug1/">the evidence so far</a> (the record to Dec 6). ', 1)
+old = os.path.join(out, 'index.html')
+gtm = os.environ.get('GTM', 'keep')
+assert gtm in ('keep', 'on', 'off'), 'GTM must be keep, on or off'
+if gtm == 'keep':
+    gtm = 'on' if os.path.exists(old) and 'GTM-NVN5TL52' in open(old, encoding='utf-8').read() else 'off'
+if gtm == 'on':   # the same tags and CSP hosts as the site's other standalone pages (site PR #7)
+    csp_img = " https://www.googletagmanager.com https://*.google-analytics.com"
+    csp_script = " https://www.googletagmanager.com"
+    csp_connect = " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
+    tags = ('<script src="/assets/gtm.js"></script>\n'
+            '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>\n')
+else:
+    csp_img = csp_script = csp_connect = tags = ''
 head = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:{csp_img}; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'{csp_script}; connect-src 'self'{csp_connect}; base-uri 'none'; form-action 'none'">
 <title>{title} · Joel is Joel</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#090c0b">
 <style>body{{margin:0}}[hidden]{{display:none!important}}</style>
-</head>
+{tags}</head>
 <body>
 '''
 os.makedirs(out, exist_ok=True)
@@ -48,4 +64,4 @@ if hist:   # the page needs no ids (they match tug_v2.json's, checked here), so 
         assert H['sides'][k]['ids'] == V['sides'][k]['ids'], f'replay ids differ from the record on side {k}'
         H['sides'][k].pop('ids')
     with open(os.path.join(out, 'tug_hist.json'), 'w') as f: json.dump(H, f, separators=(',', ':'))
-print('site tug:', os.path.join(out, 'index.html'), os.path.getsize(data), 'bytes of data')
+print('site tug:', os.path.join(out, 'index.html'), 'Tag Manager', gtm + ',', os.path.getsize(data), 'bytes of data')

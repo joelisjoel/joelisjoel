@@ -62,6 +62,7 @@ Drive (Sagan › Creators › P vs NP Visualizer); work items: `series: pnp` iss
   (`pipeline/build_tug_history.py`, which explains how birth times are estimated), loaded on first play. Served at
   joelisjoel.org/projects/pnp/tug/: `pipeline/site_tug.py pages/tug_v2.html <tug_v2.json> <site>/projects/pnp/tug
   <tug_hist.json>` writes the page, its data and a slim copy of the replay (it checks both files list the same units).
+  It keeps the site's Tag Manager tags if the page it replaces has them (`GTM=on` or `GTM=off` to change that).
 
 They were written as Claude artifacts, which wrap each file in a standard HTML document. To host
 one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it with its
