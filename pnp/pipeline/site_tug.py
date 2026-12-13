@@ -10,6 +10,7 @@ fonts (system fonts show, as on /pnp/), and a footer link back to the live view.
 import os, re, shutil, sys
 
 src, data, out = sys.argv[1:4]
+hist = sys.argv[4] if len(sys.argv) > 4 else None   # tug_hist.json (pipeline/build_tug_history.py), for the replay
 page = open(src, encoding='utf-8').read()
 page = re.sub(r'<meta charset="utf-8">\s*', '', page)
 title = re.search(r'<title>(.*?)</title>', page).group(1)
@@ -40,4 +41,11 @@ with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
     f.write(head + page.strip() + '\n</body>\n</html>\n')
 if os.path.abspath(data) != os.path.abspath(os.path.join(out, 'tug_v2.json')):   # regenerating in place
     shutil.copyfile(data, os.path.join(out, 'tug_v2.json'))
+if hist:   # the page needs no ids (they match tug_v2.json's, checked here), so the copy leaves them out
+    import json
+    H, V = json.load(open(hist)), json.load(open(data))
+    for k in ('-1', '1', '0'):
+        assert H['sides'][k]['ids'] == V['sides'][k]['ids'], f'replay ids differ from the record on side {k}'
+        H['sides'][k].pop('ids')
+    with open(os.path.join(out, 'tug_hist.json'), 'w') as f: json.dump(H, f, separators=(',', ':'))
 print('site tug:', os.path.join(out, 'index.html'), os.path.getsize(data), 'bytes of data')
