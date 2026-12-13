@@ -31,8 +31,8 @@ and about 25 words came out for pace. Every slot kept its length (`PIN_TIMING`),
 
 Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`), audio 20261129a's mix.
 Known differences, on purpose: the view's own palette and type rather than the TRON default (as a viz clip does),
-and the score is **Seven Eighths**, not Lantern: Joel picked it for P vs NP on Dec 12 ("use 78 for the pnp scores
-for now"). Credit on the end card.
+and the score is the series' own, **Seven Eighths**, not Lantern (the `pnp` row of `studio/series.json` in
+joelisjoel/Saga is the one record of that choice). Credit on the end card.
 
 ## Music
 

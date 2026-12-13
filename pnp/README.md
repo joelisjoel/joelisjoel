@@ -72,9 +72,9 @@ one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it 
 Style: viz/20261128a (`game.html`, from Nov 29); video and audio 20261128a (the clips, from `2026-11-28e`); voice
 20261202a, the narrator Medi 2026-12-02a (clips from Dec 3; Nov 29 to Dec 2 used voice 20261128b; `clip/tools/voice/`
 is a pinned copy of the style's engine and preset).
-Music: Seven Eighths for the series, from the tug-of-war explainer on (Joel, Dec 12; clips already published keep
-their music). The one record of that choice is the site's `projects/pnp/CLAUDE.md` until the studio series profile
-(Saga #28) holds it; don't restate it here.
+The series' current voice, music and visual pins are its `pnp` row in the studio series profile (`studio/series.json`
+in joelisjoel/Saga); don't restate them here. This section records what each piece was made with, and the differences
+kept on purpose.
 The page starts from the pinned kit: `/style/viz/20261128a/viz-kit.css` copied in unchanged and `controls.ts` ported to
 plain JS, each marked with a comment naming the version (the page also runs as a private artifact, which can't load
 site paths). `field.html`, `roots.html` and `tug.html` keep their own style (older pages, not retrofitted).
