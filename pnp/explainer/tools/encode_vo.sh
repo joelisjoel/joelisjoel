@@ -16,6 +16,7 @@ mkdir -p out
 #    MUSIC=house: a recorded-instrument score from video/score-lab (SCORE=, default the Seven Eighths stem) mixed as
 #    style/audio/20261129a says: voice at -26.8 LUFS, music at -24 LUFS then x0.7, ducked by the voice
 #    (sidechaincompress threshold=0.017:ratio=6:attack=25:release=700:knee=4), about 9 LU under her while she speaks.
+#    DUCK_LEAD=0.18 lets the duck hear the voice 0.18 s early, so the music is already down as each line starts.
 lufs() { "$FF" -hide_banner -nostats -i "$1" -af aformat=channel_layouts=stereo,ebur128 -f null - 2>&1 | grep -A1 'Integrated loudness' | tail -1 | awk '{print $2}'; }
 if [ "${MUSIC:-1}" = 0 ]; then
   "$FF" -hide_banner -loglevel error -y -i audio/vo_fx.wav -af "apad=whole_dur=$(python3 -c "import json;t=json.load(open('timing.json'));print(t['total']+t['hold'])")" -c:a pcm_f32le audio/premix.wav
@@ -25,7 +26,7 @@ elif [ "${MUSIC}" = house ]; then
   echo "voice ${VG} dB, music ${MG} dB then x0.7 ($SCORE)"
   "$FF" -hide_banner -loglevel error -y -i audio/vo_fx.wav -i "$SCORE" -filter_complex \
     "[0:a]aformat=channel_layouts=stereo,volume=${VG}dB,asplit=2[vo][sc];[1:a]aformat=channel_layouts=stereo,volume=${MG}dB,volume=0.7[m];
-     [m][sc]sidechaincompress=threshold=0.017:ratio=6:attack=25:release=700:knee=4:makeup=1[md];
+     [sc]atrim=start=${DUCK_LEAD:-0},asetpts=PTS-STARTPTS,apad[sck];[m][sck]sidechaincompress=threshold=0.017:ratio=6:attack=25:release=700:knee=4:makeup=1[md];
      [vo][md]amix=inputs=2:normalize=0:duration=longest" -ar 48000 -c:a pcm_f32le audio/premix.wav
 else
   G=$(python3 tools/mixlevel.py "$FF" "$UNDER")
