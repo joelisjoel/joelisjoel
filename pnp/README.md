@@ -9,7 +9,7 @@ Drive (Sagan › Creators › P vs NP Visualizer); work items: `series: pnp` iss
 
 | Folder | What |
 |---|---|
-| `pages/` | Three interactive pages, each reading a `data.json` beside it |
+| `pages/` | The interactive pages, each reading its data beside it |
 | `pipeline/` | Refreshes the record and builds each page's `data.json` |
 | `clip/` | Daily video clips of the record for X, with voiceover; one folder per version. From Nov 28, 16:9 (1920x1080) and drawn from `game.html`; square (1080x1080, from `tug.html`) before |
 | `snapshots/` | The record's `head.json` from every data run (counts, for "what changed") |
@@ -55,6 +55,13 @@ Drive (Sagan › Creators › P vs NP Visualizer); work items: `series: pnp` iss
   - `window.pnpView` moves the camera and exposes the pieces the clip uses (`at`, `fit`, `area`, `busy`,
     `eventView`, `reach`). Also served, frozen at the record of Dec 6, as Tug 1 at joelisjoel.org/projects/pnp/tug1/ (`pipeline/site_game.py` made that copy, about 3.5 MB
     of data with the stories, with a CSP that allows only the site's own files).
+
+- `tug_v2.html`: v4, the tug of war for OpenGoat v2 (Equal and Not equal pull; proved lemmas in service hold the end
+  zones, retired ones sit in the stands, Truth below). Reads `tug_v2.json` (`pipeline/build_tug_v2.py`). Its play button
+  and slider replay the record from the split on Dec 7 to the snapshot from `tug_hist.json`
+  (`pipeline/build_tug_history.py`, which explains how birth times are estimated), loaded on first play. Served at
+  joelisjoel.org/projects/pnp/tug/: `pipeline/site_tug.py pages/tug_v2.html <tug_v2.json> <site>/projects/pnp/tug
+  <tug_hist.json>` writes the page, its data and a slim copy of the replay (it checks both files list the same units).
 
 They were written as Claude artifacts, which wrap each file in a standard HTML document. To host
 one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it with its
