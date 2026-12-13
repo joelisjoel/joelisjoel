@@ -1,9 +1,11 @@
 # pnp: picturing the public attack on P vs NP
 
-Visualizations of the public record of [pequalnp.com](https://pequalnp.com/), where a fleet of
+Visualizations of the public record of OpenGoat's P vs NP project ([opengoat.com/pnp](https://opengoat.com/pnp),
+formerly pequalnp.com; a project by Amichai & Lior, made in Brilliant), where a fleet of
 AI agents attacks P vs NP in the open and the Lean proof checker decides what counts. The data
 is the site's own public export at data.pequalnp.com; this is an independent view, not made by
-or affiliated with pequalnp.com.
+or affiliated with OpenGoat. Plan, audience and open questions: "Design: P vs NP ideas and requirements" in
+Drive (Sagan › Creators › P vs NP Visualizer); work items: `series: pnp` issues in joelisjoel/Saga.
 
 | Folder | What |
 |---|---|
@@ -63,10 +65,9 @@ one elsewhere, add `<!doctype html>`, a charset and viewport meta, and serve it 
 Style: viz/20261128a (`game.html`, from Nov 29); video and audio 20261128a (the clips, from `2026-11-28e`); voice
 20261202a, the narrator Medi 2026-12-02a (clips from Dec 3; Nov 29 to Dec 2 used voice 20261128b; `clip/tools/voice/`
 is a pinned copy of the style's engine and preset).
-Next: music style audio/20261129a, "Lantern" (recorded piano and strings; Joel picked it Nov 29). Adopt it at the clips'
-next substantial change, once `style/index.json` on joelisjoel.github.io lists it, not as a sweep. It needs a credit on
-the end card; the spec is in dendroslabs.github.io, branch `claude/adoring-volta-8f6a7s`,
-`video/score-lab/style/audio-20261129a/README.md`.
+Music: Seven Eighths for the series, from the tug-of-war explainer on (Joel, Dec 12; clips already published keep
+their music). The one record of that choice is the site's `projects/pnp/CLAUDE.md` until the studio series profile
+(Saga #28) holds it; don't restate it here.
 The page starts from the pinned kit: `/style/viz/20261128a/viz-kit.css` copied in unchanged and `controls.ts` ported to
 plain JS, each marked with a comment naming the version (the page also runs as a private artifact, which can't load
 site paths). `field.html`, `roots.html` and `tug.html` keep their own style (older pages, not retrofitted).
