@@ -6,6 +6,8 @@ import { W, H, C, FONT } from './tokens.js';
 import { clamp, lerp } from './ease.js';
 
 export const D = await (await fetch('../data/tug_v2.json', { cache: 'no-store' })).json();
+// statements of lemmas the snapshot keeps no title for (refuted, withdrawn), fetched for the stories: data/titles_extra.json
+try { Object.assign(D.titles, await (await fetch('../data/titles_extra.json', { cache: 'no-store' })).json()); } catch (e) { /* optional */ }
 const CAT = ['field', 'parked', 'endzone', 'stands', 'refuted', 'withdrawn', 'truth'];
 const STW = ['proved', 'conjecture', 'in work', 'refuted', 'blocked', 'withdrawn'];
 export const SIDE = { '-1': 'Equal', '1': 'Not equal', '0': 'Truth' };
