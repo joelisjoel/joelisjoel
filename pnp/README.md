@@ -56,7 +56,7 @@ Drive (Sagan › Creators › P vs NP Visualizer); work items: `series: pnp` iss
     `eventView`, `reach`). Also served, frozen at the record of Dec 6, as Tug 1 at joelisjoel.org/projects/pnp/tug1/ (`pipeline/site_game.py` made that copy, about 3.5 MB
     of data with the stories, with a CSP that allows only the site's own files).
 
-- `tug_v2.html`: v4, the tug of war for OpenGoat v2 (Equal and Not equal pull; proved lemmas in service hold the end
+- `tug_v2.html`: v4 (Tug 2 on the site), the tug of war for OpenGoat v2 (Equal and Not equal pull; proved lemmas in service hold the end
   zones, retired ones sit in the stands, Truth below). Reads `tug_v2.json` (`pipeline/build_tug_v2.py`). Its play button
   and slider replay the record from the split on Dec 7 to the snapshot from `tug_hist.json`
   (`pipeline/build_tug_history.py`, which explains how birth times are estimated), loaded on first play. Served at
