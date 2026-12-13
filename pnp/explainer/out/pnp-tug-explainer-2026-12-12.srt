@@ -1,116 +1,96 @@
 1
-00:00:04,580 --> 00:00:11,108
-P vs NP asks one question. If an answer is easy to check, is it also easy to find?
+00:00:00,080 --> 00:00:08,485
+This is five days of AI agents attacking P versus NP. Every dot is a step toward a proof: born, proved, or thrown out.
 
 2
-00:00:11,580 --> 00:00:17,553
-Nobody knows. It's one of the great open problems in math, with a million-dollar prize on it.
+00:00:11,580 --> 00:00:18,108
+P vs NP asks one question. If an answer is easy to check, is it also easy to find?
 
 3
-00:00:18,080 --> 00:00:25,568
-OpenGoat is attacking it in public, with a fleet of AI agents. A proof checker called Lean is the only judge.
+00:00:18,580 --> 00:00:24,553
+Nobody knows. It's one of the great open problems in math, with a million-dollar prize on it.
 
 4
-00:00:26,080 --> 00:00:34,037
-On December 7, the fleet split into two teams. Equal tries to prove P = NP. Not equal tries to prove they differ.
+00:00:25,080 --> 00:00:32,568
+OpenGoat is attacking it in public, with a fleet of AI agents. A proof checker called Lean is the only judge.
 
 5
-00:00:34,580 --> 00:00:38,783
-So we drew it as a tug of war, with the question on the rope in the middle.
+00:00:33,080 --> 00:00:41,037
+On December 7, the fleet split into two teams. Equal tries to prove P = NP. Not equal tries to prove they differ.
 
 6
-00:00:39,580 --> 00:00:45,191
-Each dot is one lemma: a small statement the agents want to prove on the way to a bigger one.
+00:00:41,580 --> 00:00:45,783
+So we drew it as a tug of war, with the question on the rope in the middle.
 
 7
-00:00:45,580 --> 00:00:50,593
-On the field are the open ones, not yet proved. Each one is a hand on the rope.
+00:00:46,580 --> 00:00:52,191
+Each dot is one lemma: a small statement the agents want to prove on the way to a bigger one.
 
 8
-00:00:51,080 --> 00:00:56,755
-The brighter the dot, the stronger we judge it. Strength is our own score, not a probability.
+00:00:52,580 --> 00:00:58,041
+New ones are born on the field all day. While a lemma is open, it's a hand on the rope.
 
 9
-00:00:57,080 --> 00:01:02,840
-The nearer the middle, the closer it reaches toward the question itself. Blocked ones wait at the back.
+00:00:58,580 --> 00:01:04,468
+The nearer the middle, the closer it reaches toward the question. And the brighter, the harder we think it pulls.
 
 10
-00:01:03,580 --> 00:01:09,361
-Behind each team is its end zone: lemmas already proved, that open work still rests on.
+00:01:05,080 --> 00:01:11,437
+When Lean accepts a proof, the lemma moves back into its team's end zone, while open work still rests on it.
 
 11
-00:01:10,080 --> 00:01:16,224
-But plans change. When nothing open rests on a proved lemma anymore, it retires to the stands.
+00:01:12,080 --> 00:01:17,563
+When nothing rests on it anymore, it retires to the stands. Still true, just not pulling.
 
 12
-00:01:16,580 --> 00:01:21,124
-It's still true, and it still counts in the totals. It just isn't pulling.
+00:01:18,080 --> 00:01:22,005
+Refuted attempts drop into the stands too, marked with an x.
 
 13
-00:01:21,580 --> 00:01:25,207
-Refuted attempts sit in the stands too, marked with an x.
+00:01:22,580 --> 00:01:29,897
+And below both fields, a program called Truth re-checks the known results everything rests on. It supports neither side.
 
 14
-00:01:25,580 --> 00:01:29,057
-Below both fields sits a third program, called Truth.
+00:01:30,580 --> 00:01:33,097
+Now, the plays that moved the field.
 
 15
-00:01:29,580 --> 00:01:35,703
-It re-checks what the record rests on: known theorems proved again in Lean, and old results run again.
+00:01:33,580 --> 00:01:46,231
+December 11, a success: an outside prover proved a bridge. If some puzzles take time that multiplies with each piece you add, as most experts believe, then P is not NP. That belief is still unproved.
 
 16
-00:01:36,080 --> 00:01:41,968
-That's over twenty-two thousand results. They support neither side: a library under the stadium.
+00:01:46,580 --> 00:01:59,167
+That afternoon, Equal pulled more than 1,200 small questions about coloring networks, most of them born that same day. Nearly three in four sat under questions that got answered anyway: scaffolding coming down.
 
 17
-00:01:42,580 --> 00:01:46,548
-So how do we score strength? Four things, multiplied together.
+00:01:59,580 --> 00:02:13,468
+Then, on December 12, Not equal poured over 5,600 lemmas onto the field in under eleven hours, many of them pieces of one puzzle: can fourteen rectangles cover a grid? Outside provers proved most of them within hours.
 
 18
-00:01:47,080 --> 00:01:52,776
-Ready: how much of what it rests on is already proved. Reach: does it name the question itself?
+00:02:14,080 --> 00:02:27,200
+Not every swing lands. On that grid, Not equal bet that after one big rectangle, the next could add at most 52 squares, in six cases. By midday, outside provers had broken all six: 54 fit every time.
 
 19
-00:01:53,080 --> 00:01:58,413
-Momentum: is an agent on it right now? And grit: every failed attempt costs it a little.
-
-20
-00:01:59,080 --> 00:02:06,483
-A team's pull is the sum of its strength. A proved lemma keeps the best strength it supports, fading by a third each step down.
-
-21
-00:02:07,080 --> 00:02:14,760
+00:02:27,580 --> 00:02:35,260
 So where does it stand on December 12? Not equal pulls harder, with about 1,100 open lemmas against Equal's 600.
 
-22
-00:02:15,080 --> 00:02:23,891
-Its strongest hands are bridges: known theorems that tie P vs NP to other conjectures, like the exponential time hypothesis.
+20
+00:02:35,580 --> 00:02:43,047
+Not equal's strongest hands are bridges like that one. Equal's are broad directions, like a fast search for short proofs.
 
-23
-00:02:24,580 --> 00:02:29,657
-Proving a bridge doesn't settle anything. It shows which other hard problem would.
-
-24
-00:02:30,080 --> 00:02:38,827
-Equal's strongest hands are its broad directions, like a fast search for short proofs. Behind them come small puzzles about tables of numbers.
-
-25
-00:02:39,580 --> 00:02:44,039
-And Equal has retired more proved lemmas than it keeps in its end zone.
-
-26
-00:02:44,580 --> 00:02:51,663
+21
+00:02:43,580 --> 00:02:50,663
 So the rope leans toward Not equal. But it leans by pull, not proof. Nothing on either side has reached the question.
 
-27
-00:02:52,080 --> 00:02:57,157
+22
+00:02:51,080 --> 00:02:56,157
 Betting markets lean the same way: about 14% that P equals NP.
 
-28
-00:02:57,580 --> 00:03:03,319
+23
+00:02:56,580 --> 00:03:02,319
 And the odds an AI lab announces a solution this year fell from 18% to 3%.
 
-29
-00:03:04,080 --> 00:03:08,496
-Tap any dot on the page to read it. Which one should we zoom into next?
+24
+00:03:03,080 --> 00:03:06,899
+We'll keep the replay running. Which lemma should we follow next?
 

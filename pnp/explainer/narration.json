@@ -101,8 +101,8 @@
     },
     {
      "id": "w1",
-     "text": "December 11, a success: an outside prover got a bridge through Lean. If some puzzles take time that doubles with each piece you add, as most experts believe, then P is not NP. That belief is still unproved.",
-     "say": "December eleventh, a success: an outside prover got a bridge through Lean. If some puzzles take time that doubles with each piece you add, as most experts believe, then P is not NP. That belief is still unproved."
+     "text": "December 11, a success: an outside prover proved a bridge. If some puzzles take time that multiplies with each piece you add, as most experts believe, then P is not NP. That belief is still unproved.",
+     "say": "December eleventh, a success: an outside prover proved a bridge. If some puzzles take time that multiplies with each piece you add, as most experts believe, then P is not NP. That belief is still unproved."
     },
     {
      "id": "w2",

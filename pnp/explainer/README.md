@@ -1,13 +1,29 @@
-# P vs NP: the tug of war (explainer, 3:12)
+# P vs NP: the tug of war (explainer, 3:10)
 
 A narrated 1920x1080 explainer of the v2 tug-of-war view (`../pages/tug_v2.html`, live at joelisjoel.org/projects/pnp/tug/):
-OpenGoat's two attack programs, Equal (P = NP) and Not equal (P ≠ NP), pulling on the question; open lemmas on
-the field, proved lemmas still in service in the end zones, retired ones in the stands, and Truth's re-checked
-library below; then what the prediction markets say. Record as of December 12, 2026.
+OpenGoat's two attack programs, Equal (P = NP) and Not equal (P ≠ NP), pulling on the question, shown **in motion**:
+the record from the split (Dec 7, 07:52 UTC) to the snapshot (Dec 12), replayed, with lemmas born on the field, proved
+into the end zones, retired to the stands and refuted. Then four plays of the week, where it stands, and what the
+prediction markets say.
 
-"Strength" was called "hope" until Dec 12 (Joel's rename; a team's pull is the sum of its strength). The market
-segment (lines m1 and m2, 2:52–3:04) and the end card's thanks to the OpenGoat team (Amichai & Lior, who began it as
-pequalnp.com) were added the same day at Joel's request.
+Version 3 (Dec 12–13), at Joel's request: less on strength (one line; the scoring chapter and the strength numbers on
+cards are gone), the static shots replaced by the replay, a cold open that runs all five days in about nine seconds,
+and a chapter of stories about specific lemmas and lines of attack (a success, a failure and the two biggest waves).
+Version 2 (3:12, Dec 12) added the market segment and the thanks to the OpenGoat team; it was never published.
+
+**The replay** (`data/tug_hist.json`, from `../pipeline/build_tug_history.py`): the public record keeps, for each lemma,
+only its status now and the time of its last change. A lemma's birth is rebuilt from the order its program numbers
+lemmas (no later than any later lemma's last change; median under an hour before its first attempt ends); its proof,
+refutation or withdrawal is its last change. Between those, each hour is placed by the page's own rules (strength,
+reach, service), with grit left at 1. At the snapshot it lands on the page's numbers (Not equal 265, Equal 168).
+Births can only be estimated late, so counts of open lemmas at a moment are lower bounds. The record's last change is
+Dec 12, 12:56 UTC; nothing moves after that.
+
+**The stories** (ch4) were researched from the record (185 lemma records fetched for them; statements not in the
+snapshot go in `data/titles_extra.json`): the bridge ETH → P ≠ NP proved by an outside prover (Dec 11, 15:17 UTC);
+Equal withdrawing 1,245 lemmas 15:03–18:58 UTC, three in four under questions answered anyway; Not equal's grid rush
+on Dec 12 (5,661 lemmas born in under eleven hours, most proved by outside provers); and six "at most 52 new squares"
+ceilings refuted 10:02–12:01 UTC, their "reaches 54" twins proved.
 
 Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`), audio 20261129a's mix.
 Known differences, on purpose: the view's own palette and type rather than the TRON default (as a viz clip does),
@@ -30,12 +46,13 @@ for now"). Credit on the end card.
 ## How it's made
 
 The framework is the `video/pi` explainer's (dendroslabs/dendroslabs.github.io): `narration.json` → `tools/tts.py`
-(Kokoro, slots rounded up to 120 bpm beats) → `tools/voice/apply.mjs` (Medi) → `scenes/ch0.js … ch6.js` and
+(Kokoro, slots rounded up to 120 bpm beats) → `tools/voice/apply.mjs` (Medi) → `scenes/ch0.js … ch5.js` and
 `scenes/end.js` (pure functions of time) → `tools/render.mjs` → `tools/encode_vo.sh`.
 
 - `src/field.js` draws the field from `data/tug_v2.json` (`../pipeline/build_tug_v2.py`, not committed) with the
   page's placement rules, so every dot, count, pull and statement on screen comes from the record; scenes only move
-  the camera, fade layers and add labels.
+  the camera, fade layers and add labels. `draw(g, { tau })` shows the replay at a minute since Dec 7 07:00 UTC
+  (`setTime`), with rings where lemmas are born, flashes where they are proved and red rings where they are refuted.
 - `src/tokens.js` holds the palette and fonts (Big Shoulders, IBM Plex Mono, Work Sans; OFL, vendored in
   `src/fonts/`). The neon cores of the pi kit are off (`src/g.js`).
 - Statements on cards are the record's own titles, word for word, cut with … when long.
