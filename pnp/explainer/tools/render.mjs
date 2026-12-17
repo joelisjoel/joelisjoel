@@ -1,12 +1,13 @@
 // Step 3: render every frame to frames/NNNNN.jpg (resumable — existing frames
 // are skipped unless --force). Encoding is a separate step (encode.sh).
-//   node tools/render.mjs [--workers 3] [--force] [--from N] [--to N]
+//   node tools/render.mjs [--workers 3] [--force] [--from N] [--to N] [--out frames_dir] [--captions 0]
+// --captions 0 leaves the burned-in captions out (a clean picture for excerpts); use its own --out.
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, startServer, launch, openPlayer, args } from './serve.mjs';
 
 const a = args();
-const dir = path.join(ROOT, 'frames'); fs.mkdirSync(dir, { recursive: true });
+const dir = path.join(ROOT, a.out ?? 'frames'); fs.mkdirSync(dir, { recursive: true });
 const { server, base } = await startServer();
 const browser = await launch();
 const probe = await openPlayer(browser, base);
@@ -19,7 +20,7 @@ console.log(`frames ${N}, rendering ${todo.length}`);
 const workers = +(a.workers ?? 3);
 let done = 0; const t0 = Date.now(); const allErrors = new Set();
 await Promise.all(Array.from({ length: workers }, async (_, w) => {
-  const { page, errors } = await openPlayer(browser, base);
+  const { page, errors } = await openPlayer(browser, base, { captions: a.captions !== '0' });
   for (let k = w; k < todo.length; k += workers) {
     const i = todo[k];
     const data = await page.evaluate(i => { player.renderFrame(i); return document.getElementById('c').toDataURL('image/jpeg', 0.93); }, i);

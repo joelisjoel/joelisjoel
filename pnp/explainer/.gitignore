@@ -6,3 +6,4 @@ data/*
 !data/titles_extra.json
 # the scored cut is committed once Joel has listened to it
 out/pnp-tug-explainer-2026-12-12.mp4
+frames_clean/
