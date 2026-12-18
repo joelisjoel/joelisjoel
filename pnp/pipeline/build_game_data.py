@@ -33,7 +33,7 @@ players = {}
 for s in (-1, 1):
     f = sorted(fleet[s], key=lambda x: -x['checked'])[:3]
     # Outside contributors stay unnamed in anything we publish (studio privacy rule, Dec 18)
-    o = [{'name': 'An outside prover', 'kind': 'outside', 'checked': n} for g, n in outside[s].most_common(2)]
+    o = [{'name': f'Outside prover {k}', 'kind': 'outside', 'checked': n} for k, (g, n) in enumerate(outside[s].most_common(2), 1)]
     players[str(s)] = f + o
 d['players'] = players
 d['poll'] = {'source': 'William Gasarch, "The Third P =? NP Poll", SIGACT News 50(1), March 2019',

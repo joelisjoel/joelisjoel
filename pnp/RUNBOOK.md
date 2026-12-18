@@ -23,7 +23,7 @@ mkdir -p "$DATA"
 # a fresh DATA dir starts from the latest snapshot, so "since the last post" still works
 [ -f "$DATA/head.json" ] || cp "$(ls snapshots/*.json | tail -1)" "$DATA/head.json"
 pipeline/update.sh "$DATA"                         # about 50 requests, plus changed records
-cp "$DATA/head.json" "snapshots/$(date -u +%Y-%m-%dT%H%MZ).json"
+python3 pipeline/strip_handles.py "$DATA/head.json" "snapshots/$(date -u +%Y-%m-%dT%H%MZ).json"   # no usernames
 ```
 
 `update.sh` also saves the agents' gut votes (`gut_votes.json`, from Dec 1; the page's scoreboard and the question's
