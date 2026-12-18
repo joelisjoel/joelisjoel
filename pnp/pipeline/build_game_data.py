@@ -32,7 +32,8 @@ for cb in cbs:
 players = {}
 for s in (-1, 1):
     f = sorted(fleet[s], key=lambda x: -x['checked'])[:3]
-    o = [{'name': g, 'kind': 'outside', 'checked': n} for g, n in outside[s].most_common(2)]
+    # Outside contributors stay unnamed in anything we publish (studio privacy rule, Dec 18)
+    o = [{'name': 'An outside prover', 'kind': 'outside', 'checked': n} for g, n in outside[s].most_common(2)]
     players[str(s)] = f + o
 d['players'] = players
 d['poll'] = {'source': 'William Gasarch, "The Third P =? NP Poll", SIGACT News 50(1), March 2019',
@@ -40,7 +41,7 @@ d['poll'] = {'source': 'William Gasarch, "The Third P =? NP Poll", SIGACT News 5
              'neq': 109, 'eq': 15, 'experts_neq_pct': 99, 'masses_neq_pct': 87}
 # lemma stories: compact fields from the full records fetch_side.py keeps (side lemmas, the library and meta-complexity
 # lemmas a side rests on, plan lemmas), in minutes from the record's start. The page writes each story from these and the row.
-#   p: proposed (min) · o: outside contributor · by: proposing fleet seat · a: attempts [start, end, by, outcome]
+#   p: proposed (min) · o: 1 if an outside contributor proved it · by: proposing fleet seat · a: attempts [start, end, by, outcome]
 #   r: who settled it [name, kind] · x: counterexample (when not its negation) · c: citation
 from datetime import datetime
 import re
@@ -53,7 +54,7 @@ for lid, e in recs.items():
     if lid not in byId or 'tries' not in e: continue
     s = {}
     if e.get('proposed_at'): s['p'] = mins(e['proposed_at'])
-    if e.get('by_outside'): s['o'] = e['by_outside']
+    if e.get('by_outside'): s['o'] = 1   # proved by an outside contributor; the handle isn't published
     elif e.get('seat'): s['by'] = e['seat']
     if e.get('tries'): s['a'] = [[mins(a), mins(b), by, oc] for a, b, by, oc in e['tries']]
     if e.get('result_by') and e['result_by'][0]: s['r'] = e['result_by']
