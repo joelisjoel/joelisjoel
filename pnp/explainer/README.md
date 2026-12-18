@@ -27,7 +27,7 @@ ceilings refuted 10:02–12:01 UTC, their "reaches 54" twins proved.
 
 Quality's notes (Saga #84), Dec 12: w2 says "withdrew" ("pulled" read as strength), m1 names its one play-money
 market, m2 dates the 18% peak to November, w1 calls the bridge "known, now checked by Lean" rather than a success,
-and about 25 words came out for pace. Every slot kept its length (`PIN_TIMING`), so the score still fits.
+and 17 words came out for pace (502 to 485). Every slot kept its length (`PIN_TIMING`), so the score still fits.
 
 Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`), audio 20261129a's mix.
 Known differences, on purpose: the view's own palette and type rather than the TRON default (as a viz clip does),
