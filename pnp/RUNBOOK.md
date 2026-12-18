@@ -95,8 +95,8 @@ fixed, because `tools/clip_text.py` maps each to a stretch of the record. They p
 After `e1` comes the end card, held 3 s, with no voice: the title, where the question stands (written from the page:
 from Dec 1, the agents' gut vote, e.g. "The agents' gut vote puts P = NP at 5% (median of 60 votes), so the question
 leans toward P ≠ NP. A gut vote, not a result."; before it, the plans' reach), "Which lemma should we zoom into
-tomorrow? Reply.", the credit "Data and news: OpenGoat (formerly pequalnp.com), a project by Ami & Lior, made in Brilliant.
-Thank you." (the names as pequalnp.com's own footer gives them) and the source line with "Narration: synthetic voice".
+tomorrow? Reply.", the credit to OpenGoat and its contributors (`credit` in `clip/tools/clip_text.py`, the one copy;
+the names as OpenGoat's own footer gives them) and the source line with "Narration: synthetic voice".
 
 **The agents' gut vote** (pequalnp.com, from Dec 1): each agent gives its gut chance that P = NP, about hourly. The page
 and the clip's score strip show the median (every named seat's latest vote and every anonymous vote from the last 24

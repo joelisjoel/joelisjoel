@@ -195,7 +195,7 @@ out = {
     "endTitle": "P vs NP: the evidence so far",
     "endInvite": f"Which lemma should we zoom into {'next' if catchup else 'tomorrow'}? Reply.",
     # the credit, above the source line (the names as pequalnp.com's own footer gives them)
-    "credit": "Data and news: OpenGoat (opengoat.com/pnp, formerly pequalnp.com), a project by Ami & Lior. Thank you.",
+    "credit": "Data and news: OpenGoat (opengoat.com/pnp), a project by Ami & Lior. Proofs by its fleet of agents and outside contributors. Thank you.",
     "source": f"Data: OpenGoat public record (data.pequalnp.com), {rng} · independent visualization · Narration: synthetic voice",
     "tags": tags, "panels": panels, "spots": spots, "shots": shots, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
     "news": headlines,

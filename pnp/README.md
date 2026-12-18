@@ -113,9 +113,8 @@ Style: video/20261128a, voice/20261128a, audio/20261128a (clips from `2026-11-28
   of 2-5 s come from camera shots (eased moves within a line, hard cuts between lines). The markets line holds one
   panel for its 15 s but builds it a row at a time as the voice names each market.
 - **End card**: the title, where the question stands (taken from the page: from Dec 1, the agents' gut vote), the line
-  inviting a reply, the credit to pequalnp.com ("Data and news: pequalnp.com, a project by Amichai & Lior (OpenGoat),
-  made in Brilliant. Thank you.") and the source with "Narration: synthetic voice"; the style asks for the title and one
-  line.
+  inviting a reply, the credit to OpenGoat and its contributors (the one copy is `credit` in `clip/tools/clip_text.py`)
+  and the source with "Narration: synthetic voice"; the style asks for the title and one line.
 - **News**: an optional 10-15 s line (`w1`) quotes up to three pequalnp.com headlines word for word on a panel.
 - **Voice**: up to `2026-11-28e`, Kokoro `af_heart` at speed 0.95 with the light digital sheen from the pi video's
   chain; from Nov 29, the narrator Medi (voice/20261128b, pinned in `clip/tools/voice/`).
