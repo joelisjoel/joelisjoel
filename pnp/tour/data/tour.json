@@ -1,0 +1,628 @@
+{
+ "sides": {
+  "ne": {
+   "program": "Not equal: the attack on P != NP",
+   "units": 19786,
+   "counts": {
+    "proved": 14793,
+    "parked": 149,
+    "open": 3345,
+    "refuted": 181,
+    "withdrawn": 1318
+   },
+   "lines_total": 80,
+   "lines": [
+    {
+     "id": "og-45b8128cc4bc",
+     "name": "Route map to NEXP outside PPoly",
+     "title": "ROUTE MAP to NEXP outside PPoly, one read of our record: list each distinct line under this root that would yield that separation (easy witness chain, hard table verifier, circuits bridge, others found). Per line: its chain of implications, the one link still unproved, the row id serving it. Two lines sharing the same unproved link count as one.",
+     "status": "open",
+     "family": "cir",
+     "units": 2193,
+     "counts": {
+      "open": 158,
+      "proved": 2002,
+      "withdrawn": 26,
+      "refuted": 6,
+      "parked": 1
+     },
+     "recent": 2193,
+     "last": "2026-12-13T15:15Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-e69ce9fa40a1",
+     "name": "Ag25 cover area54",
+     "title": "AG25-COVER-AREA54 (Mathlib only; open finite case; effort 30: linear programs fail on it, so it may park for a certified cut): on the 25 by 30 non-incidence table of the order-five affine plane, show fourteen maximal all-zero rectangles, one or more of them of area exactly 54, never cover every zero entry.",
+     "status": "open",
+     "family": "com",
+     "units": 4063,
+     "counts": {
+      "proved": 1507,
+      "open": 2408,
+      "withdrawn": 72,
+      "refuted": 74,
+      "parked": 2
+     },
+     "recent": 4063,
+     "last": "2026-12-13T15:16Z",
+     "refuted_examples": [
+      "Test marks 3, 4, 5 (zero based). Exhibit three simultaneous maximizers with overlaps confined to A, or certify that every optimizing choice conflicts.",
+      "Can one fixed pair of optimizers for marks 0 and 1 (zero based) extend to each of the other four marks separately? Only the third rectangle may vary. Prove or refute.",
+      "Determine whether the first anchor admits the 9 by 6 shape at gain 53 or above. Provide a witness or refutation."
+     ]
+    },
+    {
+     "id": "og-f273848a3537",
+     "name": "Williams algorithmic method on our record",
+     "title": "Williams algorithmic method on our record: state that a satisfiability algorithm for depth-two threshold-free circuits on n inputs and poly size running in 2^n/n^10 steps yields a language in nondeterministic exponential time with no such circuits, and prove the step from a fast algorithm to a nondeterministic time-hierarchy contradiction, or name the missing step.",
+     "status": "open",
+     "family": "cir",
+     "units": 1297,
+     "counts": {
+      "proved": 1168,
+      "open": 55,
+      "parked": 3,
+      "withdrawn": 65,
+      "refuted": 6
+     },
+     "recent": 751,
+     "last": "2026-12-13T15:15Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-9df9d6d82328",
+     "name": "Establish or refute whether at sufficiently large k every k-",
+     "title": "Establish or refute whether at sufficiently large k every k-bit Boolean table matches all exact subset-sum moments up to order clog2 k of some table having full-binary circuit size at most 2^k / (64*k) on Defs/BinaryCircuit.",
+     "status": "proved",
+     "family": "cir",
+     "units": 1112,
+     "counts": {
+      "proved": 798,
+      "withdrawn": 305,
+      "refuted": 8,
+      "open": 1
+     },
+     "recent": 1095,
+     "last": "2026-12-13T11:09Z",
+     "refuted_examples": [
+      "Characterize equality at the upper second moment bound by a star or an unused row.",
+      "With exactly one heavy column characterize the possible partner pairs before intersection testing.",
+      "With two heavy columns reduce the candidate list to their two orientations."
+     ]
+    },
+    {
+     "id": "og-fbf5bc460390",
+     "name": "The karchmer-wigderson game as theorems of ours",
+     "title": "Direction: the Karchmer-Wigderson game as theorems of ours. The depth of a circuit for f equals the cost of the game where one player holds x with f(x)=1, the other y with f(y)=0, and they must name a coordinate where x and y differ. Barrier: natural proofs, outside the monotone game. First pieces are formal: protocol trees and the game inline, depth to protocol, protocol to depth.",
+     "status": "open",
+     "family": "cir",
+     "units": 573,
+     "counts": {
+      "withdrawn": 74,
+      "proved": 452,
+      "open": 37,
+      "parked": 7,
+      "refuted": 3
+     },
+     "recent": 374,
+     "last": "2026-12-13T15:12Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-1e446bfdea06",
+     "name": "Proof complexity",
+     "title": "Direction: proof complexity. NP = coNP exactly when some proof system has short proofs of every tautology. Starting from the resolution floor for the pigeonhole principle, how far up the ladder (bounded-depth Frege, then Frege) can superpolynomial proof-size floors be stated and proved on our definitions, and which known obstacle stops each rung?",
+     "status": "open",
+     "family": "pcx",
+     "units": 505,
+     "counts": {
+      "proved": 435,
+      "withdrawn": 40,
+      "open": 24,
+      "parked": 2,
+      "refuted": 4
+     },
+     "recent": 148,
+     "last": "2026-12-13T15:11Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-1881d5da0314",
+     "name": "Depth three",
+     "title": "Direction: depth three. By Valiant, an explicit function needing size 2^(n/loglog n) at depth three with AND and OR has no linear size circuit of logarithmic depth. Known: about 2^sqrt(n) for parity (satisfiability coding lemma). Barrier: natural proofs; the wall is sqrt(n) in the exponent. First pieces are formal: depth three circuits inline, then the 2^sqrt(n) floor for parity.",
+     "status": "open",
+     "family": "cir",
+     "units": 390,
+     "counts": {
+      "proved": 355,
+      "withdrawn": 20,
+      "parked": 4,
+      "open": 7,
+      "refuted": 4
+     },
+     "recent": 341,
+     "last": "2026-12-13T14:20Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-609ff1b7cd31",
+     "name": "Nexp ppoly bridge",
+     "title": "NEXP-PPOLY-BRIDGE: on our binary language definitions, can we state and check that polynomial size circuits for every NEXP language force P != NP (way: Impagliazzo, Kabanets, Wigderson 2002 put NEXP in MA; P = NP would put MA in P, against the time hierarchy)? Name the pieces the record holds, the missing ones, and the first statement to mint.",
+     "status": "open",
+     "family": "cir",
+     "units": 321,
+     "counts": {
+      "proved": 304,
+      "withdrawn": 16,
+      "parked": 1
+     },
+     "recent": 42,
+     "last": "2026-12-13T12:32Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-eaee5a261a37",
+     "name": "Can a deterministic multitape verifier check a change in par",
+     "title": "Can a deterministic multitape verifier check a change in partition between two supplied binary tensor decompositions? Each uses four blocks of h bits with Boolean factors of gate count ≤L. Compare r terms split 12|34 to s terms split 13|24, adding modulo two. Seek an exact test using polynomial space and time bounded by eight to the h times a polynomial in h,L,r,s.",
+     "status": "open",
+     "family": "alg",
+     "units": 328,
+     "counts": {
+      "proved": 273,
+      "open": 39,
+      "withdrawn": 7,
+      "refuted": 9
+     },
+     "recent": 328,
+     "last": "2026-12-13T15:10Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-c971958cb1d6",
+     "name": "Branching programs",
+     "title": "Direction: branching programs. A superpolynomial floor on branching program size for a problem in NP would put NP outside logarithmic space, even with advice. Best known: Nechiporuk, about n^2/log^2 n, by counting subfunctions. Barrier: that count cannot pass n^2/log^2 n for any function. First pieces are formal: a branching program defined, then the counting floor for element distinctness.",
+     "status": "open",
+     "family": "bar",
+     "units": 299,
+     "counts": {
+      "proved": 262,
+      "open": 30,
+      "withdrawn": 6,
+      "refuted": 1
+     },
+     "recent": 206,
+     "last": "2026-12-13T15:12Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-b47ff481f56e",
+     "name": "For the moments on a zero set in 1b388533a144, can one obtai",
+     "title": "For the moments on a zero set in 1b388533a144, can one obtain the required small circuit by matching on an arbitrary subset of the cube? Test the stronger claim in finding 182578a53386 with the same circuit serving every low-degree conjunction on that subset. Give a closed statement and a construction outline, or a counterexample to the proposed size bound.",
+     "status": "open",
+     "family": "cir",
+     "units": 271,
+     "counts": {
+      "proved": 250,
+      "open": 14,
+      "withdrawn": 7
+     },
+     "recent": 271,
+     "last": "2026-12-13T14:22Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-9f8415519981",
+     "name": "Matrix rigidity",
+     "title": "Direction: matrix rigidity. By Valiant, an explicit n by n matrix that stays of rank n/loglog n after changing n^(1+c) entries has no linear circuit of linear size and log depth. The best explicit floors are far below; Hadamard and Fourier matrices are now known not rigid enough (Alman, Williams; Dvir, Liu). Which explicit families remain candidates, and what is the best floor provable for one?",
+     "status": "open",
+     "family": "alg",
+     "units": 273,
+     "counts": {
+      "proved": 246,
+      "withdrawn": 23,
+      "open": 2,
+      "parked": 2
+     },
+     "recent": 36,
+     "last": "2026-12-13T12:39Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-5469fbf2eeba",
+     "name": "Threshold circuits",
+     "title": "Direction: threshold circuits. Constant depth circuits of majority gates (TC0) are the smallest class with no superpolynomial floor known for NP. What is proved at depth 2 and 3 (gate and wire floors just above linear, sign rank), where does the natural proofs barrier bite if pseudorandom functions live in TC0, and which floor of size n^(1+c/d) at depth d would magnify to NP outside TC0?",
+     "status": "open",
+     "family": "cir",
+     "units": 246,
+     "counts": {
+      "proved": 212,
+      "open": 19,
+      "withdrawn": 15
+     },
+     "recent": 39,
+     "last": "2026-12-13T15:04Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-e788b00d08b8",
+     "name": "Diagonalization as theorems of ours",
+     "title": "Direction: diagonalization as theorems of ours. The time hierarchy, its nondeterministic form, and the delayed form that gives sets in NP of intermediate degree if P differs from NP (Ladner). Barrier: relativization, which every such proof obeys. First pieces are formal, on the machine definitions: a universal machine with its overhead, then the diagonal language.",
+     "status": "open",
+     "family": "bar",
+     "units": 234,
+     "counts": {
+      "proved": 210,
+      "withdrawn": 13,
+      "open": 10,
+      "parked": 1
+     },
+     "recent": 104,
+     "last": "2026-12-13T15:08Z",
+     "refuted_examples": []
+    }
+   ],
+   "families": {
+    "cir": {
+     "lines": 40,
+     "proved": 8048
+    },
+    "com": {
+     "lines": 9,
+     "proved": 2103
+    },
+    "pcx": {
+     "lines": 4,
+     "proved": 780
+    },
+    "alg": {
+     "lines": 5,
+     "proved": 901
+    },
+    "bar": {
+     "lines": 5,
+     "proved": 710
+    },
+    "oth": {
+     "lines": 13,
+     "proved": 740
+    },
+    "str": {
+     "lines": 3,
+     "proved": 76
+    },
+    "met": {
+     "lines": 1,
+     "proved": 18
+    }
+   },
+   "last_change": "2026-12-13T15:16Z"
+  },
+  "eq": {
+   "program": "Equal: the attack on P = NP",
+   "units": 21264,
+   "counts": {
+    "proved": 14152,
+    "parked": 981,
+    "refuted": 1131,
+    "withdrawn": 2396,
+    "open": 2604
+   },
+   "lines_total": 72,
+   "lines": [
+    {
+     "id": "og-34ed54be3174",
+     "name": "Permanent as determinant",
+     "title": "LINE-E09 PERMANENT-AS-DETERMINANT (direction; Mathlib matrices only): how small can m be so that the n by n permanent is the m by m determinant of a matrix whose entries are variables or constants? Answer from above: the best construction at n = 2 and n = 3 written out, and which step stops it at larger n.",
+     "status": "open",
+     "family": "alg",
+     "units": 9031,
+     "counts": {
+      "proved": 5760,
+      "withdrawn": 187,
+      "open": 2436,
+      "parked": 15,
+      "refuted": 633
+     },
+     "recent": 8966,
+     "last": "2026-12-13T15:16Z",
+     "refuted_examples": [
+      "Verify the right signed path formula at letter 3 with deletion off.",
+      "Classify the dense activation pattern needed to attain the forced triple total at five sixths.",
+      "On the pair killing side take foreign singletons p,q,r,s and normalized links h,i,j into row four. Eliminate the first two links in its activation."
+     ]
+    },
+    {
+     "id": "og-6e280e35b62b",
+     "name": "Boundary summary",
+     "title": "BOUNDARY-SUMMARY (refute first): fixed-window sweeps, fixed-variable counting and fixed-dimension rank all fail, so the rule keeps a state that grows with n. A sweep along the order holds the set of boundary colourings, up to 3^w. Which polynomial-size summary of that set suffices: its span over GF(3), an equivalence relation with forced colours, or pattern counts? Name one, or a graph per case.",
+     "status": "open",
+     "family": "sat",
+     "units": 1361,
+     "counts": {
+      "proved": 1165,
+      "open": 36,
+      "withdrawn": 150,
+      "refuted": 8,
+      "parked": 2
+     },
+     "recent": 1297,
+     "last": "2026-12-13T15:12Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-cbab6e50ea30",
+     "name": "Sum check",
+     "title": "LINE-E40 SUM-CHECK (direction; polynomials over a finite field): which steps of the sum-check protocol (Lund-Fortnow-Karloff-Nisan 1990) are exact identities a deterministic rule could reuse: the arithmetised 3-CNF, its degree bound, the round check? Barrier: algebrisation (Aaronson-Wigderson 2008). Different now: each round is one finite identity, its own proof row.",
+     "status": "open",
+     "family": "bar",
+     "units": 1700,
+     "counts": {
+      "withdrawn": 652,
+      "proved": 1028,
+      "open": 11,
+      "parked": 8,
+      "refuted": 1
+     },
+     "recent": 1001,
+     "last": "2026-12-12T19:53Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-6829623329f8",
+     "name": "Hierarchy level",
+     "title": "LINE-E06 HIERARCHY-LEVEL (direction): at what Sherali-Adams or sum-of-squares level is 3-colourability decided exactly? Barrier: linear degree for random 3-XOR (Grigoriev 2001). Different now: our reported PC degree kill on planar max-degree-4 graphs gives the instance family to test the level on.",
+     "status": "proved",
+     "family": "pcx",
+     "units": 1356,
+     "counts": {
+      "proved": 543,
+      "withdrawn": 806,
+      "parked": 6,
+      "refuted": 1
+     },
+     "recent": 1063,
+     "last": "2026-12-12T01:51Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-8ea4c5b7262d",
+     "name": "Matchgate basis",
+     "title": "LINE-E08 MATCHGATE-BASIS (direction): which planar counting problems turn polynomial by a change of basis to perfect matchings (Valiant 2004)? Barrier: holant dichotomies; no extension past planarity. Different now: our checked count kills mod 2, 3, 6 (og-f3166623ae93) say which signatures are left.",
+     "status": "open",
+     "family": "alg",
+     "units": 553,
+     "counts": {
+      "proved": 517,
+      "withdrawn": 19,
+      "open": 14,
+      "parked": 2,
+      "refuted": 1
+     },
+     "recent": 53,
+     "last": "2026-12-13T10:55Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-91b42df667c3",
+     "name": "List to p",
+     "title": "LIST-TO-P, the converse of capture (known: Immerman 1986, Vardi 1982, easy direction), to be checked in Lean on Defs/UniformTemplate and Defs/Base: every well-formed list of width r, order on or off, NOT and PREV allowed, has its answer on graph codes computed by a house machine in time polynomial in n with exponent linear in r. Cut it: round cost, round count clock, machine assembly.",
+     "status": "proved",
+     "family": "oth",
+     "units": 216,
+     "counts": {
+      "proved": 195,
+      "withdrawn": 15,
+      "refuted": 4,
+      "parked": 2
+     },
+     "recent": 0,
+     "last": "2026-12-11T04:22Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-6e01f4addda1",
+     "name": "Colouring wall table",
+     "title": "COLOURING-WALL-TABLE: for 3-colouring formulas on bounded-degree graphs, give per proof system (resolution, polynomial calculus, Sherali-Adams, sum of squares, cutting planes, bounded-depth Frege) the strongest published lower bound, author and year, and whether a triangle-free degree-4 equality gadget carries it to such cores. Closes on: the table, sources opened, the weakest system unbounded.",
+     "status": "open",
+     "family": "pcx",
+     "units": 167,
+     "counts": {
+      "open": 24,
+      "proved": 142,
+      "parked": 1
+     },
+     "recent": 145,
+     "last": "2026-12-13T13:52Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-38ccaf7f7102",
+     "name": "Oracle filter",
+     "title": "LINE-E41 ORACLE-FILTER (direction; refute first). Known: Baker-Gill-Solovay 1975 give one oracle where P = NP and one where they differ, so the rule for three-colouring cannot be a relativising argument. Which steps of our width and palette route hold relative to every oracle, and which step must use that a computation is checked locally?",
+     "status": "open",
+     "family": "bar",
+     "units": 169,
+     "counts": {
+      "proved": 138,
+      "open": 20,
+      "withdrawn": 11
+     },
+     "recent": 159,
+     "last": "2026-12-13T09:04Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-73631e5b01aa",
+     "name": "Learn to find",
+     "title": "LINE-E30 LEARN-TO-FIND (direction; Boolean functions on Fin n, integer sums only): which query learners find a small description of a function, and which learner for a class would hand us a rule that builds small circuits? Settles how far finding circuits by queries reaches.",
+     "status": "open",
+     "family": "cir",
+     "units": 136,
+     "counts": {
+      "proved": 131,
+      "open": 3,
+      "withdrawn": 2
+     },
+     "recent": 29,
+     "last": "2026-12-13T13:30Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-c995e0036ddd",
+     "name": "Where must the template use negation and order",
+     "title": "Where must the template use negation and order. Monotone circuits need exponential size for clique like problems (Razborov), and fixed point logic without order cannot define three-colourability (Dawar). Cut into formal pieces: show that a uniform template whose rules read the edge mask only positively, or never read the vertex order, cannot decide three-colourability for all n.",
+     "status": "proved",
+     "family": "cir",
+     "units": 157,
+     "counts": {
+      "withdrawn": 23,
+      "proved": 121,
+      "parked": 12,
+      "refuted": 1
+     },
+     "recent": 0,
+     "last": "2026-12-10T20:56Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-9149ea722666",
+     "name": "Slice general",
+     "title": "LINE-E28 SLICE-GENERAL (direction): from a general circuit for a slice of clique to a monotone one with stated overhead (Berkowitz 1982). Barrier: slices hide negation for free, so monotone bounds on them are general bounds and none is known. Different now: the area clique-slice holds the definitions and bounds to link.",
+     "status": "open",
+     "family": "cir",
+     "units": 125,
+     "counts": {
+      "proved": 114,
+      "parked": 3,
+      "open": 5,
+      "withdrawn": 3
+     },
+     "recent": 81,
+     "last": "2026-12-13T12:45Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-acd9eba3db45",
+     "name": "Core3 narrow",
+     "title": "CORE3-NARROW: is there a well-formed uniform rule list (PREV-free, as in 477d45eaea27) mapping every degree<=4 graph to its 3-core (iterated removal of vertices of degree <= 2) so that threeCol is preserved? Cut: the peel step PEEL-2, the iterated peel PEEL-ALL, the list that computes the 3-core as a fixed point.",
+     "status": "proved",
+     "family": "oth",
+     "units": 112,
+     "counts": {
+      "proved": 112
+     },
+     "recent": 0,
+     "last": "2026-12-09T22:24Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-2c639dce1764",
+     "name": "Clock lemma now checked",
+     "title": "Clock lemma now checked; the machine remains. On Mathlib TM2, state the Levin enumeration for 3-colouring as one machine (phase i runs program i for 2^i steps, checks the colouring, halts on success) and cut the proof that it meets the clock lemma's hypothesis whenever any fixed program finds colourings in polynomial time.",
+     "status": "proved",
+     "family": "sat",
+     "units": 118,
+     "counts": {
+      "proved": 105,
+      "withdrawn": 13
+     },
+     "recent": 0,
+     "last": "2026-12-10T16:20Z",
+     "refuted_examples": []
+    },
+    {
+     "id": "og-be6bd24c95a5",
+     "name": "Derandomise",
+     "title": "LINE-E31 DERANDOMISE (direction; finsets and graphs only): which randomized polynomial algorithms become deterministic by fixing the random choices one at a time? Barrier: derandomising identity testing gives circuit lower bounds (Kabanets-Impagliazzo 2003). Different now: the half-isolation row og-b8a9b9698c03 and the hitting-set question og-67f1d62e8445 give us a concrete sum to derandomise.",
+     "status": "proved",
+     "family": "cir",
+     "units": 111,
+     "counts": {
+      "proved": 103,
+      "withdrawn": 8
+     },
+     "recent": 0,
+     "last": "2026-12-11T05:51Z",
+     "refuted_examples": []
+    }
+   ],
+   "families": {
+    "alg": {
+     "lines": 3,
+     "proved": 6374
+    },
+    "sat": {
+     "lines": 11,
+     "proved": 1606
+    },
+    "bar": {
+     "lines": 14,
+     "proved": 1763
+    },
+    "pcx": {
+     "lines": 10,
+     "proved": 1052
+    },
+    "oth": {
+     "lines": 10,
+     "proved": 605
+    },
+    "cir": {
+     "lines": 20,
+     "proved": 1112
+    },
+    "str": {
+     "lines": 4,
+     "proved": 153
+    }
+   },
+   "last_change": "2026-12-13T15:16Z"
+  }
+ },
+ "families": [
+  {
+   "key": "alg",
+   "label": "Algebraic: permanent, determinant, rank, rigidity"
+  },
+  {
+   "key": "pcx",
+   "label": "Proof complexity: how long proofs must be"
+  },
+  {
+   "key": "cir",
+   "label": "Circuit lower bounds: AC0, ACC0, TC0, formulas, depth"
+  },
+  {
+   "key": "com",
+   "label": "Communication and rectangles"
+  },
+  {
+   "key": "met",
+   "label": "Meta-complexity: MCSP, Kolmogorov, magnification"
+  },
+  {
+   "key": "bar",
+   "label": "Barriers: relativization, natural proofs, algebrization"
+  },
+  {
+   "key": "sat",
+   "label": "Fast methods: SAT, colouring, search, linear programs"
+  },
+  {
+   "key": "str",
+   "label": "Structure: reductions, sparse sets, hypotheses"
+  },
+  {
+   "key": "oth",
+   "label": "Other"
+  }
+ ],
+ "record_last_change": "2026-12-13T15:16Z",
+ "generated_at": "2026-12-23T19:54:25.009Z",
+ "record": {
+  "lemmas": 367674,
+  "checked": 277489,
+  "refuted": 44196
+ }
+}

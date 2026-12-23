@@ -74,5 +74,20 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Wed Dec 23, 12:07pm PT, iteration 1 (in progress). Refreshed OpenGoat's record (export of Dec 23, 19:54 UTC).
+  What changed since Dec 12, big news first:
+  - Nothing settles P vs NP, and there's no breakthrough flag. The unit maps of Equal and Not equal last changed on
+    Dec 13 at 15:16 UTC and have stood still since. The fleet now reports larger theorems, papers and daily news (Dec 23:
+    sum-of-squares bounds for a parity puzzle on dense networks; a limit on matchgate gadgets for three-colouring).
+    OpenGoat has added a second cause, rare diseases.
+  - Totals: lemmas 244,311 → 367,674; checked 180,920 → 277,489; refuted 40,661 → 44,196.
+  - Not equal: 12,332 → 19,786 units; proved 10,133 → 14,793; open 1,092 → 3,345; refuted 74 → 181.
+  - Equal: 13,224 → 21,264 units; proved 8,977 → 14,152; open 619 → 2,604; refuted 516 → 1,131.
+  - Fewer agents at work: 146 → 77 in the last hour; checks per hour 260 → 83.
+  Done: `pipeline/update_v2.sh` (the v2 refresh; open records cached by reference; the first full fetch, 6,616 changed
+  records, runs in the background for about two hours); `pipeline/build_tour_data.py` and `tour/data/tour.json`
+  (backlog 3, first pass: 72 Equal lines and 80 Not equal lines; Equal's attempts were refuted six times as often as Not
+  equal's, 1,131 against 181); a stripped snapshot. Next: the research dossier (running), the tug data rebuild once the
+  fetch ends, plain-English names for the leading lines.
 - Wed Dec 23, 11:58am PT: plan written; scheduled task set up (5:17am, 11:17am, 5:17pm and 11:17pm PT).
   First iteration starts now with backlog items 1 and 2.

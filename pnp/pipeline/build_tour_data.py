@@ -1,0 +1,111 @@
+# The guided tour's data: OpenGoat v2's two attacks (Equal, Not equal) read as LINES OF ARGUMENT, so the tour can show
+# how each side argues, how its attempts die, and which lines carry the most checked work.
+#   line      a unit nothing else rests on (a root of its side's tree) with at least MIN_LINE units beneath it. The
+#             fleet writes these as directions: "LINE-E09 PERMANENT-AS-DETERMINANT (direction): ..." on Equal,
+#             "Direction: matrix rigidity. ..." or a route map on Not equal. A line's WORK is every unit it rests on,
+#             at any depth (a unit can serve several lines, so lines overlap).
+#   counts    per line and per side, by OpenGoat's status: proved (c), open (j conjecture, w in work), parked (b),
+#             refuted (r: shown false), withdrawn (x: dropped). A refutation is a counterexample found; a withdrawal is
+#             an attempt given up. How each side's attempts end is one difference between the two styles of argument.
+#   family    each line's family of technique, from words in its statement (FAMILIES below, first match wins), so the
+#             fleet's lines can sit beside the outside world's programs (circuit lower bounds, proof complexity, ...).
+#   momentum  units under the line changed in the last MOMENTUM_H hours before the record's newest change.
+# Nothing here is a probability or evidence for either answer: a count of checked steps measures work, not nearness.
+# Usage: build_tour_data.py <og data dir: map.json, prog/og-*.json, contributors.json, open/og-*.json> <out.json>
+import glob, json, os, re, sys
+from collections import Counter
+from datetime import datetime, timezone
+D, OUT = sys.argv[1:3]
+J = lambda *p: json.load(open(os.path.join(D, *p)))
+MIN_LINE, MOMENTUM_H, TOP = 20, 48, 14
+FAMILIES = [  # (key, label, pattern)
+    ('alg', 'Algebraic: permanent, determinant, rank, rigidity',
+     r'permanent|determinant|\bVNP\b|\bVP\b|\bGCT\b|geometric complexity|rigidit|matrix rank|tensor|matchgate|Pfaffian|polynomial identit'),
+    ('pcx', 'Proof complexity: how long proofs must be',
+     r'proof complexity|proof system|Frege|resolution|refutation|sum-of-squares|sum of squares|Sherali|Nullstellensatz|Positivstellensatz|coNP'),
+    ('cir', 'Circuit lower bounds: AC0, ACC0, TC0, formulas, depth',
+     r'circuit|\bACC|\bAC0|AC\^0|\bTC0|TC\^0|\bNC1|formula|depth|Karchmer|Williams|P/?poly|PPoly|gate'),
+    ('com', 'Communication and rectangles',
+     r'communicat|rectangle|cover|log-?rank|partition|fooling'),
+    ('met', 'Meta-complexity: MCSP, Kolmogorov, magnification',
+     r'MCSP|Kolmogorov|meta-?complex|magnif|minimum circuit size'),
+    ('bar', 'Barriers: relativization, natural proofs, algebrization',
+     r'relativi|natural proof|algebriz|barrier|Baker-Gill'),
+    ('sat', 'Fast methods: SAT, colouring, search, linear programs',
+     r'\bSAT\b|3-?SAT|colou?ring|search|linear program|integer program|LP\b|hierarchy|sum-check|learn|algorithm|solver|typical|polynomial[- ]time'),
+    ('str', 'Structure: reductions, sparse sets, hypotheses',
+     r'reduc|sparse|Mahaney|Ladner|ETH|exponential time|one-way|OWF|crypt|complete'),
+]
+titles = {}
+for cb in J('contributors.json')['contributors']:  # titles only; contributors' names are never read or written here
+    for l in cb['lemmas']:
+        if l.get('title'): titles[l['id']] = l['title']
+for f in glob.glob(os.path.join(D, 'open', 'og-*.json')) + glob.glob(os.path.join(D, 'roots', 'og-*.json')):
+    try: r = json.load(open(f))
+    except Exception: continue
+    if r.get('title'): titles[r['id']] = r['title']
+OPEN, ST = 'jw', {'c': 'proved', 'j': 'open', 'w': 'open', 'b': 'parked', 'r': 'refuted', 'x': 'withdrawn'}
+SIDE = {'Equal': 'eq', 'Not equal': 'ne'}
+
+def name_of(t):
+    """A short name for a line, from the fleet's own words."""
+    m = re.match(r'\s*LINE-E\d+\w*\s+([A-Z][A-Z0-9-]+)', t)
+    if m: return m.group(1).replace('-', ' ').capitalize()
+    m = re.match(r'\s*Direction:\s*([^.:(]+)', t)
+    if m: return m.group(1).strip().rstrip(',').capitalize()
+    m = re.match(r'\s*([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)\b', t)
+    if m: return m.group(1).replace('-', ' ').capitalize()
+    m = re.match(r'\s*ROUTE MAP to ([^,:]+)', t)
+    if m: return 'Route map to ' + m.group(1).strip()
+    return re.split(r'[:;.(]', t.strip())[0][:60].strip()
+
+def family(t):
+    for k, _, pat in FAMILIES:
+        if re.search(pat, t, re.I): return k
+    return 'oth'
+
+m = J('map.json'); res = {'sides': {}, 'families': [{'key': k, 'label': lab} for k, lab, _ in FAMILIES] +
+                          [{'key': 'oth', 'label': 'Other'}]}
+newest = 0
+for p in m['programs']:
+    side = SIDE.get(p['title'].split(':')[0].strip())
+    if not side: continue
+    nodes = J('prog', p['id'] + '.json')['nodes']; ids = p['ids']; N = len(nodes)
+    deps = [[d - 1 for d in n[2] if isinstance(d, int) and 0 < d <= N] for n in nodes]
+    users = [0] * N
+    for ds in deps:
+        for d in ds: users[d] += 1
+    st = [n[1] for n in nodes]; t = [n[4] for n in nodes]; last = max(t); newest = max(newest, last)
+    def below(i):
+        seen, stack = set(), [i]
+        while stack:
+            for d in deps[stack.pop()]:
+                if d not in seen: seen.add(d); stack.append(d)
+        return seen
+    lines = []
+    for i in range(N):
+        if users[i]: continue
+        b = below(i)
+        if len(b) < MIN_LINE: continue
+        tt = titles.get(ids[i]) or ''
+        c = Counter(ST.get(st[j], 'other') for j in b)
+        lines.append({'id': ids[i], 'name': name_of(tt) if tt else 'Untitled line', 'title': tt[:400],
+                      'status': ST.get(st[i], st[i]), 'family': family(tt), 'units': len(b), 'counts': dict(c),
+                      'recent': sum(1 for j in b if t[j] > last - MOMENTUM_H * 3600),
+                      'last': datetime.fromtimestamp(max(t[j] for j in b | {i}), timezone.utc).isoformat()[:16] + 'Z',
+                      'refuted_examples': [titles[ids[j]][:220] for j in sorted(b, key=lambda j: -t[j])
+                                           if st[j] == 'r' and titles.get(ids[j])][:3]})
+    lines.sort(key=lambda L: -L['counts'].get('proved', 0))
+    cnt = Counter(ST.get(s, 'other') for s in st)
+    fam = Counter(); fam_proved = Counter()
+    for L in lines: fam[L['family']] += 1; fam_proved[L['family']] += L['counts'].get('proved', 0)
+    res['sides'][side] = {'program': p['title'], 'units': N, 'counts': dict(cnt), 'lines_total': len(lines),
+                          'lines': lines[:TOP], 'families': {k: {'lines': fam[k], 'proved': fam_proved[k]} for k in fam},
+                          'last_change': datetime.fromtimestamp(last, timezone.utc).isoformat()[:16] + 'Z'}
+res['record_last_change'] = datetime.fromtimestamp(newest, timezone.utc).isoformat()[:16] + 'Z'
+head = J('head.json'); res['generated_at'] = head['generated_at']
+res['record'] = {k: head['counters'].get(k) for k in ('lemmas', 'checked', 'refuted')}
+json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
+for s, v in res['sides'].items():
+    print(s, v['units'], v['counts'], 'lines', v['lines_total'], 'last', v['last_change'])
+    for L in v['lines'][:8]: print('   ', L['family'], L['name'][:40].ljust(40), L['units'], L['counts'], 'recent', L['recent'])
