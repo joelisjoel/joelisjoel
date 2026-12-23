@@ -59,6 +59,15 @@ def name_of(t):
     if m: return 'Route map to ' + m.group(1).strip()
     return re.split(r'[:;.(]', t.strip())[0][:60].strip()
 
+def clause(t, word):
+    """The fleet's own 'Known: ...', 'Barrier: ...' or 'Different now: ...' sentence in a line's statement, if any."""
+    m = re.search(r'\b' + word + r'\s*:\s*(.+?)(?:\.\s|\.$|$)', t)
+    return m.group(1).strip()[:300] if m else ''
+
+# plain names written for the tour (tour/lines.json, keyed by unit id); the fleet's own tag is kept beside them
+PLAIN = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(__file__), '..', 'tour', 'lines.json'))).items()
+         if not k.startswith('_')}
+
 def family(t):
     for k, _, pat in FAMILIES:
         if re.search(pat, t, re.I): return k
@@ -89,7 +98,10 @@ for p in m['programs']:
         if len(b) < MIN_LINE: continue
         tt = titles.get(ids[i]) or ''
         c = Counter(ST.get(st[j], 'other') for j in b)
-        lines.append({'id': ids[i], 'name': name_of(tt) if tt else 'Untitled line', 'title': tt[:400],
+        plain = PLAIN.get(ids[i], {})
+        lines.append({'id': ids[i], 'name': plain.get('name') or (name_of(tt) if tt else 'Untitled line'),
+                      'tag': name_of(tt) if tt else '', 'try': plain.get('try', ''), 'title': tt[:900],
+                      'known': clause(tt, 'Known'), 'barrier': clause(tt, 'Barrier'), 'new': clause(tt, 'Different now'),
                       'status': ST.get(st[i], st[i]), 'family': family(tt), 'units': len(b), 'counts': dict(c),
                       'recent': sum(1 for j in b if t[j] > last - MOMENTUM_H * 3600),
                       'last': datetime.fromtimestamp(max(t[j] for j in b | {i}), timezone.utc).isoformat()[:16] + 'Z',
