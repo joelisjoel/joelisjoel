@@ -15,7 +15,7 @@ the bottom of this file.
   request is merged and Joel says go. Until then the site branch stays as it is.
 - Preview for Joel: one private artifact, "P vs NP guided tour (preview)", republished as it improves.
 
-## The tour (draft storyboard; the research step corrects it)
+## The tour (first draft; `tour/STORYBOARD.md` supersedes it from Dec 23)
 
 0. **Where it stands.** Open on the tug of war as it is today, numbers from today's record.
 1. **Two kinds of proof.** P = NP needs one thing built: a fast method for an NP-complete problem such as
@@ -74,6 +74,14 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Wed Dec 23, 12:40pm PT, iteration 1 done. Research dossier (`tour/RESEARCH.md`, about 150 facts with sources) and
+  storyboard (`tour/STORYBOARD.md`) written; key quotes checked against the primary posts. Big change to the plan:
+  in Oct–Nov 2026 AI labs announced proofs of problems next to P vs NP (the Exponential Time Hypothesis refuted;
+  VP ≠ VNP, the algebraic analogue of P ≠ NP; the matrix multiplication exponent), still being checked; P vs NP
+  itself is open. Every chapter now dates these claims and says who has checked them. Review fix: general
+  three-colouring is NP-complete (fact C4b), so only the fleet's restricted-family work can't settle the question.
+  Next (iteration 2): page skeleton and chapters 0–1 (backlog 4). Then rebuild the tug data once the open-record
+  fetch ends. Blocked: nothing.
 - Wed Dec 23, 12:07pm PT, iteration 1 (in progress). Refreshed OpenGoat's record (export of Dec 23, 19:54 UTC).
   What changed since Dec 12, big news first:
   - Nothing settles P vs NP, and there's no breakthrough flag. The unit maps of Equal and Not equal last changed on

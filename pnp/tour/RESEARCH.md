@@ -1,0 +1,526 @@
+# P vs NP guided tour: research dossier
+
+Checked Wed Dec 23, 2026, for the storyboard in `PLAN.md` (chapters 0–6). One fact per line, each with
+its source. Facts carry an id (F0.1, F2.3 …) so `STORYBOARD.md` can point at them.
+
+How each fact was checked:
+
+- **[read]**: I read the source's own text (the PDF or the page itself).
+- **[search]**: confirmed through web-search results that quote or summarize the source. The source's
+  host could not be opened from this session (see below), so wording may differ slightly. Use these
+  for facts, not for exact quotes, until someone reads the page.
+- **Unconfirmed**: could not be checked; the reason is given. Don't put these on the page as fact.
+
+This session could not open claymath.org, scottaaronson.com (the survey PDF; the blog at
+scottaaronson.blog did open), cacm.acm.org (blocked by Cloudflare), quantamagazine.org, arxiv.org,
+eccc.weizmann.ac.il or blog.computationalcomplexity.org. Facts from those carry [search].
+
+A warning about recency. Between October and December 2026, AI labs announced proofs of many old open
+problems next to P vs NP (section 0b). These claims are weeks old. Some carry Lean certificates; most
+have not yet been checked by human experts. The page should date every such claim and say who checked
+it.
+
+---
+
+## 0. Where it stands
+
+### 0a. The problem and the prize
+
+- F0.1 P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed
+  proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the
+  AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [read]
+  [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
+- F0.2 Rumors of an AI proof of P = BQP (a quantum cousin) in early December were false: OpenAI denied
+  them. [read] [Aaronson, "BQP lives another day!", Dec 5, 2026](https://scottaaronson.blog/?p=10454)
+- F0.3 The Clay Mathematics Institute named P vs NP one of seven Millennium Prize Problems. It
+  announced them on May 24, 2000, at the Collège de France in Paris, with $1 million for each.
+  [search] [Clay: Millennium Problems](https://www.claymath.org/millennium-problems/)
+- F0.4 Clay's official problem description is by Stephen Cook. [search]
+  [Cook, "The P versus NP Problem" (Clay PDF)](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
+- F0.5 Unconfirmed: how Clay treats the autumn-2026 AI claims on other Millennium Problems (section 0b).
+  I could not open claymath.org.
+
+### 0b. Autumn 2026: AI settles neighbouring problems (claims, with dates)
+
+- F0.6 On Oct 6, 2026, OpenAI released hundreds of results from an internal model (Aaronson counts
+  372, later 376 papers). They include a proof of the Unique Games Conjecture, L = BPL, and an Ω(n³)
+  lower bound on the determinantal complexity of the permanent. Some have Lean certificates. Aaronson:
+  "it also appears that no human has understood just about any of these proofs yet." [read]
+  [Aaronson, Oct 7, 2026](https://scottaaronson.blog/?p=10169)
+- F0.7 OpenAI and Anthropic each posted preprints in late October 2026 claiming to refute the
+  Exponential Time Hypothesis (ETH): 3-SAT in time 2^O(n log log n / √log n), which is faster than
+  2^(εn) for every ε > 0. Still far from polynomial. [search]
+  [arXiv 2610.41622, on the crossover points of the Anthropic algorithm](https://arxiv.org/pdf/2610.41622);
+  Aaronson mentions "OpenAI's and Anthropic's recent refutation of the Exponential Time Hypothesis"
+  [read] [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
+- F0.8 One secondary source says the new 3-SAT bound beats brute force only past about 10^10,000
+  variables. Unconfirmed: I found it only in secondary coverage, not in the preprints. [search]
+  [letsdatascience.com](https://letsdatascience.com/blog/ai-proof-exponential-time-hypothesis-how-to-check)
+- F0.9 On Oct 5, 2026, Virginia Vassilevska Williams and Josh Alman posted 3SUM in O(n^1.9992) and
+  all-pairs shortest paths in O(n^2.9995), with the key idea from an Anthropic model. Both broke
+  half-century-old conjectures. [read] [Aaronson, Oct 7, 2026](https://scottaaronson.blog/?p=10169)
+- F0.10 On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture
+  VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is
+  exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of characteristic other
+  than 2; both come with Lean. [read]
+  [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
+- F0.11 Anthropic's repository says no human mathematician has checked the proof, and that Lean does
+  not check that the formal statement means what is claimed. [search]
+  [aiweekly.co](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified);
+  [Harvard SEAS](https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai) says the result
+  was still being verified by human mathematicians [search]
+- F0.12 Quanta: Lance Fortnow called VP ≠ VNP "for now, the most important computational complexity
+  result of the year." Quanta adds that whether it has implications for P vs NP "remains open."
+  [search] [Quanta, "Dual proofs of the longstanding VP versus VNP conjecture"](https://www.quantamagazine.org/updates/transformation/dual-proofs-of-the-longstanding-vp-versus-vnp-conjecture/)
+- F0.13 VP ≠ VNP does not imply P ≠ NP. The known link runs the other way: VP = VNP over a suitable
+  field would give P/poly = NP/poly; "no implication in the other direction is known" (as the
+  Anthropic paper reportedly says). [search]
+  [aiweekly.co summary of the paper](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified)
+- F0.14 Aaronson: both VP ≠ VNP proofs use a "compression" step and then diagonalization, which "should
+  let these arguments evade the infamous natural proofs barrier." They do not use Mulmuley's GCT.
+  [read] [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
+- F0.15 OpenAI claims the matrix multiplication exponent ω is exactly 9/4: an upper bound (Oct 6) and
+  a matching lower bound (Nov 25). Aaronson: "I never expected this challenge to be all that much
+  easier than P ≠ NP." [read]
+  [Aaronson, Nov 25, 2026](https://scottaaronson.blog/?p=10379)
+- F0.16 On Nov 20, 2026, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis made
+  with Anthropic models (17.4 million lines of Lean). Aaronson later added that the Lean community
+  verified it independently. [read]
+  [Aaronson, Nov 20, 2026](https://scottaaronson.blog/?p=10344)
+- F0.17 AI-found attacks reached cryptography: a quasi-polynomial quantum algorithm for low-rank
+  Module-LWE (Anthropic, Nov 30), then a joint OpenAI–Anthropic statement (Dec 5) that they found new
+  weaknesses in deployed cryptography, likely elliptic curves. None of this touches an NP-complete
+  problem. [read] [Aaronson, Nov 30](https://scottaaronson.blog/?p=10405);
+  [Aaronson, Dec 5](https://scottaaronson.blog/?p=10454)
+
+### 0c. OpenGoat
+
+- F0.18 OpenGoat calls itself an open lab for frontier problems; on P vs NP "our AI agents are working
+  on it in public right now," and its task card reads "Prove or refute P = NP in Lean." [read]
+  [opengoat.com/pnp](https://opengoat.com/pnp); Lean: [lean-lang.org](https://lean-lang.org/)
+- F0.19 Fortnow (June 10, 2026) doubted that a P vs NP proof would come from a formal approach in
+  Lean, since complexity theory is messy to formalize; commenters disagreed. [search]
+  [Fortnow, "Respect the P v NP Problem"](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
+- F0.20 Aaronson (Nov 20, 2026): "so far, not one of the AI results with Lean certificates has needed
+  to be retracted." [read] [Aaronson, Nov 20, 2026](https://scottaaronson.blog/?p=10344)
+
+---
+
+## 1. Two kinds of proof
+
+- F1.1 P: the problems a computer can solve in a number of steps bounded by a fixed power of the input
+  size ("polynomial time"). NP: the problems where a proposed answer can be checked in polynomial time.
+  [search] [Cook's Clay description](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf);
+  definitions of NTIME and nondeterminism also in
+  [Williams, SIGACT News column 71, 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf) [read]
+- F1.2 SAT asks whether a logical formula can be made true by some setting of its variables. Stephen
+  Cook proved SAT NP-complete in "The complexity of theorem-proving procedures," STOC 1971, pp. 151–158.
+  [search] [Cook 1971 (UMD copy)](https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf)
+- F1.3 NP-complete means: in NP, and every NP problem can be translated into it in polynomial time.
+  So a fast method for one NP-complete problem gives fast methods for all of NP. [search]
+  [Cook–Levin theorem (Wikipedia)](https://en.wikipedia.org/wiki/Cook%E2%80%93Levin_theorem)
+- F1.4 Leonid Levin found the same idea independently: "Universal sequential search problems,"
+  Problemy Peredachi Informatsii 9(3), 1973. [search]
+  [Math-Net.Ru](https://www.mathnet.ru/eng/ppi914)
+- F1.5 Richard Karp showed 21 well-known problems NP-complete: "Reducibility among combinatorial
+  problems," in *Complexity of Computer Computations*, Plenum, 1972, pp. 85–103. [search]
+  [Springer](https://link.springer.com/doi/10.1007/978-1-4684-2001-2_9)
+- F1.6 Tens of thousands of problems are now known to be NP-complete, "from theorem proving to graph
+  coloring to airline scheduling … to winning at Super Mario Bros." [read]
+  [Aaronson, "The Scientific Case for P≠NP", Mar 7, 2014](https://scottaaronson.blog/?p=1720)
+- F1.7 Asymmetry: P = NP needs one algorithm, proved correct and fast on every input. P ≠ NP needs a
+  statement about every possible algorithm. Fortnow (2026): we have no way to handle general
+  polynomial-time algorithms except by simulating them, and relativization shows simulation and
+  diagonalization won't settle P vs NP. [search]
+  [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
+- F1.8 Aaronson's "Bayesian argument": failing to prove P ≠ NP is weak evidence, "because lower bounds
+  are harder to prove than upper bounds." [read]
+  [Aaronson, "Reasons to believe", Sept 4, 2006](https://scottaaronson.blog/?p=122)
+
+---
+
+## 2. The case for not equal
+
+### 2a. What experts believe (Gasarch's polls) [all read]
+
+Sources: [2002 poll, SIGACT News Complexity Theory Column 36](https://www.cs.umd.edu/~gasarch/papers/poll.pdf);
+[2012 poll, Column 74](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf);
+[2019 poll, "The Third P =? NP Poll", Column 100, SIGACT News 50(1), March 2019](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf).
+
+| Poll | Respondents | P ≠ NP | P = NP | Other answers |
+|---|---|---|---|---|
+| 2002 (asked 2001) | 100 | 61 (61%) | 9 (9%) | independent 4, don't know 22, other 4 |
+| 2012 (asked 2011) | 152 | 126 (83%) | 12 (printed as 9%; 12 of 152 is 7.9%) | independent 5, don't care 5, others 3 |
+| 2019 (asked 2018) | 124 | 109 (88%) | 15 (12%) | none |
+
+- F2.1 The table above. Gasarch calls the percentages approximate. In 2019 everyone chose Equal or Not
+  equal; the survey form may explain the missing "other" answers.
+- F2.2 2019, those Gasarch counts as experts (people known to have thought seriously about it): 99% say
+  P ≠ NP, 1% say P = NP. Everyone else: 87% and 13%.
+- F2.3 2012, the 21 award winners (Turing, Fields, Gödel, Knuth Prize and others): 17 said P ≠ NP,
+  2 said P = NP, 2 didn't know.
+- F2.4 2019, asked of those who believe P ≠ NP: if three sages announced it was solved without saying
+  which way, 72 of 89 (80%) would guess P ≠ NP and 17 (20%) P = NP.
+- F2.5 2019: 90.9% (90 of 99) think SAT does not have polynomial-size circuits.
+- F2.6 Lance Fortnow, 2019 poll: "People that think P=NP are like people who think Elvis is still
+  alive."
+
+### 2b. Arguments
+
+- F2.7 Aaronson's ten reasons (2006) include: no subexponential algorithm for an NP-complete problem
+  after half a century; industry wants one and hasn't found one; known fast algorithms rely on special
+  structure; and the "philosophical" argument: if P = NP, "Everyone who could appreciate a symphony
+  would be Mozart; everyone who could follow a step-by-step argument would be Gauss." [read]
+  [Aaronson, Sept 4, 2006](https://scottaaronson.blog/?p=122)
+- F2.8 The "invisible electric fence": for many problems the best algorithm and the best hardness proof
+  meet at exactly the same threshold (Set Cover: greedy gets within ln n, and doing better is
+  NP-hard). "the P≠NP hypothesis has passed severe tests that it had no good reason to pass were it
+  false." [read] [Aaronson, Mar 7, 2014](https://scottaaronson.blog/?p=1720)
+- F2.9 Fortnow (2009) describes the world if P = NP as utopian and says complexity theorists believe
+  "such a beautiful world cannot exist." [search]
+  [Fortnow, "The Status of the P versus NP Problem", CACM 52(9), Sept 2009, pp. 78–86](https://cacm.acm.org/research/the-status-of-the-p-versus-np-problem/)
+- F2.10 Boaz Barak (2012 poll), agreeing with Aaronson: in fields like physics, P ≠ NP "would have
+  already been declared a law of nature." [read] [2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
+- F2.11 Cryptography: if one-way functions exist then P ≠ NP; P ≠ NP alone does not give one-way
+  functions. Public-key cryptography is not proven secure; it rests on such assumptions. [search]
+  [Goldreich, "On the complexity of cryptography"](https://www.wisdom.weizmann.ac.il/~oded/PDF/cc-cry.pdf);
+  [Cambridge lecture notes](https://www.cl.cam.ac.uk/teaching/1920/Complexity/lecture9.pdf)
+- F2.12 Impagliazzo's "five worlds" (1995) sort the possibilities: Algorithmica (P = NP or close),
+  Heuristica, Pessiland, Minicrypt and Cryptomania (full public-key cryptography). [search]
+  [Impagliazzo, "A personal view of average-case complexity"](https://www.cs.columbia.edu/~tal/3261/Impagliazzo5worlds.pdf)
+- F2.13 Cryptography mostly rests on specific problems (factoring, elliptic curves, lattices), not on
+  NP-complete ones. The autumn-2026 attacks (F0.17) hit those specific problems; they say nothing
+  about P vs NP. [read] [Aaronson, Dec 5, 2026](https://scottaaronson.blog/?p=10454)
+- F2.14 Failed proofs: Gerhard Woeginger's P-versus-NP page listed 116 claimed proofs (both directions)
+  when it stopped in 2016. [search] [Woeginger's page](https://www.win.tue.nl/~gwoegi/P-versus-NP.htm);
+  [Wikipedia on Woeginger](https://en.wikipedia.org/wiki/Gerhard_J._Woeginger)
+- F2.15 New in 2026: VP ≠ VNP (F0.10), the algebraic analogue of P ≠ NP, "considered a 'warmup' to
+  proving P≠NP since the late 1970s." Aaronson had lowered his confidence in P ≠ NP from 97% to 95%
+  after the ETH refutation (F0.7), and raised it to 96% after VP ≠ VNP. [read]
+  [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
+
+### 2c. The three barriers
+
+- F2.16 **Relativization** (Baker, Gill, Solovay, "Relativizations of the P =? NP question," SIAM J.
+  Comput. 4(4):431–442, 1975): there are imagined worlds with a free "oracle" where P = NP, and others
+  where P ≠ NP. So no argument that works the same in every such world can settle the question.
+  [search] [SIAM listing](https://www.scilit.net/publications/465bd6e25769de9154ce750a4b3bb6ba);
+  [MIT lecture notes](https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf)
+- F2.17 **Natural proofs** (Razborov, Rudich, "Natural proofs," STOC 1994, pp. 204–213; JCSS 55(1):24–35,
+  1997; Gödel Prize 2007): if strong pseudorandom functions exist, as cryptographers believe, then no
+  proof that works by finding an easy-to-test property shared by most functions can show that NP lacks
+  small circuits. [search] [2007 Gödel Prize citation](https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html)
+- F2.18 **Algebrization** (Aaronson, Wigderson, "Algebrization: a new barrier in complexity theory,"
+  STOC 2008, pp. 731–740; ACM TOCT 1(1), 2009): even the algebraic tricks that proved IP = PSPACE can't
+  settle P vs NP; a proof needs techniques that go beyond them. [search]
+  [ECCC TR08-005](https://eccc.weizmann.ac.il/report/2008/005);
+  [Crossref, TOCT](https://api.crossref.org/works/10.1145%2F1490270.1490272)
+
+### 2d. The circuit ladder
+
+A circuit is a fixed wiring of AND, OR and NOT gates for one input size. Definitions of AC0, AC0[m],
+ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf) [read].
+
+- F2.19 **P/poly is the top rung.** P ⊆ P/poly, so proving NP ⊄ P/poly ("SAT has no polynomial-size
+  circuits") would prove P ≠ NP; it is "only stronger than P ≠ NP." [read]
+  [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
+- F2.20 Karp–Lipton (1980): if NP had polynomial-size circuits, the polynomial hierarchy would
+  collapse to its second level, which most experts doubt. [search]
+  [Karp–Lipton theorem (Wikipedia)](https://en.wikipedia.org/wiki/Karp%E2%80%93Lipton_theorem)
+- F2.21 **AC0 (proved).** Constant depth, unlimited fan-in. Parity (is the number of 1s odd?) needs
+  more than polynomial size: Furst, Saxe, Sipser (FOCS 1981; Math. Systems Theory 17:13–27, 1984) and
+  independently Ajtai (Annals of Pure and Applied Logic 24:1–48, 1983). Yao (1985) and Håstad
+  (STOC 1986, pp. 6–20; thesis 1987) made it exponential, about 2^(n^(1/(d−1))) at depth d. [read for
+  the history] [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf);
+  [search for details] [Springer, FSS](https://link.springer.com/doi/10.1007/BF01744431),
+  [Håstad's paper](https://people.kth.se/~johanh/largesmalldepth.pdf)
+- F2.22 **Monotone circuits (proved).** Circuits without NOT gates. Razborov (1985) showed that
+  finding a clique needs more than polynomial size there (Doklady AN SSSR 281(4):798–801); Alon and
+  Boppana (1987) made it exponential. These bounds do not carry over to ordinary circuits. [search]
+  [Math-Net.Ru](https://www.mathnet.ru/eng/dan9192);
+  [Alon–Boppana](https://web.math.princeton.edu/~nalon/PDFS/Publications/The%20monotone%20circuit%20complexity%20of%20Boolean%20functions.pdf)
+- F2.23 **AC0[p] (proved).** Add counting-mod-p gates for a prime p. Razborov (1987): majority needs
+  exponential size with mod-2 gates; Smolensky (STOC 1987, pp. 77–82): counting mod q needs exponential
+  size with mod-p gates, for different primes p, q. [read]
+  [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
+- F2.24 **ACC0 (proved, but only for huge problems).** Any fixed modulus, even 6. Williams (CCC 2011;
+  J. ACM 61(1), 2014) proved NEXP has no polynomial-size ACC0 circuits. Murray and Williams (STOC 2018;
+  SICOMP 2020) brought it down to NQP (nondeterministic quasi-polynomial time), even with a layer of
+  threshold gates. NEXP and NQP are far larger than NP; NP ⊄ ACC0 is still open. [read for 2011]
+  [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf); [search]
+  [J. ACM DOI](https://www.doi.org/10.1145/2559903), [Murray–Williams, ECCC TR17-188](https://eccc.weizmann.ac.il/report/2017/188/)
+- F2.25 **TC0 (open).** Add majority (threshold) gates. Even NEXP vs depth-two threshold circuits is
+  "a major frontier." [search] [Chen, arXiv 1805.10698](https://arxiv.org/abs/1805.10698)
+- F2.26 **Formulas, the NC1 rung (open).** The best lower bound for an explicit function's formula size
+  is about n³ (Andreev's function; Håstad 1998, Tal 2014). [search]
+  [Filmus, Meir, Tal, ITCS 2021](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2021.89)
+- F2.27 **General circuits (open).** The best lower bound for an explicit function in P is 3.1n − o(n)
+  gates (Li and Yang, STOC 2022, pp. 1180–1193), up from 3n (Blum, 1984). Linear, not superpolynomial.
+  [search] [Li–Yang, ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/).
+  Unconfirmed: a 2026 ECCC report (TR26-260, Mishra and Santhanam) is cited as claiming 4n − O(log n);
+  I found only a citation to it. [search] [arXiv 2611.30887, which cites it](https://arxiv.org/pdf/2611.30887)
+
+### 2e. The other champion programs (details for chapter 5)
+
+- F2.28 **Williams' algorithmic method.** If satisfiability of polynomial-size circuits can be decided
+  faster than brute force by a superpolynomial factor (2^n / s(n)), then NEXP ⊄ P/poly ("Improving
+  exhaustive search implies superpolynomial lower bounds," STOC 2010; SICOMP 42(3), 2013). [search]
+  [Williams' preprint](https://people.csail.mit.edu/rrw/improved-algs-lbs2.pdf).
+  In his words: "In order to separate NEXP from a circuit class C, we need only design faster
+  satisfiability algorithms for C-circuits." [read]
+  [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
+- F2.29 The ACC0 proof rests on a time hierarchy theorem, which Aaronson calls the "original"
+  non-naturalizing technique; Williams later wrote it is not completely settled whether the proof is
+  "truly" non-naturalizing. [search]
+  [Aaronson, "State of circuit lower bounds now slightly less humiliating"](https://scottaaronson.blog/?p=472);
+  [Williams, arXiv 1401.2444](https://arxiv.org/pdf/1401.2444)
+- F2.30 **Hardness magnification.** Oliveira and Santhanam (FOCS 2018, ECCC TR18-139): for some natural
+  problems, barely non-trivial lower bounds would imply superpolynomial ones. Oliveira, Pich and
+  Santhanam (CCC 2019): if a gap version of MCSP (the Minimum Circuit Size Problem) needs circuits of
+  size N^(1+ε), then NP ⊄ P/poly. McKay, Murray and Williams (STOC 2019) extended this. [search]
+  [ECCC TR18-139](https://eccc.weizmann.ac.il/report/2018/139/);
+  [Oliveira–Pich–Santhanam, Theory of Computing](https://zesty2.cs.uchicago.edu/articles/v017a011/v017a011.pdf);
+  [McKay–Murray–Williams](https://people.csail.mit.edu/rrw/MCSP-MKTP-stoc19.pdf)
+- F2.31 **The locality barrier** (Chen, Hirahara, Oliveira, Pich, Rajgopal, Santhanam, "Beyond natural
+  proofs: hardness magnification and locality," ITCS 2020; J. ACM 69(4), 2022): the problems that
+  magnification needs do have small circuits with small "oracle" gates, and known lower-bound methods
+  work just as well against those, so they can't be pushed through magnification directly. [search]
+  [Dagstuhl](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.70)
+- F2.32 **Meta-complexity**: the study of how hard it is to tell how hard a problem is. Whether MCSP is
+  NP-hard is open. Liu and Pass (2020) showed one-way functions exist exactly when a time-bounded
+  Kolmogorov-complexity problem is mildly hard on average. [search]
+  [Quanta, Aug 17, 2023](https://www.quantamagazine.org/complexity-theorys-50-year-journey-to-the-limits-of-knowledge-20230817/);
+  [Hirahara, ECCC TR23-037](https://eccc.weizmann.ac.il/report/2023/037/download)
+- F2.33 **Geometric complexity theory (GCT).** Mulmuley and Sohoni, "Geometric complexity theory I,"
+  SIAM J. Comput. 31(2):496–526, 2001: attack permanent vs determinant (and P vs NP) with algebraic
+  geometry and representation theory. [search]
+  [OpenAlex](https://api.openalex.org/works/doi:10.1137%2FS009753970038715X)
+- F2.34 GCT no-go results: the simplest kind of obstruction ("occurrence obstructions") cannot work.
+  Ikenmeyer and Panova, Adv. Math. 319:40–66, 2017 (FOCS 2016); Bürgisser, Ikenmeyer, Panova, "No
+  occurrence obstructions in geometric complexity theory," J. AMS 32:163–193, 2019 (FOCS 2016). Other
+  obstructions remain possible. [search]
+  [J. AMS](https://www.ams.org/journals/jams/2019-32-01/S0894-0347-2018-00908-7/);
+  [arXiv 1512.03798](https://www.arxiv.org/pdf/1512.03798)
+- F2.35 Mulmuley's time estimate: about 100 years, if the program works at all. Unconfirmed in his own
+  words: Wikipedia attributes it to Fortnow's 2009 CACM article, which I could not open. [search]
+  [Geometric complexity theory (Wikipedia)](https://en.wikipedia.org/wiki/Geometric_complexity_theory)
+- F2.36 **Proof complexity.** Cook and Reckhow (J. Symbolic Logic 44(1):36–50, 1979): NP = coNP exactly
+  when some proof system gives every tautology a polynomial-size proof. P = NP would give NP = coNP,
+  so superpolynomial lower bounds for every proof system would prove P ≠ NP. [search]
+  [Cook–Reckhow (Cook's page)](https://www.cs.utoronto.ca/~sacook/homepage/cook_reckhow.pdf)
+- F2.37 Proved: resolution needs exponential size to prove the pigeonhole principle (Haken, TCS
+  39:297–308, 1985). Bounded-depth Frege: superpolynomial (Ajtai, 1988), then exponential (Pitassi,
+  Beame, Impagliazzo 1993; Krajíček, Pudlák, Woods 1995). [search]
+  [Haken](https://ftp.math.utah.edu/pub/tex/bib/idx/tcs1985/39/2/297_308.html);
+  [Beame et al.](https://collaborate.princeton.edu/en/publications/bounded-depth-frege-lower-bounds-for-weaker-pigeonhole-principles/)
+- F2.38 Open: bounded-depth Frege with mod-p gates (open "for more than three decades"), Frege, and
+  Extended Frege; no superpolynomial lower bounds are known for Frege. [search]
+  [ITCS 2026 paper](https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.99/LIPIcs.ITCS.2026.99.pdf);
+  [Pitassi–Tzameret survey](https://www.cs.toronto.edu/~toni/Courses/ProofComp2017/Papers/siglog.pdf)
+
+---
+
+## 3. The case for equal
+
+- F3.1 The field's intuitions have been wrong before: most theorists once believed NL ≠ coNL, that IP
+  could not contain PSPACE, and that PP and PH were incomparable; Immerman–Szelepcsényi, Shamir and Toda
+  proved otherwise. [read]
+  [Hemaspaandra's introduction to the 2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
+- F3.2 Hemaspaandra recalls being told, he believes by John Hopcroft, that even if you work all week on
+  proving P ≠ NP, you should keep Friday afternoon for trying to prove P = NP. [read] (same source)
+- F3.3 Linear programming: Khachiyan's ellipsoid method put it in polynomial time ("A polynomial
+  algorithm in linear programming," Doklady AN SSSR 244:1093–1096, February 1979). It is slow in
+  practice. [search] [Waterloo survey](https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf).
+  Unconfirmed: front-page New York Times coverage in 1979 (a CWI document says so; I did not find the
+  article).
+- F3.4 Primality: Agrawal, Kayal and Saxena, "PRIMES is in P," preprint Aug 6, 2002; Annals of
+  Mathematics 160(2):781–793, 2004; Gödel Prize 2006. [search]
+  [Annals](https://annals.math.princeton.edu/2004/160-2/p12)
+- F3.5 Graph isomorphism: Babai posted a quasi-polynomial algorithm on Dec 11, 2015 (arXiv 1512.03547).
+  On Jan 4, 2017 he withdrew the quasi-polynomial claim after Harald Helfgott found an error; on Jan 9 he
+  announced a fix, which Helfgott confirmed. [search]
+  [Quanta, Jan 14, 2017](https://www.quantamagazine.org/graph-isomorphism-vanquished-again-20170114/);
+  [arXiv](https://arxiv.org/abs/1512.03547v2)
+- F3.6 Graph minors (Robertson–Seymour): every family of graphs closed under taking minors is defined
+  by finitely many forbidden minors, and each can be tested in polynomial time. So each such family
+  has a polynomial-time test, but for most families nobody knows the forbidden list, so nobody can
+  write the test down. [search]
+  [Non-constructive algorithm existence proofs (Wikipedia)](https://en.wikipedia.org/wiki/Non-constructive_algorithm_existence_proofs).
+  Fellows and Langston showed that no algorithm can compute the list from a membership test alone.
+  [search] [Dinneen et al.](https://www.cs.auckland.ac.nz/~mjd/vacs/cddfl2000.pdf)
+- F3.7 Knuth (2014): he has "come to believe that P = NP," in the sense that some number M and some
+  algorithm solve every n-bit NP problem in n^M steps; but "such a proof will almost surely be
+  nonconstructive," and "Although I think M probably exists, I also think human beings will never know
+  such a value." He says graph minors "tipped the balance" for him. [read]
+  [Twenty Questions for Donald Knuth, InformIT, May 20, 2014, question 17](https://www.informit.com/articles/article.aspx?p=2213858&seqNum=17)
+- F3.8 Knuth (2019 poll): "P=?NP is only a question about the existence of a polynomial time algorithm,
+  not about the knowledge of one." On SAT circuits: "YES, but I am doubtful that anybody will ever know
+  what those circuits are." [read] [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
+- F3.9 Moshe Vardi (2012 poll) put nontrivial odds on P = NP as "essentially a 'protest vote'": the main
+  argument for P ≠ NP, lack of progress on exhaustive search, "is a very weak argument. The space of
+  algorithms is very large and we are only at the beginning of its exploration." [read]
+  [2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
+- F3.10 Gasarch (2019) lists Vardi, Knuth, Richard Lipton and Emanuele Viola as "serious people who
+  think P=NP." [read] [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
+- F3.11 Viola blogged "I believe P=NP" (Feb 16, 2018); Fortnow replied that Viola uses an argument like
+  Lipton's: past surprises suggest the conventional view could be wrong. [search]
+  [Viola's post](https://emanueleviola.wordpress.com/2018/02/16/i-believe-pnp/);
+  [Fortnow, "NP is Hard", Feb 22, 2018](https://blog.computationalcomplexity.org/2018/02/np-is-hard.html)
+- F3.12 Lipton is described as a professor "who thinks P=NP" in an AMS blog post. Unconfirmed in his own
+  words: I could not open his blog. [search]
+  [AMS Blog on Math Blogs](https://blogs.ams.org/blogonmathblogs/wp-json/wp/v2/posts/705)
+- F3.13 Levin's universal search: if P = NP, a program you can write today decides SAT in polynomial
+  time (correct on all but finitely many inputs, and any formula it gets wrong is unsatisfiable). We
+  just could not prove its running time, and it is "completely impractical." [read]
+  [Gasarch, "If P=NP Then There Is a Program For SAT"](https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pnpconst.pdf);
+  [search] Levin's optimal search algorithms run in polynomial time if and only if P = NP:
+  [Cook–Levin theorem (Wikipedia)](https://en.wikipedia.org/wiki/Cook%E2%80%93Levin_theorem)
+- F3.14 Holographic algorithms (Valiant) found "accidental" polynomial algorithms for problems that look
+  hard, using matchgates. Valiant's question whether they can solve NP- or #P-complete problems is open;
+  Cai and Lu showed limits (bases collapse). [search]
+  [Cai–Lu, bases collapse](https://pages.cs.wisc.edu/~jyc/papers/bases-collapse.pdf);
+  [Holographic algorithm (Wikipedia)](https://en.wikipedia.org/wiki/Holographic_algorithm)
+- F3.15 New in 2026, the biggest surprises on the algorithm side in decades: ETH refuted (F0.7); 3SUM
+  and all-pairs shortest paths faster than believed possible (F0.9); and a deterministic linear-time
+  minimum spanning tree algorithm whose main ideas "were entirely generated by AI" (Khanna, Putterman,
+  Song, Nov 2026). None is a polynomial algorithm for an NP-complete problem. [read]
+  [Aaronson, Oct 7](https://scottaaronson.blog/?p=10169); [Aaronson, Nov 24](https://scottaaronson.blog/?p=10362)
+- F3.16 A whole family of P = NP attempts is ruled out: no polynomial-size linear program describes the
+  travelling-salesman polytope (Yannakakis 1988/1991 for symmetric programs; Fiorini, Massar, Pokutta,
+  Tiwary, de Wolf, STOC 2012, J. ACM 62(2), 2015 for all). Many claimed P = NP proofs were programs of
+  this kind. [search] [arXiv 1111.0837](https://arxiv.org/abs/1111.0837);
+  Woeginger's list records Yannakakis's refutation of one such attempt
+  [Woeginger's page](https://www.win.tue.nl/~gwoegi/P-versus-NP.htm)
+- F3.17 The 2019 poll's comment that P = NP "could be known tomorrow – some algorithmic trick or math
+  theorem (think Graph Minor Theorem) just pops." [read]
+  [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
+
+---
+
+## 4. How the styles differ
+
+- F4.1 Gasarch (2019) says most people hold three views at once: P ≠ NP; if P = NP it could be known
+  tomorrow; if P ≠ NP "we are in for the long haul." [read]
+  [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
+- F4.2 An Equal attempt can be refuted by a counterexample (an input where it fails or runs slowly) or
+  by a no-go theorem for its method (F3.16). A Not equal attempt is judged against the barriers
+  (F2.16–F2.18, F2.31). [synthesis of the sources cited there]
+- F4.3 Aaronson: "lower bounds are harder to prove than upper bounds" (F1.8), and "ultimate barriers to
+  lower bounds, also known as 'algorithms.'" [read]
+  [Aaronson, Nov 25, 2026](https://scottaaronson.blog/?p=10379)
+- F4.4 The two styles meet: Williams' method turns faster algorithms into lower bounds (F2.28), and
+  Aaronson's survey calls this "ironic complexity theory"; its abstract says the works of Williams and
+  Mulmuley "hint at a duality between impossibility proofs and algorithms." [read]
+  [Aaronson, Jan 3, 2017, on his survey](https://scottaaronson.blog/?p=3095)
+- F4.5 Both styles moved in autumn 2026: algorithms (ETH refuted, F0.7) and lower bounds (VP ≠ VNP,
+  F0.10; ω ≥ 9/4, F0.15). [read, as cited]
+
+---
+
+## 5. The champion lines: what experts say
+
+- F5.1 Aaronson (2011 poll answers): Mulmuley's GCT is "the only approach out there that even tries to
+  grapple with the biggest barrier we know," the fact that many nontrivial problems (matching, linear
+  programming) are in P; he suspects the right path diverges from GCT early. Williams' ACC0 result
+  gives "a weak hint about the scale of the techniques that would be needed." His uncertainty covers
+  "the log of that number: decades? centuries? millennia?" [read]
+  [2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf);
+  [Aaronson, June 25, 2011](https://scottaaronson.blog/?p=690)
+- F5.2 Aaronson (Nov 25, 2026): "I now feel in my bones, for the first time ever, that a proof of
+  P ≠ NP is not far." And on Nov 24: "Will the big one come tomorrow? Next week? Next month? In a year?
+  Who the hell knows?" [read]
+  [Nov 25](https://scottaaronson.blog/?p=10379); [Nov 24](https://scottaaronson.blog/?p=10362)
+- F5.3 Fortnow: 2012, "It will be resolved in an unpredictably long time"; 2019, "It's a Poisson
+  distribution so I'll always say 50 years in the future" [read, polls]. June 2026: we don't even have
+  a viable approach, and he does not expect a proof in his lifetime, by people or machines [search]
+  [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html).
+  Unconfirmed: one search summary cites a Dec 3, 2026 post repeating this ("don't hold your
+  breath"); a second search did not find it.
+- F5.4 Richard Lipton (2012 poll): "The approach based on upper bounds, as used by Ryan Williams, seems
+  to me to be the best chance." [read] [2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
+- F5.5 Ketan Mulmuley (2012 poll): "The technique will be Geometric complexity theory (GCT)." [read]
+  (same source)
+- F5.6 Timothy Gowers (2012 poll): a "half life" of about 30 years; "a direct attack on proving circuit
+  complexity lower bounds is still the best way to go," and he doesn't expect "some magic bullet from
+  algebraic geometry." [read] (same source)
+- F5.7 Stephen Cook (2012 poll): "will not be resolved in the next 20 years and will need new
+  techniques." Russell Impagliazzo: "I don't think we're close." [read] (same source)
+- F5.8 Ryan Williams: "the problem of proving lower bounds is among the greatest scientific mysteries of
+  our time." His MIT CSAIL page says mathematics is "extraordinarily far" from proving P ≠ NP. [search]
+  [MIT CSAIL profile](https://www.csail.mit.edu/person/ryan-williams)
+- F5.9 Avi Wigderson: "It's one of the most important intellectual problems … ever posed, and 50 years
+  later we don't know how to handle it." [search]
+  [CACM interview, "Exploring the theory of computing"](https://cacm.acm.org/opinion/exploring-the-theory-of-computing)
+- F5.10 Alexander Razborov: unconfirmed. I found no published interview with his view on how close a
+  proof is. His Natural Proofs paper (F2.17) is his best-known statement on why it is hard.
+- F5.11 Aaronson's survey reportedly splits the field into "Team Yellow Books" (deep mathematics such as
+  GCT) and "Team Caffeinated Alien Reductions" (Williams-style tricks), "about evenly matched."
+  Unconfirmed: I saw only a blog commenter quoting it; the survey host was blocked.
+  [comment on Aaronson's post](https://scottaaronson.blog/?p=3095)
+- F5.12 2019 poll, when it will be solved: 84 (66%) say before 2100, 40 (34%) after; the largest bin is
+  2020–2029 with 26 (22%); 11 (9%) say never. Experts: 55% before 2100. [read]
+  [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
+- F5.13 2019 poll, by what technique: 93 guessed. About 40 said new or hard math (63 in 2012). GCT was
+  alluded to by 8 (11 in 2012): algebraic geometry 6. "New Math" 16, "No idea" 8. [read] (same source)
+- F5.14 Peter Shor (2019): "I think nobody can see more than 30 years in the future." [read] (same
+  source)
+- F5.15 Quanta's 2023 article on meta-complexity reports Aaronson calling it central to the field.
+  [search; exact words unconfirmed]
+  [Quanta, Aug 17, 2023](https://www.quantamagazine.org/complexity-theorys-50-year-journey-to-the-limits-of-knowledge-20230817/)
+
+---
+
+## 6. What would change the picture
+
+Milestones the sources name as open (as of the dates given), each a real step on its line:
+
+- F6.1 NEXP ⊄ P/poly: open as of Oct 7, 2026 (F0.1). [read]
+- F6.2 NP ⊄ ACC0, or any superpolynomial TC0 lower bound for NEXP (F2.24, F2.25). [read/search]
+- F6.3 Superpolynomial lower bounds for Frege or Extended Frege proofs (F2.38). [search]
+- F6.4 Is MCSP NP-hard? (F2.32). [search]
+- F6.5 Human checking of the VP ≠ VNP proofs, and whether their method has a Boolean version (F0.11,
+  F0.13). [search]
+- F6.6 On the Equal side: SAT algorithms faster than the new 2^O(n log log n / √log n) (F0.7), and
+  whether any of the 2026 algorithm surprises reaches an NP-complete problem. [search]
+- F6.7 Gasarch planned another poll "If P=?NP is not resolved within the next 10 years." [read]
+  [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
+
+---
+
+## Context for OpenGoat items (outside facts only)
+
+Background for the record items the coordinator listed. What OpenGoat proved is OpenGoat's own report
+and is not in this file.
+
+- C1 The log-rank conjecture (Lovász and Saks, 1988): a 0/1 matrix of rank r has communication
+  complexity polylog(r); equivalently, it splits into few all-0 or all-1 blocks (monochromatic
+  rectangles). Best bound O(√r): Sudakov and Tomon (2023), improving Lovett's O(√r log r). It is a
+  communication-complexity question, not a direct route to P vs NP. [search]
+  [Lovett, arXiv 1306.1877](https://arxiv.org/pdf/1306.1877);
+  [Sudakov–Tomon, arXiv 2311.18524](https://arxiv.org/pdf/2311.18524).
+  Unconfirmed that this is the "famous open question" OpenGoat means; it fits the description.
+- C2 Khrapchenko (1971): parity needs formulas of size n², by counting pairs of inputs that differ in
+  one spot. Measures of this convex kind cannot prove more than about n² (Hrubeš, Jukna, Kulikov,
+  Pudlák, 2010). [search]
+  [Toronto lecture notes](https://www.math.utoronto.ca/rossman/2429-L2.pdf);
+  [On convex complexity measures](https://webarchiv.lib.cas.cz/wayback/20091211162648/http:/www.math.cas.cz/%7Epudlak/measures.pdf)
+- C3 Mignon and Ressayre (2004): computing the n×n permanent as a determinant needs a matrix of size at
+  least n²/2, in characteristic zero; the proof uses the rank of the permanent's Hessian. Cai, Chen and
+  Li extended it to every characteristic other than 2 (Computational Complexity 19, 2010). [search]
+  [Cai's IAS slides](https://www.ias.edu/sites/default/files/math/csdm/07-08/jcai_quandratic_lower_bound_for_the_permanent.pdf);
+  [Landsberg survey, arXiv 1004.4802](https://arxiv.org/pdf/1004.4802.pdf).
+  Unconfirmed: the journal (often cited as IMRN 2004). OpenAI's Oct 2026 release claims Ω(n³) (F0.6),
+  and VP ≠ VNP implies a superpolynomial bound (F0.14 source).
+- C4 Three-colouring of graphs with no long induced path: polynomial for P7-free graphs (Bonomo,
+  Chudnovsky, Maceli, Schaudt, Stein, Zhong, Combinatorica 38(4), 2018); open for P_t-free with t ≥ 8.
+  It is not known to be NP-hard for any t, so a fast method for every t would not show P = NP. [search]
+  [arXiv 1410.0040](https://arxiv.org/pdf/1410.0040);
+  [Chudnovsky et al., arXiv 1606.02967](https://arxiv.org/pdf/1606.02967)
+- C4b Three-colouring of graphs in general is NP-complete, even for planar graphs of degree at most four
+  (Garey, Johnson and Stockmeyer, "Some simplified NP-complete graph problems", Theoretical Computer Science
+  1(3), 1976, pp. 237–267). So a fast rule for three-colouring every network would show P = NP; only the
+  restricted families of C4 fall short. [known; added in review]
+  [doi:10.1016/0304-3975(76)90059-1](https://doi.org/10.1016/0304-3975(76)90059-1)
+- C5 Graph colouring needs linear degree in Nullstellensatz and polynomial calculus (Lauria and
+  Nordström, CCC 2017). [search]
+  [Dagstuhl](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2017.2)
