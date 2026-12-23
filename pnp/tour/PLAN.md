@@ -74,7 +74,7 @@ the bottom of this file.
 
 ## Log (newest first)
 
-- Wed Dec 23, 12:23pm PT, iteration 1 done. Research dossier (`tour/RESEARCH.md`, about 150 facts with sources) and
+- Wed Dec 23, 12:23pm PT, iteration 1 done. Research dossier (`tour/RESEARCH.md`, 116 facts with sources) and
   storyboard (`tour/STORYBOARD.md`) written; key quotes checked against the primary posts. Big change to the plan:
   in Oct–Nov 2026 AI labs announced proofs of problems next to P vs NP (the Exponential Time Hypothesis refuted;
   VP ≠ VNP, the algebraic analogue of P ≠ NP; the matrix multiplication exponent), still being checked; P vs NP
