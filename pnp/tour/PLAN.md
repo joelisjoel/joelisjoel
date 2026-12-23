@@ -74,5 +74,5 @@ the bottom of this file.
 
 ## Log (newest first)
 
-- Wed Dec 23, 12:05pm PT: plan written; scheduled task set up (5:17am, 11:17am, 5:17pm and 11:17pm PT).
+- Wed Dec 23, 11:58am PT: plan written; scheduled task set up (5:17am, 11:17am, 5:17pm and 11:17pm PT).
   First iteration starts now with backlog items 1 and 2.
