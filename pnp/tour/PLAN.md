@@ -74,6 +74,11 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Wed Dec 23, 1:49pm PT: backlog 1 done. The open-record fetch finished (8,178 records, no failures); the tug data was
+  rebuilt in the scratchpad on the record of 20:59 UTC (not committed; the site's copy changes only with Joel's go).
+  Pull, our own strength score and not odds: Not equal 265 → 536, Equal 168 → 447. Not equal still pulls harder, but
+  Equal grew faster (Not equal's lead fell from 1.58 to 1.20 times). Field: Not equal 1,092 → 3,345 open units,
+  Equal 619 → 2,604. `tour/data/tour.json` rebuilt with the full titles. Usernames: 0 in all three files.
 - Wed Dec 23, 12:23pm PT, iteration 1 done. Research dossier (`tour/RESEARCH.md`, 116 facts with sources) and
   storyboard (`tour/STORYBOARD.md`) written; key quotes checked against the primary posts. Big change to the plan:
   in Oct–Nov 2026 AI labs announced proofs of problems next to P vs NP (the Exponential Time Hypothesis refuted;

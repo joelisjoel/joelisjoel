@@ -759,10 +759,10 @@
   }
  ],
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-23T19:54:25.009Z",
+ "generated_at": "2026-12-23T20:59:14.203Z",
  "record": {
-  "lemmas": 367674,
-  "checked": 277489,
-  "refuted": 44196
+  "lemmas": 368409,
+  "checked": 277962,
+  "refuted": 44209
  }
 }
