@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>P vs NP guided tour</title>
-<meta name="claude:search" content="A guided tour of P vs NP for curious readers: where the question stands, the two kinds of proof it would take, the case for each answer and the leading lines of argument, read alongside OpenGoat's public attack by a fleet of AI agents. Dark night-pitch graphics with a blue Equal side and a red Not equal side, a tug-of-war rope, a key and lock picture, a ladder of circuit classes to climb, and dated notes with sources. Also called a P versus NP explainer or field guide.">
+<meta name="claude:search" content="A guided tour of P vs NP for curious readers: where the question stands, the two kinds of proof it would take, the case for each answer and the leading lines of argument, read alongside OpenGoat's public attack by a fleet of AI agents. Dark night-pitch graphics with a blue Equal side and a red Not equal side, a tug-of-war rope, a key and lock picture, a ladder of circuit classes to climb, lanes for each line of attack, a timeline of past surprises, and dated notes with sources. Also called a P versus NP explainer or field guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,6 +80,38 @@ button[aria-pressed=true]{background:var(--fg)}
 .next{color:var(--muted);font-size:15px}
 footer.band{font-size:14px;color:var(--muted)}
 footer p{max-width:80ch;margin:0 0 8px}
+.lanes{min-height:120px}
+.grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:16px 0 2px;padding-top:10px;border-top:2px solid var(--rule)}
+.grp:first-child{margin-top:4px}
+.grp b{font:800 21px/1.1 var(--disp)}
+.grp span{font-size:13px;color:var(--muted)}
+.grp.r-all b{color:var(--amber)}
+.lane{padding:8px 0;border-bottom:1px solid var(--rule)}
+.lane:last-child{border-bottom:0}
+.lane b{font-weight:600;font-size:15px}
+.track{position:relative;display:flex;height:12px;border-radius:3px;background:#1a2320;overflow:hidden;margin:6px 0 4px}
+.track i{display:block;height:100%;flex:none;transition:opacity .4s}
+.track .p{background:var(--eq)}
+.track .o{background:repeating-linear-gradient(90deg,rgba(77,163,255,.6) 0 3px,transparent 3px 5px)}
+.track .k{background:#3a4640}
+.track .x{background:repeating-linear-gradient(45deg,var(--neq) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,var(--neq) 0 2px,transparent 2px 5px)}
+.track.cut::after{content:"";position:absolute;left:58%;top:-2px;bottom:-2px;width:7px;background:var(--card);transform:skewX(-20deg)}
+.deadonly .track .p,.deadonly .track .o,.deadonly .track .k{opacity:.12}
+.fl em.eqc{color:var(--eq)}
+.neqc{color:var(--neq)}
+.why{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.strip{position:relative;height:40px;margin:16px 8px 4px;border-top:2px solid #5d6a63}
+.strip i{position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--eq);border:2px solid var(--card);transform:translateX(-50%)}
+.strip i.c{background:var(--muted)}
+.strip i.q{background:var(--card);border:2px dashed var(--amber);right:-8px;left:auto;transform:none}
+.strip span{position:absolute;top:10px;transform:translateX(-50%);font:13px var(--mono);color:var(--muted);white-space:nowrap}
+.surp{list-style:none;margin:4px 0 0;padding:0}
+.surp li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.4}
+.surp time{font:13px/1.6 var(--mono);color:var(--muted)}
+.surp .chip{margin-left:4px;white-space:normal}
+.surp li.no .chip{color:var(--amber);border-color:rgba(255,181,71,.45)}
+.wide.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide.two .rec{margin-top:0}
 .claimsh{margin:0 0 4px;font:800 22px/1.1 var(--disp)}
 .ladder{position:relative;list-style:none;margin:6px 0 0;padding:0}
 .ladder>li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
@@ -120,27 +152,27 @@ footer p{max-width:80ch;margin:0 0 8px}
 .wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:10px}
 .wide .beside{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wide .rec{margin-top:56px}
-@media(min-width:861px){#neq .body{position:sticky;top:64px;align-self:start}}
+@media(min-width:861px){#neq .body,#eq .body{position:sticky;top:64px;align-self:start}}
 .news{list-style:none;margin:8px 0 0;padding:0}
 .news li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
 .news time{display:block;font:12px var(--mono);color:var(--muted)}
 .news span{color:var(--muted)}
-@media(max-width:860px){.wide{grid-template-columns:minmax(0,1fr)}.wide .beside{grid-template-columns:repeat(2,minmax(0,1fr))}.wide .rec{margin-top:0}.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'pic' 'body';row-gap:16px}}
+@media(max-width:860px){.wide,.wide.two{grid-template-columns:minmax(0,1fr)}.wide .beside{grid-template-columns:repeat(2,minmax(0,1fr))}.wide .rec{margin-top:0}.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'pic' 'body';row-gap:16px}}
 @media(max-width:520px){.beside,.wide .beside{grid-template-columns:minmax(0,1fr)}.ladder>li{grid-template-columns:40px minmax(0,1fr);column-gap:8px}.ladder>li.barrier{padding-left:52px}.barrier::before{width:24px}.climber{left:9px}.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *,.climber{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *,.climber,.track i{transition:none!important}}
 </style>
 
 <header class="band"><div class="wrap">
   <h1>P vs NP: the case for each side</h1>
   <p class="find">Nobody has proved either answer. This tour shows what each side would have to prove, what OpenGoat's fleet of AI agents has built for each, and which lines of argument look strongest.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–2 of 6 built</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–3 of 6 built</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
   <li><a href="#where"><b>0</b>Where it stands</a></li>
   <li><a href="#kinds"><b>1</b>Two kinds of proof</a></li>
   <li><a href="#neq"><b>2</b>The case for not equal</a></li>
-  <li><span><b>3</b>The case for equal</span></li>
+  <li><a href="#eq"><b>3</b>The case for equal</a></li>
   <li><span><b>4</b>How the styles differ</span></li>
   <li><span><b>5</b>The champion lines</span></li>
   <li><span><b>6</b>What to watch</span></li>
@@ -273,8 +305,65 @@ footer p{max-width:80ch;margin:0 0 8px}
   </div>
 </div></section>
 
+<section class="band" id="eq"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 3</div>
+    <h2>The case for equal</h2>
+    <p class="lede">In 2018, 12% of those polled said P = NP, and a few serious experts still do. Their case: we have been surprised before, and some fast methods are proved to exist that nobody can write down.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Experts have been surprised before. Linear programming fell to a polynomial method in 1979, testing primes in 2002, and graph isomorphism came close in 2015. <span class="src"><a href="https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf">Khachiyan</a></span>, <span class="src"><a href="https://annals.math.princeton.edu/2004/160-2/p12">Agrawal, Kayal, Saxena</a></span>, <span class="src"><a href="https://www.quantamagazine.org/graph-isomorphism-vanquished-again-20170114/">Quanta 2017</a></span></li>
+      <li>One theorist recalls advice that may have come from John Hopcroft: even if you work all week on proving P ≠ NP, keep Friday afternoon for trying to prove P = NP. <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">Hemaspaandra, 2012 poll</a></span></li>
+      <li>Graph minors show something stranger. For whole families of network problems a fast test is proved to exist, but for most of them nobody knows how to write it down. <span class="src"><a href="https://en.wikipedia.org/wiki/Non-constructive_algorithm_existence_proofs">Robertson, Seymour</a></span></li>
+      <li>Donald Knuth has "come to believe that P = NP" in just this way. In Knuth's words, the proof "will almost surely be nonconstructive", and "human beings will never know" the fast method. <span class="src"><a href="https://www.informit.com/articles/article.aspx?p=2213858&amp;seqNum=17">Knuth 2014</a></span></li>
+      <li>If P = NP, a program you could write today already solves SAT fast. Nobody could prove it, and it would be useless in practice. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pnpconst.pdf">Gasarch, on Levin</a></span></li>
+      <li>Moshe Vardi calls the main argument for Not equal, the failed searches, "a very weak argument. The space of algorithms is very large and we are only at the beginning of its exploration." <span class="src"><a href="https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf">Vardi, 2012 poll</a></span></li>
+      <li>This autumn AI labs found methods faster than experts thought possible, for 3-SAT and for two other classic problems. None comes near a fast method for an NP-complete problem. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10362">Nov 24</a></span></li>
+      <li>One door is shut: no small linear program can describe the travelling-salesman problem, which rules out a whole family of claimed P = NP proofs. <span class="src"><a href="https://arxiv.org/abs/1111.0837">Fiorini et al. 2012</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <h3 class="claimsh">The Equal side's lines, and how far each would reach</h3>
+      <p class="note" style="margin-top:0">Blue: steps proved, then steps open. Grey: parked or dropped. Red crosses: steps shown false.</p>
+      <div class="lanes" id="lanes"><p class="note">Loading the record…</p></div>
+      <div class="climbrow"><button id="dead" aria-pressed="false">Show only what was shown false</button><p class="note" id="deadsay" aria-live="polite"></p></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3 class="claimsh">We've been surprised before</h3>
+      <div class="strip" aria-hidden="true">
+        <i class="c" style="left:1.72%"></i><span style="left:3%">1971</span>
+        <i style="left:15.52%"></i><span style="left:15.52%">1979</span>
+        <i style="left:55.17%"></i><span style="left:55.17%">2002</span>
+        <i style="left:77.59%"></i><span style="left:77.59%">2015</span>
+        <i style="left:96.55%"></i><span style="left:92%">2026</span>
+      </div>
+      <ol class="surp">
+        <li><time>1971</time><div>Cook poses P vs NP. <span class="src"><a href="https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf">Cook 1971</a></span></div></li>
+        <li><time>1979</time><div>Linear programming in polynomial time, by the ellipsoid method. Slow in practice.<span class="chip">polynomial</span> <span class="src"><a href="https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf">Khachiyan</a></span></div></li>
+        <li><time>2002</time><div>Testing whether a number is prime, in polynomial time.<span class="chip">polynomial</span> <span class="src"><a href="https://annals.math.princeton.edu/2004/160-2/p12">Agrawal, Kayal, Saxena</a></span></div></li>
+        <li><time>2015–17</time><div>Graph isomorphism in quasi-polynomial time. An error was found and fixed in 2017.<span class="chip">almost polynomial</span> <span class="src"><a href="https://www.quantamagazine.org/graph-isomorphism-vanquished-again-20170114/">Babai, via Quanta</a></span></div></li>
+        <li><time>Oct 2026</time><div>3-SAT beats the Exponential Time Hypothesis; 3SUM and shortest paths fall too. Claimed by AI labs and researchers working with them.<span class="chip">faster, still exponential for 3-SAT</span> <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10362">Nov 24</a></span></div></li>
+        <li class="no"><time>not yet</time><div>A fast method for any NP-complete problem.<span class="chip">never found</span></div></li>
+      </ol>
+    </div>
+  </div>
+</div>
+<div class="wrap wide two">
+  <div class="rec">
+    <h3>In OpenGoat's record</h3>
+    <p id="eqrec"></p>
+    <p class="note">How far each line would reach is this tour's reading of the line's own statement, with a source for each outside fact. The fleet's main hunt is one fast rule for three-colouring, which is as hard as SAT: a rule that works on every network would settle the question. <span class="src"><a href="https://doi.org/10.1016/0304-3975(76)90059-1">Garey, Johnson, Stockmeyer 1976</a></span></p>
+  </div>
+  <div class="rec">
+    <h3>OpenGoat's own news on these lines</h3>
+    <ul class="news" id="eqnews"></ul>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap">
-  <p class="next">Next in the tour: the case for equal (we have been surprised before), how the two styles of argument differ, and the champion lines.</p>
+  <p class="next">Next in the tour: how the two styles of argument differ, the champion lines, and what to watch.</p>
 </div></section>
 </main>
 
@@ -392,7 +481,7 @@ function ladder(T) {
     (/NEXP/.test(bl.name) ? '. NEXP is far bigger than NP (Williams reached it for ACC⁰), so even success there would stop short of P ≠ NP. ' : '. ');
   if (big) t += `Its biggest open job is "${big.name}", with ${fmt(big.open)} steps open.`;
   $('#neqrec').textContent = t;
-  $('#neqnews').innerHTML = (T.news || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
+  $('#neqnews').innerHTML = ((T.news || {}).neq || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
 }
 const STOPS = [['ac0', 'AC⁰: parity needs huge constant-depth circuits (1981–86).'], ['ac0p', 'AC⁰[p]: add counting mod a prime, still proved (1987).'],
   ['acc', 'ACC⁰: proved in 2011, but only for classes far bigger than NP.'], ['barrier', 'The natural proofs barrier: the usual style of proof stops here.'],
@@ -413,12 +502,44 @@ function climb() {
 }
 $('#climb').addEventListener('click', climb);
 
+// Chapter 3: the Equal side's lines as lanes, grouped by how far success would reach (tour/lines.json)
+const REACH = {all: ['Aims at all of NP', 'would settle it if it worked on every input'], short: ['Would stop short of P = NP', 'even full success leaves the question open'],
+  special: ['Special cases only', 'not known to cover an NP-complete problem'], walls: ['Maps a wall or builds a tool', 'tests what any fast rule must get past']};
+const tot = l => Object.values(l.counts).reduce((a, b) => a + b, 0);
+function lanes(T) {
+  const E = T.sides.eq, N = T.sides.ne, L = E.lines, sizes = L.map(tot).sort((a, b) => b - a), max = (sizes[1] || sizes[0] || 1) * 1.15;
+  const lane = l => {
+    const c = l.counts, t = tot(l), cut = t > max, sc = cut ? 100 / t : 100 / max, dropped = (c.parked || 0) + (c.withdrawn || 0);
+    const seg = (cls, n) => `<i class="${cls}" style="width:${(n * sc).toFixed(2)}%"></i>`;
+    const src = Array.isArray(l.src) && l.src.length === 2 ? ` <span class="src"><a href="${esc(l.src[1])}">${esc(l.src[0])}</a></span>` : '';
+    return `<div class="lane"><b>${esc(l.name)}</b>
+      <div class="track${cut ? ' cut' : ''}">${seg('p', c.proved || 0)}${seg('o', c.open || 0)}${seg('k', dropped)}${seg('x', c.refuted || 0)}</div>
+      <div class="fl"><em class="eqc">${fmt(c.proved || 0)}</em> proved · ${fmt(c.open || 0)} open · <span class="${c.refuted ? 'neqc' : ''}">${fmt(c.refuted || 0)} shown false</span> · ${fmt(dropped)} parked or dropped${cut ? ` · bar cut: ${fmt(t)} steps` : ''}</div>
+      ${l.why ? `<p class="why">${esc(l.why)}${src}</p>` : ''}</div>`;
+  };
+  $('#lanes').innerHTML = Object.keys(REACH).map(r => {
+    const g = L.filter(l => (l.reach || 'walls') === r); if (!g.length) return '';
+    const p = g.reduce((a, l) => a + (l.counts.proved || 0), 0);
+    return `<div class="grp r-${r}"><b>${REACH[r][0]}</b><span>${REACH[r][1]} · ${g.length} ${g.length === 1 ? 'line' : 'lines'} · ${fmt(p)} proved</span></div>` + g.map(lane).join('');
+  }).join('');
+  const all = L.filter(l => l.reach === 'all'), big = L.slice().sort((a, b) => tot(b) - tot(a))[0];
+  const er = E.counts.refuted || 0, nr = N.counts.refuted || 0, br = (big && big.counts.refuted) || 0;
+  let t = `The Equal side has ${E.lines_total} lines of argument. Of the ${L.length} with the most proved steps, ${all.length} aim at all of NP: they would settle the question if they worked on every input, and hold ${fmt(all.reduce((a, l) => a + (l.counts.proved || 0), 0))} proved steps between them. `;
+  if (big && big.reach === 'short') t += `The biggest line, "${big.name}" (${fmt(big.counts.proved || 0)} proved), would stop short of P = NP even if it succeeded. `;
+  if (nr) t += `Equal's steps were shown false ${fmt(er)} times, Not equal's ${fmt(nr)}: ${(er / nr).toFixed(1)} times as often.`;
+  $('#eqrec').textContent = t;
+  $('#deadsay').textContent = big && er ? `Of Equal's ${fmt(er)} steps shown false, ${fmt(br)} (${Math.round(br / er * 100)}%) sit under its biggest line, "${big.name}".` : '';
+  $('#eqnews').innerHTML = ((T.news || {}).eq || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
+}
+$('#dead').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Show every step' : 'Show only what was shown false'; $('#lanes').classList.toggle('deadonly', on); });
+
 let T = null, open = false;
 const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
 const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder'].forEach(s => ro.observe($(s)));
 fetch('tour.json').then(r => r.json()).then(d => {
-  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); draw();
+  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); lanes(d); draw();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 </script>

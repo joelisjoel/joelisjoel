@@ -14,7 +14,10 @@
 #             of its statement before its Known:/Barrier: notes, first match wins), or beside it (monotone, algebraic, proof complexity, meta-complexity,
 #             the barriers as theorems, other models). A rung's work is the union of the units under its lines, so a
 #             unit is counted once per rung (it may still sit on two rungs).
-#   news      OpenGoat's own news items the tour quotes, picked by id (NEWS_PICKS), title and dek as published.
+#   news      OpenGoat's own news items the tour quotes, picked by id per chapter (NEWS_PICKS), title and dek as published.
+#   reach     Equal lines only, written for the tour in tour/lines.json: how far success would go. 'all' aims at every
+#             input of an NP-complete problem (would settle it), 'short' would fall short of P = NP, 'special' covers
+#             special cases only, 'walls' maps a barrier or builds a tool. With 'why' (one line) and 'src' (its source).
 # Nothing here is a probability or evidence for either answer: a count of checked steps measures work, not nearness.
 # Usage: build_tour_data.py <og data dir: map.json, prog/og-*.json, contributors.json, open/og-*.json> <out.json> [tug_v2.json]
 # With tug_v2.json (build_tug_v2.py on the same data dir), each side also gets its pull and its tug zones.
@@ -57,7 +60,8 @@ RUNGS = [  # (key, pattern); order matters
     ('nc1', r'formula|Karchmer|KRW|\bKW\b|-KW\b|Khrapchenko|shrinkage|\bNC1'),
     ('ppoly', r'P/?poly|PPoly|PPOLY|gate elimination|B2 circuit|two-input gates|Kannan|KANNAN|Karp-?Lipton|KARP-LIPTON|every fixed polynomial|GATE-FLOOR|NEXP'),
 ]
-NEWS_PICKS = ['A-423', 'A-425', 'A-407']  # ladder: formula size (Dec 21, two), the 2004 permanent argument (Dec 18)
+NEWS_PICKS = {'neq': ['A-423', 'A-425', 'A-407'],  # the ladder: formula size (Dec 21, two), the 2004 permanent argument (Dec 18)
+              'eq': ['A-440', 'A-433', 'A-415', 'A-404']}  # Equal: permanent as determinants, matchgates, the hunt, a counterexample
 
 def rung(t):
     head = re.split(r'\b(?:Barrier|Known|Best known|Different now):', t)[0][:220]  # the line's own aim, not its notes
@@ -131,6 +135,7 @@ for p in m['programs']:
         under[ids[i]] = b
         lines.append({'id': ids[i], 'name': plain.get('name') or (name_of(tt) if tt else 'Untitled line'),
                       'tag': name_of(tt) if tt else '', 'try': plain.get('try', ''), 'title': tt[:900],
+                      'reach': plain.get('reach', ''), 'why': plain.get('why', ''), 'src': plain.get('src', []),
                       'known': clause(tt, 'Known'), 'barrier': clause(tt, 'Barrier'), 'new': clause(tt, 'Different now'),
                       'status': ST.get(st[i], st[i]), 'family': family(tt), 'rung': rung(tt), 'units': len(b), 'counts': dict(c),
                       'recent': sum(1 for j in b if t[j] > last - MOMENTUM_H * 3600),
@@ -155,8 +160,9 @@ for p in m['programs']:
             for k, r in rg.items()}
 try:
     arts = {a['id']: a for a in J('news.json')['articles']}
-    res['news'] = [{k: arts[i].get(k) for k in ('id', 'title', 'dek', 'published_at')} for i in NEWS_PICKS if i in arts]
-except FileNotFoundError: res['news'] = []
+    res['news'] = {ch: [{k: arts[i].get(k) for k in ('id', 'title', 'dek', 'published_at')} for i in ids if i in arts]
+                   for ch, ids in NEWS_PICKS.items()}
+except FileNotFoundError: res['news'] = {}
 res['record_last_change'] = datetime.fromtimestamp(newest, timezone.utc).isoformat()[:16] + 'Z'
 head = J('head.json'); res['generated_at'] = head['generated_at']
 res['record'] = {k: head['counters'].get(k) for k in ('lemmas', 'checked', 'refuted')}

@@ -532,3 +532,10 @@ and is not in this file.
 - C5 Graph colouring needs linear degree in Nullstellensatz and polynomial calculus (Lauria and
   Nordström, CCC 2017). [search]
   [Dagstuhl](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CCC.2017.2)
+- C6 How far each Equal line would reach (chapter 3) is the tour's reading of the line's own statement in
+  `tour/lines.json` (`reach`, `why`, `src`), not OpenGoat's. The facts behind the readings: a rule for
+  three-colouring every graph would settle it (C4b); a small determinant for the permanent would give only an
+  algebraic collapse (F0.13), and VP ≠ VNP, if it holds, rules one out (C3); matchgates are known only on planar
+  counting problems, with limits (F3.14); relativization and algebrization (F2.16, F2.18); circuits without NOT
+  (F2.22); Levin's search (F3.13). Barrier notes quoted from a line (Grigoriev 2001; Kabanets and Impagliazzo
+  2003; Immerman 1986, Vardi 1982) are the fleet's own, and the page says so.

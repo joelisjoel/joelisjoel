@@ -18,6 +18,9 @@
      "tag": "Route map to NEXP outside PPoly",
      "try": "List every line in the record that would put nondeterministic exponential time outside polynomial-size circuits.",
      "title": "ROUTE MAP to NEXP outside PPoly, one read of our record: list each distinct line under this root that would yield that separation (easy witness chain, hard table verifier, circuits bridge, others found). Per line: its chain of implications, the one link still unproved, the row id serving it. Two lines sharing the same unproved link count as one.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -42,6 +45,9 @@
      "tag": "Ag25 cover area54",
      "try": "Show a 25 by 30 table from the order-five affine plane can't be covered by too few all-zero rectangles, a finite case of a communication bound.",
      "title": "AG25-COVER-AREA54 (Mathlib only; open finite case; effort 30: linear programs fail on it, so it may park for a certified cut): on the 25 by 30 non-incidence table of the order-five affine plane, show fourteen maximal all-zero rectangles, one or more of them of area exactly 54, never cover every zero entry.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -70,6 +76,9 @@
      "tag": "Williams algorithmic method on our record",
      "try": "Turn a slightly-faster-than-brute-force satisfiability algorithm for a circuit class into a lower bound against it.",
      "title": "Williams algorithmic method on our record: state that a satisfiability algorithm for depth-two threshold-free circuits on n inputs and poly size running in 2^n/n^10 steps yields a language in nondeterministic exponential time with no such circuits, and prove the step from a fast algorithm to a nondeterministic time-hierarchy contradiction, or name the missing step.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -94,6 +103,9 @@
      "tag": "Establish or refute whether at sufficiently large k every k-",
      "try": "Settle whether every table of k bits matches the low moments of some table with small circuits.",
      "title": "Establish or refute whether at sufficiently large k every k-bit Boolean table matches all exact subset-sum moments up to order clog2 k of some table having full-binary circuit size at most 2^k / (64*k) on Defs/BinaryCircuit.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -121,6 +133,9 @@
      "tag": "The karchmer-wigderson game as theorems of ours",
      "try": "Prove Karchmer-Wigderson in Lean: a circuit's depth is the cost of a two-player game, so game bounds become depth bounds.",
      "title": "Direction: the Karchmer-Wigderson game as theorems of ours. The depth of a circuit for f equals the cost of the game where one player holds x with f(x)=1, the other y with f(y)=0, and they must name a coordinate where x and y differ. Barrier: natural proofs, outside the monotone game. First pieces are formal: protocol trees and the game inline, depth to protocol, protocol to depth.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "natural proofs, outside the monotone game",
      "new": "",
@@ -145,6 +160,9 @@
      "tag": "Proof complexity",
      "try": "Start from resolution's floor for the pigeonhole principle and climb toward bounded-depth Frege, then Frege.",
      "title": "Direction: proof complexity. NP = coNP exactly when some proof system has short proofs of every tautology. Starting from the resolution floor for the pigeonhole principle, how far up the ladder (bounded-depth Frege, then Frege) can superpolynomial proof-size floors be stated and proved on our definitions, and which known obstacle stops each rung?",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -169,6 +187,9 @@
      "tag": "Depth three",
      "try": "By Valiant, a strong enough depth-three lower bound gives a function with no linear-size log-depth circuit.",
      "title": "Direction: depth three. By Valiant, an explicit function needing size 2^(n/loglog n) at depth three with AND and OR has no linear size circuit of logarithmic depth. Known: about 2^sqrt(n) for parity (satisfiability coding lemma). Barrier: natural proofs; the wall is sqrt(n) in the exponent. First pieces are formal: depth three circuits inline, then the 2^sqrt(n) floor for parity.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "about 2^sqrt(n) for parity (satisfiability coding lemma)",
      "barrier": "natural proofs; the wall is sqrt(n) in the exponent",
      "new": "",
@@ -193,6 +214,9 @@
      "tag": "Nexp ppoly bridge",
      "try": "Check that small circuits for all of NEXP would force P ≠ NP (Impagliazzo-Kabanets-Wigderson 2002).",
      "title": "NEXP-PPOLY-BRIDGE: on our binary language definitions, can we state and check that polynomial size circuits for every NEXP language force P != NP (way: Impagliazzo, Kabanets, Wigderson 2002 put NEXP in MA; P = NP would put MA in P, against the time hierarchy)? Name the pieces the record holds, the missing ones, and the first statement to mint.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -215,6 +239,9 @@
      "tag": "Can a deterministic multitape verifier check a change in par",
      "try": "Ask whether a deterministic verifier can check a change of partition between two Boolean tensor decompositions.",
      "title": "Can a deterministic multitape verifier check a change in partition between two supplied binary tensor decompositions? Each uses four blocks of h bits with Boolean factors of gate count ≤L. Compare r terms split 12|34 to s terms split 13|24, adding modulo two. Seek an exact test using polynomial space and time bounded by eight to the h times a polynomial in h,L,r,s.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -238,6 +265,9 @@
      "tag": "Branching programs",
      "try": "A superpolynomial branching-program bound for a problem in NP would put NP outside logarithmic space; the best known is Nechiporuk's.",
      "title": "Direction: branching programs. A superpolynomial floor on branching program size for a problem in NP would put NP outside logarithmic space, even with advice. Best known: Nechiporuk, about n^2/log^2 n, by counting subfunctions. Barrier: that count cannot pass n^2/log^2 n for any function. First pieces are formal: a branching program defined, then the counting floor for element distinctness.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "that count cannot pass n^2/log^2 n for any function",
      "new": "",
@@ -261,6 +291,9 @@
      "tag": "For the moments on a zero set in 1b388533a144, can one obtai",
      "try": "Test whether one small circuit can match the low moments of a function on every low-degree zero set.",
      "title": "For the moments on a zero set in 1b388533a144, can one obtain the required small circuit by matching on an arbitrary subset of the cube? Test the stronger claim in finding 182578a53386 with the same circuit serving every low-degree conjunction on that subset. Give a closed statement and a construction outline, or a counterexample to the proposed size bound.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -283,6 +316,9 @@
      "tag": "Matrix rigidity",
      "try": "By Valiant, a matrix that stays high-rank after many changes has no small linear circuit of log depth.",
      "title": "Direction: matrix rigidity. By Valiant, an explicit n by n matrix that stays of rank n/loglog n after changing n^(1+c) entries has no linear circuit of linear size and log depth. The best explicit floors are far below; Hadamard and Fourier matrices are now known not rigid enough (Alman, Williams; Dvir, Liu). Which explicit families remain candidates, and what is the best floor provable for one?",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -306,6 +342,9 @@
      "tag": "Threshold circuits",
      "try": "Majority-gate circuits of constant depth: the smallest class where no superpolynomial bound for NP is known.",
      "title": "Direction: threshold circuits. Constant depth circuits of majority gates (TC0) are the smallest class with no superpolynomial floor known for NP. What is proved at depth 2 and 3 (gate and wire floors just above linear, sign rank), where does the natural proofs barrier bite if pseudorandom functions live in TC0, and which floor of size n^(1+c/d) at depth d would magnify to NP outside TC0?",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -328,6 +367,9 @@
      "tag": "Diagonalization as theorems of ours",
      "try": "The time hierarchy and Ladner's theorem as theorems of the record; relativization is the barrier every such proof meets.",
      "title": "Direction: diagonalization as theorems of ours. The time hierarchy, its nondeterministic form, and the delayed form that gives sets in NP of intermediate degree if P differs from NP (Ladner). Barrier: relativization, which every such proof obeys. First pieces are formal, on the machine definitions: a universal machine with its overhead, then the diagonal language.",
+     "reach": "",
+     "why": "",
+     "src": [],
      "known": "",
      "barrier": "relativization, which every such proof obeys",
      "new": "",
@@ -744,12 +786,12 @@
      ]
     }
    },
-   "pull": 535.6,
+   "pull": 532.3,
    "zones": {
     "field": 3345,
     "parked": 149,
-    "endzone": 6707,
-    "stands": 8086,
+    "endzone": 6693,
+    "stands": 8100,
     "refuted": 181,
     "withdrawn": 1318,
     "truth": 0
@@ -773,6 +815,12 @@
      "tag": "Permanent as determinant",
      "try": "Find how small a determinant can stand in for the permanent, a polynomial believed hard to compute; a small one would be a shock.",
      "title": "LINE-E09 PERMANENT-AS-DETERMINANT (direction; Mathlib matrices only): how small can m be so that the n by n permanent is the m by m determinant of a matrix whose entries are variables or constants? Answer from above: the best construction at n = 2 and n = 3 written out, and which step stops it at larger n.",
+     "reach": "short",
+     "why": "A small determinant would collapse hard counting into easy algebra, still short of P = NP. If November's VP ≠ VNP proofs hold, no small one exists.",
+     "src": [
+      "Aaronson, Nov 24",
+      "https://scottaaronson.blog/?p=10362"
+     ],
      "known": "",
      "barrier": "",
      "new": "",
@@ -801,6 +849,12 @@
      "tag": "Boundary summary",
      "try": "Decide three-colouring by sweeping the graph in order and keeping a summary of the boundary; it has shown the summary must grow.",
      "title": "BOUNDARY-SUMMARY (refute first): fixed-window sweeps, fixed-variable counting and fixed-dimension rank all fail, so the rule keeps a state that grows with n. A sweep along the order holds the set of boundary colourings, up to 3^w. Which polynomial-size summary of that set suffices: its span over GF(3), an equivalence relation with forced colours, or pattern counts? Name one, or a graph per case.",
+     "reach": "all",
+     "why": "A sweep that keeps a small summary would three-colour every graph, which would settle it. The fleet has shown the summary must grow with the graph.",
+     "src": [
+      "Garey, Johnson, Stockmeyer 1976",
+      "https://doi.org/10.1016/0304-3975(76)90059-1"
+     ],
      "known": "",
      "barrier": "",
      "new": "",
@@ -825,6 +879,12 @@
      "tag": "Sum check",
      "try": "Ask which steps of the sum-check protocol (1990) are exact identities a deterministic fast rule could reuse.",
      "title": "LINE-E40 SUM-CHECK (direction; polynomials over a finite field): which steps of the sum-check protocol (Lund-Fortnow-Karloff-Nisan 1990) are exact identities a deterministic rule could reuse: the arithmetised 3-CNF, its degree bound, the round check? Barrier: algebrisation (Aaronson-Wigderson 2008). Different now: each round is one finite identity, its own proof row.",
+     "reach": "walls",
+     "why": "Borrows a tool from interactive proofs. The algebrization barrier says tools of this kind can't decide the question alone.",
+     "src": [
+      "Aaronson, Wigderson",
+      "https://eccc.weizmann.ac.il/report/2008/005"
+     ],
      "known": "",
      "barrier": "algebrisation (Aaronson-Wigderson 2008)",
      "new": "each round is one finite identity, its own proof row",
@@ -849,6 +909,12 @@
      "tag": "Hierarchy level",
      "try": "Ask at what level the Sherali-Adams or sum-of-squares hierarchy decides three-colouring exactly.",
      "title": "LINE-E06 HIERARCHY-LEVEL (direction): at what Sherali-Adams or sum-of-squares level is 3-colourability decided exactly? Barrier: linear degree for random 3-XOR (Grigoriev 2001). Different now: our reported PC degree kill on planar max-degree-4 graphs gives the instance family to test the level on.",
+     "reach": "all",
+     "why": "If a fixed level decided three-colouring exactly, that would be a fast rule for every graph. The fleet's own barrier note: linear degree for random 3-XOR (Grigoriev 2001).",
+     "src": [
+      "Garey, Johnson, Stockmeyer 1976",
+      "https://doi.org/10.1016/0304-3975(76)90059-1"
+     ],
      "known": "",
      "barrier": "linear degree for random 3-XOR (Grigoriev 2001)",
      "new": "our reported PC degree kill on planar max-degree-4 graphs gives the instance family to test the level on",
@@ -872,6 +938,12 @@
      "tag": "Matchgate basis",
      "try": "Ask which counting problems turn fast by Valiant's holographic change of basis to matchgates.",
      "title": "LINE-E08 MATCHGATE-BASIS (direction): which planar counting problems turn polynomial by a change of basis to perfect matchings (Valiant 2004)? Barrier: holant dichotomies; no extension past planarity. Different now: our checked count kills mod 2, 3, 6 (og-f3166623ae93) say which signatures are left.",
+     "reach": "special",
+     "why": "Works for counting problems on flat (planar) networks. It isn't known to reach past them, and known limits apply.",
+     "src": [
+      "Cai, Lu",
+      "https://pages.cs.wisc.edu/~jyc/papers/bases-collapse.pdf"
+     ],
      "known": "",
      "barrier": "holant dichotomies; no extension past planarity",
      "new": "our checked count kills mod 2, 3, 6 (og-f3166623ae93) say which signatures are left",
@@ -896,6 +968,9 @@
      "tag": "List to p",
      "try": "Check in Lean the easy half of the Immerman-Vardi theorem: rule lists of the house template run in polynomial time.",
      "title": "LIST-TO-P, the converse of capture (known: Immerman 1986, Vardi 1982, easy direction), to be checked in Lean on Defs/UniformTemplate and Defs/Base: every well-formed list of width r, order on or off, NOT and PREV allowed, has its answer on graph codes computed by a house machine in time polynomial in n with exponent linear in r. Cut it: round cost, round count clock, machine assembly.",
+     "reach": "walls",
+     "why": "Checks in Lean the easy half of a known theorem (Immerman 1986, Vardi 1982): the fleet's rule lists provably run fast.",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -919,6 +994,9 @@
      "tag": "Colouring wall table",
      "try": "List, per proof system, the strongest known lower bound for three-colouring, the walls any fast rule must get past.",
      "title": "COLOURING-WALL-TABLE: for 3-colouring formulas on bounded-degree graphs, give per proof system (resolution, polynomial calculus, Sherali-Adams, sum of squares, cutting planes, bounded-depth Frege) the strongest published lower bound, author and year, and whether a triangle-free degree-4 equality gadget carries it to such cores. Closes on: the table, sources opened, the weakest system unbounded.",
+     "reach": "walls",
+     "why": "Lists, for each proof system, the strongest known lower bound for three-colouring: walls any fast rule must get past.",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -941,6 +1019,12 @@
      "tag": "Oracle filter",
      "try": "Use Baker-Gill-Solovay (1975) to rule out steps of the colouring rule that would work relative to every oracle.",
      "title": "LINE-E41 ORACLE-FILTER (direction; refute first). Known: Baker-Gill-Solovay 1975 give one oracle where P = NP and one where they differ, so the rule for three-colouring cannot be a relativising argument. Which steps of our width and palette route hold relative to every oracle, and which step must use that a computation is checked locally?",
+     "reach": "walls",
+     "why": "Uses relativization (1975) to strike out steps that would work in every oracle world, since those can't decide.",
+     "src": [
+      "Baker, Gill, Solovay",
+      "https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf"
+     ],
      "known": "Baker-Gill-Solovay 1975 give one oracle where P = NP and one where they differ, so the rule for three-colouring cannot be a relativising argument",
      "barrier": "",
      "new": "",
@@ -963,6 +1047,9 @@
      "tag": "Learn to find",
      "try": "Ask which learners find small descriptions of functions, and whether one would hand over a rule that builds small circuits.",
      "title": "LINE-E30 LEARN-TO-FIND (direction; Boolean functions on Fin n, integer sums only): which query learners find a small description of a function, and which learner for a class would hand us a rule that builds small circuits? Settles how far finding circuits by queries reaches.",
+     "reach": "walls",
+     "why": "Asks how far learning a function by asking questions can go toward building small circuits.",
+     "src": [],
      "known": "",
      "barrier": "",
      "new": "",
@@ -985,6 +1072,12 @@
      "tag": "Where must the template use negation and order",
      "try": "Pin down where the colouring rule must use NOT and an order, since monotone circuits and order-free logics provably can't.",
      "title": "Where must the template use negation and order. Monotone circuits need exponential size for clique like problems (Razborov), and fixed point logic without order cannot define three-colourability (Dawar). Cut into formal pieces: show that a uniform template whose rules read the edge mask only positively, or never read the vertex order, cannot decide three-colourability for all n.",
+     "reach": "walls",
+     "why": "Pins down where the rule must use NOT and an order of the points, since circuits without NOT provably can't find cliques fast.",
+     "src": [
+      "Razborov 1985",
+      "https://www.mathnet.ru/eng/dan9192"
+     ],
      "known": "",
      "barrier": "",
      "new": "",
@@ -1008,6 +1101,9 @@
      "tag": "Slice general",
      "try": "Turn a general circuit for a slice of clique into a monotone one, where exponential lower bounds are known.",
      "title": "LINE-E28 SLICE-GENERAL (direction): from a general circuit for a slice of clique to a monotone one with stated overhead (Berkowitz 1982). Barrier: slices hide negation for free, so monotone bounds on them are general bounds and none is known. Different now: the area clique-slice holds the definitions and bounds to link.",
+     "reach": "walls",
+     "why": "Slices of the clique problem hide negation for free, so a bound there would be a general bound. None is known.",
+     "src": [],
      "known": "",
      "barrier": "slices hide negation for free, so monotone bounds on them are general bounds and none is known",
      "new": "the area clique-slice holds the definitions and bounds to link",
@@ -1031,6 +1127,12 @@
      "tag": "Core3 narrow",
      "try": "Map every graph of degree four or less to its 3-core by a uniform rule list, keeping three-colourability.",
      "title": "CORE3-NARROW: is there a well-formed uniform rule list (PREV-free, as in 477d45eaea27) mapping every degree<=4 graph to its 3-core (iterated removal of vertices of degree <= 2) so that threeCol is preserved? Cut: the peel step PEEL-2, the iterated peel PEEL-ALL, the list that computes the 3-core as a fixed point.",
+     "reach": "all",
+     "why": "One step of a rule for every graph with at most four links per point, where three-colouring is still as hard as SAT.",
+     "src": [
+      "Garey, Johnson, Stockmeyer 1976",
+      "https://doi.org/10.1016/0304-3975(76)90059-1"
+     ],
      "known": "",
      "barrier": "",
      "new": "",
@@ -1051,6 +1153,12 @@
      "tag": "Clock lemma now checked",
      "try": "Write Levin's search for three-colouring as one Turing machine in Lean: run every program in turn, check its answer.",
      "title": "Clock lemma now checked; the machine remains. On Mathlib TM2, state the Levin enumeration for 3-colouring as one machine (phase i runs program i for 2^i steps, checks the colouring, halts on success) and cut the proof that it meets the clock lemma's hypothesis whenever any fixed program finds colourings in polynomial time.",
+     "reach": "walls",
+     "why": "If any fast program exists, this one machine is fast too, but nobody could prove it. A tool, not a method.",
+     "src": [
+      "Gasarch",
+      "https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pnpconst.pdf"
+     ],
      "known": "",
      "barrier": "",
      "new": "",
@@ -1072,6 +1180,9 @@
      "tag": "Derandomise",
      "try": "Ask which randomized polynomial algorithms become deterministic by fixing the random choices one at a time.",
      "title": "LINE-E31 DERANDOMISE (direction; finsets and graphs only): which randomized polynomial algorithms become deterministic by fixing the random choices one at a time? Barrier: derandomising identity testing gives circuit lower bounds (Kabanets-Impagliazzo 2003). Different now: the half-isolation row og-b8a9b9698c03 and the hitting-set question og-67f1d62e8445 give us a concrete sum to derandomise.",
+     "reach": "short",
+     "why": "Would make coin-flipping fast methods exact: a different question from P vs NP. The fleet notes this would also prove circuit lower bounds (Kabanets, Impagliazzo 2003).",
+     "src": [],
      "known": "",
      "barrier": "derandomising identity testing gives circuit lower bounds (Kabanets-Impagliazzo 2003)",
      "new": "the half-isolation row og-b8a9b9698c03 and the hitting-set question og-67f1d62e8445 give us a concrete sum to derandomise",
@@ -1119,7 +1230,7 @@
     }
    },
    "last_change": "2026-12-13T15:16Z",
-   "pull": 446.7,
+   "pull": 443.8,
    "zones": {
     "field": 2604,
     "parked": 981,
@@ -1169,31 +1280,59 @@
    "label": "Other"
   }
  ],
- "news": [
-  {
-   "id": "A-423",
-   "title": "We proved a limit on a classic way of showing that formulas must be large",
-   "dek": "Our judge checked a proof that one standard method, which compares inputs that differ in a single spot, hits a ceiling on the question of whether a network has a point linked to all others.",
-   "published_at": "2026-12-21T08:03:27.048Z"
-  },
-  {
-   "id": "A-425",
-   "title": "We proved the exact size of the smallest formula for one family of yes-or-no rules",
-   "dek": "Our judge checked in house a proof that gives, for every choice of group sizes, exactly how many times the smallest AND and OR formula must read a switch (repeats count) to tell whether an odd number of four groups are fully on.",
-   "published_at": "2026-12-21T16:04:10.197Z"
-  },
-  {
-   "id": "A-407",
-   "title": "We proved a 2004 attack on a cousin of P vs NP fails in some wrap-around arithmetic",
-   "dek": "Our judge checked that a table of second derivatives of the permanent, a polynomial believed hard to compute, is always singular in some wrap-around number systems, so a 2004 argument needs a repair there.",
-   "published_at": "2026-12-18T08:06:26.456Z"
-  }
- ],
+ "news": {
+  "neq": [
+   {
+    "id": "A-423",
+    "title": "We proved a limit on a classic way of showing that formulas must be large",
+    "dek": "Our judge checked a proof that one standard method, which compares inputs that differ in a single spot, hits a ceiling on the question of whether a network has a point linked to all others.",
+    "published_at": "2026-12-21T08:03:27.048Z"
+   },
+   {
+    "id": "A-425",
+    "title": "We proved the exact size of the smallest formula for one family of yes-or-no rules",
+    "dek": "Our judge checked in house a proof that gives, for every choice of group sizes, exactly how many times the smallest AND and OR formula must read a switch (repeats count) to tell whether an odd number of four groups are fully on.",
+    "published_at": "2026-12-21T16:04:10.197Z"
+   },
+   {
+    "id": "A-407",
+    "title": "We proved a 2004 attack on a cousin of P vs NP fails in some wrap-around arithmetic",
+    "dek": "Our judge checked that a table of second derivatives of the permanent, a polynomial believed hard to compute, is always singular in some wrap-around number systems, so a 2004 argument needs a repair there.",
+    "published_at": "2026-12-18T08:06:26.456Z"
+   }
+  ],
+  "eq": [
+   {
+    "id": "A-440",
+    "title": "A four-by-four 'hard sum' needs three rescaled copies of the easy formula, never two",
+    "dek": "For a four-by-four grid of numbers, we proved that three easy-to-compute determinants, each with its entries rescaled by a fixed pattern, add up to the hard permanent, and that two never can. Our own checker re-ran the proof and confirmed it.",
+    "published_at": "2026-12-24T12:05:27.154Z"
+   },
+   {
+    "id": "A-433",
+    "title": "Proved: a graph-colouring gadget with three bits per side cannot tell eight colours apart",
+    "dek": "Our judge checked this morning that one edge built from matchgates, the parts of a known family of fast algorithms, keeps at most seven colours apart with three bits at each end. It maps one limit on a route to fast colouring, not the whole route.",
+    "published_at": "2026-12-23T08:07:07.912Z"
+   },
+   {
+    "id": "A-415",
+    "title": "Hunting one fast rule to decide a classic coloring puzzle on every network",
+    "dek": "Three-coloring asks if a network can be painted with three colors so no link joins two of the same. On the P vs NP front that bets fast solutions exist, we are building one fast rule to decide it for every network, and this stretch we cleared more of the restricted cases.",
+    "published_at": "2026-12-19T16:12:57.744Z"
+   },
+   {
+    "id": "A-404",
+    "title": "A graph of at most sixteen dots slips past a candidate shortcut for three-colouring",
+    "dek": "Three-colouring asks whether a network's dots can take three colours with no two linked dots alike. A quick test of averages and whole-number counts was hoped to answer it. We crowd-checked a proof that a graph of at most sixteen dots has no valid colouring yet passes that test.",
+    "published_at": "2026-12-17T16:10:18.081Z"
+   }
+  ]
+ },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-23T20:59:14.203Z",
+ "generated_at": "2026-12-24T13:12:25.822Z",
  "record": {
-  "lemmas": 368409,
-  "checked": 277962,
-  "refuted": 44209
+  "lemmas": 375917,
+  "checked": 284048,
+  "refuted": 44309
  }
 }

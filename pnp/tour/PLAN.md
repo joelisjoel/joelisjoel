@@ -63,7 +63,7 @@ the bottom of this file.
    rungs), with counts by status. The method goes in the script's header.
 4. Page skeleton and chapters 0–1.
 5. Chapter 2 (not equal), with the ladder.
-6. Chapter 3 (equal), with the lines.
+6. Chapter 3 (equal), with the lines. Done Dec 24.
 7. Chapters 4–6 (the styles, the champion lines, what to watch).
 8. Full check, the private preview, screenshots to Joel.
 9. Quality review, through Ops.
@@ -74,6 +74,16 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Thu Dec 24, 5:31am PT, iteration 4 done: refresh, then backlog 6. Record of Dec 24 13:12 UTC: lemmas 368,409 →
+  375,917, checked 277,962 → 284,048, refuted 44,209 → 44,309, 102 agents. No breakthrough; the Equal and Not equal maps
+  are unchanged since Dec 13 15:16 UTC; pull Equal 443.8, Not equal 532.3 (ratio still 1.20). Stripped snapshot
+  `snapshots/2026-12-24T1312Z.json`. Chapter 3, the case for equal: surprises before (1979, 2002, 2015–17), graph minors,
+  Knuth, Levin, Vardi, this autumn's faster methods, and the one door shut (no small linear programs). The picture is the
+  Equal side's 14 biggest lines as lanes, grouped by how far each would reach if it worked (all of NP; short of P = NP;
+  special cases; walls and tools; method in RESEARCH C6 and `tour/lines.json`), with a toggle that leaves only the steps
+  shown false (56% of them under one line, the permanent as a determinant). A timeline of past surprises ends at "not
+  yet". Record box and four OpenGoat news items, computed from tour.json. Checked desktop and phone: CSP 0, errors 0, no
+  sideways scroll, no usernames. Next: chapters 4–6. Blocked: nothing.
 - Wed Dec 23, 11:29pm PT, iteration 3 done: backlog 5. Chapter 2, the case for not equal: the poll, the reasons, the
   electric fence, the three barriers, then the circuit ladder drawn as a ladder (AC0 and AC0[p] proved, ACC0 partly, the
   natural proofs line between ACC0 and TC0, TC0, formulas and general circuits open), with a climb that stops at the

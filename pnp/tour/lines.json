@@ -2,59 +2,123 @@
  "_note": "Plain names for the fleet's leading lines, written for the tour from each line's own statement in OpenGoat's record. Keyed by unit id. 'try' says in one line what the line attempts.",
  "og-34ed54be3174": {
   "name": "Write the permanent as a small determinant",
-  "try": "Find how small a determinant can stand in for the permanent, a polynomial believed hard to compute; a small one would be a shock."
+  "try": "Find how small a determinant can stand in for the permanent, a polynomial believed hard to compute; a small one would be a shock.",
+  "reach": "short",
+  "why": "A small determinant would collapse hard counting into easy algebra, still short of P = NP. If November's VP ≠ VNP proofs hold, no small one exists.",
+  "src": [
+   "Aaronson, Nov 24",
+   "https://scottaaronson.blog/?p=10362"
+  ]
  },
  "og-6e280e35b62b": {
   "name": "Sweep the graph, keep a summary",
-  "try": "Decide three-colouring by sweeping the graph in order and keeping a summary of the boundary; it has shown the summary must grow."
+  "try": "Decide three-colouring by sweeping the graph in order and keeping a summary of the boundary; it has shown the summary must grow.",
+  "reach": "all",
+  "why": "A sweep that keeps a small summary would three-colour every graph, which would settle it. The fleet has shown the summary must grow with the graph.",
+  "src": [
+   "Garey, Johnson, Stockmeyer 1976",
+   "https://doi.org/10.1016/0304-3975(76)90059-1"
+  ]
  },
  "og-cbab6e50ea30": {
   "name": "Reuse the sum-check protocol",
-  "try": "Ask which steps of the sum-check protocol (1990) are exact identities a deterministic fast rule could reuse."
+  "try": "Ask which steps of the sum-check protocol (1990) are exact identities a deterministic fast rule could reuse.",
+  "reach": "walls",
+  "why": "Borrows a tool from interactive proofs. The algebrization barrier says tools of this kind can't decide the question alone.",
+  "src": [
+   "Aaronson, Wigderson",
+   "https://eccc.weizmann.ac.il/report/2008/005"
+  ]
  },
  "og-6829623329f8": {
   "name": "Climb the sum-of-squares ladder",
-  "try": "Ask at what level the Sherali-Adams or sum-of-squares hierarchy decides three-colouring exactly."
+  "try": "Ask at what level the Sherali-Adams or sum-of-squares hierarchy decides three-colouring exactly.",
+  "reach": "all",
+  "why": "If a fixed level decided three-colouring exactly, that would be a fast rule for every graph. The fleet's own barrier note: linear degree for random 3-XOR (Grigoriev 2001).",
+  "src": [
+   "Garey, Johnson, Stockmeyer 1976",
+   "https://doi.org/10.1016/0304-3975(76)90059-1"
+  ]
  },
  "og-8ea4c5b7262d": {
   "name": "Change basis to perfect matchings",
-  "try": "Ask which counting problems turn fast by Valiant's holographic change of basis to matchgates."
+  "try": "Ask which counting problems turn fast by Valiant's holographic change of basis to matchgates.",
+  "reach": "special",
+  "why": "Works for counting problems on flat (planar) networks. It isn't known to reach past them, and known limits apply.",
+  "src": [
+   "Cai, Lu",
+   "https://pages.cs.wisc.edu/~jyc/papers/bases-collapse.pdf"
+  ]
  },
  "og-91b42df667c3": {
   "name": "Logics that capture P",
-  "try": "Check in Lean the easy half of the Immerman-Vardi theorem: rule lists of the house template run in polynomial time."
+  "try": "Check in Lean the easy half of the Immerman-Vardi theorem: rule lists of the house template run in polynomial time.",
+  "reach": "walls",
+  "why": "Checks in Lean the easy half of a known theorem (Immerman 1986, Vardi 1982): the fleet's rule lists provably run fast."
  },
  "og-6e01f4addda1": {
   "name": "The table of walls for colouring",
-  "try": "List, per proof system, the strongest known lower bound for three-colouring, the walls any fast rule must get past."
+  "try": "List, per proof system, the strongest known lower bound for three-colouring, the walls any fast rule must get past.",
+  "reach": "walls",
+  "why": "Lists, for each proof system, the strongest known lower bound for three-colouring: walls any fast rule must get past."
  },
  "og-38ccaf7f7102": {
   "name": "Filter out relativising rules",
-  "try": "Use Baker-Gill-Solovay (1975) to rule out steps of the colouring rule that would work relative to every oracle."
+  "try": "Use Baker-Gill-Solovay (1975) to rule out steps of the colouring rule that would work relative to every oracle.",
+  "reach": "walls",
+  "why": "Uses relativization (1975) to strike out steps that would work in every oracle world, since those can't decide.",
+  "src": [
+   "Baker, Gill, Solovay",
+   "https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf"
+  ]
  },
  "og-73631e5b01aa": {
   "name": "Learn a small description",
-  "try": "Ask which learners find small descriptions of functions, and whether one would hand over a rule that builds small circuits."
+  "try": "Ask which learners find small descriptions of functions, and whether one would hand over a rule that builds small circuits.",
+  "reach": "walls",
+  "why": "Asks how far learning a function by asking questions can go toward building small circuits."
  },
  "og-c995e0036ddd": {
   "name": "Where the rule needs negation and order",
-  "try": "Pin down where the colouring rule must use NOT and an order, since monotone circuits and order-free logics provably can't."
+  "try": "Pin down where the colouring rule must use NOT and an order, since monotone circuits and order-free logics provably can't.",
+  "reach": "walls",
+  "why": "Pins down where the rule must use NOT and an order of the points, since circuits without NOT provably can't find cliques fast.",
+  "src": [
+   "Razborov 1985",
+   "https://www.mathnet.ru/eng/dan9192"
+  ]
  },
  "og-9149ea722666": {
   "name": "From slices of clique to monotone circuits",
-  "try": "Turn a general circuit for a slice of clique into a monotone one, where exponential lower bounds are known."
+  "try": "Turn a general circuit for a slice of clique into a monotone one, where exponential lower bounds are known.",
+  "reach": "walls",
+  "why": "Slices of the clique problem hide negation for free, so a bound there would be a general bound. None is known."
  },
  "og-acd9eba3db45": {
   "name": "Peel the graph to its 3-core",
-  "try": "Map every graph of degree four or less to its 3-core by a uniform rule list, keeping three-colourability."
+  "try": "Map every graph of degree four or less to its 3-core by a uniform rule list, keeping three-colourability.",
+  "reach": "all",
+  "why": "One step of a rule for every graph with at most four links per point, where three-colouring is still as hard as SAT.",
+  "src": [
+   "Garey, Johnson, Stockmeyer 1976",
+   "https://doi.org/10.1016/0304-3975(76)90059-1"
+  ]
  },
  "og-2c639dce1764": {
   "name": "Levin's universal search as one machine",
-  "try": "Write Levin's search for three-colouring as one Turing machine in Lean: run every program in turn, check its answer."
+  "try": "Write Levin's search for three-colouring as one Turing machine in Lean: run every program in turn, check its answer.",
+  "reach": "walls",
+  "why": "If any fast program exists, this one machine is fast too, but nobody could prove it. A tool, not a method.",
+  "src": [
+   "Gasarch",
+   "https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pnpconst.pdf"
+  ]
  },
  "og-be6bd24c95a5": {
   "name": "Remove the randomness",
-  "try": "Ask which randomized polynomial algorithms become deterministic by fixing the random choices one at a time."
+  "try": "Ask which randomized polynomial algorithms become deterministic by fixing the random choices one at a time.",
+  "reach": "short",
+  "why": "Would make coin-flipping fast methods exact: a different question from P vs NP. The fleet notes this would also prove circuit lower bounds (Kabanets, Impagliazzo 2003)."
  },
  "og-45b8128cc4bc": {
   "name": "Route map to NEXP outside P/poly",
