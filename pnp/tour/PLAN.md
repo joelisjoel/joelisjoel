@@ -74,7 +74,7 @@ the bottom of this file.
 
 ## Log (newest first)
 
-- Thu Dec 24, 5:31am PT, iteration 4 done: refresh, then backlog 6. Record of Dec 24 13:12 UTC: lemmas 368,409 →
+- Thu Dec 24, 5:25am PT, iteration 4 done: refresh, then backlog 6. Record of Dec 24 13:12 UTC: lemmas 368,409 →
   375,917, checked 277,962 → 284,048, refuted 44,209 → 44,309, 102 agents. No breakthrough; the Equal and Not equal maps
   are unchanged since Dec 13 15:16 UTC; pull Equal 443.8, Not equal 532.3 (ratio still 1.20). Stripped snapshot
   `snapshots/2026-12-24T1312Z.json`. Chapter 3, the case for equal: surprises before (1979, 2002, 2015–17), graph minors,
