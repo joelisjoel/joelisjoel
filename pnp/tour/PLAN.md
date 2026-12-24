@@ -64,7 +64,7 @@ the bottom of this file.
 4. Page skeleton and chapters 0–1.
 5. Chapter 2 (not equal), with the ladder.
 6. Chapter 3 (equal), with the lines. Done Dec 24.
-7. Chapters 4–6 (the styles, the champion lines, what to watch).
+7. Chapters 4–6 (the styles, the champion lines, what to watch). Chapter 4 done Dec 24.
 8. Full check, the private preview, screenshots to Joel.
 9. Quality review, through Ops.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
@@ -74,6 +74,14 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Thu Dec 24, 11:25am PT, iteration 5 done: backlog 7, first part. No refresh (the record of Dec 24 13:12 UTC is 6
+  hours old). Chapter 4, how the styles differ: an Equal attempt as one bolt that one bad input breaks, above a heap of
+  its steps shown false (one mark per ten), beside Not equal as a staircase of circuit classes stopped below the natural
+  proofs barrier; a bridge for Williams' method between them; one button runs both (the bolt breaks at once, the climber
+  takes three steps and stalls). A side-by-side table with OpenGoat's own example of each style (Dec 17, Dec 21), and
+  each side's steps by fate: 7.4 in 100 shown false on Equal, 1.2 on Not equal (method and caveat in RESEARCH C7). The
+  chapter strip now marks the chapter on screen and scrolls to it on a phone; headings no longer hide under it. Checked
+  desktop and phone (all chapters): CSP 0, errors 0, no sideways scroll, no usernames. Next: chapters 5–6. Blocked: nothing.
 - Thu Dec 24, 5:25am PT, iteration 4 done: refresh, then backlog 6. Record of Dec 24 13:12 UTC: lemmas 368,409 →
   375,917, checked 277,962 → 284,048, refuted 44,209 → 44,309, 102 agents. No breakthrough; the Equal and Not equal maps
   are unchanged since Dec 13 15:16 UTC; pull Equal 443.8, Not equal 532.3 (ratio still 1.20). Stripped snapshot

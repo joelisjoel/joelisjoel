@@ -61,7 +61,8 @@ RUNGS = [  # (key, pattern); order matters
     ('ppoly', r'P/?poly|PPoly|PPOLY|gate elimination|B2 circuit|two-input gates|Kannan|KANNAN|Karp-?Lipton|KARP-LIPTON|every fixed polynomial|GATE-FLOOR|NEXP'),
 ]
 NEWS_PICKS = {'neq': ['A-423', 'A-425', 'A-407'],  # the ladder: formula size (Dec 21, two), the 2004 permanent argument (Dec 18)
-              'eq': ['A-440', 'A-433', 'A-415', 'A-404']}  # Equal: permanent as determinants, matchgates, the hunt, a counterexample
+              'eq': ['A-440', 'A-433', 'A-415', 'A-404'],  # Equal: permanent as determinants, matchgates, the hunt, a counterexample
+              'styles': ['A-404', 'A-423']}  # the styles, in this order: an Equal shortcut killed by one graph; a ceiling on a Not equal method
 
 def rung(t):
     head = re.split(r'\b(?:Barrier|Known|Best known|Different now):', t)[0][:220]  # the line's own aim, not its notes

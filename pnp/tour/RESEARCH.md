@@ -539,3 +539,10 @@ and is not in this file.
   counting problems, with limits (F3.14); relativization and algebrization (F2.16, F2.18); circuits without NOT
   (F2.22); Levin's search (F3.13). Barrier notes quoted from a line (Grigoriev 2001; Kabanets and Impagliazzo
   2003; Immerman 1986, Vardi 1982) are the fleet's own, and the page says so.
+- C7 Chapter 4's rate of steps shown false (refuted ÷ (proved + refuted), per side) is computed in the page from
+  `tour.json`. The record can't say how a step died: only 22 of the 1,312 refuted steps on the two sides carry a
+  title. So the page doesn't claim the Equal steps died by counterexample. It says the rates fit the two styles, with
+  the caveat that most steps are small checks inside larger lines. The two examples of the styles are OpenGoat's own
+  news: A-404 (Dec 17, a graph of at most sixteen dots beats a candidate three-colouring test) and A-423 (Dec 21, a
+  ceiling on a classic formula-size method, likely Khrapchenko's, C2). Narration facts: F4.1–F4.5, F1.8, F2.16–F2.18,
+  F2.28, F3.16, F0.7, F0.10.

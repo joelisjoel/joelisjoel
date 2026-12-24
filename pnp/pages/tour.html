@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>P vs NP guided tour</title>
-<meta name="claude:search" content="A guided tour of P vs NP for curious readers: where the question stands, the two kinds of proof it would take, the case for each answer and the leading lines of argument, read alongside OpenGoat's public attack by a fleet of AI agents. Dark night-pitch graphics with a blue Equal side and a red Not equal side, a tug-of-war rope, a key and lock picture, a ladder of circuit classes to climb, lanes for each line of attack, a timeline of past surprises, and dated notes with sources. Also called a P versus NP explainer or field guide.">
+<meta name="claude:search" content="A guided tour of P vs NP for curious readers: where the question stands, the two kinds of proof it would take, the case for each answer and the leading lines of argument, read alongside OpenGoat's public attack by a fleet of AI agents. Dark night-pitch graphics with a blue Equal side and a red Not equal side, a tug-of-war rope, a key and lock picture, a ladder of circuit classes to climb, lanes for each line of attack, a timeline of past surprises, a bolt beside a staircase for the two styles of argument, and dated notes with sources. Also called a P versus NP explainer or field guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +112,43 @@ footer p{max-width:80ch;margin:0 0 8px}
 .surp li.no .chip{color:var(--amber);border-color:rgba(255,181,71,.45)}
 .wide.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .wide.two .rec{margin-top:0}
+main section[id]{scroll-margin-top:50px}
+nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber)}
+.eqc{color:var(--eq)}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.duel figure{margin:0}
+.duel .eqf{grid-column:1;grid-row:1}
+.duel .nef{grid-column:2;grid-row:1}
+.duel h4{margin:0 0 2px;font:800 21px/1.1 var(--disp)}
+.duel .eqf h4{color:var(--eq)}
+.duel .nef h4{color:var(--neq)}
+.duel svg{display:block;width:100%;height:290px;overflow:visible}
+.duel svg text{font:13px system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.duel svg text.k{fill:var(--fg);font-weight:600}
+.duel figcaption{font-size:14px;line-height:1.45;color:var(--muted)}
+.duel figcaption b{color:var(--fg);font-weight:600}
+.bridge{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;font-size:15px}
+.bridge .arr{font:700 20px/1 system-ui,sans-serif;color:var(--amber)}
+.bridge .by{flex:1 1 100%;font-size:14px;color:var(--muted)}
+.vs{margin-top:4px}
+.vsr{display:grid;grid-template-columns:8.5em minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.4}
+.vsr:first-child{border-top:0;padding-top:0}
+.vsr>span{font-size:13px;color:var(--muted);padding-top:2px}
+.vsr p{margin:0}
+.vsr time{font:12px var(--mono);color:var(--muted);margin-right:6px}
+.vsr b{font:800 19px/1.1 var(--disp)}
+.fate{margin:10px 0 4px}
+.frow{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:2px 12px;align-items:center;margin:8px 0}
+.frow>b{font:800 18px/1.1 var(--disp)}
+.fbar{display:flex;height:16px;border-radius:3px;background:#1a2320;overflow:hidden}
+.fbar i{display:block;height:100%;flex:none}
+.fbar .x{background:repeating-linear-gradient(45deg,var(--fg) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,var(--fg) 0 2px,transparent 2px 5px)}
+.fbar .k{background:#3a4640}
+.frow.e .p{background:var(--eq)}
+.frow.e .o{background:repeating-linear-gradient(90deg,rgba(77,163,255,.6) 0 3px,transparent 3px 5px)}
+.frow.n .p{background:var(--neq)}
+.frow.n .o{background:repeating-linear-gradient(90deg,rgba(255,95,100,.6) 0 3px,transparent 3px 5px)}
+.frow .fl{grid-column:2;font-size:13px;color:var(--muted)}
 .claimsh{margin:0 0 4px;font:800 22px/1.1 var(--disp)}
 .ladder{position:relative;list-style:none;margin:6px 0 0;padding:0}
 .ladder>li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
@@ -152,20 +189,21 @@ footer p{max-width:80ch;margin:0 0 8px}
 .wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:10px}
 .wide .beside{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wide .rec{margin-top:56px}
-@media(min-width:861px){#neq .body,#eq .body{position:sticky;top:64px;align-self:start}}
+@media(min-width:861px){#neq .body,#eq .body,#styles .body{position:sticky;top:64px;align-self:start}}
 .news{list-style:none;margin:8px 0 0;padding:0}
 .news li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
 .news time{display:block;font:12px var(--mono);color:var(--muted)}
 .news span{color:var(--muted)}
 @media(max-width:860px){.wide,.wide.two{grid-template-columns:minmax(0,1fr)}.wide .beside{grid-template-columns:repeat(2,minmax(0,1fr))}.wide .rec{margin-top:0}.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'pic' 'body';row-gap:16px}}
 @media(max-width:520px){.beside,.wide .beside{grid-template-columns:minmax(0,1fr)}.ladder>li{grid-template-columns:40px minmax(0,1fr);column-gap:8px}.ladder>li.barrier{padding-left:52px}.barrier::before{width:24px}.climber{left:9px}.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
+@media(max-width:560px){.duel{grid-template-columns:minmax(0,1fr)}.duel .eqf,.duel .nef,.bridge{grid-column:auto;grid-row:auto}.duel svg{height:250px}.vsr{grid-template-columns:repeat(2,minmax(0,1fr))}.vsr>span{grid-column:1/-1}.vsr:first-child>span{display:none}.frow{grid-template-columns:minmax(0,1fr)}.frow .fl{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *,.climber,.track i{transition:none!important}}
 </style>
 
 <header class="band"><div class="wrap">
   <h1>P vs NP: the case for each side</h1>
   <p class="find">Nobody has proved either answer. This tour shows what each side would have to prove, what OpenGoat's fleet of AI agents has built for each, and which lines of argument look strongest.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–3 of 6 built</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–4 of 6 built</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
@@ -173,7 +211,7 @@ footer p{max-width:80ch;margin:0 0 8px}
   <li><a href="#kinds"><b>1</b>Two kinds of proof</a></li>
   <li><a href="#neq"><b>2</b>The case for not equal</a></li>
   <li><a href="#eq"><b>3</b>The case for equal</a></li>
-  <li><span><b>4</b>How the styles differ</span></li>
+  <li><a href="#styles"><b>4</b>How the styles differ</a></li>
   <li><span><b>5</b>The champion lines</span></li>
   <li><span><b>6</b>What to watch</span></li>
 </ol></nav>
@@ -362,8 +400,52 @@ footer p{max-width:80ch;margin:0 0 8px}
   </div>
 </div></section>
 
+<section class="band" id="styles"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 4</div>
+    <h2>How the styles differ</h2>
+    <p class="lede">An Equal attempt wins in one stroke or dies by one bad input. A Not equal attempt climbs a step at a time and stalls at barriers. The two meet where faster algorithms turn into proofs of hardness.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>An Equal attempt is a method you can run. Find one input where it fails or runs too slowly, and it is dead. Sometimes a theorem kills a whole family at once, as when small linear programs were ruled out for the travelling-salesman problem. <span class="src"><a href="https://arxiv.org/abs/1111.0837">Fiorini et al. 2012</a></span></li>
+      <li>A Not equal attempt is an argument about every possible method. It rarely dies outright. It stalls at a barrier: relativization, natural proofs, algebrization. <span class="src"><a href="https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf">Baker, Gill, Solovay</a></span>, <span class="src"><a href="https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html">Razborov, Rudich</a></span>, <span class="src"><a href="https://eccc.weizmann.ac.il/report/2008/005">Aaronson, Wigderson</a></span></li>
+      <li>Scott Aaronson puts it plainly: "lower bounds are harder to prove than upper bounds." So decades without a proof of P ≠ NP count only as weak evidence against it. <span class="src"><a href="https://scottaaronson.blog/?p=122">Aaronson 2006</a></span></li>
+      <li>That is why, Bill Gasarch found, most people hold three views at once: P ≠ NP; if P = NP, we could learn it tomorrow; and if P ≠ NP, "we are in for the long haul." <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+      <li>The two styles also meet. Ryan Williams showed that a fast enough algorithm proves hardness: "In order to separate NEXP from a circuit class C, we need only design faster satisfiability algorithms for C-circuits." That is how ACC<sup>0</sup> fell in 2011. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></li>
+      <li>Aaronson calls this "ironic complexity theory". This November he wrote of "ultimate barriers to lower bounds, also known as 'algorithms.'" <span class="src"><a href="https://scottaaronson.blog/?p=3095">Aaronson 2017</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10379">Nov 25</a></span></li>
+      <li>This autumn both styles moved at once. AI labs found a faster 3-SAT method, which refutes the Exponential Time Hypothesis, and two of them posted proofs that VP ≠ VNP, a lower bound. Neither settles P vs NP. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <div class="duel">
+        <figure class="eqf"><h4>Equal: one stroke</h4><svg id="boltfig" role="img" aria-label="An Equal attempt drawn as a bolt toward P = NP, broken by one bad input, above a heap of steps shown false"></svg><figcaption id="eqcap">A method you can run. One bad input ends it.</figcaption></figure>
+        <div class="bridge"><span class="eqc">a faster algorithm</span><span class="arr" aria-hidden="true">→</span><span class="neqc">a proof of hardness</span><span class="by">Where the styles meet: Williams' method, 2010–11, the way ACC<sup>0</sup> fell. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></span></div>
+        <figure class="nef"><h4>Not equal: a long climb</h4><svg id="stairfig" role="img" aria-label="A Not equal argument drawn as a staircase of circuit classes, stopped below the natural proofs barrier, far from P ≠ NP"></svg><figcaption id="necap">An argument about every method. It rarely dies; it stalls.</figcaption></figure>
+      </div>
+      <div class="climbrow"><button id="duel">Test one of each</button><p class="note" id="duelsay" aria-live="polite">Press to send an attempt of each kind on its way.</p></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3 class="claimsh">Side by side</h3>
+      <div class="vs" id="vs">
+        <div class="vsr"><span></span><b class="eqc">Equal</b><b class="neqc">Not equal</b></div>
+        <div class="vsr"><span>What an attempt is</span><p>A method you can run and test.</p><p>An argument about every possible method.</p></div>
+        <div class="vsr"><span>How it ends</span><p>One bad input, or a theorem that rules out its whole family.</p><p>It rarely ends. It stalls at a barrier.</p></div>
+        <div class="vsr"><span>When we might know</span><p>Maybe tomorrow, if it is true.</p><p>"We are in for the long haul."</p></div>
+        <div class="vsr" id="vsnews"><span>Seen in OpenGoat's record</span><p></p><p></p></div>
+      </div>
+    </div>
+    <div class="rec">
+      <h3>In OpenGoat's record</h3>
+      <div class="fate" id="fate"></div>
+      <p id="stylerec"></p>
+    </div>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap">
-  <p class="next">Next in the tour: how the two styles of argument differ, the champion lines, and what to watch.</p>
+  <p class="next">Next in the tour: the champion lines, the ones experts take most seriously, and what to watch.</p>
 </div></section>
 </main>
 
@@ -534,12 +616,111 @@ function lanes(T) {
 $('#dead').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Show every step' : 'Show only what was shown false'; $('#lanes').classList.toggle('deadonly', on); });
 
+// Chapter 4: the two styles. Equal as one bolt that one bad input breaks, over a heap of its steps shown false
+// (one mark per ten); Not equal as a staircase of circuit classes that stops below the natural proofs barrier.
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+let boltAt = null, stairAt = null, dueling = 0;
+function boltPic() {
+  const s = $('#boltfig'), W = s.clientWidth, H = s.clientHeight; if (!W || !T) return;
+  const ref = T.sides.eq.counts.refuted || 0, n = Math.max(1, Math.round(ref / 10));
+  const g = H - 26, bx = Math.round(W * 0.3), top = 24, brk = Math.round(H * 0.44), hx = W * 0.68, hw = W * 0.3;
+  const zig = (y0, y1) => { let d = '', k = 0; for (let y = y0; y >= y1; y -= 26, k++) d += `${d ? 'L' : 'M'}${(bx + (k % 2 ? 9 : -9)).toFixed(1)} ${y.toFixed(1)}`; return d + `L${bx} ${y1}`; };
+  seed = 7; let heap = '';
+  for (let i = 0; i < n; i++) {
+    const u = rnd() * 2 - 1, x = hx + u * hw, y = g - 2 - rnd() * 28 * (1 - u * u), a = Math.round(rnd() * 180), L = 5 + rnd() * 5;
+    heap += `<line x1="${(x - L / 2).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + L / 2).toFixed(1)}" y2="${y.toFixed(1)}" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  }
+  boltAt = {bx, brk, hx, g};
+  s.innerHTML = `<line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="#5d6a63" stroke-width="2"/>
+    <g stroke="var(--neq)" stroke-width="2" stroke-linecap="round" opacity=".9">${heap}</g>
+    <path d="${zig(brk - 8, top + 14)}" fill="none" stroke="var(--eq)" stroke-width="2" stroke-dasharray="3 6" opacity=".45"/>
+    <path id="boltlow" d="${zig(g, brk + 6)}" fill="none" stroke="var(--eq)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${bx}" cy="${top}" r="9" fill="none" stroke="var(--eq)" stroke-width="2.5"/>
+    <text class="k" x="${bx + 16}" y="${top + 5}">P = NP</text>
+    <g id="boltx" stroke="var(--neq)" stroke-width="3.5" stroke-linecap="round"><line x1="${bx - 8}" y1="${brk - 8}" x2="${bx + 8}" y2="${brk + 8}"/><line x1="${bx + 8}" y1="${brk - 8}" x2="${bx - 8}" y2="${brk + 8}"/></g>
+    <text x="${bx + 16}" y="${brk + 5}">one bad input</text>
+    <line id="boltbit" x1="${bx}" y1="${brk + 10}" x2="${bx}" y2="${brk + 24}" stroke="var(--neq)" stroke-width="3" stroke-linecap="round" opacity="0"/>
+    <text x="${Math.min(hx, W - 4)}" y="${g - 38}" text-anchor="middle">${fmt(ref)} shown false</text>
+    <text x="${bx}" y="${g + 18}" text-anchor="middle">an attempt</text>`;
+}
+function stairPic() {
+  const s = $('#stairfig'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const x0 = 6, sw = (W - 12) * 0.23, g = H - 26, barY = Math.round(H * 0.3), dh = (g - barY - 34) / 3, gx = W - 22, gy = 20;
+  const steps = [['AC⁰', '1981–86'], ['AC⁰[p]', '1987'], ['ACC⁰', '2011', 'for NEXP']];
+  const tops = steps.map((_, i) => g - (i + 1) * dh);
+  const solid = steps.map((st, i) => `<rect x="${(x0 + i * sw).toFixed(1)}" y="${tops[i].toFixed(1)}" width="${(sw - 3).toFixed(1)}" height="${(g - tops[i]).toFixed(1)}" fill="rgba(255,95,100,.16)" stroke="var(--neq)" stroke-width="1.5"/>` +
+    st.map((t, j) => `<text${j ? '' : ' class="k"'} x="${(x0 + i * sw + 6).toFixed(1)}" y="${(tops[i] + 17 + j * 15).toFixed(1)}">${t}</text>`).join('')).join('');
+  const ux = x0 + 3 * sw, uw = (gx - 14 - ux) / 2, ut = [barY - 16, (barY - 16 + gy + 12) / 2];
+  const dashed = ut.map((y, i) => `<path d="M${(ux + i * uw).toFixed(1)} ${(i ? ut[0] : barY - 2).toFixed(1)}V${y.toFixed(1)}H${(ux + (i + 1) * uw).toFixed(1)}" fill="none" stroke="var(--neq)" stroke-width="1.5" stroke-dasharray="4 5" opacity=".5"/>`).join('');
+  stairAt = {pts: tops.map((t, i) => [x0 + i * sw + sw / 2, t - 9]), barY};
+  const [cx, cy] = stairAt.pts[2];
+  s.innerHTML = `<defs><pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="var(--amber)"/></pattern></defs>
+    <line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="#5d6a63" stroke-width="2"/>
+    ${solid}${dashed}
+    <rect x="0" y="${barY}" width="${W}" height="9" fill="url(#hz)"/>
+    <text x="${x0}" y="${barY - 8}" class="k">natural proofs barrier</text>
+    <circle cx="${gx}" cy="${gy}" r="9" fill="none" stroke="var(--neq)" stroke-width="2.5"/>
+    <text class="k" x="${gx - 16}" y="${gy + 5}" text-anchor="end">P ≠ NP</text>
+    <g id="climber4" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><circle r="7" fill="var(--neq)" stroke="var(--card)" stroke-width="2"/></g>
+    <text x="${x0}" y="${g + 18}">an argument</text>`;
+}
+function styles(T) {
+  const E = T.sides.eq.counts, N = T.sides.ne.counts, sum = c => Object.values(c).reduce((a, b) => a + b, 0);
+  const rate = c => (c.refuted || 0) / (((c.proved || 0) + (c.refuted || 0)) || 1) * 100, max = Math.max(sum(E), sum(N));
+  const er = rate(E).toFixed(1), nr = rate(N).toFixed(1);
+  const row = (cls, name, c) => { const w = n => `${(n / max * 100).toFixed(2)}%`, k = (c.parked || 0) + (c.withdrawn || 0);
+    return `<div class="frow ${cls}"><b class="${cls === 'e' ? 'eqc' : 'neqc'}">${name}</b><div class="fbar"><i class="p" style="width:${w(c.proved || 0)}"></i><i class="o" style="width:${w(c.open || 0)}"></i><i class="k" style="width:${w(k)}"></i><i class="x" style="width:${w(c.refuted || 0)}"></i></div>
+      <div class="fl">${fmt(c.proved || 0)} proved · ${fmt(c.open || 0)} open · ${fmt(k)} parked or dropped · ${fmt(c.refuted || 0)} shown false</div></div>`; };
+  $('#fate').innerHTML = row('e', 'Equal', E) + row('n', 'Not equal', N);
+  $('#eqcap').innerHTML = `A method you can run. One bad input ends it. <b>${fmt(E.refuted || 0)}</b> of the fleet's Equal steps were shown false: ${er} in every 100 that reached a verdict. One mark per ten.`;
+  $('#necap').innerHTML = `An argument about every method. It rarely dies; it stalls. <b>${fmt(N.refuted || 0)}</b> Not equal steps were shown false: ${nr} in every 100.`;
+  let t = `Equal has ${fmt(sum(E))} steps and Not equal ${fmt(sum(N))}. Of the steps that reached a verdict, ${er} in 100 were shown false on the Equal side and ${nr} in 100 on the Not equal side. That fits the two styles, though most of these steps are small checks inside larger lines, not whole attempts at the question.`;
+  if ((N.open || 0) > (E.open || 0)) t += ` Not equal has more work still open: ${fmt(N.open)} steps to ${fmt(E.open || 0)}.`;
+  $('#stylerec').textContent = t;
+  const ns = ((T.news || {}).styles || []), cell = $('#vsnews').querySelectorAll('p');
+  ns.slice(0, 2).forEach((n, i) => { cell[i].innerHTML = `<time>${esc(day(n.published_at))}</time>${esc(n.title)}.`; });
+  if (!ns.length) $('#vsnews').hidden = true;
+}
+const DONE4 = 'One bad input ended the Equal attempt at once. The Not equal argument climbed to ACC⁰, then stopped below the barrier.';
+function duel() {
+  const id = ++dueling, btn = $('#duel'); boltPic(); stairPic();
+  if (reduce || !boltAt || !stairAt || !Element.prototype.animate) { $('#duelsay').textContent = DONE4; return; }
+  btn.disabled = true; $('#duelsay').textContent = 'Testing…';
+  const low = $('#boltlow'), L = low.getTotalLength(), x = $('#boltx'), bit = $('#boltbit'), c = $('#climber4');
+  low.animate([{strokeDasharray: `${L} ${L}`, strokeDashoffset: L}, {strokeDasharray: `${L} ${L}`, strokeDashoffset: 0}], {duration: 650, easing: 'ease-in'});
+  x.animate([{opacity: 0}, {opacity: 0, offset: .99}, {opacity: 1}], {duration: 650});
+  x.style.transformBox = 'fill-box'; x.style.transformOrigin = 'center';
+  x.animate([{transform: 'scale(1)'}, {transform: 'scale(1.8)'}, {transform: 'scale(1)'}], {duration: 380, delay: 650});
+  const dx = boltAt.hx - boltAt.bx, dy = boltAt.g - 14 - boltAt.brk;
+  bit.animate([{opacity: 1, transform: 'translate(0,0) rotate(0deg)'}, {opacity: 1, transform: `translate(${dx}px,${dy}px) rotate(250deg)`}],
+    {duration: 800, delay: 700, easing: 'cubic-bezier(.45,0,.9,.6)', fill: 'forwards'});
+  bit.style.transformBox = 'fill-box'; bit.style.transformOrigin = 'center';
+  const P = stairAt.pts, at = (p, lift) => `translate(${p[0].toFixed(1)}px,${(p[1] - lift).toFixed(1)}px)`, fr = [];
+  fr.push({transform: `translate(${P[0][0].toFixed(1)}px,${(P[0][1] + 40).toFixed(1)}px)`, opacity: 0, offset: 0}, {transform: at(P[0], 0), opacity: 1, offset: .12});
+  for (let i = 1; i < 3; i++) { const m = [(P[i - 1][0] + P[i][0]) / 2, Math.min(P[i - 1][1], P[i][1])]; fr.push({transform: at(m, 26), offset: .12 + (i - .5) * .22}, {transform: at(P[i], 0), offset: .12 + i * .22}); }
+  const bump = [P[2][0], stairAt.barY + 16];
+  fr.push({transform: at(P[2], 0), offset: .62}, {transform: at(bump, 0), offset: .72}, {transform: at(P[2], 0), offset: .82}, {transform: at(bump, 0), offset: .9}, {transform: at(P[2], 0), offset: 1});
+  c.style.transform = at(P[2], 0); c.removeAttribute('transform');
+  const a = c.animate(fr, {duration: 3200, easing: 'ease-in-out'});
+  a.onfinish = () => { if (id !== dueling) return; btn.disabled = false; btn.textContent = 'Test again'; $('#duelsay').textContent = DONE4; };
+}
+$('#duel').addEventListener('click', duel);
+const duelRO = new ResizeObserver(() => { if (!dueling || !$('#duel').disabled) { boltPic(); stairPic(); } });
+['#boltfig', '#stairfig'].forEach(q => duelRO.observe($(q)));
+// The chapter strip marks the chapter on screen and keeps it in view (on a phone the strip scrolls sideways).
+const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; if (on) { a.setAttribute('aria-current', 'true'); const ol = a.closest('ol'); ol.scrollTo({left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth'}); } else a.removeAttribute('aria-current'); });
+}), {rootMargin: '-45% 0px -50% 0px'});
+navLinks.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec) spy.observe(sec); });
+
 let T = null, open = false;
 const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
 const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder'].forEach(s => ro.observe($(s)));
 fetch('tour.json').then(r => r.json()).then(d => {
-  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); lanes(d); draw();
+  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); lanes(d); styles(d); draw(); boltPic(); stairPic();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 </script>

@@ -1326,6 +1326,20 @@
     "dek": "Three-colouring asks whether a network's dots can take three colours with no two linked dots alike. A quick test of averages and whole-number counts was hoped to answer it. We crowd-checked a proof that a graph of at most sixteen dots has no valid colouring yet passes that test.",
     "published_at": "2026-12-17T16:10:18.081Z"
    }
+  ],
+  "styles": [
+   {
+    "id": "A-404",
+    "title": "A graph of at most sixteen dots slips past a candidate shortcut for three-colouring",
+    "dek": "Three-colouring asks whether a network's dots can take three colours with no two linked dots alike. A quick test of averages and whole-number counts was hoped to answer it. We crowd-checked a proof that a graph of at most sixteen dots has no valid colouring yet passes that test.",
+    "published_at": "2026-12-17T16:10:18.081Z"
+   },
+   {
+    "id": "A-423",
+    "title": "We proved a limit on a classic way of showing that formulas must be large",
+    "dek": "Our judge checked a proof that one standard method, which compares inputs that differ in a single spot, hits a ceiling on the question of whether a network has a point linked to all others.",
+    "published_at": "2026-12-21T08:03:27.048Z"
+   }
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
