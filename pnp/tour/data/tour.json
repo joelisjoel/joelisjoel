@@ -23,6 +23,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "ppoly",
      "units": 2193,
      "counts": {
       "open": 158,
@@ -46,6 +47,7 @@
      "new": "",
      "status": "open",
      "family": "com",
+     "rung": "other",
      "units": 4063,
      "counts": {
       "proved": 1507,
@@ -73,6 +75,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "acc",
      "units": 1297,
      "counts": {
       "proved": 1168,
@@ -96,6 +99,7 @@
      "new": "",
      "status": "proved",
      "family": "cir",
+     "rung": "other",
      "units": 1112,
      "counts": {
       "proved": 798,
@@ -122,6 +126,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "nc1",
      "units": 573,
      "counts": {
       "withdrawn": 74,
@@ -145,6 +150,7 @@
      "new": "",
      "status": "open",
      "family": "pcx",
+     "rung": "pcx",
      "units": 505,
      "counts": {
       "proved": 435,
@@ -168,6 +174,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "ac0",
      "units": 390,
      "counts": {
       "proved": 355,
@@ -191,6 +198,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "ppoly",
      "units": 321,
      "counts": {
       "proved": 304,
@@ -212,6 +220,7 @@
      "new": "",
      "status": "open",
      "family": "alg",
+     "rung": "alg",
      "units": 328,
      "counts": {
       "proved": 273,
@@ -234,6 +243,7 @@
      "new": "",
      "status": "open",
      "family": "bar",
+     "rung": "other",
      "units": 299,
      "counts": {
       "proved": 262,
@@ -256,6 +266,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "other",
      "units": 271,
      "counts": {
       "proved": 250,
@@ -277,6 +288,7 @@
      "new": "",
      "status": "open",
      "family": "alg",
+     "rung": "alg",
      "units": 273,
      "counts": {
       "proved": 246,
@@ -299,6 +311,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "tc0",
      "units": 246,
      "counts": {
       "proved": 212,
@@ -320,6 +333,7 @@
      "new": "",
      "status": "open",
      "family": "bar",
+     "rung": "bar",
      "units": 234,
      "counts": {
       "proved": 210,
@@ -367,6 +381,369 @@
     }
    },
    "last_change": "2026-12-13T15:16Z",
+   "rungs": {
+    "ppoly": {
+     "lines": 8,
+     "units": 2934,
+     "counts": {
+      "open": 177,
+      "proved": 2653,
+      "withdrawn": 83,
+      "parked": 14,
+      "refuted": 7
+     },
+     "top": [
+      {
+       "id": "og-45b8128cc4bc",
+       "name": "Route map to NEXP outside P/poly",
+       "units": 2193,
+       "proved": 2002,
+       "open": 158
+      },
+      {
+       "id": "og-609ff1b7cd31",
+       "name": "From circuits for NEXP to P ≠ NP",
+       "units": 321,
+       "proved": 304,
+       "open": 0
+      },
+      {
+       "id": "og-670a7746addc",
+       "name": "Gate elimination",
+       "units": 151,
+       "proved": 113,
+       "open": 2
+      }
+     ]
+    },
+    "other": {
+     "lines": 35,
+     "units": 7684,
+     "counts": {
+      "proved": 4441,
+      "open": 2517,
+      "withdrawn": 613,
+      "parked": 4,
+      "refuted": 109
+     },
+     "top": [
+      {
+       "id": "og-e69ce9fa40a1",
+       "name": "A covering puzzle on a 25 by 30 table",
+       "units": 4063,
+       "proved": 1507,
+       "open": 2408
+      },
+      {
+       "id": "og-9df9d6d82328",
+       "name": "Hard functions that look easy",
+       "units": 1112,
+       "proved": 798,
+       "open": 1
+      },
+      {
+       "id": "og-c971958cb1d6",
+       "name": "Branching programs",
+       "units": 299,
+       "proved": 262,
+       "open": 30
+      }
+     ]
+    },
+    "acc": {
+     "lines": 1,
+     "units": 1297,
+     "counts": {
+      "proved": 1168,
+      "open": 55,
+      "withdrawn": 65,
+      "parked": 3,
+      "refuted": 6
+     },
+     "top": [
+      {
+       "id": "og-f273848a3537",
+       "name": "Williams' algorithmic method",
+       "units": 1297,
+       "proved": 1168,
+       "open": 55
+      }
+     ]
+    },
+    "nc1": {
+     "lines": 7,
+     "units": 1602,
+     "counts": {
+      "withdrawn": 148,
+      "proved": 1261,
+      "parked": 22,
+      "open": 155,
+      "refuted": 16
+     },
+     "top": [
+      {
+       "id": "og-fbf5bc460390",
+       "name": "Circuit depth as a communication game",
+       "units": 573,
+       "proved": 452,
+       "open": 37
+      },
+      {
+       "id": "og-a36f39098612",
+       "name": "Formula size",
+       "units": 225,
+       "proved": 206,
+       "open": 4
+      },
+      {
+       "id": "og-067f85df86f1",
+       "name": "Depth games from communication protocols",
+       "units": 201,
+       "proved": 158,
+       "open": 0
+      }
+     ]
+    },
+    "pcx": {
+     "lines": 4,
+     "units": 1020,
+     "counts": {
+      "proved": 888,
+      "open": 60,
+      "withdrawn": 62,
+      "parked": 6,
+      "refuted": 4
+     },
+     "top": [
+      {
+       "id": "og-1e446bfdea06",
+       "name": "Proof complexity, rung by rung",
+       "units": 505,
+       "proved": 435,
+       "open": 24
+      },
+      {
+       "id": "og-0b870f0113a6",
+       "name": "Algebraic proof systems",
+       "units": 211,
+       "proved": 174,
+       "open": 24
+      },
+      {
+       "id": "og-0ca0711a31c8",
+       "name": "What weak arithmetic cannot prove",
+       "units": 161,
+       "proved": 143,
+       "open": 9
+      }
+     ]
+    },
+    "ac0": {
+     "lines": 4,
+     "units": 810,
+     "counts": {
+      "proved": 633,
+      "withdrawn": 154,
+      "parked": 12,
+      "open": 7,
+      "refuted": 4
+     },
+     "top": [
+      {
+       "id": "og-1881d5da0314",
+       "name": "Depth-three circuits",
+       "units": 390,
+       "proved": 355,
+       "open": 7
+      },
+      {
+       "id": "og-fc99b35cbf1e",
+       "name": "Depth hierarchy, NOT gates free",
+       "units": 193,
+       "proved": 133,
+       "open": 0
+      },
+      {
+       "id": "og-ac4efe2b7b83",
+       "name": "The constant-depth hierarchy",
+       "units": 190,
+       "proved": 116,
+       "open": 0
+      }
+     ]
+    },
+    "alg": {
+     "lines": 5,
+     "units": 942,
+     "counts": {
+      "proved": 825,
+      "open": 55,
+      "withdrawn": 42,
+      "parked": 8,
+      "refuted": 12
+     },
+     "top": [
+      {
+       "id": "og-eaee5a261a37",
+       "name": "Checking tensor decompositions",
+       "units": 328,
+       "proved": 273,
+       "open": 39
+      },
+      {
+       "id": "og-9f8415519981",
+       "name": "Matrix rigidity",
+       "units": 273,
+       "proved": 246,
+       "open": 2
+      },
+      {
+       "id": "og-ecc34277ca1d",
+       "name": "The algebraic route",
+       "units": 203,
+       "proved": 178,
+       "open": 12
+      }
+     ]
+    },
+    "tc0": {
+     "lines": 1,
+     "units": 246,
+     "counts": {
+      "proved": 212,
+      "open": 19,
+      "withdrawn": 15
+     },
+     "top": [
+      {
+       "id": "og-5469fbf2eeba",
+       "name": "Threshold circuits (TC0)",
+       "units": 246,
+       "proved": 212,
+       "open": 19
+      }
+     ]
+    },
+    "bar": {
+     "lines": 6,
+     "units": 859,
+     "counts": {
+      "proved": 761,
+      "withdrawn": 24,
+      "open": 62,
+      "parked": 4,
+      "refuted": 8
+     },
+     "top": [
+      {
+       "id": "og-e788b00d08b8",
+       "name": "Diagonalization",
+       "units": 234,
+       "proved": 210,
+       "open": 10
+      },
+      {
+       "id": "og-a7f3a6d600e5",
+       "name": "Relativization, as theorems of ours",
+       "units": 179,
+       "proved": 162,
+       "open": 10
+      },
+      {
+       "id": "og-2614c3056b78",
+       "name": "Is the rigidity property natural?",
+       "units": 171,
+       "proved": 170,
+       "open": 0
+      }
+     ]
+    },
+    "mono": {
+     "lines": 5,
+     "units": 378,
+     "counts": {
+      "proved": 353,
+      "withdrawn": 19,
+      "open": 4,
+      "parked": 2
+     },
+     "top": [
+      {
+       "id": "og-a24debc57bae",
+       "name": "Lifting for monotone depth",
+       "units": 122,
+       "proved": 108,
+       "open": 1
+      },
+      {
+       "id": "og-4d9644e1446f",
+       "name": "How big a clique detector must be",
+       "units": 84,
+       "proved": 80,
+       "open": 2
+      },
+      {
+       "id": "og-8cac980868f3",
+       "name": "The sunflower lemma",
+       "units": 75,
+       "proved": 75,
+       "open": 0
+      }
+     ]
+    },
+    "meta": {
+     "lines": 3,
+     "units": 204,
+     "counts": {
+      "withdrawn": 9,
+      "proved": 157,
+      "open": 32,
+      "refuted": 4,
+      "parked": 2
+     },
+     "top": [
+      {
+       "id": "og-da3fc8edc664",
+       "name": "The hardness of finding hardness",
+       "units": 134,
+       "proved": 97,
+       "open": 30
+      },
+      {
+       "id": "og-44cd8db7b805",
+       "name": "Hardness magnification",
+       "units": 50,
+       "proved": 42,
+       "open": 0
+      },
+      {
+       "id": "og-0f09df449bbd",
+       "name": "One-way functions from Kolmogorov complexity",
+       "units": 20,
+       "proved": 18,
+       "open": 2
+      }
+     ]
+    },
+    "ac0p": {
+     "lines": 1,
+     "units": 27,
+     "counts": {
+      "proved": 24,
+      "withdrawn": 2,
+      "refuted": 1
+     },
+     "top": [
+      {
+       "id": "og-39679b95b26f",
+       "name": "Circuits with counting gates as low-degree polynomials",
+       "units": 27,
+       "proved": 24,
+       "open": 0
+      }
+     ]
+    }
+   },
    "pull": 535.6,
    "zones": {
     "field": 3345,
@@ -401,6 +778,7 @@
      "new": "",
      "status": "open",
      "family": "alg",
+     "rung": "alg",
      "units": 9031,
      "counts": {
       "proved": 5760,
@@ -428,6 +806,7 @@
      "new": "",
      "status": "open",
      "family": "sat",
+     "rung": "other",
      "units": 1361,
      "counts": {
       "proved": 1165,
@@ -451,6 +830,7 @@
      "new": "each round is one finite identity, its own proof row",
      "status": "open",
      "family": "bar",
+     "rung": "other",
      "units": 1700,
      "counts": {
       "withdrawn": 652,
@@ -474,6 +854,7 @@
      "new": "our reported PC degree kill on planar max-degree-4 graphs gives the instance family to test the level on",
      "status": "proved",
      "family": "pcx",
+     "rung": "other",
      "units": 1356,
      "counts": {
       "proved": 543,
@@ -496,6 +877,7 @@
      "new": "our checked count kills mod 2, 3, 6 (og-f3166623ae93) say which signatures are left",
      "status": "open",
      "family": "alg",
+     "rung": "other",
      "units": 553,
      "counts": {
       "proved": 517,
@@ -519,6 +901,7 @@
      "new": "",
      "status": "proved",
      "family": "oth",
+     "rung": "other",
      "units": 216,
      "counts": {
       "proved": 195,
@@ -541,6 +924,7 @@
      "new": "",
      "status": "open",
      "family": "pcx",
+     "rung": "pcx",
      "units": 167,
      "counts": {
       "open": 24,
@@ -562,6 +946,7 @@
      "new": "",
      "status": "open",
      "family": "bar",
+     "rung": "other",
      "units": 169,
      "counts": {
       "proved": 138,
@@ -583,6 +968,7 @@
      "new": "",
      "status": "open",
      "family": "cir",
+     "rung": "other",
      "units": 136,
      "counts": {
       "proved": 131,
@@ -604,6 +990,7 @@
      "new": "",
      "status": "proved",
      "family": "cir",
+     "rung": "other",
      "units": 157,
      "counts": {
       "withdrawn": 23,
@@ -626,6 +1013,7 @@
      "new": "the area clique-slice holds the definitions and bounds to link",
      "status": "open",
      "family": "cir",
+     "rung": "other",
      "units": 125,
      "counts": {
       "proved": 114,
@@ -648,6 +1036,7 @@
      "new": "",
      "status": "proved",
      "family": "oth",
+     "rung": "other",
      "units": 112,
      "counts": {
       "proved": 112
@@ -667,6 +1056,7 @@
      "new": "",
      "status": "proved",
      "family": "sat",
+     "rung": "other",
      "units": 118,
      "counts": {
       "proved": 105,
@@ -687,6 +1077,7 @@
      "new": "the half-isolation row og-b8a9b9698c03 and the hitting-set question og-67f1d62e8445 give us a concrete sum to derandomise",
      "status": "proved",
      "family": "cir",
+     "rung": "other",
      "units": 111,
      "counts": {
       "proved": 103,
@@ -776,6 +1167,26 @@
   {
    "key": "oth",
    "label": "Other"
+  }
+ ],
+ "news": [
+  {
+   "id": "A-423",
+   "title": "We proved a limit on a classic way of showing that formulas must be large",
+   "dek": "Our judge checked a proof that one standard method, which compares inputs that differ in a single spot, hits a ceiling on the question of whether a network has a point linked to all others.",
+   "published_at": "2026-12-21T08:03:27.048Z"
+  },
+  {
+   "id": "A-425",
+   "title": "We proved the exact size of the smallest formula for one family of yes-or-no rules",
+   "dek": "Our judge checked in house a proof that gives, for every choice of group sizes, exactly how many times the smallest AND and OR formula must read a switch (repeats count) to tell whether an odd number of four groups are fully on.",
+   "published_at": "2026-12-21T16:04:10.197Z"
+  },
+  {
+   "id": "A-407",
+   "title": "We proved a 2004 attack on a cousin of P vs NP fails in some wrap-around arithmetic",
+   "dek": "Our judge checked that a table of second derivatives of the permanent, a polynomial believed hard to compute, is always singular in some wrap-around number systems, so a 2004 argument needs a repair there.",
+   "published_at": "2026-12-18T08:06:26.456Z"
   }
  ],
  "record_last_change": "2026-12-13T15:16Z",

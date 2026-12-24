@@ -74,6 +74,16 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Wed Dec 23, 11:29pm PT, iteration 3 done: backlog 5. Chapter 2, the case for not equal: the poll, the reasons, the
+  electric fence, the three barriers, then the circuit ladder drawn as a ladder (AC0 and AC0[p] proved, ACC0 partly, the
+  natural proofs line between ACC0 and TC0, TC0, formulas and general circuits open), with a climb that stops at the
+  barrier and settles where NP's proofs stand (1987). Each rung carries the Not equal fleet's proved and open steps;
+  beside the ladder: monotone, algebraic, proof complexity, meta-complexity, the barriers as theorems, other models.
+  `build_tour_data.py` now sorts every Not equal line onto a rung (union of steps per rung) and carries three dated items
+  of OpenGoat's own news; 12 plain line names added; fact F2.39 (where natural proofs bite) from search results, its
+  hosts being blocked here. No refresh this time (last record 10 hours old). Checked headless on desktop 1280x900 and
+  iPhone 13: no errors, no sideways scroll; usernames 0. Next (iteration 4, refresh due): chapter 3, the case for equal.
+  Blocked: nothing.
 - Wed Dec 23, 5:23pm PT, iteration 2 done: backlog 4. `pages/tour.html`, chapters 0–1. Chapter 0 has the rope (each
   side's pull, from `tour.json`), each side's proved, open, shown-false and dropped counts, the Dec 13 freeze, and a dated
   strip of the autumn's claims next to P vs NP with sources. Chapter 1 has one key that opens every lock wired to SAT

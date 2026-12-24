@@ -216,6 +216,14 @@ Sources: [2002 poll, SIGACT News Complexity Theory Column 36](https://www.cs.umd
   [ECCC TR08-005](https://eccc.weizmann.ac.il/report/2008/005);
   [Crossref, TOCT](https://api.crossref.org/works/10.1145%2F1490270.1490272)
 
+- F2.39 **Where natural proofs bite on the ladder.** Naor and Reingold (1997) built pseudorandom functions
+  computable by TC0 circuits, secure if factoring is as hard as believed. So, by Razborov–Rudich (F2.17), a
+  natural property useful against TC0 (or anything above it) would break them: natural proofs can't climb
+  past TC0 unless factoring is easier than believed. The tour draws the barrier line between ACC0 and TC0.
+  [search; the hosts were blocked from this session, so not read]
+  [Williams, CS294 notes on natural proofs](https://people.csail.mit.edu/rrw/cs294-2018/natural-proofs.txt);
+  [Williams, "Natural proofs versus derandomization," arXiv 1212.1891](https://arxiv.org/abs/1212.1891)
+
 ### 2d. The circuit ladder
 
 A circuit is a fixed wiring of AND, OR and NOT gates for one input size. Definitions of AC0, AC0[m],

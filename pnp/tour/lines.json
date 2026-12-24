@@ -1,31 +1,163 @@
 {
  "_note": "Plain names for the fleet's leading lines, written for the tour from each line's own statement in OpenGoat's record. Keyed by unit id. 'try' says in one line what the line attempts.",
- "og-34ed54be3174": {"name": "Write the permanent as a small determinant", "try": "Find how small a determinant can stand in for the permanent, a polynomial believed hard to compute; a small one would be a shock."},
- "og-6e280e35b62b": {"name": "Sweep the graph, keep a summary", "try": "Decide three-colouring by sweeping the graph in order and keeping a summary of the boundary; it has shown the summary must grow."},
- "og-cbab6e50ea30": {"name": "Reuse the sum-check protocol", "try": "Ask which steps of the sum-check protocol (1990) are exact identities a deterministic fast rule could reuse."},
- "og-6829623329f8": {"name": "Climb the sum-of-squares ladder", "try": "Ask at what level the Sherali-Adams or sum-of-squares hierarchy decides three-colouring exactly."},
- "og-8ea4c5b7262d": {"name": "Change basis to perfect matchings", "try": "Ask which counting problems turn fast by Valiant's holographic change of basis to matchgates."},
- "og-91b42df667c3": {"name": "Logics that capture P", "try": "Check in Lean the easy half of the Immerman-Vardi theorem: rule lists of the house template run in polynomial time."},
- "og-6e01f4addda1": {"name": "The table of walls for colouring", "try": "List, per proof system, the strongest known lower bound for three-colouring, the walls any fast rule must get past."},
- "og-38ccaf7f7102": {"name": "Filter out relativising rules", "try": "Use Baker-Gill-Solovay (1975) to rule out steps of the colouring rule that would work relative to every oracle."},
- "og-73631e5b01aa": {"name": "Learn a small description", "try": "Ask which learners find small descriptions of functions, and whether one would hand over a rule that builds small circuits."},
- "og-c995e0036ddd": {"name": "Where the rule needs negation and order", "try": "Pin down where the colouring rule must use NOT and an order, since monotone circuits and order-free logics provably can't."},
- "og-9149ea722666": {"name": "From slices of clique to monotone circuits", "try": "Turn a general circuit for a slice of clique into a monotone one, where exponential lower bounds are known."},
- "og-acd9eba3db45": {"name": "Peel the graph to its 3-core", "try": "Map every graph of degree four or less to its 3-core by a uniform rule list, keeping three-colourability."},
- "og-2c639dce1764": {"name": "Levin's universal search as one machine", "try": "Write Levin's search for three-colouring as one Turing machine in Lean: run every program in turn, check its answer."},
- "og-be6bd24c95a5": {"name": "Remove the randomness", "try": "Ask which randomized polynomial algorithms become deterministic by fixing the random choices one at a time."},
- "og-45b8128cc4bc": {"name": "Route map to NEXP outside P/poly", "try": "List every line in the record that would put nondeterministic exponential time outside polynomial-size circuits."},
- "og-e69ce9fa40a1": {"name": "A covering puzzle on a 25 by 30 table", "try": "Show a 25 by 30 table from the order-five affine plane can't be covered by too few all-zero rectangles, a finite case of a communication bound."},
- "og-f273848a3537": {"name": "Williams' algorithmic method", "try": "Turn a slightly-faster-than-brute-force satisfiability algorithm for a circuit class into a lower bound against it."},
- "og-9df9d6d82328": {"name": "Hard functions that look easy", "try": "Settle whether every table of k bits matches the low moments of some table with small circuits."},
- "og-fbf5bc460390": {"name": "Circuit depth as a communication game", "try": "Prove Karchmer-Wigderson in Lean: a circuit's depth is the cost of a two-player game, so game bounds become depth bounds."},
- "og-1e446bfdea06": {"name": "Proof complexity, rung by rung", "try": "Start from resolution's floor for the pigeonhole principle and climb toward bounded-depth Frege, then Frege."},
- "og-1881d5da0314": {"name": "Depth-three circuits", "try": "By Valiant, a strong enough depth-three lower bound gives a function with no linear-size log-depth circuit."},
- "og-609ff1b7cd31": {"name": "From circuits for NEXP to P ≠ NP", "try": "Check that small circuits for all of NEXP would force P ≠ NP (Impagliazzo-Kabanets-Wigderson 2002)."},
- "og-eaee5a261a37": {"name": "Checking tensor decompositions", "try": "Ask whether a deterministic verifier can check a change of partition between two Boolean tensor decompositions."},
- "og-c971958cb1d6": {"name": "Branching programs", "try": "A superpolynomial branching-program bound for a problem in NP would put NP outside logarithmic space; the best known is Nechiporuk's."},
- "og-b47ff481f56e": {"name": "Matching moments on a zero set", "try": "Test whether one small circuit can match the low moments of a function on every low-degree zero set."},
- "og-9f8415519981": {"name": "Matrix rigidity", "try": "By Valiant, a matrix that stays high-rank after many changes has no small linear circuit of log depth."},
- "og-5469fbf2eeba": {"name": "Threshold circuits (TC0)", "try": "Majority-gate circuits of constant depth: the smallest class where no superpolynomial bound for NP is known."},
- "og-e788b00d08b8": {"name": "Diagonalization", "try": "The time hierarchy and Ladner's theorem as theorems of the record; relativization is the barrier every such proof meets."}
+ "og-34ed54be3174": {
+  "name": "Write the permanent as a small determinant",
+  "try": "Find how small a determinant can stand in for the permanent, a polynomial believed hard to compute; a small one would be a shock."
+ },
+ "og-6e280e35b62b": {
+  "name": "Sweep the graph, keep a summary",
+  "try": "Decide three-colouring by sweeping the graph in order and keeping a summary of the boundary; it has shown the summary must grow."
+ },
+ "og-cbab6e50ea30": {
+  "name": "Reuse the sum-check protocol",
+  "try": "Ask which steps of the sum-check protocol (1990) are exact identities a deterministic fast rule could reuse."
+ },
+ "og-6829623329f8": {
+  "name": "Climb the sum-of-squares ladder",
+  "try": "Ask at what level the Sherali-Adams or sum-of-squares hierarchy decides three-colouring exactly."
+ },
+ "og-8ea4c5b7262d": {
+  "name": "Change basis to perfect matchings",
+  "try": "Ask which counting problems turn fast by Valiant's holographic change of basis to matchgates."
+ },
+ "og-91b42df667c3": {
+  "name": "Logics that capture P",
+  "try": "Check in Lean the easy half of the Immerman-Vardi theorem: rule lists of the house template run in polynomial time."
+ },
+ "og-6e01f4addda1": {
+  "name": "The table of walls for colouring",
+  "try": "List, per proof system, the strongest known lower bound for three-colouring, the walls any fast rule must get past."
+ },
+ "og-38ccaf7f7102": {
+  "name": "Filter out relativising rules",
+  "try": "Use Baker-Gill-Solovay (1975) to rule out steps of the colouring rule that would work relative to every oracle."
+ },
+ "og-73631e5b01aa": {
+  "name": "Learn a small description",
+  "try": "Ask which learners find small descriptions of functions, and whether one would hand over a rule that builds small circuits."
+ },
+ "og-c995e0036ddd": {
+  "name": "Where the rule needs negation and order",
+  "try": "Pin down where the colouring rule must use NOT and an order, since monotone circuits and order-free logics provably can't."
+ },
+ "og-9149ea722666": {
+  "name": "From slices of clique to monotone circuits",
+  "try": "Turn a general circuit for a slice of clique into a monotone one, where exponential lower bounds are known."
+ },
+ "og-acd9eba3db45": {
+  "name": "Peel the graph to its 3-core",
+  "try": "Map every graph of degree four or less to its 3-core by a uniform rule list, keeping three-colourability."
+ },
+ "og-2c639dce1764": {
+  "name": "Levin's universal search as one machine",
+  "try": "Write Levin's search for three-colouring as one Turing machine in Lean: run every program in turn, check its answer."
+ },
+ "og-be6bd24c95a5": {
+  "name": "Remove the randomness",
+  "try": "Ask which randomized polynomial algorithms become deterministic by fixing the random choices one at a time."
+ },
+ "og-45b8128cc4bc": {
+  "name": "Route map to NEXP outside P/poly",
+  "try": "List every line in the record that would put nondeterministic exponential time outside polynomial-size circuits."
+ },
+ "og-e69ce9fa40a1": {
+  "name": "A covering puzzle on a 25 by 30 table",
+  "try": "Show a 25 by 30 table from the order-five affine plane can't be covered by too few all-zero rectangles, a finite case of a communication bound."
+ },
+ "og-f273848a3537": {
+  "name": "Williams' algorithmic method",
+  "try": "Turn a slightly-faster-than-brute-force satisfiability algorithm for a circuit class into a lower bound against it."
+ },
+ "og-9df9d6d82328": {
+  "name": "Hard functions that look easy",
+  "try": "Settle whether every table of k bits matches the low moments of some table with small circuits."
+ },
+ "og-fbf5bc460390": {
+  "name": "Circuit depth as a communication game",
+  "try": "Prove Karchmer-Wigderson in Lean: a circuit's depth is the cost of a two-player game, so game bounds become depth bounds."
+ },
+ "og-1e446bfdea06": {
+  "name": "Proof complexity, rung by rung",
+  "try": "Start from resolution's floor for the pigeonhole principle and climb toward bounded-depth Frege, then Frege."
+ },
+ "og-1881d5da0314": {
+  "name": "Depth-three circuits",
+  "try": "By Valiant, a strong enough depth-three lower bound gives a function with no linear-size log-depth circuit."
+ },
+ "og-609ff1b7cd31": {
+  "name": "From circuits for NEXP to P ≠ NP",
+  "try": "Check that small circuits for all of NEXP would force P ≠ NP (Impagliazzo-Kabanets-Wigderson 2002)."
+ },
+ "og-eaee5a261a37": {
+  "name": "Checking tensor decompositions",
+  "try": "Ask whether a deterministic verifier can check a change of partition between two Boolean tensor decompositions."
+ },
+ "og-c971958cb1d6": {
+  "name": "Branching programs",
+  "try": "A superpolynomial branching-program bound for a problem in NP would put NP outside logarithmic space; the best known is Nechiporuk's."
+ },
+ "og-b47ff481f56e": {
+  "name": "Matching moments on a zero set",
+  "try": "Test whether one small circuit can match the low moments of a function on every low-degree zero set."
+ },
+ "og-9f8415519981": {
+  "name": "Matrix rigidity",
+  "try": "By Valiant, a matrix that stays high-rank after many changes has no small linear circuit of log depth."
+ },
+ "og-5469fbf2eeba": {
+  "name": "Threshold circuits (TC0)",
+  "try": "Majority-gate circuits of constant depth: the smallest class where no superpolynomial bound for NP is known."
+ },
+ "og-e788b00d08b8": {
+  "name": "Diagonalization",
+  "try": "The time hierarchy and Ladner's theorem as theorems of the record; relativization is the barrier every such proof meets."
+ },
+ "og-067f85df86f1": {
+  "name": "Depth games from communication protocols",
+  "try": "Turn the record's communication protocols into Karchmer-Wigderson depth games, so a protocol floor becomes a formula-depth floor."
+ },
+ "og-fc99b35cbf1e": {
+  "name": "Depth hierarchy, NOT gates free",
+  "try": "Restate the checked constant-depth hierarchy so NOT gates do not count toward depth, matching Sipser and Hastad."
+ },
+ "og-ac4efe2b7b83": {
+  "name": "The constant-depth hierarchy",
+  "try": "One more layer of depth buys exponential savings (Hastad 1986): state it and its average-case form on the record."
+ },
+ "og-4d9644e1446f": {
+  "name": "How big a clique detector must be",
+  "try": "Push the exponent of the record's floor for clique detectors made of AND and OR gates only (Razborov, Alon-Boppana)."
+ },
+ "og-8cac980868f3": {
+  "name": "The sunflower lemma",
+  "try": "Prove in Lean the Erdos-Rado sunflower lemma, the combinatorial engine of Razborov's clique floor."
+ },
+ "og-a24debc57bae": {
+  "name": "Lifting for monotone depth",
+  "try": "Lift a decision-tree floor through a small gadget into a floor on the depth of monotone circuits."
+ },
+ "og-a7f3a6d600e5": {
+  "name": "Relativization, as theorems of ours",
+  "try": "Check in Lean that there are oracles for P = NP and for P ≠ NP, so no argument that survives every oracle can decide."
+ },
+ "og-2614c3056b78": {
+  "name": "Is the rigidity property natural?",
+  "try": "Test whether matrix rigidity is a property most matrices have, which would put it under the natural proofs barrier."
+ },
+ "og-44cd8db7b805": {
+  "name": "Hardness magnification",
+  "try": "Check that a barely-better formula bound for a gap version of the minimum circuit size problem would put NP outside NC1."
+ },
+ "og-0f09df449bbd": {
+  "name": "One-way functions from Kolmogorov complexity",
+  "try": "State Liu and Pass (2020): one-way functions exist exactly when a time-bounded Kolmogorov problem is mildly hard on average."
+ },
+ "og-39679b95b26f": {
+  "name": "Circuits with counting gates as low-degree polynomials",
+  "try": "Prove in Lean that small constant-depth circuits with mod-3 gates agree with a low-degree polynomial almost everywhere (Smolensky)."
+ },
+ "og-670a7746addc": {
+  "name": "Gate elimination",
+  "try": "Fix an input, count the gates that die: the method behind the best floors near 3.1n for ordinary circuits."
+ }
 }

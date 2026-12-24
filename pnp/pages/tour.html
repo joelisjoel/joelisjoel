@@ -80,21 +80,66 @@ button[aria-pressed=true]{background:var(--fg)}
 .next{color:var(--muted);font-size:15px}
 footer.band{font-size:14px;color:var(--muted)}
 footer p{max-width:80ch;margin:0 0 8px}
-@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'pic' 'body';row-gap:16px}}
-@media(max-width:520px){.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *{transition:none!important}}
+.claimsh{margin:0 0 4px;font:800 22px/1.1 var(--disp)}
+.ladder{position:relative;list-style:none;margin:6px 0 0;padding:0}
+.ladder>li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
+.rail{position:relative;border-left:3px solid #5d6a63;border-right:3px solid #5d6a63;margin:0 8px}
+.rail::after{content:"";position:absolute;left:-3px;right:-3px;top:calc(50% - 3px);height:6px;border-radius:2px}
+.done .rail::after{background:var(--fg)}
+.part .rail::after{background:repeating-linear-gradient(135deg,var(--amber) 0 4px,transparent 4px 8px);outline:1px solid var(--amber)}
+.open .rail::after{height:0;top:50%;border-top:3px dashed #5d6a63}
+.goal .rail{border-color:transparent}
+.goal .rail::after{left:calc(50% - 11px);right:auto;width:16px;top:calc(50% - 11px);height:16px;border-radius:50%;background:none;border:3px solid var(--amber)}
+.lt{padding:10px 0;border-bottom:1px solid var(--rule)}
+.lt b{font:800 21px/1.1 var(--disp)}
+.lt b sup{font:700 .5em system-ui,sans-serif;vertical-align:.9em;margin-left:1px}
+.lt p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.chip{display:inline-block;margin-left:6px;padding:0 7px;border-radius:4px;font:12px/19px var(--mono);border:1px solid var(--rule);color:var(--muted);vertical-align:3px;white-space:nowrap}
+.done .chip{color:var(--fg);border-color:#5d6a63}
+.part .chip,.goal .chip{color:var(--amber);border-color:rgba(255,181,71,.45)}
+.open .chip{border-style:dashed}
+.ladder>li.barrier{grid-template-columns:minmax(0,1fr);position:relative;padding:12px 0 12px 76px;border-block:2px dashed var(--amber);margin:2px 0;font-size:14px}
+.barrier b{color:var(--amber);font:800 19px/1.1 var(--disp)}
+.barrier::before{content:"";position:absolute;left:8px;top:-2px;bottom:-2px;width:36px;border-left:3px solid #5d6a63;border-right:3px solid #5d6a63}
+.fleet{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin-top:7px}
+.fbar{display:flex;height:10px;border-radius:3px;background:#1a2320;overflow:hidden}
+.fbar i{display:block;height:100%}
+.fbar .p{background:var(--neq)}
+.fbar .o{background:repeating-linear-gradient(90deg,rgba(255,95,100,.55) 0 3px,transparent 3px 5px)}
+.fl{font-size:13px;color:var(--muted);line-height:1.35}
+.fl em{font-style:normal;color:var(--neq);font-variant-numeric:tabular-nums}
+.climber{position:absolute;left:15px;top:0;width:22px;height:22px;border-radius:50%;background:var(--amber);border:3px solid var(--card);box-shadow:0 0 0 2px var(--amber);transition:top .7s cubic-bezier(.3,.7,.3,1);z-index:2;pointer-events:none}
+.climbrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
+.climbrow .note{margin:0;flex:1 1 220px;color:var(--fg)}
+.beside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.beside>div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+.beside b{font:800 19px/1.1 var(--disp)}
+.beside p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.beside .chip{margin-left:0;margin-top:4px;white-space:normal}
+.sub{margin:22px 0 4px;font:800 22px/1.1 var(--disp)}
+.wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:10px}
+.wide .beside{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wide .rec{margin-top:56px}
+@media(min-width:861px){#neq .body{position:sticky;top:64px;align-self:start}}
+.news{list-style:none;margin:8px 0 0;padding:0}
+.news li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
+.news time{display:block;font:12px var(--mono);color:var(--muted)}
+.news span{color:var(--muted)}
+@media(max-width:860px){.wide{grid-template-columns:minmax(0,1fr)}.wide .beside{grid-template-columns:repeat(2,minmax(0,1fr))}.wide .rec{margin-top:0}.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'pic' 'body';row-gap:16px}}
+@media(max-width:520px){.beside,.wide .beside{grid-template-columns:minmax(0,1fr)}.ladder>li{grid-template-columns:40px minmax(0,1fr);column-gap:8px}.ladder>li.barrier{padding-left:52px}.barrier::before{width:24px}.climber{left:9px}.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *,.climber{transition:none!important}}
 </style>
 
 <header class="band"><div class="wrap">
   <h1>P vs NP: the case for each side</h1>
   <p class="find">Nobody has proved either answer. This tour shows what each side would have to prove, what OpenGoat's fleet of AI agents has built for each, and which lines of argument look strongest.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–1 of 6 built</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–2 of 6 built</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
   <li><a href="#where"><b>0</b>Where it stands</a></li>
   <li><a href="#kinds"><b>1</b>Two kinds of proof</a></li>
-  <li><span><b>2</b>The case for not equal</span></li>
+  <li><a href="#neq"><b>2</b>The case for not equal</a></li>
   <li><span><b>3</b>The case for equal</span></li>
   <li><span><b>4</b>How the styles differ</span></li>
   <li><span><b>5</b>The champion lines</span></li>
@@ -171,8 +216,65 @@ footer p{max-width:80ch;margin:0 0 8px}
   </div>
 </div></section>
 
+<section class="band" id="neq"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 2</div>
+    <h2>The case for not equal</h2>
+    <p class="lede">Most experts bet on Not equal. To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been stuck low on it since 1987.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Ask the experts. In a 2018 poll of 124 people, 88% said P ≠ NP. Among those known to have thought hard about it, 99% did. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+      <li>Their reasons: half a century without a fast method for any NP-complete problem, though industry badly wants one, and tens of thousands of hard problems that all stand or fall together. <span class="src"><a href="https://scottaaronson.blog/?p=122">Aaronson 2006</a></span></li>
+      <li>Again and again, the best method anyone has found and the best hardness proof meet at exactly the same line, as if an invisible electric fence kept the two sides apart. <span class="src"><a href="https://scottaaronson.blog/?p=1720">Aaronson 2014</a></span></li>
+      <li>Yet a proof must get past three barriers. Relativization (1975), natural proofs (1994) and algebrization (2008) each rule out a whole style of argument. <span class="src"><a href="https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf">Baker, Gill, Solovay</a></span>, <span class="src"><a href="https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html">Razborov, Rudich</a></span>, <span class="src"><a href="https://eccc.weizmann.ac.il/report/2008/005">Aaronson, Wigderson</a></span></li>
+      <li>So researchers climb a ladder of circuits, from weak to strong. A circuit is a fixed wiring of AND, OR and NOT gates. Show that SAT needs a circuit bigger than any polynomial, and P ≠ NP follows. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></li>
+      <li>The bottom rungs fell in the 1980s. For ordinary circuits the best bound is 3.1n gates: a straight line, where a proof needs growth faster than any polynomial. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2021/023/">Li, Yang 2022</a></span></li>
+      <li>In November 2026, AI systems posted a proof of the algebraic version, VP ≠ VNP. Experts are still checking it, and it doesn't settle P vs NP. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <h3 class="claimsh">The circuit ladder, strongest at the top</h3>
+      <ol class="ladder" id="ladder">
+        <li class="goal"><div class="rail"></div><div class="lt"><b>SAT needs huge circuits</b><span class="chip">would prove P ≠ NP</span><p>Every fast program can be wired as small circuits, so this goal is a little stronger than P ≠ NP. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span></p></div></li>
+        <li class="open" data-k="ppoly"><div class="rail"></div><div class="lt"><b>General circuits</b><span class="chip">open</span><p>Best bound for any explicit problem: 3.1n gates. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2021/023/">Li, Yang 2022</a></span></p><div class="fleet"></div></div></li>
+        <li class="open" data-k="nc1"><div class="rail"></div><div class="lt"><b>Formulas (NC<sup>1</sup>)</b><span class="chip">open</span><p>Circuits shaped like trees. Best bound: about n³. <span class="src"><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2021.89">Filmus, Meir, Tal</a></span></p><div class="fleet"></div></div></li>
+        <li class="open" data-k="tc0"><div class="rail"></div><div class="lt"><b>Threshold circuits (TC<sup>0</sup>)</b><span class="chip">open</span><p>Constant depth with majority gates. Open even for classes far bigger than NP. <span class="src"><a href="https://arxiv.org/abs/1805.10698">Chen 2018</a></span></p><div class="fleet"></div></div></li>
+        <li class="barrier" data-k="barrier"><div><b>Natural proofs barrier</b><br>From TC⁰ up, the usual style of proof fails if factoring is as hard as believed, because TC⁰ circuits can compute codes that look random. <span class="src"><a href="https://people.csail.mit.edu/rrw/cs294-2018/natural-proofs.txt">Williams, notes</a></span></div></li>
+        <li class="part" data-k="acc"><div class="rail"></div><div class="lt"><b>ACC<sup>0</sup>: any counting gates</b><span class="chip">partly</span><p>Proved in 2011 and 2018, but only for classes far bigger than NP. Williams got there through a fast algorithm, a route around natural proofs. Open for NP. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Williams 2011</a></span>, <span class="src"><a href="https://eccc.weizmann.ac.il/report/2017/188/">Murray, Williams</a></span></p><div class="fleet"></div></div></li>
+        <li class="done" data-k="ac0p"><div class="rail"></div><div class="lt"><b>AC<sup>0</sup>[p]: counting mod a prime</b><span class="chip">proved 1987</span><p>Majority needs exponential size. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf">Razborov, Smolensky</a></span></p><div class="fleet"></div></div></li>
+        <li class="done" data-k="ac0"><div class="rail"></div><div class="lt"><b>AC<sup>0</sup>: constant depth</b><span class="chip">proved 1981–86</span><p>Parity (is the number of 1s odd?) needs exponential size. <span class="src"><a href="https://people.kth.se/~johanh/largesmalldepth.pdf">Håstad</a></span></p><div class="fleet"></div></div></li>
+        <li class="climber" id="climber" aria-hidden="true"></li>
+      </ol>
+      <div class="climbrow"><button id="climb">Climb the ladder</button><p class="note" id="climbsay" aria-live="polite">For NP itself, the highest rung proved is from 1987.</p></div>
+      <p class="note">Red bars: steps OpenGoat's Not equal fleet has proved on each rung; the striped end is steps still open.</p>
+    </div>
+  </div>
+</div>
+<div class="wrap wide">
+  <div>
+    <h3 class="sub">Beside the ladder</h3>
+    <div class="beside">
+      <div data-k="mono"><b>Monotone circuits</b><br><span class="chip">proved 1985, doesn't carry over</span><p>With no NOT gates, finding a clique needs huge circuits. The proof doesn't reach ordinary circuits. <span class="src"><a href="https://www.mathnet.ru/eng/dan9192">Razborov 1985</a></span></p><div class="fleet"></div></div>
+      <div data-k="alg"><b>Algebraic circuits</b><br><span class="chip">claimed Nov 2026</span><p>VP ≠ VNP: the permanent needs big circuits of plus and times. Lean-checked, not yet checked by people. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a></span></p><div class="fleet"></div></div>
+      <div data-k="pcx"><b>Proof complexity</b><br><span class="chip">open past bounded depth</span><p>Show every proof system needs long proofs of some true facts, and P ≠ NP follows. Proved for weak systems, open for Frege. <span class="src"><a href="https://www.cs.utoronto.ca/~sacook/homepage/cook_reckhow.pdf">Cook, Reckhow</a></span>, <span class="src"><a href="https://www.cs.toronto.edu/~toni/Courses/ProofComp2017/Papers/siglog.pdf">Pitassi, Tzameret</a></span></p><div class="fleet"></div></div>
+      <div data-k="meta"><b>Meta-complexity</b><br><span class="chip">open</span><p>A barely better bound for a problem about circuits would magnify into NP outside small circuits, but known methods hit a new barrier there. <span class="src"><a href="https://eccc.weizmann.ac.il/report/2018/139/">Oliveira, Santhanam</a></span>, <span class="src"><a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.70">Chen et al.</a></span></p><div class="fleet"></div></div>
+      <div data-k="bar"><b>The barriers, checked</b><br><span class="chip">the fleet's own</span><p>The fleet proves the barriers themselves in Lean, to test its other lines against them.</p><div class="fleet"></div></div>
+      <div data-k="other"><b>Other models</b><br><span class="chip">many</span><p>Communication games, covering puzzles, branching programs: smaller worlds where bounds can be proved outright.</p><div class="fleet"></div></div>
+    </div>
+  </div>
+  <div class="rec">
+      <h3>In OpenGoat's record</h3>
+      <p id="neqrec"></p>
+      <p class="note">A step can serve lines on two rungs, so the rungs overlap. Lines are sorted onto rungs by the words of their own statements.</p>
+      <h3 class="sub" style="font-size:18px;margin-top:12px">OpenGoat's own news on these rungs</h3>
+      <ul class="news" id="neqnews"></ul>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap">
-  <p class="next">Next in the tour: the case for not equal (the evidence, the three barriers, the ladder of circuit classes), the case for equal, how the two styles differ, and the champion lines.</p>
+  <p class="next">Next in the tour: the case for equal (we have been surprised before), how the two styles of argument differ, and the champion lines.</p>
 </div></section>
 </main>
 
@@ -268,12 +370,55 @@ function wallPic() {
     ${keys}<g clip-path="url(#wc)">${bricks}</g></svg>`;
 }
 
+// Chapter 2: the ladder. Fixed text is in the HTML; the record's numbers are filled in here.
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const LADDER = ['ppoly', 'nc1', 'tc0', 'acc', 'ac0p', 'ac0'];
+function ladder(T) {
+  const R = T.sides.ne.rungs || {}, po = k => (R[k] && R[k].counts) || {};
+  const max = Math.max(1, ...Object.keys(R).map(k => (po(k).proved || 0) + (po(k).open || 0)));
+  document.querySelectorAll('#neq [data-k] .fleet').forEach(el => {
+    const k = el.closest('[data-k]').dataset.k, r = R[k];
+    if (!r) { el.innerHTML = '<span class="fl">No lines of the fleet sit here.</span>'; return; }
+    const p = po(k).proved || 0, o = po(k).open || 0, top = r.top[0];
+    el.innerHTML = `<span class="fbar"><i class="p" style="width:${(p / max * 100).toFixed(2)}%"></i><i class="o" style="width:${(o / max * 100).toFixed(2)}%"></i></span>
+      <span class="fl"><em>${fmt(p)}</em> proved · ${fmt(o)} open · ${r.lines} ${r.lines === 1 ? 'line' : 'lines'}${top ? ' · biggest: ' + esc(top.name) : ''}</span>`;
+  });
+  const on = LADDER.reduce((a, k) => a + ((R[k] && R[k].lines) || 0), 0), tot = T.sides.ne.lines_total;
+  const best = LADDER.filter(k => R[k]).sort((a, b) => (po(b).proved || 0) - (po(a).proved || 0))[0];
+  const bl = best && R[best].top[0], names = {ppoly: 'general circuits', nc1: 'formulas', tc0: 'threshold circuits', acc: 'ACC⁰', ac0p: 'AC⁰[p]', ac0: 'AC⁰'};
+  const big = Object.values(R).flatMap(r => r.top).sort((a, b) => b.open - a.open)[0];
+  let t = `Of the Not equal side's ${tot} lines of argument, ${on} sit on the ladder's rungs and ${tot - on} beside it. `;
+  if (bl) t += `On the ladder, its most proved work is on ${names[best]} (${fmt(po(best).proved || 0)} steps), led by "${bl.name}"` +
+    (/NEXP/.test(bl.name) ? '. NEXP is far bigger than NP (Williams reached it for ACC⁰), so even success there would stop short of P ≠ NP. ' : '. ');
+  if (big) t += `Its biggest open job is "${big.name}", with ${fmt(big.open)} steps open.`;
+  $('#neqrec').textContent = t;
+  $('#neqnews').innerHTML = (T.news || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
+}
+const STOPS = [['ac0', 'AC⁰: parity needs huge constant-depth circuits (1981–86).'], ['ac0p', 'AC⁰[p]: add counting mod a prime, still proved (1987).'],
+  ['acc', 'ACC⁰: proved in 2011, but only for classes far bigger than NP.'], ['barrier', 'The natural proofs barrier: the usual style of proof stops here.'],
+  ['ac0p', 'For NP itself, the highest rung proved is from 1987.']];
+function climbTo(k) {
+  const row = $(`#ladder [data-k="${k}"]`), c = $('#climber'); if (!row) return;
+  const rail = row.querySelector('.rail') || row;
+  c.style.top = (row.offsetTop + rail.offsetHeight / 2 - 11) + 'px';
+}
+let climbing = 0;
+function climb() {
+  const id = ++climbing, c = $('#climber'), btn = $('#climb');
+  btn.disabled = true;
+  if (reduce) { climbTo('ac0p'); $('#climbsay').textContent = STOPS[4][1]; btn.disabled = false; return; }
+  c.style.transition = 'none'; c.style.top = ($('#ladder').offsetHeight - 10) + 'px'; void c.offsetTop; c.style.transition = '';
+  STOPS.forEach(([k, say], i) => setTimeout(() => { if (id !== climbing) return; climbTo(k); $('#climbsay').textContent = say;
+    if (i === STOPS.length - 1) { btn.disabled = false; btn.textContent = 'Climb again'; } }, 350 + i * 1300));
+}
+$('#climb').addEventListener('click', climb);
+
 let T = null, open = false;
-const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); };
+const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
-const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall'].forEach(s => ro.observe($(s)));
+const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder'].forEach(s => ro.observe($(s)));
 fetch('tour.json').then(r => r.json()).then(d => {
-  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); draw();
+  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); draw();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 </script>

@@ -10,6 +10,11 @@
 #   family    each line's family of technique, from words in its statement (FAMILIES below, first match wins), so the
 #             fleet's lines can sit beside the outside world's programs (circuit lower bounds, proof complexity, ...).
 #   momentum  units under the line changed in the last MOMENTUM_H hours before the record's newest change.
+#   rungs     Not equal only: each line placed on the circuit ladder (RUNGS below, matched on the first 220 characters
+#             of its statement before its Known:/Barrier: notes, first match wins), or beside it (monotone, algebraic, proof complexity, meta-complexity,
+#             the barriers as theorems, other models). A rung's work is the union of the units under its lines, so a
+#             unit is counted once per rung (it may still sit on two rungs).
+#   news      OpenGoat's own news items the tour quotes, picked by id (NEWS_PICKS), title and dek as published.
 # Nothing here is a probability or evidence for either answer: a count of checked steps measures work, not nearness.
 # Usage: build_tour_data.py <og data dir: map.json, prog/og-*.json, contributors.json, open/og-*.json> <out.json> [tug_v2.json]
 # With tug_v2.json (build_tug_v2.py on the same data dir), each side also gets its pull and its tug zones.
@@ -38,6 +43,28 @@ FAMILIES = [  # (key, label, pattern)
     ('str', 'Structure: reductions, sparse sets, hypotheses',
      r'reduc|sparse|Mahaney|Ladner|ETH|exponential time|one-way|OWF|crypt|complete'),
 ]
+RUNGS = [  # (key, pattern); order matters
+    ('other', r'numbers on foreheads'),  # multiparty communication: a model of its own
+    ('bar', r'[Rr]elativi|[Nn]atural proof|[Aa]lgebriz|[Dd]iagonaliz|barrier|Baker'),
+    ('mono', r'monotone (depth|circuit|clique|line)|MONO-|clique floor|sunflower|SUNFLOWER|Tardos'),
+    ('pcx', r'proof complexity|proof system|Frege|resolution|cutting planes|Nullstellensatz|polynomial calculus|bounded arithmetic|weak arithmetic'),
+    ('meta', r'MCSP|minimum circuit size|magnif|Kolmogorov|OWF|one-way'),
+    ('alg', r'permanent|VNP|\bVP\b|arithmetic circuit|rigid|RIGID|tensor|TENSOR|determinant'),
+    ('ac0p', r'MOD ?3|Smolensky|SMOLENSKY|AC0\['),
+    ('acc', r'\bACC|Williams algorithmic|algorithmic method'),
+    ('ac0', r'\bAC0|constant depth|depth three|switching lemma|Sipser|depth hierarchy'),
+    ('tc0', r'threshold circuit|\bTC0|majority gate'),
+    ('nc1', r'formula|Karchmer|KRW|\bKW\b|-KW\b|Khrapchenko|shrinkage|\bNC1'),
+    ('ppoly', r'P/?poly|PPoly|PPOLY|gate elimination|B2 circuit|two-input gates|Kannan|KANNAN|Karp-?Lipton|KARP-LIPTON|every fixed polynomial|GATE-FLOOR|NEXP'),
+]
+NEWS_PICKS = ['A-423', 'A-425', 'A-407']  # ladder: formula size (Dec 21, two), the 2004 permanent argument (Dec 18)
+
+def rung(t):
+    head = re.split(r'\b(?:Barrier|Known|Best known|Different now):', t)[0][:220]  # the line's own aim, not its notes
+    for k, pat in RUNGS:
+        if re.search(pat, head): return k
+    return 'other'
+
 titles = {}
 for cb in J('contributors.json')['contributors']:  # titles only; contributors' names are never read or written here
     for l in cb['lemmas']:
@@ -93,7 +120,7 @@ for p in m['programs']:
             for d in deps[stack.pop()]:
                 if d not in seen: seen.add(d); stack.append(d)
         return seen
-    lines = []
+    lines, under = [], {}
     for i in range(N):
         if users[i]: continue
         b = below(i)
@@ -101,10 +128,11 @@ for p in m['programs']:
         tt = titles.get(ids[i]) or ''
         c = Counter(ST.get(st[j], 'other') for j in b)
         plain = PLAIN.get(ids[i], {})
+        under[ids[i]] = b
         lines.append({'id': ids[i], 'name': plain.get('name') or (name_of(tt) if tt else 'Untitled line'),
                       'tag': name_of(tt) if tt else '', 'try': plain.get('try', ''), 'title': tt[:900],
                       'known': clause(tt, 'Known'), 'barrier': clause(tt, 'Barrier'), 'new': clause(tt, 'Different now'),
-                      'status': ST.get(st[i], st[i]), 'family': family(tt), 'units': len(b), 'counts': dict(c),
+                      'status': ST.get(st[i], st[i]), 'family': family(tt), 'rung': rung(tt), 'units': len(b), 'counts': dict(c),
                       'recent': sum(1 for j in b if t[j] > last - MOMENTUM_H * 3600),
                       'last': datetime.fromtimestamp(max(t[j] for j in b | {i}), timezone.utc).isoformat()[:16] + 'Z',
                       'refuted_examples': [titles[ids[j]][:220] for j in sorted(b, key=lambda j: -t[j])
@@ -116,6 +144,19 @@ for p in m['programs']:
     res['sides'][side] = {'program': p['title'], 'units': N, 'counts': dict(cnt), 'lines_total': len(lines),
                           'lines': lines[:TOP], 'families': {k: {'lines': fam[k], 'proved': fam_proved[k]} for k in fam},
                           'last_change': datetime.fromtimestamp(last, timezone.utc).isoformat()[:16] + 'Z'}
+    if side == 'ne':
+        rg = {}
+        for L in lines:
+            r = rg.setdefault(L['rung'], {'lines': [], 'u': set()}); r['lines'].append(L); r['u'] |= under[L['id']]
+        res['sides'][side]['rungs'] = {k: {'lines': len(r['lines']), 'units': len(r['u']),
+            'counts': dict(Counter(ST.get(st[j], 'other') for j in r['u'])),
+            'top': [{'id': L['id'], 'name': L['name'], 'units': L['units'], 'proved': L['counts'].get('proved', 0),
+                     'open': L['counts'].get('open', 0)} for L in sorted(r['lines'], key=lambda L: -L['units'])[:3]]}
+            for k, r in rg.items()}
+try:
+    arts = {a['id']: a for a in J('news.json')['articles']}
+    res['news'] = [{k: arts[i].get(k) for k in ('id', 'title', 'dek', 'published_at')} for i in NEWS_PICKS if i in arts]
+except FileNotFoundError: res['news'] = []
 res['record_last_change'] = datetime.fromtimestamp(newest, timezone.utc).isoformat()[:16] + 'Z'
 head = J('head.json'); res['generated_at'] = head['generated_at']
 res['record'] = {k: head['counters'].get(k) for k in ('lemmas', 'checked', 'refuted')}
@@ -127,3 +168,4 @@ json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
 for s, v in res['sides'].items():
     print(s, v['units'], v['counts'], 'lines', v['lines_total'], 'last', v['last_change'])
     for L in v['lines'][:8]: print('   ', L['family'], L['name'][:40].ljust(40), L['units'], L['counts'], 'recent', L['recent'])
+    for k, r in v.get('rungs', {}).items(): print('  rung', k.ljust(6), r['lines'], 'lines', r['units'], 'units', r['counts'], '|', ', '.join(t['name'][:30] for t in r['top']))
