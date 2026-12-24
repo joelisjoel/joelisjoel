@@ -366,7 +366,17 @@
      "proved": 18
     }
    },
-   "last_change": "2026-12-13T15:16Z"
+   "last_change": "2026-12-13T15:16Z",
+   "pull": 535.6,
+   "zones": {
+    "field": 3345,
+    "parked": 149,
+    "endzone": 6707,
+    "stands": 8086,
+    "refuted": 181,
+    "withdrawn": 1318,
+    "truth": 0
+   }
   },
   "eq": {
    "program": "Equal: the attack on P = NP",
@@ -717,7 +727,17 @@
      "proved": 153
     }
    },
-   "last_change": "2026-12-13T15:16Z"
+   "last_change": "2026-12-13T15:16Z",
+   "pull": 446.7,
+   "zones": {
+    "field": 2604,
+    "parked": 981,
+    "endzone": 5756,
+    "stands": 8396,
+    "refuted": 1131,
+    "withdrawn": 2396,
+    "truth": 0
+   }
   }
  },
  "families": [

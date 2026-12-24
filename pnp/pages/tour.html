@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>P vs NP guided tour</title>
+<meta name="claude:search" content="A guided tour of P vs NP for curious readers: where the question stands, the two kinds of proof it would take, the case for each answer and the leading lines of argument, read alongside OpenGoat's public attack by a fleet of AI agents. Dark night-pitch graphics with a blue Equal side and a red Not equal side, a tug-of-war rope, a key and lock picture, and dated notes with sources. Also called a P versus NP explainer or field guide.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&display=swap">
+<style>
+/* VOICE work: an explainer from a graphics desk, calm and exact
+   IDEA a match programme for the tug of war: each chapter is one stop on the pitch, with the record's numbers beside it
+   PICTURE chapter 0, the rope with each side's pull and the autumn's claims strip; chapter 1, one key that opens every lock against a wall that must stop every key
+   COLOUR the tug of war's night pitch #090c0b, Equal blue #4da3ff, Not equal red #ff5f64, amber #ffb547 for the question
+   TYPE Big Shoulders Display + system sans, mono for figures
+   LAYOUT laptop: chapter text left, its picture right, a chapter bar on top; phone: title, picture, text, in that order */
+:root{color-scheme:dark;--bg:#090c0b;--fg:#eef1ef;--muted:#98a59e;--rule:#25302b;--card:#111815;--field:#141a17;--eq:#4da3ff;--neq:#ff5f64;--amber:#ffb547;
+  --disp:"Big Shoulders Display","Arial Narrow",system-ui,sans-serif;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{padding-bottom:14px}
+h1{margin:0;font:800 clamp(36px,5.4vw,56px)/1.03 var(--disp);letter-spacing:-.01em}
+.find{margin:10px 0 0;max-width:62ch;font-size:18px}
+.asof{margin:8px 0 0;font:13px/1.4 var(--mono);color:var(--muted)}
+a{color:var(--amber)}
+.asof a{color:inherit}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(9,12,11,.94);border-block:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav ol{display:flex;gap:4px;margin:0 auto;max-width:1240px;padding:8px max(4vw,16px);list-style:none;overflow-x:auto;scrollbar-width:none}
+nav li{flex:none}
+nav a,nav span{display:block;padding:6px 10px;border-radius:6px;font:600 14px/1.2 system-ui,sans-serif;color:var(--fg);text-decoration:none;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+nav span{color:#5d6a63}
+nav b{font:600 12px var(--mono);color:var(--muted);margin-right:6px}
+section.band{border-bottom:1px solid var(--rule)}
+.ch{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:'head pic' 'body pic';grid-template-rows:auto 1fr;column-gap:clamp(22px,4vw,56px);row-gap:0;align-items:start}
+.ch>.head{grid-area:head}.ch>.body{grid-area:body}.ch>.pic{grid-area:pic}
+.num{font:600 13px var(--mono);color:var(--muted)}
+h2{margin:4px 0 12px;font:800 clamp(30px,4vw,42px)/1.05 var(--disp)}
+.lede{font-size:19px;line-height:1.45;margin:0 0 14px}
+ol.say{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.say li{position:relative;padding:0 0 12px 34px;counter-increment:s}
+ol.say li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px;height:22px;border:1px solid var(--rule);border-radius:50%;font:12px/21px var(--mono);text-align:center;color:var(--muted)}
+.src{font-size:13px;color:var(--muted);white-space:nowrap}
+.src a{color:var(--muted)}
+.eq{color:var(--eq)}.neq{color:var(--neq)}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.fig{position:relative;width:100%}
+.fig svg{display:block;width:100%;height:100%}
+#rope{height:150px}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.tally h3{margin:0 0 6px;font:800 22px/1.1 var(--disp)}
+.tally dl{display:grid;grid-template-columns:max-content auto;gap:2px 12px;margin:0;font-size:14px}
+.tally dt{color:var(--muted)}
+.tally dd{margin:0;font:14px var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.claims{margin-top:16px}
+.claims h3,.rec h3{margin:0 0 8px;font:800 20px/1.1 var(--disp)}
+.claims ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+.claims li{position:relative;padding:0 0 12px 18px;font-size:15px;line-height:1.4}
+.claims li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.claims li.leq::before{border-color:var(--eq)}.claims li.lneq::before{border-color:var(--neq)}
+.claims time{display:block;font:12px var(--mono);color:var(--muted)}
+.tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:4px;font:12px/18px var(--mono);border:1px solid var(--rule);color:var(--muted)}
+.tag.leq{color:var(--eq);border-color:rgba(77,163,255,.4)}.tag.lneq{color:var(--neq);border-color:rgba(255,95,100,.4)}
+.rec{margin-top:16px;padding:14px 16px;border:1px dashed var(--rule);border-radius:10px}
+.rec p{margin:0 0 6px;font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.keys .panel{display:flex;flex-direction:column}
+.keys h3{margin:0 0 2px;font:800 22px/1.1 var(--disp)}
+.keys p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.keys .fig{aspect-ratio:1/1}
+button{font:600 15px system-ui,sans-serif;color:var(--bg);background:var(--amber);border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer;margin-top:10px;align-self:flex-start}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+button[aria-pressed=true]{background:var(--fg)}
+.next{color:var(--muted);font-size:15px}
+footer.band{font-size:14px;color:var(--muted)}
+footer p{max-width:80ch;margin:0 0 8px}
+@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'pic' 'body';row-gap:16px}}
+@media(max-width:520px){.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *{transition:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <h1>P vs NP: the case for each side</h1>
+  <p class="find">Nobody has proved either answer. This tour shows what each side would have to prove, what OpenGoat's fleet of AI agents has built for each, and which lines of argument look strongest.</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–1 of 6 built</p>
+</div></header>
+
+<nav aria-label="Chapters"><ol>
+  <li><a href="#where"><b>0</b>Where it stands</a></li>
+  <li><a href="#kinds"><b>1</b>Two kinds of proof</a></li>
+  <li><span><b>2</b>The case for not equal</span></li>
+  <li><span><b>3</b>The case for equal</span></li>
+  <li><span><b>4</b>How the styles differ</span></li>
+  <li><span><b>5</b>The champion lines</span></li>
+  <li><span><b>6</b>What to watch</span></li>
+</ol></nav>
+
+<main>
+<section class="band" id="where"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 0</div>
+    <h2>Where it stands</h2>
+    <p class="lede">Can every problem whose answer is easy to check also be solved fast? That is P vs NP, and it is still open.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Stephen Cook posed it in 1971. Since 2000 it has been one of the Clay Institute's seven Millennium Prize Problems, worth $1 million. <span class="src"><a href="https://www.claymath.org/millennium-problems/">Clay</a></span></li>
+      <li>This autumn, AI systems posted proofs of old problems right next to it. Not this one: "P≠NP isn't there." <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
+      <li><a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, runs a public attack: AI agents split into an Equal side and a Not equal side, and every step is checked by the <a href="https://lean-lang.org/">Lean</a> proof checker.</li>
+      <li>The rope shows how hard each side's open work pulls, by our own strength score. It measures effort and promise, not who is right.</li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <div class="fig" id="rope" role="img" aria-label="Tug of war rope: each side's pull"></div>
+      <div class="tally" id="tally"></div>
+      <p class="note" id="frozen"></p>
+    </div>
+    <div class="claims">
+      <h3>The neighbourhood this autumn</h3>
+      <ol>
+        <li class="leq"><time>late Oct 2026</time>OpenAI and Anthropic claim 3-SAT runs faster than the Exponential Time Hypothesis allowed. Still far from fast. <span class="tag leq">leans Equal</span> <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+        <li class="lneq"><time>Nov 23, 2026</time>Anthropic, then OpenAI, post proofs that the permanent needs big algebraic circuits (VP ≠ VNP), the algebraic cousin of P ≠ NP, with Lean files. No human has finished checking them, and it doesn't imply P ≠ NP. <span class="tag lneq">leans Not equal</span> <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a>, <a href="https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai">Harvard SEAS</a></span></li>
+        <li class="lneq"><time>Nov 24–25, 2026</time>OpenAI claims the matrix multiplication exponent is exactly 9/4, with a matching lower bound: the kind of proof Not equal needs. <span class="tag lneq">a lower bound</span> <span class="src"><a href="https://scottaaronson.blog/?p=10379">Aaronson, Nov 25</a></span></li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="kinds"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 1</div>
+    <h2>Two kinds of proof</h2>
+    <p class="lede">Proving Equal means building one fast method. Proving Not equal means ruling out every method there could ever be.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Some problems are fast to solve. Others are only fast to check, like packing boxes or scheduling flights: a good answer is easy to verify and hard to find. <span class="src"><a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Cook, for Clay</a></span></li>
+      <li>In 1971 Cook found a problem, SAT, that every checkable problem can be turned into. Leonid Levin found the same idea on his own. <span class="src"><a href="https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf">Cook 1971</a>, <a href="https://www.mathnet.ru/eng/ppi914">Levin 1973</a></span></li>
+      <li>A year later Richard Karp showed 21 famous problems are just as hard. Today there are tens of thousands, "from theorem proving to graph coloring to airline scheduling." <span class="src"><a href="https://link.springer.com/doi/10.1007/978-1-4684-2001-2_9">Karp 1972</a>, <a href="https://scottaaronson.blog/?p=1720">Aaronson 2014</a></span></li>
+      <li>So one fast method for SAT, proved right on every input, would show P = NP: the key that opens one lock opens them all.</li>
+      <li>P ≠ NP is a statement about every possible program, including ones nobody has imagined. Beyond simulating programs, we have no general way to reason about them all. <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow, June 2026</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="keys">
+      <div class="panel">
+        <h3 class="eq">Equal: one key</h3>
+        <p>One fast method for SAT opens every lock wired to it.</p>
+        <div class="fig" id="key" role="img" aria-label="A key in the SAT lock, wired to many other locks"></div>
+        <button id="turn" aria-pressed="false">Turn the key</button>
+      </div>
+      <div class="panel">
+        <h3 class="neq">Not equal: a wall</h3>
+        <p>A proof must stop every fast method, known or not. Dashed keys: methods nobody has found.</p>
+        <div class="fig" id="wall" role="img" aria-label="A wall stopping keys of every shape, some unknown"></div>
+      </div>
+    </div>
+    <div class="rec">
+      <h3>In OpenGoat's record</h3>
+      <p><b class="eq">Equal</b> tries to build one fast rule for three-colouring networks. Three-colouring is as hard as SAT, so a rule that works on every network would settle the question. <span class="src"><a href="https://doi.org/10.1016/0304-3975(76)90059-1">Garey, Johnson, Stockmeyer 1976</a></span></p>
+      <p><b class="neq">Not equal</b> works on walls for weaker machines. Its largest line maps routes to <i>NEXP ⊄ P/poly</i>, a milestone experts still list as unproved and short of P ≠ NP. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></p>
+      <p class="note" id="lines"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <p class="next">Next in the tour: the case for not equal (the evidence, the three barriers, the ladder of circuit classes), the case for equal, how the two styles differ, and the champion lines.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Data: <a href="https://opengoat.com/pnp">OpenGoat</a>'s public export, a project by Ami &amp; Lior. Proofs by its fleet of agents and outside contributors. Strength and pull are this page's own scores, not probabilities. Every outside claim links to its source; claims from autumn 2026 are dated and say who has checked them.</p>
+  <p>Not made by or affiliated with OpenGoat.</p>
+</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('en-US');
+const NS = 'http://www.w3.org/2000/svg';
+const pt = d => new Date(d).toLocaleString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' PT';
+const day = d => new Date(d).toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function rope(T) {
+  const el = $('#rope'), W = el.clientWidth, H = el.clientHeight;
+  const e = T.sides.eq.pull, n = T.sides.ne.pull, share = e / (e + n);
+  const L = 16, R = W - 16, y = H * 0.5, knot = L + (R - L) * share, mid = (L + R) / 2;
+  const lab = (x, t, cls, anchor, yy) => `<text x="${x}" y="${yy}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>
+    text{font:600 14px system-ui,sans-serif;fill:#eef1ef;paint-order:stroke;stroke:#111815;stroke-width:4px}
+    .big{font:800 30px "Big Shoulders Display","Arial Narrow",sans-serif}.m{font:13px ui-monospace,Menlo,monospace;fill:#98a59e}
+    .e{fill:#4da3ff}.n{fill:#ff5f64}</style>
+    <line x1="${mid}" y1="${y - 40}" x2="${mid}" y2="${y + 40}" stroke="#ffb547" stroke-dasharray="4 4"/>
+    ${lab(mid, 'the question', 'm', 'middle', y - 46)}
+    <line x1="${L}" y1="${y}" x2="${knot}" y2="${y}" stroke="#4da3ff" stroke-width="10" stroke-linecap="round"/>
+    <line x1="${knot}" y1="${y}" x2="${R}" y2="${y}" stroke="#ff5f64" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="${knot}" cy="${y}" r="11" fill="#ffb547" stroke="#111815" stroke-width="3"/>
+    ${lab(L, 'Equal', 'big e', 'start', y - 18)}${lab(R, 'Not equal', 'big n', 'end', y - 18)}
+    ${lab(L, 'pull ' + fmt(Math.round(e)), 'm', 'start', y + 32)}${lab(R, 'pull ' + fmt(Math.round(n)), 'm', 'end', y + 32)}
+    ${lab(knot, (n / e).toFixed(2) + '× to Not equal', 'm', 'middle', y + 56)}</svg>`;
+}
+
+function tally(T) {
+  const row = (k, s) => { const c = T.sides[k].counts;
+    return `<div><h3 class="${k === 'eq' ? 'eq' : 'neq'}">${s}</h3><dl>
+      <dt>steps proved</dt><dd>${fmt(c.proved || 0)}</dd><dt>open</dt><dd>${fmt(c.open || 0)}</dd>
+      <dt>shown false</dt><dd>${fmt(c.refuted || 0)}</dd><dt>dropped</dt><dd>${fmt(c.withdrawn || 0)}</dd></dl></div>`; };
+  $('#tally').innerHTML = row('eq', 'Equal') + row('ne', 'Not equal');
+  $('#frozen').textContent = `OpenGoat's map of steps for both sides last changed on ${pt(T.record_last_change)}. Since then its agents post larger theorems, papers and daily news, and nothing in the record settles the question. Across all its work: ${fmt(T.record.lemmas)} lemmas, ${fmt(T.record.checked)} checked.`;
+  const lines = k => T.sides[k].lines_total;
+  $('#lines').textContent = `The record holds ${lines('eq')} lines of argument on the Equal side and ${lines('ne')} on the Not equal side. Chapter 5 follows the leading ones.`;
+}
+
+// Equal: one key in the SAT lock, wired to a field of locks that open in a wave when it turns
+function keyPic() {
+  const el = $('#key'), W = el.clientWidth, H = el.clientHeight, cx = W * 0.22, cy = H * 0.5;
+  let s = 7, rnd = () => (s = s * 16807 % 2147483647) / 2147483647, locks = '', wires = '';
+  const cols = 9, rows = 11, x0 = W * 0.46, dx = (W - 12 - x0) / (cols - 1), dy = (H - 24) / (rows - 1);
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const x = x0 + i * dx + (rnd() - .5) * dx * .4, y = 12 + j * dy + (rnd() - .5) * dy * .4;
+    const delay = reduce ? 0 : Math.round(Math.hypot(x - cx, y - cy) / W * 900);
+    if (rnd() < .22) wires += `<line class="wr" x1="${cx + 18}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:#25302b;transition:stroke 400ms ${delay}ms"/>`;
+    locks += `<rect class="lk" x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" rx="1.5" style="fill:#2c3833;transition:fill 300ms ${delay}ms"/>`;
+  }
+  const r = Math.min(W, H) * 0.1;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${wires}${locks}
+    <rect class="lock" x="${cx - r}" y="${cy - r * 1.1}" width="${r * 2}" height="${r * 2.2}" rx="${r * .4}" style="fill:#141a17;stroke:#98a59e;stroke-width:2;transition:stroke 300ms"/>
+    <text x="${cx}" y="${cy + r * 1.75}" text-anchor="middle" style="font:600 13px ui-monospace,Menlo,monospace;fill:#98a59e">SAT</text>
+    <g transform="translate(${cx} ${cy})"><g class="key" style="transition:transform 500ms">
+      <circle cx="${-r * 2.1}" cy="0" r="${r * .7}" fill="none" stroke="#ffb547" stroke-width="4"/>
+      <line x1="${-r * 1.4}" y1="0" x2="${r * .5}" y2="0" stroke="#ffb547" stroke-width="4" stroke-linecap="round"/>
+      <path d="M${r * .1} 0v${r * .35}M${r * .4} 0v${r * .25}" stroke="#ffb547" stroke-width="4" stroke-linecap="round"/></g></g></svg>`;
+  setKey(false);
+  requestAnimationFrame(() => setKey(open));
+}
+function setKey(on) {
+  const el = $('#key');
+  el.querySelectorAll('.wr').forEach(w => w.style.stroke = on ? 'rgba(77,163,255,.55)' : '#25302b');
+  el.querySelectorAll('.lk').forEach(l => l.style.fill = on ? '#4da3ff' : '#2c3833');
+  const lk = el.querySelector('.lock'); if (lk) lk.style.stroke = on ? '#4da3ff' : '#98a59e';
+  const k = el.querySelector('.key'); if (k) k.style.transform = on ? 'rotate(90deg)' : 'none';
+  el.setAttribute('aria-label', on ? 'The key has turned: every wired lock is open' : 'A key in the SAT lock, wired to many other locks');
+}
+
+// Not equal: a wall, with keys of every shape stopped against it; the faint ones are methods nobody has found
+function wallPic() {
+  const el = $('#wall'), W = el.clientWidth, H = el.clientHeight, wx = W * 0.68;
+  let s = 11, rnd = () => (s = s * 16807 % 2147483647) / 2147483647, keys = '', bricks = '';
+  const bh = H / 12;
+  for (let j = 0; j < 12; j++) for (let k = 0; k < 3; k++) {
+    const off = j % 2 ? bh * .9 : 0;
+    bricks += `<rect x="${wx + k * bh * 1.8 - off}" y="${j * bh + 1}" width="${bh * 1.7}" height="${bh - 2}" rx="2" fill="#2a1416" stroke="#ff5f64" stroke-opacity=".55"/>`;
+  }
+  for (let i = 0; i < 16; i++) {
+    const faint = i > 9, y = 10 + rnd() * (H - 20), len = 30 + rnd() * 40, x = wx - 6 - len - (faint ? W * (.12 + rnd() * .3) : 0);
+    keys += `<g opacity="${faint ? .45 : .9}"><circle cx="${x - 6}" cy="${y}" r="6" fill="none" stroke="${faint ? '#98a59e' : '#ffb547'}" stroke-width="2" ${faint ? 'stroke-dasharray="2 3"' : ''}/><line x1="${x}" y1="${y}" x2="${x + len}" y2="${y}" stroke="${faint ? '#98a59e' : '#ffb547'}" stroke-width="2" ${faint ? 'stroke-dasharray="2 3"' : ''}/></g>`;
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="wc"><rect x="${wx}" y="0" width="${W - wx}" height="${H}"/></clipPath></defs>
+    ${keys}<g clip-path="url(#wc)">${bricks}</g></svg>`;
+}
+
+let T = null, open = false;
+const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); };
+$('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
+const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall'].forEach(s => ro.observe($(s)));
+fetch('tour.json').then(r => r.json()).then(d => {
+  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); draw();
+}).catch(() => { $('#asof').textContent = '(data failed to load)'; });
+}
+</script>

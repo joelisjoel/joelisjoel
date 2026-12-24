@@ -11,11 +11,13 @@
 #             fleet's lines can sit beside the outside world's programs (circuit lower bounds, proof complexity, ...).
 #   momentum  units under the line changed in the last MOMENTUM_H hours before the record's newest change.
 # Nothing here is a probability or evidence for either answer: a count of checked steps measures work, not nearness.
-# Usage: build_tour_data.py <og data dir: map.json, prog/og-*.json, contributors.json, open/og-*.json> <out.json>
+# Usage: build_tour_data.py <og data dir: map.json, prog/og-*.json, contributors.json, open/og-*.json> <out.json> [tug_v2.json]
+# With tug_v2.json (build_tug_v2.py on the same data dir), each side also gets its pull and its tug zones.
 import glob, json, os, re, sys
 from collections import Counter
 from datetime import datetime, timezone
 D, OUT = sys.argv[1:3]
+TUG = sys.argv[3] if len(sys.argv) > 3 else None
 J = lambda *p: json.load(open(os.path.join(D, *p)))
 MIN_LINE, MOMENTUM_H, TOP = 20, 48, 14
 FAMILIES = [  # (key, label, pattern)
@@ -117,6 +119,10 @@ for p in m['programs']:
 res['record_last_change'] = datetime.fromtimestamp(newest, timezone.utc).isoformat()[:16] + 'Z'
 head = J('head.json'); res['generated_at'] = head['generated_at']
 res['record'] = {k: head['counters'].get(k) for k in ('lemmas', 'checked', 'refuted')}
+if TUG:
+    tug = json.load(open(TUG)); assert tug['generated_at'] == res['generated_at'], 'tug_v2.json is from another record'
+    for k, s in (('eq', '-1'), ('ne', '1')):
+        res['sides'][k]['pull'] = tug['sides'][s]['pull']; res['sides'][k]['zones'] = tug['sides'][s]['count']
 json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
 for s, v in res['sides'].items():
     print(s, v['units'], v['counts'], 'lines', v['lines_total'], 'last', v['last_change'])

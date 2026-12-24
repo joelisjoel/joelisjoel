@@ -74,6 +74,13 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Wed Dec 23, 5:23pm PT, iteration 2 done: backlog 4. `pages/tour.html`, chapters 0–1. Chapter 0 has the rope (each
+  side's pull, from `tour.json`), each side's proved, open, shown-false and dropped counts, the Dec 13 freeze, and a dated
+  strip of the autumn's claims next to P vs NP with sources. Chapter 1 has one key that opens every lock wired to SAT
+  (it turns on a click) against a wall that must stop every key, known or not, plus what each side's fleet aims at.
+  `build_tour_data.py` takes the tug data as an optional third input for each side's pull. Checked headless on desktop
+  1280x900 and iPhone 13: no errors, no sideways scroll; usernames 0. Private preview updated. Next (iteration 3):
+  chapter 2, the case for not equal, with the ladder of circuit classes. Blocked: nothing.
 - Wed Dec 23, 1:49pm PT: backlog 1 done. The open-record fetch finished (8,178 records, no failures); the tug data was
   rebuilt in the scratchpad on the record of 20:59 UTC (not committed; the site's copy changes only with Joel's go).
   Pull, our own strength score and not odds: Not equal 265 → 536, Equal 168 → 447. Not equal still pulls harder, but
