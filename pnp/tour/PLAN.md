@@ -76,6 +76,12 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Fri Dec 25, 12:47am PT, chapter videos: scenes built for all seven and checked; chapters 1, 5 and 6 rendered. Quality's script
+  review came back NOT YET (6 must-fixes: unhedged autumn claims, "weaker machines", small circuits, Super Mario Bros. is
+  PSPACE-complete, Gasarch's 2019 poll plan; plus credits and dates). All fixed at 5fdb44a, re-voiced, re-read requested.
+  The same "weaker machines" slip fixed on the tour page (the private preview still has the old line: next run
+  republishes it). Chapter 1's first cut went to Joel before the verdict: to be replaced. Next: scene builders match
+  the new lines, then render all seven. Blocked: nothing.
 - Fri Dec 25, 12:04am PT, chapter videos started (asked Dec 24, late evening): "put each chapter into a 3-minute video explainer
   and go deep." Seven videos, one per chapter, in `pnp/tourvid/` (kit, scripts with fact ids, brief; README). Scripts
   written and voiced (2:49 to 3:10); scene builders working on all seven; scripts sent to Quality through Ops. Next:
