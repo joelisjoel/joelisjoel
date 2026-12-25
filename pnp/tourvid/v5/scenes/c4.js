@@ -89,7 +89,7 @@ function timeline(g, t, { axis = 1, band = 0, fort = 0, aar = 1 }) {
   mark(X_FORT, fort); mark(X_AAR, aar);
 }
 const AAR_Q = 'I now feel in my bones, for the first time ever, that a proof of P\u00a0≠\u00a0NP is not far.';
-const FORT_P = 'No viable approach yet. No proof expected in a lifetime, by people or machines.';
+const FORT_P = 'No viable approach yet.\nNo proof expected in Fortnow\'s lifetime, by people or machines.';
 function aaronson(g, s) {
   ground(g);
   const t = s.lt;
@@ -103,11 +103,12 @@ function fortnow(g, s) {
   timeline(g, t, { band: fadeIn(t, 0.9, 1.7), fort: fadeIn(t, 0.2, 0.7), aar: 0.75 });
   const a = CARD.aar, f = CARD.fort;
   quoteBlock(g, AAR_Q, 'SCOTT AARONSON · NOV 25, 2026', { x: a.x + 50, y: CY + 30, w: a.w - 60, size: 46, a: 0.6 });
-  // a paraphrase of the June 10 post: no quotation marks (F5.3). e3 wav: "Fortnow said" 2.0, "viable approach" ends 4.41,
-  // "and did not expect a proof in a lifetime" 4.69-6.68, "by people or machines" 6.84-8.07
-  // the card wraps to three rows; each row comes in on its own phrase
+  // a paraphrase of the June 10 post: no quotation marks (F5.3). e3 wav: "Fortnow said" 2.0, "viable approach" ends 4.37,
+  // "and did not expect to see a proof in Fortnow's lifetime" 4.67-7.4 ("lifetime" ~6.8), "by people or machines" 7.62-8.82
+  // the card wraps to four rows (No viable approach yet. / No proof expected in / Fortnow's lifetime, by people / or machines.),
+  // each keyed to its words: 2.1, 4.7 ("did not expect"), 6.4 ("Fortnow's lifetime"), 7.9 ("or machines")
   quoteBlock(g, FORT_P, 'LANCE FORTNOW · JUNE 10, 2026', { x: f.x + 50, y: CY + 30, w: f.w - 60, size: 46, marks: false, weight: 400,
-    p: t > 1.9 ? 1 : 0, rev: (fadeIn(t, 2.1, 2.9) + fadeIn(t, 4.6, 5.3) + fadeIn(t, 6.8, 7.4)) / 3, whoA: fadeIn(t, 2.0, 2.6), note: 'paraphrase' });
+    p: t > 1.9 ? 1 : 0, rev: (fadeIn(t, 2.1, 2.9) + fadeIn(t, 4.7, 5.4) + fadeIn(t, 6.4, 7.0) + fadeIn(t, 7.9, 8.4)) / 4, whoA: fadeIn(t, 2.0, 2.6), note: 'paraphrase' });
 }
 
 // e4: Shor (F5.14), and a horizon that fades out thirty years past the poll

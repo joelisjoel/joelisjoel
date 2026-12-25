@@ -156,7 +156,8 @@ export function track(g, L, { y = TRACK_Y, r = [1, 1, 1], a = 1, hot = -1, skel 
 // rev (0..1) reveals the rows one by one and whoA fades the speaker in; both default to timings from p.
 export function quoteBlock(g, text, who, { x = 260, y = 300, w = 1400, size = 48, p = 1, a = 1, marks = true, weight = 700, whoColor = C.amber, note = '', rev = null, whoA = null } = {}) {
   if (a <= 0 || p <= 0) return y;
-  const rows = wrap(g, marks ? `“${text}”` : text, w, size, 'sans', weight), lh = size * 1.25;
+  // a '\n' in the text starts a new row (each part is wrapped on its own)
+  const rows = (marks ? `“${text}”` : text).split('\n').flatMap(part => wrap(g, part, w, size, 'sans', weight)), lh = size * 1.25;
   const rv = (rev === null ? easeOut(seg(p, 0, 0.6)) : rev) * rows.length;
   rows.forEach((r, i) => { const al = clamp(rv - i) * a; if (al > 0) g.text(r, x, y + i * lh + size / 2, { size, font: 'sans', weight, color: C.fg, align: 'left', alpha: al }); });
   const bottom = y + rows.length * lh;

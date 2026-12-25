@@ -130,19 +130,19 @@ function bottom(g, s) {
 }
 
 // ------------------------------------------------------------------ c3: 1987
-// Re-voiced line, measured: "In 1987:" 0–1.22 · "even shallow circuits" 1.59–2.87 · "with gates that count modulo a prime"
-// 2.91–~4.9 · "need exponential size to compute majority." ~4.9–7.11
+// Re-voiced line, measured: "In 1987" 0–1.36 · "it was shown that even shallow circuits" 1.7–3.69 ·
+// "with gates that count modulo a prime" 3.76–5.15 · "need exponential size to compute majority." 5.21–8.03
 const MAJ_BITS = [1, 1, 0, 1, 0, 1];
 const MAJ = {
   inAt: 0.3,
   inputs: MAJ_BITS.map((v, i) => ({ x: 1185 + i * 110, y: 700, v })),
   gates: [
-    { kind: 'mod', x: 1280, y: 550, from: ['i0', 'i1', 'i2', 'i3'], at: 1.6, w: 130, h: 64 },
-    { kind: 'and', x: 1460, y: 550, from: ['i1', 'i2', 'i4'], at: 1.7, w: 110 },
-    { kind: 'mod', x: 1640, y: 550, from: ['i2', 'i3', 'i4', 'i5'], at: 1.8, w: 130, h: 64 },
-    { kind: 'or', x: 1460, y: 412, from: ['g0', 'g1', 'g2'], at: 2.2, w: 110 },
+    { kind: 'mod', x: 1280, y: 550, from: ['i0', 'i1', 'i2', 'i3'], at: 2.5, w: 130, h: 64 },
+    { kind: 'and', x: 1460, y: 550, from: ['i1', 'i2', 'i4'], at: 2.6, w: 110 },
+    { kind: 'mod', x: 1640, y: 550, from: ['i2', 'i3', 'i4', 'i5'], at: 2.7, w: 130, h: 64 },
+    { kind: 'or', x: 1460, y: 412, from: ['g0', 'g1', 'g2'], at: 3.1, w: 110 },
   ],
-  out: { from: 'g3', y: 318, at: 2.5 },
+  out: { from: 'g3', y: 318, at: 3.4 },
 };
 function y1987(g, s) {
   ground(g);
@@ -151,9 +151,9 @@ function y1987(g, s) {
   monotone(g, 1);
   token(g, 'NP', rungY('ac0') - (rungY('ac0') - rungY('ac0p')) * climb);
   panelTitle(g, 'MAJORITY', 'are most of the inputs 1?', fade(t, 0.1, 0.5));
-  circuit(g, MAJ, t, { hot: t > 3.3 && t < 5.2 ? [0, 2] : null });
-  g.text('counts mod a prime', 1460, 632, { size: 28, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 3.5, 3.9) * (1 - fade(t, 5.0, 5.3)) });
-  verdict(g, ['even shallow circuits with MOD p gates', 'need exponential size for majority'], '1987 · Razborov, Smolensky', fade(t, 5.2, 5.7));   // F2.23
+  circuit(g, MAJ, t, { hot: t > 3.9 && t < 5.8 ? [0, 2] : null });
+  g.text('counts mod a prime', 1460, 632, { size: 28, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 4.0, 4.4) * (1 - fade(t, 5.6, 5.9)) });
+  verdict(g, ['even shallow circuits with MOD p gates', 'need exponential size for majority'], '1987 · Razborov, Smolensky', fade(t, 5.6, 6.1));   // F2.23
 }
 
 // ------------------------------------------------------------------ c4: where the climb stalled, and 3.1n
