@@ -91,7 +91,9 @@ the bottom of this file.
   tour.json): neck and neck Dec 7–11 (the lead changed hands 7 times), Dec 11 (Not equal gained 5,644 open steps in an
   hour, pull 25.4× Equal's), still since Dec 13. Checked desktop, iPhone 13 and reduced motion: CSP 0, errors 0, no
   outside requests, no sideways scroll, no usernames. Next: backlog 10, second part (chapter 3's lanes are the other
-  chapter without a motion). Blocked: nothing.
+  chapter without a motion). Private preview updated (it also takes the Dec 25 wording fix: small circuits "at least as
+  strong as fast programs"); the rope's labels now use the page's own display face.
+  Blocked: nothing.
 - Fri Dec 25, 2:42am PT, chapter videos: second set of seven drafts sent, replacing every earlier copy: Saxena,
   Agrawal and Fortnow readings (af8fd61) and captions inside title-safe (d8812d6, Ops ruling). Each cut -15 LUFS, no
   black stretches, no metadata. Title-safe now flags only scene text near the edges (e.g. chapter 0's claim cards):

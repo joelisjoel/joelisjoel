@@ -35,7 +35,7 @@ function rope(T, k = null) {
   }
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>
     text{font:600 14px system-ui,sans-serif;fill:#eef1ef;paint-order:stroke;stroke:#111815;stroke-width:4px}
-    .big{font:800 30px "Big Shoulders Display","Arial Narrow",sans-serif}.m{font:13px ui-monospace,Menlo,monospace;fill:#98a59e}
+    .big{font:800 30px "Big Shoulders","Big Shoulders Display","Arial Narrow",sans-serif}.m{font:13px ui-monospace,Menlo,monospace;fill:#98a59e}
     .e{fill:#4da3ff}.n{fill:#ff5f64}</style>
     <line x1="${mid}" y1="${y - 14}" x2="${mid}" y2="${y + 14}" stroke="#ffb547" stroke-dasharray="4 4"/>
     <line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#ffb547" stroke-width="6" stroke-linecap="round" opacity=".75"/>
