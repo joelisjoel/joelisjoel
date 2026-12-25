@@ -66,7 +66,7 @@ the bottom of this file.
 6. Chapter 3 (equal), with the lines. Done Dec 24.
 7. Chapters 4–6 (the styles, the champion lines, what to watch). Done Dec 24.
 8. Full check, the private preview, screenshots to Joel. Done Dec 24.
-9. Quality review, through Ops. First review Dec 24: fixes done, re-check asked.
+9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
 11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch).
@@ -74,6 +74,9 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Thu Dec 24, 11:39pm PT, Quality re-check: PASS at b98a0ac (phone order, hedges, CSP and fonts, wording, privacy). For the site
+  version: match the site's CSP convention (analytics hosts, as the tug page in the site PR), only after that PR merges
+  and Joel says go. Next: refresh at the next run, then backlog 10 (design rounds). Blocked: nothing.
 - Thu Dec 24, 11:36pm PT, Quality review, backlog 9: Quality's first review of chapters 0–6 said "not yet", with three
   must-fixes, all done. (1) Phone reading order: on narrow screens every chapter but 0 now puts its numbered argument
   before its figures, chapter 5's cards open folded (a "Best result, barrier, quotes" toggle; a link to a card opens it)
