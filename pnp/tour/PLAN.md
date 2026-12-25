@@ -67,7 +67,12 @@ the bottom of this file.
 7. Chapters 4–6 (the styles, the champion lines, what to watch). Done Dec 24.
 8. Full check, the private preview, screenshots to Joel. Done Dec 24.
 8b. Chapter videos (asked Dec 24): one ~3-minute narrated explainer per chapter, `pnp/tourvid/`. Takes priority over
-    9–12 until all seven are with Joel. Videos go to Joel only (phone copies in his chat); nothing published.
+    9–12 until all seven are with Joel. Videos go to Joel only (phone copies in his chat); nothing published. Done Dec 25:
+    all seven drafts sent.
+8c. Before the chapter videos can publish (only after Joel's listen notes, then his yes): fold in his notes; Fortnow's
+    reading once Quality rules; a sources.md per chapter tying every number to tour.json or a RESEARCH fact; the house
+    20261225b encode (sting, cold open, −14 LUFS); Quality's full sagan_qa command on those finals; the publish ask
+    carries one line asking for an exception for the tour's own kit (caption band, no corner credit).
 9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
@@ -75,7 +80,10 @@ the bottom of this file.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
-- Fri Dec 25, 1:58am PT, chapter videos: all seven cut and sent as phone drafts for one listen (they replace the
+- Fri Dec 25, 2:17am PT, chapter videos: sagan_qa early warning on the seven listen copies (names and pace) sent to
+  Quality with full provenance; Quality to rule on the names the recognizer flagged (Vardi and Fortnow first).
+  Pre-publish steps are backlog 8c.
+- Fri Dec 25, 1:57am PT, chapter videos: all seven cut and sent as phone drafts for one listen (they replace the
   first chapter 1). Quality's second pass: one more on-screen fix (chapter 4's wall card and chapter 5's bridge say
   "of that kind" / "of that class"), László, Babai, Sudoku and Levent said right, chapter 1's switch puzzle and the
   definition of quick read slower (d9d3be1, 2577332). Each cut: -15 LUFS, no black stretches; 2:51.5 to 3:17.
