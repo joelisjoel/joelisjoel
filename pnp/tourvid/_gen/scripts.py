@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
     ('VP ≠ VNP', 'V P does not equal V N P'), ('P ≠ NP', 'P does not equal NP'), ('P = NP', 'P equals NP'),
     ('P vs NP', 'P versus NP'), ('3-SAT', 'three-SAT'), ('3SUM', 'three-sum'), ('NEXP', 'N-E-X-P'),
-    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bɑːbˈaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/əɡɹˈɑːwəl/)'), ('Kayal', '[Kayal](/kˈaɪəl/)'), ('Saxena', '[Saxena](/sˈʌksənə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'),
+    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/əɡɹˈɑːwəl/)'), ('Kayal', '[Kayal](/kˈaɪəl/)'), ('Saxena', '[Saxena](/sˈʌksənə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'),
 ]
 def say(t):
     for a, b in SAY: t = t.replace(a, b)
@@ -45,12 +45,12 @@ V['v0'] = ('Where it stands', [
 ])
 V['v1'] = ('Two kinds of proof', [
  ('c0', 'Two kinds of proof', [TITLE('t0'),
-  L('a1', 'Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?'),
+  L('a1', 'Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', say='Here is a puzzle. A thousand switches. And a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', speed=0.9),
   L('a2', 'Checking an answer is easy. Set the switches and read down the list. Finding one is another matter.'),
   L('a3', 'A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.')]),
  ('c1', 'P and NP', [
   L('b1', 'That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find.'),  # F1.1
-  L('b2', 'Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.'),  # F1.1
+  L('b2', 'Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.', say='Quick has a precise meaning. A number of steps that grows no faster than a fixed power of the input size: n squared, or n cubed. Not two to the n.', speed=0.9),  # F1.1
   L('b3', 'Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently.'),  # F1.2, F1.4
   L('b4', 'Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.'),  # F1.3
   L('b5', 'A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku.'),  # F1.5, F1.6

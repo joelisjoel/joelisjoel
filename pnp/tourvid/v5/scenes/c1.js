@@ -24,7 +24,7 @@ function bridge(g, t, a) {
   arrow(g, 870, 410, 1050, 410, { color: C.amber, width: 5, a, p: ar, head: 22 });
   roundRect(g, 1080, 330, 540, 160, 14, { fill: C.neqZone, stroke: C.neq, width: 3, a: r });
   g.text('LOWER BOUND', 1350, 385, { size: 54, font: 'title', weight: 700, color: C.neq, alpha: r, spacing: 1 });
-  g.text('no small circuits', 1350, 445, { size: 30, font: 'sans', color: C.fg, alpha: r });
+  g.text('no small circuits of that class', 1350, 445, { size: 30, font: 'sans', color: C.fg, alpha: r });  // "of that class": a lower bound is for one class of circuits (Quality, Dec 25)
 }
 // How far its best result reaches (F2.24): NEXP (2011) and NQP (2018) have no small ACC⁰ circuits; NP is open.
 function nested(g, t, a) {

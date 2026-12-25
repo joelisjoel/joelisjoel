@@ -75,7 +75,9 @@ function noSmall(g, s) {
     machine(g, x, y, { w: 140, h: 90, seed: 21 + k * 3, alpha: clamp(q * 5) });
     if (since > 0) cross(g, x, y, 54, { p: seg(since, 0, 0.25), width: 7 });
   });
-  g.text('no small circuits', 470, 800, { size: 48, font: 'mono', weight: 700, color: C.neq, alpha: fade(lt, 7.0) });
+  // "of that kind" (d2's words): NEXP has no small circuits of the restricted kind; for all small circuits it is open (Quality, Dec 25).
+  g.text('no small circuits', 470, 770, { size: 48, font: 'mono', weight: 700, color: C.neq, alpha: fade(lt, 7.0) });
+  g.text('of that kind', 470, 826, { size: 36, font: 'mono', weight: 700, color: C.neq, alpha: fade(lt, 7.0) });
 }
 function becomes(g, s) {
   ground(g);

@@ -19,120 +19,120 @@
      "id": "a1",
      "text": "Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
      "start": 3.0,
-     "speech": 8.448,
-     "dur": 9.0
+     "speech": 9.024,
+     "dur": 9.5
     },
     {
      "id": "a2",
      "text": "Checking an answer is easy. Set the switches and read down the list. Finding one is another matter.",
-     "start": 12.0,
+     "start": 12.5,
      "speech": 6.016,
      "dur": 6.5
     },
     {
      "id": "a3",
      "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.",
-     "start": 18.5,
+     "start": 19.0,
      "speech": 7.36,
      "dur": 8.0
     }
    ],
-   "dur": 26.5
+   "dur": 27.0
   },
   {
    "id": "c1",
    "title": "P and NP",
-   "start": 26.5,
+   "start": 27.0,
    "lines": [
     {
      "id": "b1",
      "text": "That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find.",
-     "start": 26.5,
+     "start": 27.0,
      "speech": 8.341333333333333,
      "dur": 9.0
     },
     {
      "id": "b2",
      "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.",
-     "start": 35.5,
-     "speech": 9.024,
-     "dur": 9.5
+     "start": 36.0,
+     "speech": 9.749333333333333,
+     "dur": 10.5
     },
     {
      "id": "b3",
      "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently.",
-     "start": 45.0,
+     "start": 46.5,
      "speech": 10.432,
      "dur": 11.0
     },
     {
      "id": "b4",
      "text": "Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.",
-     "start": 56.0,
+     "start": 57.5,
      "speech": 10.453333333333333,
      "dur": 11.0
     },
     {
      "id": "b5",
      "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku.",
-     "start": 67.0,
-     "speech": 9.194666666666667,
-     "dur": 9.5
+     "start": 68.5,
+     "speech": 9.216,
+     "dur": 10.0
     },
     {
      "id": "b6",
      "text": "They stand or fall together. One key would open every lock.",
-     "start": 76.5,
+     "start": 78.5,
      "speech": 3.904,
      "dur": 4.5
     }
    ],
-   "dur": 54.5
+   "dur": 56.0
   },
   {
    "id": "c2",
    "title": "The asymmetry",
-   "start": 81.0,
+   "start": 83.0,
    "lines": [
     {
      "id": "c1",
      "text": "Now the two answers. To prove P = NP, you need just one thing: a single method that is correct and fast on every input.",
-     "start": 81.0,
+     "start": 83.0,
      "speech": 7.957333333333334,
      "dur": 8.5
     },
     {
      "id": "c2",
      "text": "To prove P \u2260 NP, you must rule out every possible method, including ones nobody has imagined yet.",
-     "start": 89.5,
+     "start": 91.5,
      "speech": 7.509333333333333,
      "dur": 8.0
     },
     {
      "id": "c3",
      "text": "That is a statement about all algorithms at once, and we have very few tools for those.",
-     "start": 97.5,
+     "start": 99.5,
      "speech": 5.397333333333333,
      "dur": 6.0
     },
     {
      "id": "c4",
      "text": "Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.",
-     "start": 103.5,
+     "start": 105.5,
      "speech": 11.84,
      "dur": 12.5
     },
     {
      "id": "c5",
      "text": "The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.",
-     "start": 116.0,
+     "start": 118.0,
      "speech": 17.322666666666667,
      "dur": 18.0
     },
     {
      "id": "c6",
      "text": "So decades without a proof of P \u2260 NP are only weak evidence against P \u2260 NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
-     "start": 134.0,
+     "start": 136.0,
      "speech": 11.477333333333334,
      "dur": 12.0
     }
@@ -142,33 +142,33 @@
   {
    "id": "c3",
    "title": "Smaller walls first",
-   "start": 146.0,
+   "start": 148.0,
    "lines": [
     {
      "id": "d1",
      "text": "That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones.",
-     "start": 146.0,
+     "start": 148.0,
      "speech": 12.330666666666668,
      "dur": 13.0
     },
     {
      "id": "d2",
      "text": "Proving that NP has no small circuits would prove P \u2260 NP. Experts cannot yet prove it even for far bigger classes.",
-     "start": 159.0,
+     "start": 161.0,
      "speech": 8.725333333333333,
      "dur": 9.5
     },
     {
      "id": "d3",
      "text": "In OpenGoat's record, Not equal's biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open.",
-     "start": 168.5,
+     "start": 170.5,
      "speech": 13.205333333333334,
      "dur": 14.0
     },
     {
      "id": "d4",
      "text": "Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it.",
-     "start": 182.5,
+     "start": 184.5,
      "speech": 6.208,
      "dur": 7.0
     }
@@ -176,6 +176,6 @@
    "dur": 43.5
   }
  ],
- "total": 189.5,
+ "total": 191.5,
  "hold": 4.0
 }

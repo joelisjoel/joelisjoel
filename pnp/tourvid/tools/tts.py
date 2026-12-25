@@ -23,7 +23,7 @@ def voice():
         return sum(w * kokoro.get_voice_style(name) for name, w in v.items())
     return v
 
-def synth(text):
+def synth(text, speed=None):
     global kokoro
     if kokoro is None:
         from kokoro_onnx import Kokoro
@@ -33,9 +33,9 @@ def synth(text):
     # bracketed word is replaced by the given IPA; everything else is phonemized.
     parts = re.split(r"\[[^\]]*\]\(/([^/]*)/\)", text)
     if len(parts) == 1:
-        return kokoro.create(text, voice=voice(), speed=cfg["speed"], lang="en-us")
+        return kokoro.create(text, voice=voice(), speed=speed or cfg["speed"], lang="en-us")
     ph = "".join(p if i % 2 else kokoro.tokenizer.phonemize(p, "en-us") if p.strip() else p for i, p in enumerate(parts))
-    return kokoro.create(ph, voice=voice(), speed=cfg["speed"], lang="en-us", is_phonemes=True)
+    return kokoro.create(ph, voice=voice(), speed=speed or cfg["speed"], lang="en-us", is_phonemes=True)
 
 # PIN_TIMING=<timing.json>: keep every slot as it was there (so a score laid to that timing still fits);
 # a line whose new speech no longer fits its old slot is reported and the run fails.
@@ -55,10 +55,11 @@ for ch in cfg["chapters"]:
             t += slot; continue
         wav = os.path.join(vo_dir, ln["id"] + ".wav")
         say = ln.get("say", ln["text"])  # optional phonetic override; captions still use "text"
-        h = hashlib.sha1((json.dumps(cfg["voice"], sort_keys=True) + str(cfg["speed"]) + say).encode()).hexdigest()
+        sp = ln.get("speed", cfg["speed"])  # optional per-line speed, e.g. to slow a key definition
+        h = hashlib.sha1((json.dumps(cfg["voice"], sort_keys=True) + str(sp) + say).encode()).hexdigest()
         hf = wav + ".sha1"
         if not (os.path.exists(wav) and os.path.exists(hf) and open(hf).read() == h):
-            samples, sr = synth(say)
+            samples, sr = synth(say, sp)
             sf.write(wav, samples, sr)
             open(hf, "w").write(h)
             print("tts", ln["id"], file=sys.stderr)

@@ -23,7 +23,9 @@
     },
     {
      "id": "a1",
-     "text": "Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?"
+     "text": "Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
+     "say": "Here is a puzzle. A thousand switches. And a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
+     "speed": 0.9
     },
     {
      "id": "a2",
@@ -46,7 +48,9 @@
     },
     {
      "id": "b2",
-     "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n."
+     "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.",
+     "say": "Quick has a precise meaning. A number of steps that grows no faster than a fixed power of the input size: n squared, or n cubed. Not two to the n.",
+     "speed": 0.9
     },
     {
      "id": "b3",
@@ -58,7 +62,8 @@
     },
     {
      "id": "b5",
-     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku."
+     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku.",
+     "say": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to [Sudoku](/suːdˈoʊkuː/)."
     },
     {
      "id": "b6",
