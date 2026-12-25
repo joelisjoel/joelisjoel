@@ -80,7 +80,7 @@ the bottom of this file.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
-- Fri Dec 25, 2:17am PT, chapter videos: sagan_qa early warning on the seven listen copies (names and pace) sent to
+- Fri Dec 25, 2:06am PT, chapter videos: sagan_qa early warning on the seven listen copies (names and pace) sent to
   Quality with full provenance; Quality to rule on the names the recognizer flagged (Vardi and Fortnow first).
   Pre-publish steps are backlog 8c.
 - Fri Dec 25, 1:57am PT, chapter videos: all seven cut and sent as phone drafts for one listen (they replace the
