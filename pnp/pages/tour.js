@@ -7,23 +7,66 @@ const pt = d => new Date(d).toLocaleString('en-US', {timeZone: 'America/Los_Ange
 const day = d => new Date(d).toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'});
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function rope(T) {
-  const el = $('#rope'), W = el.clientWidth, H = el.clientHeight;
-  const e = T.sides.eq.pull, n = T.sides.ne.pull, share = e / (e + n);
-  const L = 16, R = W - 16, y = H * 0.5, knot = L + (R - L) * share, mid = (L + R) / 2;
-  const lab = (x, t, cls, anchor, yy) => `<text x="${x}" y="${yy}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+// Chapter 0: the rope. The knot leans toward the stronger pull (as on the tug page); under it, the knot's path since the
+// split, time running down. One motion: Replay walks the knot down that path through the three phases (tour.json history).
+const leanOf = (e, n) => (e + n > 0 ? (n - e) / (n + e) : 0);
+const ratioTxt = (e, n, dp) => { if (Math.min(e, n) < 1) return 'just starting';
+  const big = Math.max(e, n) / Math.min(e, n); return (big >= 10 ? Math.round(big) : big.toFixed(dp)) + '× to ' + (n >= e ? 'Not equal' : 'Equal'); };
+function rope(T, k = null) {
+  const el = $('#rope'), W = el.clientWidth, H = el.clientHeight, h = T.history;
+  const live = k === null, e = live ? T.sides.eq.pull : h.eq[k], n = live ? T.sides.ne.pull : h.ne[k];
+  const L = 16, R = W - 16, y = 54, mid = (L + R) / 2, X = lean => mid + lean * (R - L) / 2 * 0.94, knot = X(leanOf(e, n));
+  const lab = (x, yy, t, cls, anchor = 'middle') => `<text x="${x}" y="${yy}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+  let trace = '';
+  if (h) {
+    // from when both sides were under way (the first hours were a few steps each and swing the knot end to end)
+    const i0 = h.even.from, t0 = h.keys[i0], t1 = h.keys[h.keys.length - 1], top = y + 80, bot = H - 14, Y = t => top + (bot - top) * (t - t0) / (t1 - t0);
+    const last = live ? h.keys.length - 1 : k, pts = [], pk = h.bloom.peak;
+    for (let i = i0; i <= last; i++) pts.push(X(leanOf(h.eq[i], h.ne[i])).toFixed(1) + ',' + Y(h.keys[i]).toFixed(1));
+    const px = X(leanOf(h.eq[pk], h.ne[pk])), py = Y(h.keys[pk]);
+    const tick = (i, t) => `<line x1="${L}" y1="${Y(h.keys[i])}" x2="${L + 8}" y2="${Y(h.keys[i])}" stroke="#46524c"/>${lab(L + 12, Y(h.keys[i]) + 4, t, 'm', 'start')}`;
+    trace = `<line x1="${mid}" y1="${top}" x2="${mid}" y2="${bot}" stroke="#46524c" stroke-dasharray="3 5"/>
+      ${tick(i0, day(t0 * 1000))}${tick(h.still.from, day(h.keys[h.still.from] * 1000))}
+      ${lab(L + 12, bot + 4, live ? 'now' : '', 'm', 'start')}
+      ${last >= pk ? `<line x1="${px}" y1="${py + 6}" x2="${px}" y2="${Y(h.keys[h.still.from]) + 18}" stroke="#98a59e" stroke-dasharray="2 3"/>` + lab(Math.min(px + 4, R), Y(h.keys[h.still.from]) + 34, Math.round(h.bloom.peak_x) + '× on ' + day(h.keys[pk] * 1000), 'm', 'end') : ''}
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#ffb547" stroke-width="2" stroke-linejoin="round" opacity=".9"/>
+      ${live ? '' : `<circle cx="${pts[pts.length - 1].split(',')[0]}" cy="${pts[pts.length - 1].split(',')[1]}" r="4" fill="#ffb547"/>`}
+      ${lab(L, top - 14, "the knot's path ↓", 'm', 'start')}${live ? '' : lab(R, bot + 4, day(h.keys[k] * 1000), 'm', 'end')}`;
+  }
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>
     text{font:600 14px system-ui,sans-serif;fill:#eef1ef;paint-order:stroke;stroke:#111815;stroke-width:4px}
     .big{font:800 30px "Big Shoulders Display","Arial Narrow",sans-serif}.m{font:13px ui-monospace,Menlo,monospace;fill:#98a59e}
     .e{fill:#4da3ff}.n{fill:#ff5f64}</style>
-    <line x1="${mid}" y1="${y - 40}" x2="${mid}" y2="${y + 40}" stroke="#ffb547" stroke-dasharray="4 4"/>
-    ${lab(mid, 'the question', 'm', 'middle', y - 46)}
-    <line x1="${L}" y1="${y}" x2="${knot}" y2="${y}" stroke="#4da3ff" stroke-width="10" stroke-linecap="round"/>
-    <line x1="${knot}" y1="${y}" x2="${R}" y2="${y}" stroke="#ff5f64" stroke-width="10" stroke-linecap="round"/>
+    <line x1="${mid}" y1="${y - 14}" x2="${mid}" y2="${y + 14}" stroke="#ffb547" stroke-dasharray="4 4"/>
+    <line x1="${L}" y1="${y}" x2="${R}" y2="${y}" stroke="#ffb547" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+    <circle cx="${L}" cy="${y}" r="5" fill="#4da3ff"/><circle cx="${R}" cy="${y}" r="5" fill="#ff5f64"/>
     <circle cx="${knot}" cy="${y}" r="11" fill="#ffb547" stroke="#111815" stroke-width="3"/>
-    ${lab(L, 'Equal', 'big e', 'start', y - 18)}${lab(R, 'Not equal', 'big n', 'end', y - 18)}
-    ${lab(L, 'pull ' + fmt(Math.round(e)), 'm', 'start', y + 32)}${lab(R, 'pull ' + fmt(Math.round(n)), 'm', 'end', y + 32)}
-    ${lab(knot, (n / e).toFixed(2) + '× to Not equal', 'm', 'middle', y + 56)}</svg>`;
+    ${lab(L, y - 18, 'Equal', 'big e', 'start')}${lab(R, y - 18, 'Not equal', 'big n', 'end')}
+    ${live ? lab(L, y + 26, 'pull ' + fmt(Math.round(e)), 'm', 'start') + lab(R, y + 26, 'pull ' + fmt(Math.round(n)), 'm', 'end') : ''}
+    ${lab(Math.max(L + 70, Math.min(R - 70, knot)), y + 44, ratioTxt(e, n, live ? 2 : 1), 'm')}${trace}</svg>`;
+}
+let replaying = 0;
+function ropeSay(T, phase) {
+  const h = T.history, d = i => day(h.keys[i] * 1000), b = h.bloom;
+  return [`${d(h.even.from)} to ${d(b.from)}: neck and neck. The lead changed hands ${h.even.changes} times.`,
+    `${d(b.peak)}: in one hour Not equal's map gained ${fmt(b.ne_new_open)} open steps, and its pull jumped to ${b.peak_x}× Equal's. Over the next ${h.still.from - b.peak} hours Equal's open steps grew from ${fmt(b.eq_open_from)} to ${fmt(b.eq_open_to)}.`,
+    `The knot hasn't moved since ${d(h.still.from)}: ${ratioTxt(T.sides.eq.pull, T.sides.ne.pull, 2)}. Neither map has changed ${day(T.record_last_change) === d(h.still.from) ? 'since then' : 'since ' + day(T.record_last_change)}, and both pulls fade together as their open steps age.`][phase];
+}
+function replay(T) {
+  const h = T.history, id = ++replaying, btn = $('#replay'), say = $('#ropesay'), n = h.keys.length;
+  const legs = [[h.even.from, h.bloom.from, 3600], [h.bloom.from, h.still.from, 3000], [h.still.from, n - 1, 2400]];
+  btn.disabled = true;
+  const done = () => { rope(T); say.textContent = ropeSay(T, 2); btn.disabled = false; btn.textContent = 'Replay again'; };
+  if (reduce) { legs.forEach(([, b], p) => setTimeout(() => { if (id !== replaying) return; rope(T, b); say.textContent = ropeSay(T, p); if (p === 2) done(); }, p * 2600)); return; }
+  let leg = 0, t0 = performance.now(); say.textContent = ropeSay(T, 0);
+  const step = now => {
+    if (id !== replaying) return;
+    const [a, b, ms] = legs[leg], f = Math.min(1, (now - t0) / ms);
+    rope(T, Math.round(a + (b - a) * f));
+    if (f >= 1) { if (++leg === legs.length) return done(); t0 = now; say.textContent = ropeSay(T, leg); }
+    requestAnimationFrame(step);
+  };
+  rope(T, h.even.from); requestAnimationFrame(step);
 }
 
 function tally(T) {
@@ -322,11 +365,12 @@ function watchRec(T) {
 }
 
 let T = null, open = false;
-const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
+const draw = () => { if (!T) return; replaying++; $('#replay').disabled = false; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
+$('#replay').addEventListener('click', () => { if (T && T.history) replay(T); });
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
 const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder'].forEach(s => ro.observe($(s)));
 fetch('tour.json').then(r => r.json()).then(d => {
-  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
+  T = d; $('#asof').textContent = pt(d.generated_at); if (d.history) { $('#ropesay').textContent = ropeSay(d, 2); $('#replayrow').hidden = false; $('#replay').textContent = 'Replay since ' + day(d.history.keys[d.history.even.from] * 1000); } tally(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 

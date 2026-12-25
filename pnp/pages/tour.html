@@ -51,7 +51,7 @@ ol.say li::before{content:counter(s);position:absolute;left:0;top:2px;width:22px
 .panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
 .fig{position:relative;width:100%}
 .fig svg{display:block;width:100%;height:100%}
-#rope{height:150px}
+#rope{height:300px}
 .tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
 .tally h3{margin:0 0 6px;font:800 22px/1.1 var(--disp)}
 .tally dl{display:grid;grid-template-columns:max-content auto;gap:2px 12px;margin:0;font-size:14px}
@@ -257,6 +257,8 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
 .climber{position:absolute;left:15px;top:0;width:22px;height:22px;border-radius:50%;background:var(--amber);border:3px solid var(--card);box-shadow:0 0 0 2px var(--amber);transition:top .7s cubic-bezier(.3,.7,.3,1);z-index:2;pointer-events:none}
 .climbrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:4px}
 .climbrow .note{margin:0;flex:1 1 220px;color:var(--fg)}
+#ropesay{min-height:4.7em}
+@media(max-width:600px){#ropesay{min-height:6.2em}}
 .beside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .beside>div{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
 .beside b{font:800 19px/1.1 var(--disp)}
@@ -312,7 +314,8 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
   </div>
   <div class="pic">
     <div class="panel">
-      <div class="fig" id="rope" role="img" aria-label="Tug of war rope: each side's pull"></div>
+      <div class="fig" id="rope" role="img" aria-label="Tug of war rope: the knot leans toward the stronger pull; below it, the knot's path since the split"></div>
+      <div class="climbrow" id="replayrow" hidden><button id="replay">Replay since Dec 7</button><p class="note" id="ropesay" aria-live="polite"></p></div>
       <div class="tally" id="tally"></div>
       <p class="note" id="frozen"></p>
     </div>

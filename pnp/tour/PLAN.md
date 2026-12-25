@@ -82,6 +82,16 @@ the bottom of this file.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
+- Fri Dec 25, 5:40am PT, iteration 8: refresh, then backlog 10, first part. Record of Dec 25 13:29 UTC: lemmas 379,193 →
+  385,281, checked 285,901 → 288,996, refuted 44,372 → 44,539. No breakthrough; both maps still unchanged since Dec 13
+  15:16 UTC; pull Equal 442.0 → 440.4, Not equal 530.2 → 528.3 (ratio 1.20: both fade together as their open steps age).
+  Stripped snapshot `snapshots/2026-12-25T1329Z.json`. Chapter 0 gets its one motion: the rope now leans toward the
+  stronger pull, as on the tug page (it had leaned toward the weaker side, a bug), and under it runs the knot's path since
+  both sides got going, time running down; Replay walks it through three phases computed from the record (`history` in
+  tour.json): neck and neck Dec 7–11 (the lead changed hands 7 times), Dec 11 (Not equal gained 5,644 open steps in an
+  hour, pull 25.4× Equal's), still since Dec 13. Checked desktop, iPhone 13 and reduced motion: CSP 0, errors 0, no
+  outside requests, no sideways scroll, no usernames. Next: backlog 10, second part (chapter 3's lanes are the other
+  chapter without a motion). Blocked: nothing.
 - Fri Dec 25, 2:42am PT, chapter videos: second set of seven drafts sent, replacing every earlier copy: Saxena,
   Agrawal and Fortnow readings (af8fd61) and captions inside title-safe (d8812d6, Ops ruling). Each cut -15 LUFS, no
   black stretches, no metadata. Title-safe now flags only scene text near the edges (e.g. chapter 0's claim cards):

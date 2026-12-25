@@ -25,6 +25,12 @@
 #   reach     Equal lines only, written for the tour in tour/lines.json: how far success would go. 'all' aims at every
 #             input of an NP-complete problem (would settle it), 'short' would fall short of P = NP, 'special' covers
 #             special cases only, 'walls' maps a barrier or builds a tool. With 'why' (one line) and 'src' (its source).
+#   history   with the data dir's tug_hist.json (build_tug_history.py, same record): each side's pull every hour since the
+#             split, replayed from the record's timestamps (the replay's last pull can differ from tug_v2's by under 1%), and
+#             the three phases chapter 0 replays: EVEN, the days the lead kept changing hands (from when both sides first
+#             pull 10 or more until either first pulls three times the other's); BLOOM, from then until the ratio settles (Not equal's peak multiple, and how many
+#             open steps it gained in the hour-block before its peak); STILL, from the first hour after which the ratio
+#             stays within 1% of today's.
 # Nothing here is a probability or evidence for either answer: a count of checked steps measures work, not nearness.
 # Usage: build_tour_data.py <og data dir: map.json, prog/og-*.json, contributors.json, open/og-*.json> <out.json> [tug_v2.json]
 # With tug_v2.json (build_tug_v2.py on the same data dir), each side also gets its pull and its tug zones.
@@ -207,6 +213,22 @@ if TUG:
     for k, s in (('eq', '-1'), ('ne', '1')):
         res['sides'][k]['pull'] = tug['sides'][s]['pull']; res['sides'][k]['zones'] = tug['sides'][s]['count']
 res['champions'] = {k: res.get('champions', {}).get(k, {'side': cs, 'lines': 0, 'units': 0, 'counts': {}, 'top': []}) for k, cs, _ in CHAMPS}
+if os.path.exists(os.path.join(D, 'tug_hist.json')):
+    th = J('tug_hist.json'); assert abs(th['end'] - datetime.fromisoformat(res['generated_at'].replace('Z', '+00:00')).timestamp()) < 1, 'tug_hist.json is from another record'
+    E, N, K = th['sides']['-1']['pull'], th['sides']['1']['pull'], th['keys']
+    FIELD = th['cats'].index('field'); EO, NO = [c[FIELD] for c in th['sides']['-1']['count']], [c[FIELD] for c in th['sides']['1']['count']]
+    both = lambda i: min(E[i], N[i]) >= 10                     # both sides under way (the first hours are a few steps each)
+    start = next(i for i in range(len(E)) if both(i))
+    bloom = next(i for i in range(start, len(E)) if both(i) and max(E[i], N[i]) >= 3 * min(E[i], N[i]))
+    led = [1 if N[i] > E[i] else -1 for i in range(start, bloom) if both(i)]; changes = sum(a != b for a, b in zip(led, led[1:]))
+    peak = max(range(len(N)), key=lambda i: N[i] / max(E[i], 1))
+    r = [N[i] / E[i] if E[i] else 0 for i in range(len(E))]
+    still = max(i for i in range(len(r)) if abs(r[i] / r[-1] - 1) > 0.01) + 1
+    res['history'] = {'keys': [round(k) for k in K], 'eq': E, 'ne': N,
+                      'even': {'from': start, 'to': bloom, 'changes': changes},
+                      'bloom': {'from': bloom, 'to': still, 'peak': peak, 'peak_x': round(N[peak] / E[peak], 1),
+                                'ne_new_open': NO[peak] - NO[peak - 1] if peak else 0, 'eq_open_from': EO[peak], 'eq_open_to': EO[still]},
+                      'still': {'from': still}}
 json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
 for k, c in res['champions'].items(): print('  champion', k.ljust(9), c['lines'], 'lines', c['units'], 'units', c['counts'], '|', ', '.join(t['name'][:30] for t in c['top']))
 for s, v in res['sides'].items():
