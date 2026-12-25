@@ -62,13 +62,13 @@ function growth(g, s) {
   g.text('input size  n', PL.x1 + 70, PL.y0 + 44, { size: 32, font: 'mono', color: C.muted, align: 'right', alpha: fade(t, 0.5) });
   g.text('steps', PL.x0 + 24, PL.y1 - 24, { size: 32, font: 'mono', color: C.muted, align: 'left', alpha: fade(t, 0.5) });
   // "a fixed power of the input"
-  const fa = fade(t, 3.9) * (1 - fade(t, 7.2, 0.3));
+  const fa = fade(t, 4.1) * (1 - fade(t, 7.75, 0.3));
   if (fa > 0) {
     pow(g, 'n', 'k', 380, 290, { size: 110, color: C.fg, expColor: C.amber, alpha: fa, align: 'left' });
     g.text('k fixed: 2, 3, …', 380, 380, { size: 34, font: 'mono', color: C.muted, align: 'left', alpha: fa });
   }
   // the race
-  const n2 = PL.nmax * easeInOut(seg(t, 5.6, 6.9)), n3 = PL.nmax * easeInOut(seg(t, 6.45, 7.6)), ne = PL.nmax * easeIn2(seg(t, 7.2, 8.0));
+  const n2 = PL.nmax * easeInOut(seg(t, 5.85, 7.0)), n3 = PL.nmax * easeInOut(seg(t, 6.85, 7.9)), ne = PL.nmax * easeIn2(seg(t, 7.8, 8.7));
   if (n2 > 0) { const e = curve(g, n => n * n, n2, C.tru, 5); if (n2 > 4) g.text('n²', e[0] + 18, e[1] - 6, { size: 54, font: 'title', weight: 700, color: C.tru, align: 'left' }); }
   if (n3 > 0) { const e = curve(g, n => n ** 3, n3, C.fg, 6); if (n3 > 4) g.text('n³', e[0] + 18, Math.max(e[1], PL.y1 + 10) - 6, { size: 54, font: 'title', weight: 700, color: C.fg, align: 'left' }); }
   if (ne > 0) {
@@ -77,12 +77,12 @@ function growth(g, s) {
     if (ne > 6) pow(g, '2', 'n', lx, Math.max(e[1], 230), { size: 64, color: C.amber, align: 'left' });
   }
   // what that means for the puzzle: n = 1,000
-  const ra = fade(t, 7.55, 0.35);
+  const ra = fade(t, 8.75, 0.35);
   if (ra > 0) {
     g.text(`n = ${fmt(1000)} switches`, 380, 270, { size: 42, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: ra });
     g.text(`n³ = ${fmt(1000 ** 3)}`, 380, 340, { size: 42, font: 'mono', weight: 700, color: C.fg, align: 'left', alpha: ra });
-    const w = pow(g, '2', 'n', 380, 412, { size: 50, font: 'mono', color: C.amber, alpha: fade(t, 8.1, 0.35), align: 'left' });
-    g.text(`: a ${DIGITS_2_1000}-digit number`, 380 + w + 4, 412, { size: 42, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 8.1, 0.35) });
+    const w = pow(g, '2', 'n', 380, 412, { size: 50, font: 'mono', color: C.amber, alpha: fade(t, 9.2, 0.35), align: 'left' });
+    g.text(`: a ${DIGITS_2_1000}-digit number`, 380 + w + 4, 412, { size: 42, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 9.2, 0.35) });
   }
 }
 const easeIn2 = x => x * x;

@@ -51,14 +51,14 @@ function puzzle(g, s) {
   const t = s.lt;
   g.text('THE SWITCH PUZZLE', 120, 130, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 0.1), spacing: 4 });
   const off = new Array(SW.n + 1).fill(0);
-  const hot = t > 3.4 && t < 5.4 ? [4, 9] : [];
-  switches(g, off, { appear: seg(t, 0.9, 1.7), hot });
+  const hot = t > 3.65 && t < 5.6 ? [4, 9] : [];
+  switches(g, off, { appear: seg(t, 0.95, 1.7), hot });
   // the 1,000 under the last switch gets a word as "a thousand" lands
-  g.text('switches', swX(SW.n), SW.y + 132, { size: 28, font: 'sans', color: C.muted, alpha: fade(t, 1.6) });
-  RULES.forEach((r, k) => rule(g, r, k, { alpha: fade(t, 2.0 + k * 0.18, 0.3), hot: k === 0 && t > 3.4 && t < 5.4 }));
-  g.text('⋮', RX - 56, RY + RULES.length * RDY + 4, { size: 44, font: 'mono', color: C.muted, alpha: fade(t, 2.9) });
+  g.text('switches', swX(SW.n), SW.y + 132, { size: 28, font: 'sans', color: C.muted, alpha: fade(t, 1.55) });
+  RULES.forEach((r, k) => rule(g, r, k, { alpha: fade(t, 2.4 + k * 0.18, 0.3), hot: k === 0 && t > 3.65 && t < 5.6 }));
+  g.text('⋮', RX - 56, RY + RULES.length * RDY + 4, { size: 44, font: 'mono', color: C.muted, alpha: fade(t, 3.3) });
   // rule 1 points at its two switches
-  const hp = easeOut(seg(t, 3.5, 4.4)) * (1 - seg(t, 5.2, 5.6));
+  const hp = easeOut(seg(t, 3.7, 4.6)) * (1 - seg(t, 5.4, 5.8));
   if (hp > 0) {
     for (const v of [4, 9]) {
       const sx = swX(v - 1);
@@ -66,10 +66,10 @@ function puzzle(g, s) {
     }
   }
   // can you set them so every rule holds?
-  const q = backOut(seg(t, 5.6, 6.2));
+  const q = backOut(seg(t, 5.9, 6.5));
   if (q > 0) {
     g.text('?', 1460, 610, { size: 250 * q, font: 'title', weight: 700, color: C.amber });
-    g.text('every rule at once', 1460, 790, { size: 34, font: 'sans', color: C.muted, alpha: fade(t, 6.6) });
+    g.text('every rule at once', 1460, 790, { size: 34, font: 'sans', color: C.muted, alpha: fade(t, 7.25) });
   }
 }
 
