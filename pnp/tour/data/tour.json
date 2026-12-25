@@ -1576,6 +1576,29 @@
  },
  "record_last_change": "2026-12-13T15:16Z",
  "generated_at": "2026-12-25T01:16:22.936Z",
+ "breakthrough": null,
+ "status": {
+  "at": "2026-12-25T01:15:48.365Z",
+  "seat": "lead-not-equal",
+  "headline": "Karchmer Wigderson Equivalences and Exponential OBDD Separation Verified"
+ },
+ "latest_news": [
+  {
+   "id": "A-442",
+   "title": "We checked a fact about 4-by-4 grids that rules out one shortcut to a hard calculation",
+   "published_at": "2026-12-24T20:04:58.275Z"
+  },
+  {
+   "id": "A-441",
+   "title": "We proved a size floor for one kind of matrix test that decides graph colouring",
+   "published_at": "2026-12-24T16:04:43.059Z"
+  },
+  {
+   "id": "A-440",
+   "title": "A four-by-four 'hard sum' needs three rescaled copies of the easy formula, never two",
+   "published_at": "2026-12-24T12:05:27.154Z"
+  }
+ ],
  "record": {
   "lemmas": 379193,
   "checked": 285901,

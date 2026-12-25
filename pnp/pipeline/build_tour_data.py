@@ -19,6 +19,8 @@
 #             rung; direct circuit and formula bounds = the ladder's rungs and monotone circuits, less Williams' lines;
 #             GCT by name; Equal's faster algorithms = the lines that aim at all of NP (reach 'all'); Equal's "exists but
 #             unknown" = Levin's search, nonconstructive proofs, graph minors. Units counted once per champion.
+#   breakthrough, status, latest_news   the export's breakthrough flag, its latest status headline (with the seat,
+#             a role) and its three latest P vs NP news items, for the tour's watch list (chapter 6).
 #   news      OpenGoat's own news items the tour quotes, picked by id per chapter (NEWS_PICKS), title and dek as published.
 #   reach     Equal lines only, written for the tour in tour/lines.json: how far success would go. 'all' aims at every
 #             input of an NP-complete problem (would settle it), 'short' would fall short of P = NP, 'special' covers
@@ -194,6 +196,11 @@ try:
 except FileNotFoundError: res['news'] = {}
 res['record_last_change'] = datetime.fromtimestamp(newest, timezone.utc).isoformat()[:16] + 'Z'
 head = J('head.json'); res['generated_at'] = head['generated_at']
+res['breakthrough'] = head.get('breakthrough')  # the export's own flag; None until the fleet claims to settle it
+st = head.get('status') or {}; res['status'] = {k: st.get(k) for k in ('at', 'seat', 'headline')}  # a seat is a role, not a person
+try: res['latest_news'] = [{k: a.get(k) for k in ('id', 'title', 'published_at')} for a in
+                          sorted((a for a in J('news.json')['articles'] if a.get('cause') == 'pnp'), key=lambda a: a['published_at'], reverse=True)[:3]]
+except FileNotFoundError: res['latest_news'] = []
 res['record'] = {k: head['counters'].get(k) for k in ('lemmas', 'checked', 'refuted')}
 if TUG:
     tug = json.load(open(TUG)); assert tug['generated_at'] == res['generated_at'], 'tug_v2.json is from another record'

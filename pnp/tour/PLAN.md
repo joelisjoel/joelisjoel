@@ -64,8 +64,8 @@ the bottom of this file.
 4. Page skeleton and chapters 0–1.
 5. Chapter 2 (not equal), with the ladder.
 6. Chapter 3 (equal), with the lines. Done Dec 24.
-7. Chapters 4–6 (the styles, the champion lines, what to watch). Chapters 4 and 5 done Dec 24.
-8. Full check, the private preview, screenshots to Joel.
+7. Chapters 4–6 (the styles, the champion lines, what to watch). Done Dec 24.
+8. Full check, the private preview, screenshots to Joel. Done Dec 24.
 9. Quality review, through Ops.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
@@ -74,6 +74,15 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Thu Dec 24, 11:22pm PT, iteration 7 done: backlog 7 finished and backlog 8 (full check). No refresh (the last
+  is 6 hours old). Chapter 6, what would change the picture: a watch list of six results from the sources, each with a
+  lamp (open, claimed, or checked and accepted; only VP ≠ VNP is claimed, none is checked) and a link to its champion
+  line, plus rows computed from the record on each refresh: the export's breakthrough flag (empty in all 13 saved
+  snapshots), how long both maps have been unchanged (11 days), OpenGoat's latest news and the fleet's latest status
+  line. A closing "tour in one screen" recap of all seven chapters (RESEARCH C9). Full check of every chapter, desktop and
+  phone: CSP 0, errors 0, no sideways scroll, no overflow, no usernames, every chapter 6 source in RESEARCH. Asked
+  Quality for a review of chapters 0–6 through Ops (backlog 9). Next: act on Quality's review; then backlog 10 (design
+  rounds), with a refresh at the next run. Blocked: nothing.
 - Thu Dec 24, 5:27pm PT, iteration 6 done: refresh, then backlog 7, second part. Record of Dec 25 01:16 UTC: lemmas
   375,917 → 379,193, checked 284,048 → 285,901, refuted 44,309 → 44,372. No breakthrough; the Equal and Not equal maps
   are unchanged since Dec 13 15:16 UTC; pull Equal 442.0, Not equal 530.2 (ratio still 1.20). Stripped snapshot

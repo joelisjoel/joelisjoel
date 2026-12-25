@@ -554,3 +554,8 @@ and is not in this file.
   route"), so GCT has no line of its own, although Mulmuley, who founded it, said in 2012 "The technique will be
   GCT" (F5.5). Meta-complexity and proof complexity have no ranking quote from an expert (F5.15 is unconfirmed;
   F2.36 says why proof complexity counts).
+- C9 Chapter 6's watch list follows F6.1–F6.7, F0.1, F0.11, F0.14, F0.19, F0.20; its statuses are as of those
+  facts' dates. The record rows come from `tour.json` (`breakthrough`, `status`, `latest_news`, `record_last_change`):
+  the export's `breakthrough` field is empty in all 13 stripped snapshots in `snapshots/` (Nov 26 to Dec 25), and the
+  page says only that, not what would fill it. The status headline is OpenGoat's own text, shown with its seat (a role,
+  such as "lead-not-equal"). The closing recap restates the chapters, with their sources.

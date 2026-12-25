@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <title>P vs NP guided tour</title>
-<meta name="claude:search" content="A guided tour of P vs NP for curious readers: where the question stands, the two kinds of proof it would take, the case for each answer and the leading lines of argument, read alongside OpenGoat's public attack by a fleet of AI agents. Dark night-pitch graphics with a blue Equal side and a red Not equal side, a tug-of-war rope, a key and lock picture, a ladder of circuit classes to climb, lanes for each line of attack, a timeline of past surprises, a bolt beside a staircase for the two styles of argument, cards for the champion lines with expert quotes, and dated notes with sources. Also called a P versus NP explainer or field guide.">
+<meta name="claude:search" content="A guided tour of P vs NP for curious readers: where the question stands, the two kinds of proof it would take, the case for each answer and the leading lines of argument, read alongside OpenGoat's public attack by a fleet of AI agents. Dark night-pitch graphics with a blue Equal side and a red Not equal side, a tug-of-war rope, a key and lock picture, a ladder of circuit classes to climb, lanes for each line of attack, a timeline of past surprises, a bolt beside a staircase for the two styles of argument, cards for the champion lines with expert quotes, a watch list of the results that would change the picture, and dated notes with sources. Also called a P versus NP explainer or field guide.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,6 +201,26 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
 .whenrow b{display:block;font:800 34px/1 var(--disp);color:var(--fg)}
 .mood{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .mood .q{margin:0}
+.watch{list-style:none;margin:0;padding:0}
+.watch li{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,11em);gap:4px 14px;padding:12px 0;border-top:1px solid var(--rule)}
+.watch li:first-child{border-top:0}
+.lamp{width:18px;height:18px;border-radius:50%;border:2.5px solid #5d6a63;margin-top:3px}
+.watch li[data-s=claimed] .lamp{border-color:var(--amber);background:radial-gradient(circle,var(--amber) 0 42%,transparent 47%);animation:breathe 2.4s ease-in-out infinite}
+.watch li[data-s=checked] .lamp{border-color:var(--fg);background:var(--fg)}
+.watch h4{margin:0;font:800 20px/1.15 var(--disp)}
+.watch p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.watch .ln{display:inline-block;margin-top:4px;font-size:13px}
+.watch .st{font-size:14px;line-height:1.4}
+.watch .st b{display:block;font:700 13px var(--mono);color:var(--fg)}
+.watch li[data-s=claimed] .st b{color:var(--amber)}
+.watchsub{margin:18px 0 2px;font:800 18px/1.1 var(--disp);color:var(--muted)}
+@keyframes breathe{50%{box-shadow:0 0 0 7px rgba(255,181,71,.16)}}
+.recap{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.recap li{padding:12px 0;border-top:1px solid var(--rule)}
+.recap a{display:block;color:var(--fg);text-decoration:none;font:800 21px/1.15 var(--disp)}
+.recap a b{font:700 13px var(--mono);color:var(--muted);margin-right:8px}
+.recap a:hover,.recap a:focus-visible{text-decoration:underline}
+.recap p{margin:4px 0 0;font-size:15px;line-height:1.45}
 .claimsh{margin:0 0 4px;font:800 22px/1.1 var(--disp)}
 .ladder{position:relative;list-style:none;margin:6px 0 0;padding:0}
 .ladder>li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}
@@ -241,7 +261,7 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
 .wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:10px}
 .wide .beside{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wide .rec{margin-top:56px}
-@media(min-width:861px){#neq .body,#eq .body,#styles .body,#champs .body{position:sticky;top:64px;align-self:start}}
+@media(min-width:861px){#neq .body,#eq .body,#styles .body,#champs .body,#watch .body{position:sticky;top:64px;align-self:start}}
 .news{list-style:none;margin:8px 0 0;padding:0}
 .news li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
 .news time{display:block;font:12px var(--mono);color:var(--muted)}
@@ -250,13 +270,14 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
 @media(max-width:520px){.beside,.wide .beside{grid-template-columns:minmax(0,1fr)}.ladder>li{grid-template-columns:40px minmax(0,1fr);column-gap:8px}.ladder>li.barrier{padding-left:52px}.barrier::before{width:24px}.climber{left:9px}.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
 @media(max-width:560px){.duel{grid-template-columns:minmax(0,1fr)}.duel .eqf,.duel .nef,.bridge{grid-column:auto;grid-row:auto}.duel svg{height:250px}.vsr{grid-template-columns:repeat(2,minmax(0,1fr))}.vsr>span{grid-column:1/-1}.vsr:first-child>span{display:none}.frow{grid-template-columns:minmax(0,1fr)}.frow .fl{grid-column:auto}}
 @media(max-width:560px){.glance li{grid-template-columns:minmax(0,1fr) 4.2em}.glance a{grid-column:1/-1}.trk{grid-template-columns:minmax(0,1fr);gap:10px}.trk li{padding:0 0 0 28px}.trk li::before{top:20px;bottom:-12px;left:7px;right:auto;width:2px;height:auto}.trk .wall i{left:4px}.mood{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *,.climber,.track i{transition:none!important}}
+@media(max-width:560px){.watch li{grid-template-columns:26px minmax(0,1fr)}.watch .st{grid-column:2}.recap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#key *,.climber,.track i{transition:none!important}.lamp{animation:none!important}}
 </style>
 
 <header class="band"><div class="wrap">
   <h1>P vs NP: the case for each side</h1>
   <p class="find">Nobody has proved either answer. This tour shows what each side would have to prove, what OpenGoat's fleet of AI agents has built for each, and which lines of argument look strongest.</p>
-  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · chapters 0–5 of 6 built</p>
+  <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of <span id="asof">…</span> · all seven chapters, a draft</p>
 </div></header>
 
 <nav aria-label="Chapters"><ol>
@@ -266,7 +287,7 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
   <li><a href="#eq"><b>3</b>The case for equal</a></li>
   <li><a href="#styles"><b>4</b>How the styles differ</a></li>
   <li><a href="#champs"><b>5</b>The champion lines</a></li>
-  <li><span><b>6</b>What to watch</span></li>
+  <li><a href="#watch"><b>6</b>What to watch</a></li>
 </ol></nav>
 
 <main>
@@ -594,8 +615,45 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <p class="next">Next in the tour: what would change the picture, and what to watch.</p>
+<section class="band" id="watch"><div class="wrap ch">
+  <div class="head">
+    <div class="num">Chapter 6</div>
+    <h2>What would change the picture</h2>
+    <p class="lede">A few specific results would truly move the question. Here is what to watch, in the wider world and in OpenGoat's record.</p>
+  </div>
+  <div class="body">
+    <ol class="say">
+      <li>Watch for these: NEXP without small circuits, NP without ACC<sup>0</sup> circuits, any strong lower bound for Frege proofs. None is in this year's AI results. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
+      <li>Watch whether experts confirm VP ≠ VNP, and whether its method works for ordinary circuits. Both proofs use a "compression" step and then diagonalization, which Aaronson says "should let these arguments evade the infamous natural proofs barrier." <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
+      <li>On the Equal side, watch for SAT methods faster still, or any NP-complete problem in polynomial time.</li>
+      <li>In the record, watch for new proved steps on these lines, refutations, and anything stated in Lean about P vs NP itself. Lance Fortnow doubts a proof will come that way; Aaronson notes that "so far, not one of the AI results with Lean certificates has needed to be retracted." <span class="src"><a href="https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html">Fortnow, June 10</a></span>, <span class="src"><a href="https://scottaaronson.blog/?p=10344">Aaronson, Nov 20</a></span></li>
+      <li>Until a proof is checked, the question stays open. No count of steps settles it. Bill Gasarch plans another poll "If P=?NP is not resolved within the next 10 years." <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
+    </ol>
+  </div>
+  <div class="pic">
+    <div class="panel">
+      <h3 class="claimsh">The watch list</h3>
+      <p class="note" style="margin-top:0">Hollow lamp: open. Amber: claimed, under review. Solid: checked and accepted. None is solid yet.</p>
+      <ol class="watch">
+      <li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>No small circuits for NEXP</h4><p>Counts: a proof that some problem in NEXP needs circuits of superpolynomial size. The next big step on Williams' road, still short of NP.</p><a class="ln" href="#c-williams">Line: Williams' method</a></div><div class="st"><b>open</b>Missing from this year's AI results, Aaronson noted on Oct 7. <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>The next rungs of the ladder</h4><p>Counts: NP itself against ACC<sup>0</sup> circuits, or NEXP against small threshold circuits (TC<sup>0</sup>).</p><a class="ln" href="#c-direct">Line: direct circuit and formula bounds</a></div><div class="st"><b>open</b>ACC<sup>0</sup> fell only for NEXP (2011) and NQP (2018). <span class="src"><a href="https://eccc.weizmann.ac.il/report/2017/188/">Murray, Williams</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>A strong lower bound for Frege proofs</h4><p>Counts: any superpolynomial lower bound for Frege or Extended Frege proofs.</p><a class="ln" href="#c-pcx">Line: proof complexity</a></div><div class="st"><b>open</b>None known. <span class="src"><a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol362-itcs2026/LIPIcs.ITCS.2026.99/LIPIcs.ITCS.2026.99.pdf">ITCS 2026</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>Finding the smallest circuit shown NP-hard</h4><p>Counts: a proof that MCSP, the problem of finding the smallest circuit for a function, is NP-hard.</p><a class="ln" href="#c-meta">Line: meta-complexity</a></div><div class="st"><b>open</b><span class="src"><a href="https://www.quantamagazine.org/complexity-theorys-50-year-journey-to-the-limits-of-knowledge-20230817/">Quanta 2023</a></span></div></li><li data-s="claimed"><span class="lamp" aria-hidden="true"></span><div><h4>VP ≠ VNP confirmed, then carried to ordinary circuits</h4><p>Counts: human experts accept the Nov 23 proofs, and their method gives a lower bound for ordinary (Boolean) circuits.</p><a class="ln" href="#c-alg">Line: algebraic circuits</a></div><div class="st"><b>claimed Nov 23</b>Checked in Lean; human review under way. <span class="src"><a href="https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai">Harvard SEAS</a></span></div></li><li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>SAT faster still, or any NP-complete problem in polynomial time</h4><p>Counts: a method faster than October's for 3-SAT; polynomial time for any NP-complete problem would settle the question.</p><a class="ln" href="#c-fastalg">Line: faster algorithms</a></div><div class="st"><b>open</b>A faster 3-SAT method was claimed in October, still far from polynomial. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson</a></span></div></li>
+      </ol>
+      <h4 class="watchsub">In OpenGoat's record, updated with each refresh</h4>
+      <ol class="watch" id="watchrec"></ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="recap"><div class="wrap">
+  <h2 class="claimsh" style="font-size:clamp(28px,4vw,40px)">The tour in one screen</h2>
+  <ol class="recap">
+    <li><a href="#where"><b>0</b>Where it stands</a><p>Open. No accepted proof either way, and the Clay prize is unclaimed.</p></li>
+    <li><a href="#kinds"><b>1</b>Two kinds of proof</a><p>P = NP needs one fast method. P ≠ NP needs an argument about every possible method.</p></li>
+    <li><a href="#neq"><b>2</b>The case for not equal</a><p>Most experts say P ≠ NP: decades of failed searches, and thousands of problems that stand or fall together. But the circuit ladder has been stuck, for NP, since 1987.</p></li>
+    <li><a href="#eq"><b>3</b>The case for equal</a><p>Experts have been surprised before, and some fast methods are proved to exist that nobody can write down.</p></li>
+    <li><a href="#styles"><b>4</b>How the styles differ</a><p>One bad input kills an Equal attempt; Not equal arguments stall at barriers. Williams' method joins the two.</p></li>
+    <li><a href="#champs"><b>5</b>The champion lines</a><p id="recap5">Six lines for P ≠ NP and two for P = NP. None has a known route to the end.</p></li>
+    <li><a href="#watch"><b>6</b>What to watch</a><p>Human review of VP ≠ VNP, NEXP without small circuits, and the record's own breakthrough flag.</p></li>
+  </ol>
 </div></section>
 </main>
 
@@ -909,12 +967,30 @@ function orderChamps(by) {
 $('#ordx').addEventListener('click', () => orderChamps('x'));
 $('#ordf').addEventListener('click', () => orderChamps('f'));
 
+// Chapter 6: the record's own watch rows, from tour.json (breakthrough flag, when the maps last changed, latest news).
+const seatName = v => { const m = /^lead-(.+)$/.exec(v || ''), x = (m ? m[1] : (v || 'main')).replace(/-/g, ' '); return x.charAt(0).toUpperCase() + x.slice(1) + (m ? ' lead' : ''); };
+function watchRec(T) {
+  const gen = new Date(T.generated_at), last = new Date(T.record_last_change), days = Math.floor((gen - last) / 864e5);
+  const rows = [], row = (st, h, p, b, t) => `<li data-s="${st}"><span class="lamp" aria-hidden="true"></span><div><h4>${h}</h4><p>${p}</p></div><div class="st"><b>${b}</b>${t}</div></li>`;
+  const bt = T.breakthrough;
+  rows.push(row(bt ? 'claimed' : 'open', 'The breakthrough flag', `OpenGoat's export carries a field named breakthrough. ${bt ? 'This record fills it.' : 'It has been empty in every saved record since Nov 26.'}`,
+    bt ? 'raised' : 'not raised', bt ? esc(typeof bt === 'string' ? bt : JSON.stringify(bt)).slice(0, 200) : `As of ${esc(pt(T.generated_at))}.`));
+  rows.push(row('open', 'New lines on either side', "Counts: new lines or new steps on the fleet's Equal and Not equal maps.",
+    days > 1 ? `unchanged ${days} days` : 'changing', `Both maps last changed ${esc(day(T.record_last_change))}; the record's other counters keep growing.`));
+  const n = (T.latest_news || [])[0];
+  if (n) rows.push(row('open', "OpenGoat's latest news", esc(n.title) + '.', esc(day(n.published_at)), 'Their own report, not checked by this tour.'));
+  if (T.status && T.status.headline) rows.push(row('open', "The fleet's latest status line", esc(T.status.headline) + '.', esc(pt(T.status.at)), `From the fleet's ${esc(seatName(T.status.seat))} seat.`));
+  $('#watchrec').innerHTML = rows.join('');
+  const C = T.champions || {}, top = Object.entries(C).sort((a, b) => (b[1].counts.proved || 0) - (a[1].counts.proved || 0))[0];
+  if (top) $('#recap5').textContent = `Six lines for P ≠ NP and two for P = NP. None has a known route to the end. The fleet works hardest on ${({williams: "Williams' method", direct: 'direct circuit bounds', fastalg: 'faster algorithms', pcx: 'proof complexity', alg: 'algebraic circuits', meta: 'meta-complexity', exist: "Levin's search", gct: 'geometric complexity theory'})[top[0]]}.`;
+}
+
 let T = null, open = false;
 const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
 const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder'].forEach(s => ro.observe($(s)));
 fetch('tour.json').then(r => r.json()).then(d => {
-  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); lanes(d); styles(d); champs(d); draw(); boltPic(); stairPic();
+  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 </script>
