@@ -15,7 +15,7 @@ import { W, H, FPS, C, FONT, GLOW } from './tokens.js';
 import { G } from './g.js';
 import { clamp, seg, easeOut, rng } from './ease.js';
 
-const CAPTION = { size: 40, maxW: 1560, y: H - 64 };
+const CAPTION = { size: 40, maxW: 1560, y: H - 84 };  // bottom row inside title-safe (5% from the edge), Ops ruling Dec 25
 const WIPE_S = 0.25;
 
 const V = new URLSearchParams(location.search).get('v') || 'v0';
