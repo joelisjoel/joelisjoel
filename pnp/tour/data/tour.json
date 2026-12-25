@@ -786,12 +786,12 @@
      ]
     }
    },
-   "pull": 532.3,
+   "pull": 530.2,
    "zones": {
     "field": 3345,
     "parked": 149,
-    "endzone": 6693,
-    "stands": 8100,
+    "endzone": 6692,
+    "stands": 8101,
     "refuted": 181,
     "withdrawn": 1318,
     "truth": 0
@@ -1230,7 +1230,7 @@
     }
    },
    "last_change": "2026-12-13T15:16Z",
-   "pull": 443.8,
+   "pull": 442.0,
    "zones": {
     "field": 2604,
     "parked": 981,
@@ -1278,6 +1278,238 @@
   {
    "key": "oth",
    "label": "Other"
+  }
+ ],
+ "champions": {
+  "williams": {
+   "side": "ne",
+   "lines": 3,
+   "units": 3811,
+   "counts": {
+    "proved": 3474,
+    "open": 213,
+    "withdrawn": 107,
+    "refuted": 12,
+    "parked": 5
+   },
+   "top": [
+    {
+     "name": "Route map to NEXP outside P/poly",
+     "units": 2193,
+     "proved": 2002,
+     "open": 158
+    },
+    {
+     "name": "Williams' algorithmic method",
+     "units": 1297,
+     "proved": 1168,
+     "open": 55
+    },
+    {
+     "name": "From circuits for NEXP to P ≠ NP",
+     "units": 321,
+     "proved": 304,
+     "open": 0
+    }
+   ]
+  },
+  "meta": {
+   "side": "ne",
+   "lines": 3,
+   "units": 204,
+   "counts": {
+    "withdrawn": 9,
+    "proved": 157,
+    "open": 32,
+    "refuted": 4,
+    "parked": 2
+   },
+   "top": [
+    {
+     "name": "The hardness of finding hardness",
+     "units": 134,
+     "proved": 97,
+     "open": 30
+    },
+    {
+     "name": "Hardness magnification",
+     "units": 50,
+     "proved": 42,
+     "open": 0
+    },
+    {
+     "name": "One-way functions from Kolmogorov complexity",
+     "units": 20,
+     "proved": 18,
+     "open": 2
+    }
+   ]
+  },
+  "gct": {
+   "side": "ne",
+   "lines": 0,
+   "units": 0,
+   "counts": {},
+   "top": []
+  },
+  "alg": {
+   "side": "ne",
+   "lines": 5,
+   "units": 942,
+   "counts": {
+    "proved": 825,
+    "open": 55,
+    "withdrawn": 42,
+    "parked": 8,
+    "refuted": 12
+   },
+   "top": [
+    {
+     "name": "Checking tensor decompositions",
+     "units": 328,
+     "proved": 273,
+     "open": 39
+    },
+    {
+     "name": "Matrix rigidity",
+     "units": 273,
+     "proved": 246,
+     "open": 2
+    },
+    {
+     "name": "The algebraic route",
+     "units": 203,
+     "proved": 178,
+     "open": 12
+    }
+   ]
+  },
+  "pcx": {
+   "side": "ne",
+   "lines": 4,
+   "units": 1020,
+   "counts": {
+    "proved": 888,
+    "open": 60,
+    "withdrawn": 62,
+    "parked": 6,
+    "refuted": 4
+   },
+   "top": [
+    {
+     "name": "Proof complexity, rung by rung",
+     "units": 505,
+     "proved": 435,
+     "open": 24
+    },
+    {
+     "name": "Algebraic proof systems",
+     "units": 211,
+     "proved": 174,
+     "open": 24
+    },
+    {
+     "name": "What weak arithmetic cannot prove",
+     "units": 161,
+     "proved": 143,
+     "open": 9
+    }
+   ]
+  },
+  "direct": {
+   "side": "ne",
+   "lines": 24,
+   "units": 3483,
+   "counts": {
+    "proved": 2830,
+    "withdrawn": 379,
+    "parked": 48,
+    "open": 204,
+    "refuted": 22
+   },
+   "top": [
+    {
+     "name": "Circuit depth as a communication game",
+     "units": 573,
+     "proved": 452,
+     "open": 37
+    },
+    {
+     "name": "Depth-three circuits",
+     "units": 390,
+     "proved": 355,
+     "open": 7
+    },
+    {
+     "name": "Threshold circuits (TC0)",
+     "units": 246,
+     "proved": 212,
+     "open": 19
+    }
+   ]
+  },
+  "fastalg": {
+   "side": "eq",
+   "lines": 3,
+   "units": 2829,
+   "counts": {
+    "proved": 1820,
+    "withdrawn": 956,
+    "parked": 8,
+    "open": 36,
+    "refuted": 9
+   },
+   "top": [
+    {
+     "name": "Sweep the graph, keep a summary",
+     "units": 1361,
+     "proved": 1165,
+     "open": 36
+    },
+    {
+     "name": "Climb the sum-of-squares ladder",
+     "units": 1356,
+     "proved": 543,
+     "open": 0
+    },
+    {
+     "name": "Peel the graph to its 3-core",
+     "units": 112,
+     "proved": 112,
+     "open": 0
+    }
+   ]
+  },
+  "exist": {
+   "side": "eq",
+   "lines": 2,
+   "units": 145,
+   "counts": {
+    "proved": 116,
+    "withdrawn": 23,
+    "parked": 6
+   },
+   "top": [
+    {
+     "name": "Levin's universal search as one machine",
+     "units": 118,
+     "proved": 105,
+     "open": 0
+    },
+    {
+     "name": "One explicit candidate in place of an existence claim",
+     "units": 27,
+     "proved": 11,
+     "open": 0
+    }
+   ]
+  }
+ },
+ "permanent_eq": [
+  {
+   "name": "Write the permanent as a small determinant",
+   "proved": 5760,
+   "refuted": 633
   }
  ],
  "news": {
@@ -1343,10 +1575,10 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-24T13:12:25.822Z",
+ "generated_at": "2026-12-25T01:16:22.936Z",
  "record": {
-  "lemmas": 375917,
-  "checked": 284048,
-  "refuted": 44309
+  "lemmas": 379193,
+  "checked": 285901,
+  "refuted": 44372
  }
 }

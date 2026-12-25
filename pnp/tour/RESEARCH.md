@@ -546,3 +546,11 @@ and is not in this file.
   news: A-404 (Dec 17, a graph of at most sixteen dots beats a candidate three-colouring test) and A-423 (Dec 21, a
   ceiling on a classic formula-size method, likely Khrapchenko's, C2). Narration facts: F4.1–F4.5, F1.8, F2.16–F2.18,
   F2.28, F3.16, F0.7, F0.10.
+- C8 Chapter 5's champion lines follow STORYBOARD chapter 5 and facts F5.1–F5.15, F2.15, F2.24, F2.26–F2.38,
+  F0.7–F0.14, F3.6–F3.9. Each card's "the fleet" line comes from `champions` in `tour.json`
+  (`build_tour_data.py`, CHAMPS): each of the fleet's lines is matched by its own statement to at most one champion,
+  as the script's header says. "Experts' order" is this tour's order, not a ranking anyone published. Finding, Dec 24:
+  across the Equal and Not equal maps, only one step mentions geometric complexity theory (inside "The algebraic
+  route"), so GCT has no line of its own, although Mulmuley, who founded it, said in 2012 "The technique will be
+  GCT" (F5.5). Meta-complexity and proof complexity have no ranking quote from an expert (F5.15 is unconfirmed;
+  F2.36 says why proof complexity counts).

@@ -64,7 +64,7 @@ the bottom of this file.
 4. Page skeleton and chapters 0–1.
 5. Chapter 2 (not equal), with the ladder.
 6. Chapter 3 (equal), with the lines. Done Dec 24.
-7. Chapters 4–6 (the styles, the champion lines, what to watch). Chapter 4 done Dec 24.
+7. Chapters 4–6 (the styles, the champion lines, what to watch). Chapters 4 and 5 done Dec 24.
 8. Full check, the private preview, screenshots to Joel.
 9. Quality review, through Ops.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
@@ -74,6 +74,16 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Thu Dec 24, 5:27pm PT, iteration 6 done: refresh, then backlog 7, second part. Record of Dec 25 01:16 UTC: lemmas
+  375,917 → 379,193, checked 284,048 → 285,901, refuted 44,309 → 44,372. No breakthrough; the Equal and Not equal maps
+  are unchanged since Dec 13 15:16 UTC; pull Equal 442.0, Not equal 530.2 (ratio still 1.20). Stripped snapshot
+  `snapshots/2026-12-25T0116Z.json`. Chapter 5, the champion lines: eight lines (six for P ≠ NP, two for P = NP), each a
+  card running from its best result past the barrier it must beat to what it would reach, with expert quotes and the
+  fleet's own work on it (`champions` in tour.json, RESEARCH C8). An at-a-glance list on top reorders by the fleet's work:
+  Williams' method and direct circuit bounds lead, and geometric complexity theory, which Mulmuley expects to be the
+  technique, has no line of its own. A "When? Nobody agrees" box (2018 poll; Aaronson against Fortnow). Checked desktop and
+  phone (all chapters): CSP 0, errors 0, no sideways scroll, no usernames. Next: chapter 6 (what to watch), then backlog 8.
+  Blocked: nothing.
 - Thu Dec 24, 11:25am PT, iteration 5 done: backlog 7, first part. No refresh (the record of Dec 24 13:12 UTC is 6
   hours old). Chapter 4, how the styles differ: an Equal attempt as one bolt that one bad input breaks, above a heap of
   its steps shown false (one mark per ten), beside Not equal as a staircase of circuit classes stopped below the natural

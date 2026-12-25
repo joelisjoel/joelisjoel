@@ -14,6 +14,11 @@
 #             of its statement before its Known:/Barrier: notes, first match wins), or beside it (monotone, algebraic, proof complexity, meta-complexity,
 #             the barriers as theorems, other models). A rung's work is the union of the units under its lines, so a
 #             unit is counted once per rung (it may still sit on two rungs).
+#   champions The lines experts take most seriously (tour chapter 5, CHAMPS below), each matched to the fleet's lines:
+#             Williams' method by name (algorithmic method, NEXP); meta-complexity, algebraic circuits and proof complexity by their
+#             rung; direct circuit and formula bounds = the ladder's rungs and monotone circuits, less Williams' lines;
+#             GCT by name; Equal's faster algorithms = the lines that aim at all of NP (reach 'all'); Equal's "exists but
+#             unknown" = Levin's search, nonconstructive proofs, graph minors. Units counted once per champion.
 #   news      OpenGoat's own news items the tour quotes, picked by id per chapter (NEWS_PICKS), title and dek as published.
 #   reach     Equal lines only, written for the tour in tour/lines.json: how far success would go. 'all' aims at every
 #             input of an NP-complete problem (would settle it), 'short' would fall short of P = NP, 'special' covers
@@ -63,6 +68,19 @@ RUNGS = [  # (key, pattern); order matters
 NEWS_PICKS = {'neq': ['A-423', 'A-425', 'A-407'],  # the ladder: formula size (Dec 21, two), the 2004 permanent argument (Dec 18)
               'eq': ['A-440', 'A-433', 'A-415', 'A-404'],  # Equal: permanent as determinants, matchgates, the hunt, a counterexample
               'styles': ['A-404', 'A-423']}  # the styles, in this order: an Equal shortcut killed by one graph; a ceiling on a Not equal method
+
+HEAD = lambda t: re.split(r'\b(?:Barrier|Known|Best known|Different now):', t)[0][:260]
+WILL = lambda L: bool(re.search(r'Williams algorithmic|[Aa]lgorithmic method|NEXP', HEAD(L['title'])))
+CHAMPS = [  # (key, side, test on a line); order = the tour's order
+    ('williams', 'ne', WILL),
+    ('meta', 'ne', lambda L: L['rung'] == 'meta' and not WILL(L)),
+    ('gct', 'ne', lambda L: bool(re.search(r'GCT|[Gg]eometric complexity|orbit closure|[Oo]ccurrence obstruction|plethysm', HEAD(L['title'])))),
+    ('alg', 'ne', lambda L: L['rung'] == 'alg' and not WILL(L)),
+    ('pcx', 'ne', lambda L: L['rung'] == 'pcx'),
+    ('direct', 'ne', lambda L: L['rung'] in ('ppoly', 'nc1', 'tc0', 'acc', 'ac0p', 'ac0', 'mono') and not WILL(L)),
+    ('fastalg', 'eq', lambda L: L.get('reach') == 'all'),
+    ('exist', 'eq', lambda L: bool(re.search(r'Levin|universal search|[Nn]onconstructive|[Gg]raph minor', HEAD(L['title'])))),
+]
 
 def rung(t):
     head = re.split(r'\b(?:Barrier|Known|Best known|Different now):', t)[0][:220]  # the line's own aim, not its notes
@@ -150,6 +168,16 @@ for p in m['programs']:
     res['sides'][side] = {'program': p['title'], 'units': N, 'counts': dict(cnt), 'lines_total': len(lines),
                           'lines': lines[:TOP], 'families': {k: {'lines': fam[k], 'proved': fam_proved[k]} for k in fam},
                           'last_change': datetime.fromtimestamp(last, timezone.utc).isoformat()[:16] + 'Z'}
+    for key, cs, test in CHAMPS:
+        if cs != side: continue
+        g = [L for L in lines if test(L)]; u = set().union(*(under[L['id']] for L in g)) if g else set()
+        ch = {'side': side, 'lines': len(g), 'units': len(u), 'counts': dict(Counter(ST.get(st[j], 'other') for j in u)),
+              'top': [{'name': L['name'], 'units': L['units'], 'proved': L['counts'].get('proved', 0), 'open': L['counts'].get('open', 0)}
+                      for L in sorted(g, key=lambda L: -L['units'])[:3]]}
+        res.setdefault('champions', {})[key] = ch
+    if side == 'eq':  # the permanent as a determinant: the Equal side's answer to the algebraic line, in the other direction
+        g = [L for L in lines if re.search(r'[Pp]ermanent|PERMANENT', HEAD(L['title']))]
+        res['permanent_eq'] = [{'name': L['name'], 'proved': L['counts'].get('proved', 0), 'refuted': L['counts'].get('refuted', 0)} for L in g]
     if side == 'ne':
         rg = {}
         for L in lines:
@@ -171,7 +199,9 @@ if TUG:
     tug = json.load(open(TUG)); assert tug['generated_at'] == res['generated_at'], 'tug_v2.json is from another record'
     for k, s in (('eq', '-1'), ('ne', '1')):
         res['sides'][k]['pull'] = tug['sides'][s]['pull']; res['sides'][k]['zones'] = tug['sides'][s]['count']
+res['champions'] = {k: res.get('champions', {}).get(k, {'side': cs, 'lines': 0, 'units': 0, 'counts': {}, 'top': []}) for k, cs, _ in CHAMPS}
 json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
+for k, c in res['champions'].items(): print('  champion', k.ljust(9), c['lines'], 'lines', c['units'], 'units', c['counts'], '|', ', '.join(t['name'][:30] for t in c['top']))
 for s, v in res['sides'].items():
     print(s, v['units'], v['counts'], 'lines', v['lines_total'], 'last', v['last_change'])
     for L in v['lines'][:8]: print('   ', L['family'], L['name'][:40].ljust(40), L['units'], L['counts'], 'recent', L['recent'])
