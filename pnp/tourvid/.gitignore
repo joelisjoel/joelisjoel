@@ -1,0 +1,5 @@
+# renders, audio and derived data stay out of git; a cut is committed only after Joel has watched it
+*/frames/
+*/audio/
+*/out/
+data/

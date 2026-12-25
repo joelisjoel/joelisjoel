@@ -1,0 +1,207 @@
+# The seven narrations of the tour videos, one per tour chapter (pnp/pages/tour.html). Sources: pnp/tour/RESEARCH.md
+# (fact ids in the comments) and pnp/tour/data/tour.json (the record of Dec 25, 01:16 UTC). Writes v0..v6/narration.json.
+import json, os, re
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SAY = [  # spoken forms; captions keep the symbols
+    ('VP ≠ VNP', 'V P does not equal V N P'), ('P ≠ NP', 'P does not equal NP'), ('P = NP', 'P equals NP'),
+    ('P vs NP', 'P versus NP'), ('3-SAT', 'three-SAT'), ('3SUM', 'three-sum'), ('NEXP', 'N-E-X-P'),
+    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bɑːbˈaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'),
+]
+def say(t):
+    for a, b in SAY: t = t.replace(a, b)
+    return t
+def L(i, text, **k):
+    d = {'id': i, 'text': text}; s = say(text)
+    if s != text: d['say'] = s
+    d.update(k); return d
+TITLE = lambda i: {'id': i, 'text': '', 'silent': 3.0}
+
+V = {}
+V['v0'] = ('Where it stands', [
+ ('c0', 'Where it stands', [TITLE('t0'),
+  L('a1', 'If an answer is easy to check, is it also easy to find? That is P vs NP, and after fifty-five years, nobody knows.'),  # F1.1, Cook 1971
+  L('a2', 'It is one of the seven Millennium Prize Problems. Since 2000, a proof either way has carried a million-dollar prize. It is still unclaimed.'),  # F0.3
+  L('a3', 'This autumn, that silence began to feel strange. AI systems started posting proofs of problems that had stood for decades.')]),
+ ('c1', 'An autumn of proofs', [
+  L('b1', 'In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean.'),  # F0.6
+  L('b2', 'The same week, two researchers working with an Anthropic model sped up 3SUM and shortest paths, past limits believed for half a century.'),  # F0.9
+  L('b3', 'In late October, both labs claimed a faster method for 3-SAT. If it holds, it refutes a famous guess, the Exponential Time Hypothesis.'),  # F0.7
+  L('b4', 'In November, a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, was verified independently by the Lean community.'),  # F0.16
+  L('b5', 'Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP ≠ VNP, the algebraic cousin of our question. Human experts are still checking them.'),  # F0.10, F0.11
+  L('b6', 'But notice what is missing. As Scott Aaronson wrote in October: P ≠ NP is not there.'),  # F0.1
+  L('b7', 'The proofs landed all around the question without touching it. Even his confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.')]),  # F2.15
+ ('c2', "OpenGoat's attack", [
+  L('c1', 'One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.'),  # F0.18
+  L('c2', 'Since December 7th, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.'),
+  L('c3', 'A third program, called Truth, collects facts that either side can use. It does not take a side.'),
+  L('c4', 'Every attempt is broken into small claims called lemmas. As of Christmas Eve, the record holds 379,000 of them, and 286,000 have been checked.'),  # tour.json record
+  L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. Right now Not equal pulls 530 to Equal\'s 442.'),  # tug_v2.json pull
+  L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.'),
+  L('c7', 'And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.')]),  # record_last_change
+ ('c3', 'The tour ahead', [
+  L('d1', 'So, where does it stand? Open. No accepted proof either way.'),
+  L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),
+  L('d3', 'Then the case for not equal, the case for equal, how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.')]),
+])
+V['v1'] = ('Two kinds of proof', [
+ ('c0', 'Two kinds of proof', [TITLE('t0'),
+  L('a1', 'Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?'),
+  L('a2', 'Checking an answer is easy. Set the switches and read down the list. Finding one is another matter.'),
+  L('a3', 'A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.')]),
+ ('c1', 'P and NP', [
+  L('b1', 'That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find.'),  # F1.1
+  L('b2', 'Quick has a precise meaning: a number of steps that grows like a fixed power of the input, n squared or n cubed, not two to the n.'),  # F1.1
+  L('b3', 'Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea on his own.'),  # F1.2, F1.4
+  L('b4', 'Every problem in NP can be translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.'),  # F1.3
+  L('b5', 'A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Super Mario Bros.'),  # F1.5, F1.6
+  L('b6', 'They stand or fall together. One key would open every lock.')]),
+ ('c2', 'The asymmetry', [
+  L('c1', 'Now the two answers. To prove P = NP, you build one thing: a single method, proved correct and fast on every input.'),  # F1.7
+  L('c2', 'To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet.'),
+  L('c3', 'That is a statement about all algorithms at once, and we have very few tools for those.'),
+  L('c4', 'Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.'),  # F1.7, F2.16
+  L('c5', 'The proof is a thought experiment. Give every computer a magic helper. In some worlds, P then equals NP; in others, it does not. An argument that ignores the helper cannot tell them apart.'),  # F2.16
+  L('c6', 'So decades without a proof of P ≠ NP are weak evidence. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.')]),  # F1.8
+ ('c3', 'Smaller walls first', [
+  L('d1', 'That is why the Not equal side starts with weaker machines: circuits, fixed wirings of AND, OR and NOT gates.'),  # F2.19
+  L('d2', 'Proving that NP has no small circuits would prove P ≠ NP. Experts cannot yet prove it even for far bigger classes.'),  # F2.19, F0.1
+  L('d3', 'In OpenGoat\'s record, Not equal\'s biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open.'),  # tour.json, F6.1
+  L('d4', 'Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it.')]),
+])
+V['v2'] = ('The case for not equal', [
+ ('c0', 'The case for not equal', [TITLE('t0'),
+  L('a1', 'Ask complexity theorists, and most will tell you that P ≠ NP.'),
+  L('a2', 'Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those he counts as experts.'),  # F2.1, F2.2
+  L('a3', 'Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive.')]),  # F2.6
+ ('c1', 'The evidence', [
+  L('b1', 'Why so sure, without a proof? First, the search. For half a century, with every incentive, nobody has found a fast method for an NP-complete problem.'),  # F2.7
+  L('b2', 'That argument took a hit this autumn: a claimed new 3-SAT method beats the old limit, though it is still far from fast. Aaronson lowered his confidence from 97 to 95 percent.'),  # F0.7, F2.15
+  L('b3', 'Second, the electric fence. For many problems, the best known method and the best hardness proof meet at exactly the same line.'),  # F2.8
+  L('b4', 'In set cover, the simple greedy method gets within a factor of about log n, and doing any better is NP-hard. If P = NP, why would so many fences line up so neatly?'),  # F2.8
+  L('b5', 'Third, the world it would make. If P = NP, Aaronson wrote, everyone who could appreciate a symphony would be Mozart.')]),  # F2.7
+ ('c2', 'The ladder', [
+  L('c1', 'But belief is not proof. Proof attempts climb a ladder of circuits, from weak machines toward real computers.'),  # 2d
+  L('c2', 'The bottom rungs fell in the 1980s. Shallow circuits cannot compute parity. Circuits without NOT gates cannot find cliques.'),  # F2.21, F2.22
+  L('c3', 'In 1987, even with gates that count modulo a prime, majority still needs exponential size.'),  # F2.23
+  L('c4', 'For NP itself, that is where the climb stalled. For ordinary circuits, the best bound for any explicit problem is about 3.1 gates per input. Linear, not super-polynomial.'),  # F2.27
+  L('c5', 'Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP.')]),  # F2.24
+ ('c3', 'The barriers', [
+  L('d1', 'Why so stuck? Three barriers, each a theorem about proofs themselves.'),
+  L('d2', 'Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it.'),  # F2.16
+  L('d3', 'Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.'),  # F2.17
+  L('d4', 'Algebrization, 2008: even the algebraic tricks behind some famous results fall short.'),  # F2.18
+  L('d5', 'Here is the twist. November\'s proofs of VP ≠ VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.'),  # F0.14
+  L('d6', 'They do not imply P ≠ NP. But after them, he nudged his confidence back up to 96 percent.'),  # F0.13, F2.15
+  L('d7', 'In OpenGoat\'s record, Not equal has eighty lines and nearly fifteen thousand checked steps. Only about one in a hundred of its settled steps was shown false. Next, the case for equal.')]),  # tour.json
+])
+V['v3'] = ('The case for equal', [
+ ('c0', 'The case for equal', [TITLE('t0'),
+  L('a1', 'If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before.'),
+  L('a2', 'Theorists once expected several famous classes to differ, and proofs showed they were the same. Their intuitions had been wrong.'),  # F3.1
+  L('a3', 'One piece of advice, recalled from John Hopcroft: even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal.')]),  # F3.2
+ ('c1', 'Surprises', [
+  L('b1', 'Algorithms have surprised us too. In 1979, linear programming, the math of scheduling and shipping, was shown to be solvable in polynomial time.'),  # F3.3
+  L('b2', 'In 2002, three researchers proved that testing whether a number is prime is in P.'),  # F3.4
+  L('b3', 'In 2015, László Babai found a far faster way to tell whether two networks are the same network in disguise. An error turned up, and he fixed it within days.'),  # F3.5
+  L('b3b', 'Leslie Valiant\'s holographic algorithms found fast methods, almost by accident, for problems that looked hard. Whether they can ever reach an NP-complete problem is still open.'),  # F3.14
+  L('b4', 'And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths. None is a fast method for an NP-complete problem.')]),  # F3.15
+ ('c2', 'Exists, but unknown', [
+  L('c1', 'The deepest case for equal is stranger. Graph minor theory proves that certain fast tests exist, without giving any way to write most of them down.'),  # F3.6
+  L('c2', 'Donald Knuth says this tipped the balance for him. He believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive.'),  # F3.7
+  L('c3', 'About its exponent, he wrote: I also think human beings will never know such a value.'),  # F3.7
+  L('c4', 'Leonid Levin showed something like it. If P = NP, a program you could write today would already find satisfying settings fast whenever they exist. We just could not prove how fast, and it would be useless in practice.'),  # F3.13
+  L('c5', 'So P = NP might be true and change nothing. As Moshe Vardi put it: the space of algorithms is very large, and we are only at the beginning of its exploration.')]),  # F3.9
+ ('c3', 'The graveyard', [
+  L('d0', 'Equal has its graveyard too. When Gerhard Woeginger stopped keeping his list in 2016, it held 116 claimed proofs, in both directions.'),  # F2.14
+  L('d1', 'Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.'),  # F3.16
+  L('d2', 'In OpenGoat\'s record, Equal has seventy-two lines. Only three aim at all of NP, holding about eighteen hundred checked steps.'),  # tour.json reach all
+  L('d3', 'Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.'),  # tour.json
+  L('d4', 'And Equal\'s steps were shown false six times as often as Not equal\'s. Most are small checks, and that says nothing about who is right. It says something about style. That is next.')]),  # tour.json 6.2
+])
+V['v4'] = ('How the styles differ', [
+ ('c0', 'How the styles differ', [TITLE('t0'),
+  L('a1', 'Equal and Not equal are not just opposite answers. They are opposite kinds of work.'),
+  L('a2', 'Equal builds a method. Not equal builds a wall that every method must hit.')]),
+ ('c1', 'How attempts die', [
+  L('b1', 'An Equal attempt can die in a single stroke. One bad input, where the method fails or runs too slowly, and it is over.'),  # F4.2
+  L('b2', 'OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring.'),  # news A-404
+  L('b3', 'A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough.'),  # F4.2
+  L('b3b', 'The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style.'),  # F4.2, F2.16–F2.18
+  L('b4', 'Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.'),  # news A-423, C2
+  L('b5', 'So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.'),  # tour.json rates
+  L('b6', 'Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.')]),  # C7
+ ('c2', 'Two kinds of hope', [
+  L('c1', 'That is why experts hold two views at once. Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.'),  # F4.1
+  L('c2', 'An algorithm can appear overnight. A lower bound has to get past every barrier first.')]),
+ ('c3', 'Where they meet', [
+  L('d1', 'But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them.'),  # F2.28
+  L('d2', 'If you can check circuits for satisfiability even slightly faster than brute force, then certain huge problems cannot have small circuits of that kind. A faster algorithm becomes a lower bound.'),  # F2.28
+  L('d3', 'In his words: to separate NEXP from a circuit class, we need only design faster satisfiability algorithms for those circuits.'),  # F2.28
+  L('d4', 'That is how he proved the ACC⁰ bound in 2011.'),  # F2.24
+  L('d4b', 'Why does it work? Suppose the huge problems did have small circuits. Then the fast checker would let you solve all of them a little faster than a time hierarchy theorem allows. That cannot happen, so the small circuits cannot exist.'),  # F2.28, F2.29
+  L('d4c', 'Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether his proof truly does.'),  # F2.29
+  L('d5', 'Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. He even jokes about the ultimate barriers to lower bounds, also known as algorithms.'),  # F4.4, F4.3
+  L('d6', 'This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other. Neither settles P vs NP.'),  # F4.5
+  L('d7', 'Next: the champion lines, and the ones experts think could one day succeed.')]),
+])
+V['v5'] = ('The champion lines', [
+ ('c0', 'The champion lines', [TITLE('t0'),
+  L('a1', 'If P vs NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one.'),  # F5.7
+  L('a2', 'Here are eight that come up most in expert writing and polls. Six aim at not equal, two at equal.')]),
+ ('c1', 'For not equal', [
+  L('b1', 'One: Williams\' algorithmic method, turning faster algorithms into lower bounds. Its best result reaches problems far bigger than NP.'),  # F2.28, F2.24
+  L('b2', 'Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance.'),  # F5.4
+  L('b3', 'Two: direct attacks on circuits and formulas, rung by rung. Timothy Gowers called a direct attack still the best way to go.'),  # F5.6
+  L('b4', 'Three: geometric complexity theory, which uses algebraic geometry and symmetry to show the permanent is no small determinant. Its founder, Ketan Mulmuley: the technique will be GCT.'),  # F2.33, F5.5
+  L('b5', 'Its simplest tools were ruled out in 2016, and this year\'s algebraic breakthrough came without it.'),  # F2.34, F0.14
+  L('b6', 'Four: algebraic circuits first, then ordinary ones. VP ≠ VNP is now claimed and checked in Lean, with human review under way. The question is whether its method carries over.'),  # F0.10, F0.11, F0.13
+  L('b7', 'Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs.'),  # F2.36–F2.38
+  L('b8', 'Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones.')]),  # F2.30, F2.32
+ ('c2', 'For equal', [
+  L('c1', 'For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found.')]),  # F3.7
+ ('c3', 'Where the fleet works', [
+  L('d1', 'Now compare where OpenGoat\'s fleet puts its effort, by checked steps on each line.'),
+  L('d2', 'Williams\' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.'),  # tour.json champions
+  L('d3', 'Geometric complexity theory, the line its founder expects to win, has no line of its own.'),  # champions.gct
+  L('d4', 'Remember, these counts measure effort, not how close a line is to a proof.')]),
+ ('c4', 'When?', [
+  L('e1', 'So when? In Gasarch\'s 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.'),  # F5.12
+  L('e2', 'This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far.'),  # F5.2
+  L('e3', 'In June, before the autumn\'s results, Fortnow said we do not even have a viable approach, and that he does not expect a proof in his lifetime, by people or machines.'),  # F5.3
+  L('e4', 'Peter Shor said it best: I think nobody can see more than 30 years in the future.')]),  # F5.14
+])
+V['v6'] = ('What to watch', [
+ ('c0', 'What to watch', [TITLE('t0'),
+  L('a0', 'Every chapter of this tour has ended in the same place: open. So what would change that?'),
+  L('a1', 'No count of steps will settle P vs NP. A few specific results would truly move it. Here is what to watch.')]),
+ ('c1', 'Milestones', [
+  L('b1', 'First: problems checkable in exponential time, shown to need big circuits. It is the next great step on Williams\' road, and as of October, still open.'),  # F6.1, F0.1
+  L('b2', 'Second: the next rungs of the ladder. NP itself against counting circuits, or exponential time against threshold circuits.'),  # F6.2
+  L('b3', 'Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs. None is known.'),  # F6.3
+  L('b4', 'Fourth: is finding the smallest circuit for a function NP-hard? Nobody knows, and the answer sits at the heart of meta-complexity.'),  # F6.4, F2.32
+  L('b5', 'Fifth: VP ≠ VNP. Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits.'),  # F6.5
+  L('b6', 'And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright.')]),  # F6.6
+ ('c2', 'Reading a claim', [
+  L('c1', 'When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says.'),  # F0.11
+  L('c2', 'So far, Aaronson noted in November, not one of the AI results with Lean certificates has needed to be retracted.'),  # F0.20
+  L('c3', 'Fortnow doubts a proof of P vs NP will come through Lean at all, because complexity theory is messy to formalize.'),  # F0.19
+  L('c4', 'And ask whether a result is about the question itself or a cousin. VP ≠ VNP is a cousin: it does not imply P ≠ NP, and no implication in that direction is known.')]),  # F0.13
+ ('c3', 'In the record', [
+  L('d1', 'In OpenGoat\'s record, watch three signals.'),
+  L('d2', 'Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.'),  # snapshots
+  L('d3', 'Watch for new lines on either map. Both have been unchanged since Dec 13, while the counters keep growing.'),  # record_last_change
+  L('d3b', 'And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.'),
+  L('d4', 'And watch their news. The latest, on Christmas Eve: they checked a fact about four-by-four grids that rules out one shortcut to a hard calculation.')]),  # latest_news A-442
+ ('c4', 'Still open', [
+  L('e0', 'So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.'),
+  L('e1', 'Bill Gasarch plans another poll if the question is not resolved within the next ten years.'),  # F6.7
+  L('e2', 'Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.')]),
+])
+for v, (title, chapters) in V.items():
+    cfg = {'series': 'P vs NP: a guided tour', 'video': int(v[1]), 'title': title,
+           'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 4.0,
+           'chapters': [{'id': cid, 'title': ct, 'n': k, 'lines': lines} for k, (cid, ct, lines) in enumerate(chapters)]}
+    os.makedirs(os.path.join(ROOT, v, 'scenes'), exist_ok=True)
+    json.dump(cfg, open(os.path.join(ROOT, v, 'narration.json'), 'w'), indent=1, ensure_ascii=False)
+    words = sum(len(l['text'].split()) for c in chapters for l in c[2])
+    print(v, title, words, 'words')

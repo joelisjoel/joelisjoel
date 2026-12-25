@@ -1,0 +1,129 @@
+{
+ "series": "P vs NP: a guided tour",
+ "video": 1,
+ "title": "Two kinds of proof",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 4.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Two kinds of proof",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 3.0
+    },
+    {
+     "id": "a1",
+     "text": "Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?"
+    },
+    {
+     "id": "a2",
+     "text": "Checking an answer is easy. Set the switches and read down the list. Finding one is another matter."
+    },
+    {
+     "id": "a3",
+     "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "P and NP",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find."
+    },
+    {
+     "id": "b2",
+     "text": "Quick has a precise meaning: a number of steps that grows like a fixed power of the input, n squared or n cubed, not two to the n."
+    },
+    {
+     "id": "b3",
+     "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea on his own."
+    },
+    {
+     "id": "b4",
+     "text": "Every problem in NP can be translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete."
+    },
+    {
+     "id": "b5",
+     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Super Mario Bros."
+    },
+    {
+     "id": "b6",
+     "text": "They stand or fall together. One key would open every lock."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The asymmetry",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the two answers. To prove P = NP, you build one thing: a single method, proved correct and fast on every input.",
+     "say": "Now the two answers. To prove P equals NP, you build one thing: a single method, proved correct and fast on every input."
+    },
+    {
+     "id": "c2",
+     "text": "To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet.",
+     "say": "To prove P does not equal NP, you must rule out every possible method, including ones nobody has imagined yet."
+    },
+    {
+     "id": "c3",
+     "text": "That is a statement about all algorithms at once, and we have very few tools for those."
+    },
+    {
+     "id": "c4",
+     "text": "Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question."
+    },
+    {
+     "id": "c5",
+     "text": "The proof is a thought experiment. Give every computer a magic helper. In some worlds, P then equals NP; in others, it does not. An argument that ignores the helper cannot tell them apart."
+    },
+    {
+     "id": "c6",
+     "text": "So decades without a proof of P ≠ NP are weak evidence. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
+     "say": "So decades without a proof of P does not equal NP are weak evidence. As Scott Aaronson says, lower bounds are harder to prove than upper bounds."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Smaller walls first",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "That is why the Not equal side starts with weaker machines: circuits, fixed wirings of AND, OR and NOT gates."
+    },
+    {
+     "id": "d2",
+     "text": "Proving that NP has no small circuits would prove P ≠ NP. Experts cannot yet prove it even for far bigger classes.",
+     "say": "Proving that NP has no small circuits would prove P does not equal NP. Experts cannot yet prove it even for far bigger classes."
+    },
+    {
+     "id": "d3",
+     "text": "In OpenGoat's record, Not equal's biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open.",
+     "say": "In Open Goat's record, Not equal's biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open."
+    },
+    {
+     "id": "d4",
+     "text": "Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it."
+    }
+   ]
+  }
+ ]
+}

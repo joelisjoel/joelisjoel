@@ -1,0 +1,137 @@
+{
+ "series": "P vs NP: a guided tour",
+ "video": 5,
+ "title": "The champion lines",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 4.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "The champion lines",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 3.0
+    },
+    {
+     "id": "a1",
+     "text": "If P vs NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one.",
+     "say": "If P versus NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one."
+    },
+    {
+     "id": "a2",
+     "text": "Here are eight that come up most in expert writing and polls. Six aim at not equal, two at equal."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "For not equal",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "One: Williams' algorithmic method, turning faster algorithms into lower bounds. Its best result reaches problems far bigger than NP."
+    },
+    {
+     "id": "b2",
+     "text": "Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance."
+    },
+    {
+     "id": "b3",
+     "text": "Two: direct attacks on circuits and formulas, rung by rung. Timothy Gowers called a direct attack still the best way to go."
+    },
+    {
+     "id": "b4",
+     "text": "Three: geometric complexity theory, which uses algebraic geometry and symmetry to show the permanent is no small determinant. Its founder, Ketan Mulmuley: the technique will be GCT.",
+     "say": "Three: geometric complexity theory, which uses algebraic geometry and symmetry to show the permanent is no small determinant. Its founder, Ketan [Mulmuley](/mˈʊlmʊleɪ/): the technique will be GCT."
+    },
+    {
+     "id": "b5",
+     "text": "Its simplest tools were ruled out in 2016, and this year's algebraic breakthrough came without it."
+    },
+    {
+     "id": "b6",
+     "text": "Four: algebraic circuits first, then ordinary ones. VP ≠ VNP is now claimed and checked in Lean, with human review under way. The question is whether its method carries over.",
+     "say": "Four: algebraic circuits first, then ordinary ones. V P does not equal V N P is now claimed and checked in Lean, with human review under way. The question is whether its method carries over."
+    },
+    {
+     "id": "b7",
+     "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs."
+    },
+    {
+     "id": "b8",
+     "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "For equal",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found.",
+     "say": "For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path [Knuth](/kənˈuːθ/) expects, a fast method proved to exist but never found."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Where the fleet works",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now compare where OpenGoat's fleet puts its effort, by checked steps on each line.",
+     "say": "Now compare where Open Goat's fleet puts its effort, by checked steps on each line."
+    },
+    {
+     "id": "d2",
+     "text": "Williams' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800."
+    },
+    {
+     "id": "d3",
+     "text": "Geometric complexity theory, the line its founder expects to win, has no line of its own."
+    },
+    {
+     "id": "d4",
+     "text": "Remember, these counts measure effort, not how close a line is to a proof."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "When?",
+   "n": 4,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never."
+    },
+    {
+     "id": "e2",
+     "text": "This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far.",
+     "say": "This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P does not equal NP is not far."
+    },
+    {
+     "id": "e3",
+     "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and that he does not expect a proof in his lifetime, by people or machines."
+    },
+    {
+     "id": "e4",
+     "text": "Peter Shor said it best: I think nobody can see more than 30 years in the future."
+    }
+   ]
+  }
+ ]
+}

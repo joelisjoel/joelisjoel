@@ -1,0 +1,137 @@
+{
+ "series": "P vs NP: a guided tour",
+ "video": 0,
+ "title": "Where it stands",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 4.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Where it stands",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 3.0
+    },
+    {
+     "id": "a1",
+     "text": "If an answer is easy to check, is it also easy to find? That is P vs NP, and after fifty-five years, nobody knows.",
+     "say": "If an answer is easy to check, is it also easy to find? That is P versus NP, and after fifty-five years, nobody knows."
+    },
+    {
+     "id": "a2",
+     "text": "It is one of the seven Millennium Prize Problems. Since 2000, a proof either way has carried a million-dollar prize. It is still unclaimed."
+    },
+    {
+     "id": "a3",
+     "text": "This autumn, that silence began to feel strange. AI systems started posting proofs of problems that had stood for decades."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "An autumn of proofs",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean."
+    },
+    {
+     "id": "b2",
+     "text": "The same week, two researchers working with an Anthropic model sped up 3SUM and shortest paths, past limits believed for half a century.",
+     "say": "The same week, two researchers working with an Anthropic model sped up three-sum and shortest paths, past limits believed for half a century."
+    },
+    {
+     "id": "b3",
+     "text": "In late October, both labs claimed a faster method for 3-SAT. If it holds, it refutes a famous guess, the Exponential Time Hypothesis.",
+     "say": "In late October, both labs claimed a faster method for three-SAT. If it holds, it refutes a famous guess, the Exponential Time Hypothesis."
+    },
+    {
+     "id": "b4",
+     "text": "In November, a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, was verified independently by the Lean community."
+    },
+    {
+     "id": "b5",
+     "text": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP ≠ VNP, the algebraic cousin of our question. Human experts are still checking them.",
+     "say": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that V P does not equal V N P, the algebraic cousin of our question. Human experts are still checking them."
+    },
+    {
+     "id": "b6",
+     "text": "But notice what is missing. As Scott Aaronson wrote in October: P ≠ NP is not there.",
+     "say": "But notice what is missing. As Scott Aaronson wrote in October: P does not equal NP is not there."
+    },
+    {
+     "id": "b7",
+     "text": "The proofs landed all around the question without touching it. Even his confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.",
+     "say": "The proofs landed all around the question without touching it. Even his confidence moved twice: from 97 percent down to 95 after the three-SAT claim, then up to 96 after V P does not equal V N P."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "OpenGoat's attack",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.",
+     "say": "One project attacks the question head on, in public. Open Goat, a project by Ami and Lior, runs a fleet of AI agents, with Lean as the only judge."
+    },
+    {
+     "id": "c2",
+     "text": "Since December 7th, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.",
+     "say": "Since December 7th, the fleet has worked in two programs. Equal tries to prove P equals NP. Not equal tries to prove they differ."
+    },
+    {
+     "id": "c3",
+     "text": "A third program, called Truth, collects facts that either side can use. It does not take a side."
+    },
+    {
+     "id": "c4",
+     "text": "Every attempt is broken into small claims called lemmas. As of Christmas Eve, the record holds 379,000 of them, and 286,000 have been checked."
+    },
+    {
+     "id": "c5",
+     "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. Right now Not equal pulls 530 to Equal's 442."
+    },
+    {
+     "id": "c6",
+     "text": "But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would."
+    },
+    {
+     "id": "c7",
+     "text": "And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.",
+     "say": "And the maps of both programs have not changed since December thirteenth, even as the counters keep climbing."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "The tour ahead",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So, where does it stand? Open. No accepted proof either way."
+    },
+    {
+     "id": "d2",
+     "text": "In this series we go deeper. Next: why the two answers need completely different kinds of proof."
+    },
+    {
+     "id": "d3",
+     "text": "Then the case for not equal, the case for equal, how the two styles of argument differ, the champion lines experts watch, and what would really change the picture."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+# P vs NP: a guided tour, as seven videos
+
+One narrated explainer of about three minutes for each chapter of the guided tour (`../pages/tour.html`), asked for by
+Joel on Dec 24, 2026: "put each chapter into a 3-minute video explainer and go deep." The tour's chapters, research
+(`../tour/RESEARCH.md`) and data (`../tour/data/tour.json`) are the source; the videos explain more than the page can.
+
+| Video | Chapter | Narration |
+|---|---|---|
+| v0 | Where it stands | `v0/narration.json` |
+| v1 | Two kinds of proof | `v1/narration.json` |
+| v2 | The case for not equal | `v2/narration.json` |
+| v3 | The case for equal | `v3/narration.json` |
+| v4 | How the styles differ | `v4/narration.json` |
+| v5 | The champion lines | `v5/narration.json` |
+| v6 | What to watch | `v6/narration.json` |
+
+The scripts are written in `_gen/scripts.py`, with the research fact behind each line in a comment; it writes the
+seven `narration.json` files. `BRIEF.md` is the brief for the scene builders.
+
+## How it's made
+
+One kit for all seven: `src/` (the player, drawing kit and `series.js`, the shared title card, end card and helpers)
+and `tools/`, copied from `../explainer` (the tug-of-war explainer) and pointed at a video folder with `V=`:
+
+```bash
+python3 _gen/scripts.py                       # narration.json for every video
+VIDEOS="v0 v1" ./_gen/voice_all.sh            # Kokoro + the Medi voice + the voice track
+V=v2 node tools/preview.mjs --chapter c1 --n 12
+V=v2 node tools/render.mjs --workers 3
+V=v2 MUSIC=house SCORE=<path>/score_78.flac LUFS=-15 ABR=256k bash tools/encode_vo.sh out/pnp-tour-2.mp4
+```
+
+`data/` (not committed) holds `tour.json`, `tug_v2.json` and `tug_hist.json` from the pipeline. Every number on screen
+is computed from them. Voice: Medi 2026-12-02a (`tools/voice/`). Music: the series score, "Seven Eighths", faded over
+each end card. A cut is committed once Joel has watched it.
