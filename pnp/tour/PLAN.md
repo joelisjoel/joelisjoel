@@ -75,6 +75,12 @@ the bottom of this file.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
+- Fri Dec 25, 1:58am PT, chapter videos: all seven cut and sent as phone drafts for one listen (they replace the
+  first chapter 1). Quality's second pass: one more on-screen fix (chapter 4's wall card and chapter 5's bridge say
+  "of that kind" / "of that class"), László, Babai, Sudoku and Levent said right, chapter 1's switch puzzle and the
+  definition of quick read slower (d9d3be1, 2577332). Each cut: -15 LUFS, no black stretches; 2:51.5 to 3:17.
+  Quality's full check (sagan_qa) runs here on each cut; the first two need a sources.md for their numbers (a
+  pre-publish step) and list name readings for a reviewer to confirm. Publishing waits for Quality's pass and a yes.
 - Fri Dec 25, 1:17am PT, chapter videos: scene builders re-keyed all seven to the fixed scripts (cc45674, 68fb32c).
   Quality re-read the scripts: PASS with one must-fix: v4 d4 had said "no small circuits" (NEXP outside P/poly, still open),
   so it now says small shallow (ACC0) in words and on screen; three nits taken (54dcd88). A review packet
