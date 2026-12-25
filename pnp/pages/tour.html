@@ -100,11 +100,9 @@ footer p{max-width:80ch;margin:0 0 8px}
 .fl em.eqc{color:var(--eq)}
 .neqc{color:var(--neq)}
 .why{margin:2px 0 0;font-size:14px;color:var(--muted)}
-.strip{position:relative;height:40px;margin:16px 8px 4px;border-top:2px solid #5d6a63}
-.strip i{position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--eq);border:2px solid var(--card);transform:translateX(-50%)}
-.strip i.c{background:var(--muted)}
-.strip i.q{background:var(--card);border:2px dashed var(--amber);right:-8px;left:auto;transform:none}
-.strip span{position:absolute;top:10px;transform:translateX(-50%);font:13px var(--mono);color:var(--muted);white-space:nowrap}
+#board{height:300px;margin-top:8px}
+#boardsay{min-height:3.2em}
+@media(max-width:519px){#board{height:424px}#boardsay{min-height:4.7em}}
 .surp{list-style:none;margin:4px 0 0;padding:0}
 .surp li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:4px 10px;padding:9px 0;border-top:1px solid var(--rule);font-size:15px;line-height:1.4}
 .surp time{font:13px/1.6 var(--mono);color:var(--muted)}
@@ -452,13 +450,8 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
     </div>
     <div class="panel" style="margin-top:14px">
       <h3 class="claimsh">We've been surprised before</h3>
-      <div class="strip" aria-hidden="true">
-        <i class="c" style="left:1.72%"></i><span style="left:3%">1971</span>
-        <i style="left:15.52%"></i><span style="left:15.52%">1979</span>
-        <i style="left:55.17%"></i><span style="left:55.17%">2002</span>
-        <i style="left:77.59%"></i><span style="left:77.59%">2015</span>
-        <i style="left:96.55%"></i><span style="left:92%">2026</span>
-      </div>
+      <div class="fig" id="board" role="img" aria-label="A map of problems in three zones: in P, unsettled, and NP-complete behind a wall. Linear programming, primes and graph isomorphism moved from unsettled toward P; no NP-complete problem has crossed the wall."></div>
+      <div class="climbrow"><button id="play">Play 1971 to 2026</button><p class="note" id="boardsay" aria-live="polite"></p></div>
       <ol class="surp">
         <li><time>1971</time><div>Cook poses P vs NP. <span class="src"><a href="https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf">Cook 1971</a></span></div></li>
         <li><time>1979</time><div>Linear programming in polynomial time, by the ellipsoid method. Slow in practice.<span class="chip">polynomial</span> <span class="src"><a href="https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf">Khachiyan</a></span></div></li>

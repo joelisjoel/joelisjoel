@@ -82,6 +82,15 @@ the bottom of this file.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
+- Fri Dec 25, 11:24am PT, iteration 9: backlog 10, second part. No refresh (the record of Dec 25 13:29 UTC is 6 hours old).
+  Chapter 3 gets its one motion: "We've been surprised before" is now a map of problems (in P, unsettled, and
+  NP-complete behind a wall), the same picture as the chapter 3 video. Play runs 1971 to 2026, one stop per surprise:
+  SAT (Cook), Karp's 21, linear programming into P (1979), primes (2002), graph isomorphism almost (2015–17), the claimed
+  faster 3-SAT (Oct 2026), ending on "None crossed the wall". Every stop reuses a fact the panel's list already sources.
+  Columns on a wide panel, bands on a phone. Checked desktop, iPhone 13 and reduced motion: CSP 0, errors 0, no outside
+  requests, no sideways scroll, no usernames. Every chapter now has one motion. Next: backlog 10's other parts (tour stops
+  on the tug page, and a link from it to the tour, both only once the tour is on the site), or backlog 11 (explainer v4
+  storyboard from the tour). Blocked: nothing.
 - Fri Dec 25, 5:40am PT, iteration 8: refresh, then backlog 10, first part. Record of Dec 25 13:29 UTC: lemmas 379,193 →
   385,281, checked 285,901 → 288,996, refuted 44,372 → 44,539. No breakthrough; both maps still unchanged since Dec 13
   15:16 UTC; pull Equal 442.0 → 440.4, Not equal 530.2 → 528.3 (ratio 1.20: both fade together as their open steps age).

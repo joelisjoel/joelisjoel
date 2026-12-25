@@ -200,6 +200,87 @@ function lanes(T) {
   $('#deadsay').textContent = big && er ? `Of Equal's ${fmt(er)} steps shown false, ${fmt(br)} (${Math.round(br / er * 100)}%) sit under its biggest line, "${big.name}".` : '';
   $('#eqnews').innerHTML = ((T.news || {}).eq || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
 }
+// Chapter 3, the surprises: one map of problems (in P, unsettled, NP-complete behind a wall). One motion: Play runs
+// 1971 to 2026, a stop per surprise; problems that looked hard move into P (or near it) and none crosses the wall.
+// Story time s runs 0..6, one unit per stop: the cursor moves over the first quarter, that stop's tokens over the next.
+const STOPS3 = [[1971, 'In 1971 Cook shows every checkable problem can be turned into one problem, SAT. A fast method for SAT would give one for all of them.'],
+  [1972, 'In 1972 Karp shows 21 famous problems are just as hard. Today there are tens of thousands.'],
+  [1979, '1979: linear programming moves into P, by Khachiyan\'s ellipsoid method. Slow in practice, but polynomial.'],
+  [2002, '2002: Agrawal, Kayal and Saxena put testing whether a number is prime in P.'],
+  [2015, '2015–17: Babai puts graph isomorphism in quasi-polynomial time, almost polynomial. An error was found and fixed in 2017.'],
+  [2026, 'Oct 2026: AI labs and researchers working with them claim a faster method for 3-SAT. Still exponential, so 3-SAT stays behind the wall.']];
+const END3 = 'Each surprise moved a problem from unsettled into P, or close to it. None crossed the wall: no fast method is known for any NP-complete problem.';
+// [label, from zone, to zone, stop, row]; zone u = unsettled, p = in P, gi = astride the line between them, n = NP-complete
+const TOK3 = [['LINEAR PROGRAMMING', 'u', 'p', 2, 0], ['PRIMES', 'u', 'p', 3, 1], ['GRAPH ISOMORPHISM', 'u', 'gi', 4, 2],
+  ['SAT', 'n', 'n', 0, 0], ['3-SAT', 'n', 'n', 1, 1], ['3-COLOURING', 'n', 'n', 1, 2]];
+function board(s) {
+  const el = $('#board'), W = el.clientWidth, H = el.clientHeight, wide = W >= 520, cw = 6.7, tw = t => t.length * cw + 16;
+  const y0 = 1971, y1 = 2026, tl = [16, W - 16], yx = y => tl[0] + (tl[1] - tl[0]) * (y - y0) / (y1 - y0);
+  const k = Math.min(5, Math.floor(s)), u = s - Math.floor(s), cur = s >= 6 ? y1 : k === 0 ? y0 : STOPS3[k - 1][0] + (STOPS3[k][0] - STOPS3[k - 1][0]) * Math.min(1, u / 0.25);
+  const prog = e => Math.max(0, Math.min(1, (s - e - 0.25) / 0.25)), ease = x => x * x * (3 - 2 * x);
+  // zones: columns on a wide panel, bands on a phone
+  let Z, at;
+  if (wide) {
+    const top = 58, p = [8, W * .37], un = [W * .39, W * .65], wall = W * .67, n = [W * .69, W - 8], ry = r => top + 46 + r * 46;
+    Z = `<rect x="${p[0]}" y="${top}" width="${p[1] - p[0]}" height="${H - top - 8}" rx="8" fill="rgba(77,163,255,.07)" stroke="rgba(77,163,255,.35)"/>
+      <rect x="${un[0]}" y="${top}" width="${un[1] - un[0]}" height="${H - top - 8}" rx="8" fill="#151d1a" stroke="#2b3732"/>
+      <rect x="${n[0]}" y="${top}" width="${n[1] - n[0]}" height="${H - top - 8}" rx="8" fill="rgba(255,95,100,.07)" stroke="rgba(255,95,100,.35)"/>
+      <line x1="${wall}" y1="${top}" x2="${wall}" y2="${H - 8}" stroke="#ff5f64" stroke-width="5" stroke-dasharray="10 5"/>
+      ${lab(p[0] + 12, top + 22, 'In P', 'h e', 'start')}${lab(un[0] + 12, top + 22, 'Unsettled', 'h', 'start')}${lab(n[0] + 12, top + 22, 'NP-complete', 'h n', 'start')}
+      ${lab(n[0] + 12, ry(3) + 4, '+ tens of', 'm', 'start')}${lab(n[0] + 12, ry(3) + 20, 'thousands more', 'm', 'start')}
+      ${lab(n[0] + 12, H - 18, 'no fast method known', 'm', 'start')}`;
+    at = (z, r, w) => z === 'p' ? [p[0] + 12, ry(r)] : z === 'u' ? [un[0] + 12, ry(r)] : z === 'n' ? [n[0] + 12, ry(r)] : [p[1] + (un[0] - p[1]) / 2 - w / 2, ry(r)];
+  } else {
+    const band = [[56, 150], [176, 270], [294, H - 8]], wall = 282, ry = (b, r) => band[b][0] + 40 + r * 30;
+    const row = {p: 0, u: 1, n: 2};
+    Z = `${band.map(([a, b], i) => `<rect x="4" y="${a}" width="${W - 8}" height="${b - a}" rx="8" fill="${['rgba(77,163,255,.07)', '#151d1a', 'rgba(255,95,100,.07)'][i]}" stroke="${['rgba(77,163,255,.35)', '#2b3732', 'rgba(255,95,100,.35)'][i]}"/>`).join('')}
+      <line x1="4" y1="${wall}" x2="${W - 4}" y2="${wall}" stroke="#ff5f64" stroke-width="5" stroke-dasharray="10 5"/>
+      ${lab(14, band[0][0] + 22, 'In P', 'h e', 'start')}${lab(14, band[1][0] + 22, 'Unsettled', 'h', 'start')}${lab(14, band[2][0] + 22, 'NP-complete', 'h n', 'start')}
+      ${lab(W - 14, band[2][0] + 22, 'no fast method known', 'm', 'end')}${lab(14, ry(2, 2) + 4, '+ tens of thousands more', 'm', 'start')}`;
+    // phone: two tokens share a row where they fit (linear programming and primes; SAT and 3-SAT)
+    const R = {'LINEAR PROGRAMMING': [0, 12], 'PRIMES': [0, 12 + tw('LINEAR PROGRAMMING') + 8], 'GRAPH ISOMORPHISM': [1, 12], 'SAT': [0, 12], '3-SAT': [0, 12 + tw('SAT') + 8], '3-COLOURING': [1, 12]};
+    at = (z, r, w, name) => { const [rr, x] = R[name]; return z === 'gi' ? [x, (band[0][1] + band[1][0]) / 2] : [x, ry(row[z], rr)]; };
+  }
+  const tok = ([name, a, b, e, r]) => {
+    const w = tw(name), appear = a === 'n' ? Math.max(0, Math.min(1, (s - e) / 0.25)) : 1; if (appear <= 0) return '';
+    const f = a === b ? 1 : ease(prog(e)), [ax, ay] = at(a, r, w, name), [bx, by] = at(b, r, w, name), x = ax + (bx - ax) * f, yy = ay + (by - ay) * f;
+    const moved = a !== b && f >= 1, col = moved ? '#4da3ff' : a === 'n' ? '#ff5f64' : '#98a59e';
+    let extra = '';
+    if (name === 'GRAPH ISOMORPHISM' && f >= 1) extra = `<text x="${x + w + 8}" y="${yy + 4}" class="m" style="fill:#4da3ff">almost</text>`;
+    if (name === '3-SAT' && s >= 5.5) extra = wide ? `<text x="${x + 4}" y="${yy + 28}" class="m" style="fill:#ffb547">faster, claimed</text>` : `<text x="${x + w + 8}" y="${yy + 4}" class="m" style="fill:#ffb547">faster, claimed</text>`;
+    return `<g opacity="${appear}"><rect x="${x}" y="${yy - 13}" width="${w}" height="26" rx="13" fill="#0d1311" stroke="${col}" stroke-width="2"${name === 'GRAPH ISOMORPHISM' && f > 0 ? ' stroke-dasharray="6 4"' : ''}/>
+      <text x="${x + w / 2}" y="${yy + 4}" text-anchor="middle" class="t" style="fill:${moved ? '#cfe4ff' : '#eef1ef'}">${name}</text></g>${extra}`;
+  };
+  function lab(x, y, t, cls, anchor) { return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${t}</text>`; }
+  const ticks = STOPS3.map(([y]) => `<line x1="${yx(y)}" y1="18" x2="${yx(y)}" y2="30" stroke="${y <= cur ? '#ffb547' : '#46524c'}"/>`).join('');
+  const tlab = [1971, 2002, 2026].concat(wide ? [1979, 2015] : []).map(y => lab(Math.min(tl[1] - 14, Math.max(tl[0] + 14, yx(y))), 46, y, 'm', 'middle')).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>
+    text{paint-order:stroke;stroke:#111815;stroke-width:4px}.m{font:12px ui-monospace,Menlo,monospace;fill:#98a59e}
+    .t{font:600 11px ui-monospace,Menlo,monospace;stroke-width:0}.h{font:800 19px "Big Shoulders","Big Shoulders Display","Arial Narrow",sans-serif;fill:#eef1ef}
+    .e{fill:#4da3ff}.n{fill:#ff5f64}</style>
+    <line x1="${tl[0]}" y1="24" x2="${tl[1]}" y2="24" stroke="#46524c" stroke-width="2"/><line x1="${tl[0]}" y1="24" x2="${yx(cur)}" y2="24" stroke="#ffb547" stroke-width="2"/>
+    ${ticks}${tlab}<circle cx="${yx(cur)}" cy="24" r="6" fill="#ffb547"/>${Z}${TOK3.map(tok).join('')}</svg>`;
+}
+let playing = 0, story = 6;
+function play() {
+  const id = ++playing, btn = $('#play'), say = $('#boardsay'), STEP = 2600;
+  btn.disabled = true;
+  const done = () => { story = 6; board(6); say.textContent = END3; btn.disabled = false; btn.textContent = 'Play again'; };
+  if (reduce) { STOPS3.forEach(([, t], k) => setTimeout(() => { if (id !== playing) return; story = k + 1; board(k + 1); say.textContent = t; }, k * STEP));
+    setTimeout(() => { if (id === playing) done(); }, 6 * STEP); return; }
+  const t0 = performance.now(); let shown = -1;
+  const step = now => {
+    if (id !== playing) return;
+    story = Math.min(6, (now - t0) / STEP); board(story);
+    const k = Math.floor(story); if (k < 6 && k !== shown) { shown = k; say.textContent = STOPS3[k][1]; }
+    if (story >= 6) return done();
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+$('#play').addEventListener('click', play);
+$('#boardsay').textContent = END3;
+
 $('#dead').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
   e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Show every step' : 'Show only what was shown false'; $('#lanes').classList.toggle('deadonly', on); });
 
@@ -365,10 +446,10 @@ function watchRec(T) {
 }
 
 let T = null, open = false;
-const draw = () => { if (!T) return; replaying++; $('#replay').disabled = false; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
+const draw = () => { board(story); if (!T) return; replaying++; $('#replay').disabled = false; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
 $('#replay').addEventListener('click', () => { if (T && T.history) replay(T); });
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
-const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder'].forEach(s => ro.observe($(s)));
+const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder', '#board'].forEach(s => ro.observe($(s)));
 fetch('tour.json').then(r => r.json()).then(d => {
   T = d; $('#asof').textContent = pt(d.generated_at); if (d.history) { $('#ropesay').textContent = ropeSay(d, 2); $('#replayrow').hidden = false; $('#replay').textContent = 'Replay since ' + day(d.history.keys[d.history.even.from] * 1000); } tally(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
