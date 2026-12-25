@@ -22,7 +22,7 @@ V['v0'] = ('Where it stands', [
   L('a1', 'If an answer is easy to check, is it also easy to find? That is P vs NP, and after fifty-five years, nobody knows.'),  # F1.1, Cook 1971
   L('a2', 'It is one of the seven Millennium Prize Problems. Since 2000, a proof either way has carried a million-dollar prize. It is still unclaimed.'),  # F0.3
   L('a3', 'This autumn, that silence began to feel strange. AI systems started posting claimed proofs of problems that had stood for decades.')]),
- ('c1', 'An autumn of proofs', [
+ ('c1', 'An autumn of claims', [
   L('b1', 'In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean.'),  # F0.6
   L('b2', 'The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM and for shortest paths between every pair of points, past limits believed for half a century.'),  # F0.9
   L('b3', 'In late October, both labs claimed a faster method for 3-SAT. If it holds, it refutes a famous guess, the Exponential Time Hypothesis.'),  # F0.7
