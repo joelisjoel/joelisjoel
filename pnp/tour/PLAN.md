@@ -75,6 +75,12 @@ the bottom of this file.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
+- Fri Dec 25, 1:17am PT, chapter videos: scene builders re-keyed all seven to the fixed scripts (cc45674, 68fb32c).
+  Quality re-read the scripts: PASS with one must-fix: v4 d4 had said "no small circuits" (NEXP outside P/poly, still open),
+  so it now says small shallow (ACC0) in words and on screen; three nits taken (54dcd88). A review packet
+  (_gen/REVIEW.md: the IPA for every name, pace per line) caught Aaronson, Moshe and Ketan misread; fixed with slots
+  pinned (bde35c7). Chapters 0, 1, 2 and 5 re-encoding; 3 and 4 rendering. Next: check each cut, send the seven phone copies
+  for one listen pass, then Quality's notes on the packet.
 
 - Fri Dec 25, 12:47am PT, chapter videos: scenes built for all seven and checked; chapters 1, 5 and 6 rendered. Quality's script
   review came back NOT YET (6 must-fixes: unhedged autumn claims, "weaker machines", small circuits, Super Mario Bros. is
