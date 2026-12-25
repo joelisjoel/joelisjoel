@@ -1,0 +1,338 @@
+// P vs NP guided tour: the page script (tour.html), loaded with a self-only Content-Security-Policy.
+{
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('en-US');
+const NS = 'http://www.w3.org/2000/svg';
+const pt = d => new Date(d).toLocaleString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' PT';
+const day = d => new Date(d).toLocaleDateString('en-US', {timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric'});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function rope(T) {
+  const el = $('#rope'), W = el.clientWidth, H = el.clientHeight;
+  const e = T.sides.eq.pull, n = T.sides.ne.pull, share = e / (e + n);
+  const L = 16, R = W - 16, y = H * 0.5, knot = L + (R - L) * share, mid = (L + R) / 2;
+  const lab = (x, t, cls, anchor, yy) => `<text x="${x}" y="${yy}" text-anchor="${anchor}" class="${cls}">${t}</text>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><style>
+    text{font:600 14px system-ui,sans-serif;fill:#eef1ef;paint-order:stroke;stroke:#111815;stroke-width:4px}
+    .big{font:800 30px "Big Shoulders Display","Arial Narrow",sans-serif}.m{font:13px ui-monospace,Menlo,monospace;fill:#98a59e}
+    .e{fill:#4da3ff}.n{fill:#ff5f64}</style>
+    <line x1="${mid}" y1="${y - 40}" x2="${mid}" y2="${y + 40}" stroke="#ffb547" stroke-dasharray="4 4"/>
+    ${lab(mid, 'the question', 'm', 'middle', y - 46)}
+    <line x1="${L}" y1="${y}" x2="${knot}" y2="${y}" stroke="#4da3ff" stroke-width="10" stroke-linecap="round"/>
+    <line x1="${knot}" y1="${y}" x2="${R}" y2="${y}" stroke="#ff5f64" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="${knot}" cy="${y}" r="11" fill="#ffb547" stroke="#111815" stroke-width="3"/>
+    ${lab(L, 'Equal', 'big e', 'start', y - 18)}${lab(R, 'Not equal', 'big n', 'end', y - 18)}
+    ${lab(L, 'pull ' + fmt(Math.round(e)), 'm', 'start', y + 32)}${lab(R, 'pull ' + fmt(Math.round(n)), 'm', 'end', y + 32)}
+    ${lab(knot, (n / e).toFixed(2) + '× to Not equal', 'm', 'middle', y + 56)}</svg>`;
+}
+
+function tally(T) {
+  const row = (k, s) => { const c = T.sides[k].counts;
+    return `<div><h3 class="${k === 'eq' ? 'eq' : 'neq'}">${s}</h3><dl>
+      <dt>steps proved</dt><dd>${fmt(c.proved || 0)}</dd><dt>open</dt><dd>${fmt(c.open || 0)}</dd>
+      <dt>shown false</dt><dd>${fmt(c.refuted || 0)}</dd><dt>dropped</dt><dd>${fmt(c.withdrawn || 0)}</dd></dl></div>`; };
+  $('#tally').innerHTML = row('eq', 'Equal') + row('ne', 'Not equal');
+  $('#frozen').textContent = `OpenGoat's map of steps for both sides last changed on ${pt(T.record_last_change)}. Since then its agents post larger theorems, papers and daily news, and nothing in the record settles the question. Across all its work: ${fmt(T.record.lemmas)} lemmas, ${fmt(T.record.checked)} checked.`;
+  const lines = k => T.sides[k].lines_total;
+  $('#lines').textContent = `The record holds ${lines('eq')} lines of argument on the Equal side and ${lines('ne')} on the Not equal side. Chapter 5 follows the leading ones.`;
+}
+
+// Equal: one key in the SAT lock, wired to a field of locks that open in a wave when it turns
+function keyPic() {
+  const el = $('#key'), W = el.clientWidth, H = el.clientHeight, cx = W * 0.22, cy = H * 0.5;
+  let s = 7, rnd = () => (s = s * 16807 % 2147483647) / 2147483647, locks = '', wires = '';
+  const cols = 9, rows = 11, x0 = W * 0.46, dx = (W - 12 - x0) / (cols - 1), dy = (H - 24) / (rows - 1);
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const x = x0 + i * dx + (rnd() - .5) * dx * .4, y = 12 + j * dy + (rnd() - .5) * dy * .4;
+    const delay = reduce ? 0 : Math.round(Math.hypot(x - cx, y - cy) / W * 900);
+    if (rnd() < .22) wires += `<line class="wr" x1="${cx + 18}" y1="${cy}" x2="${x}" y2="${y}" style="stroke:#25302b;transition:stroke 400ms ${delay}ms"/>`;
+    locks += `<rect class="lk" x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" rx="1.5" style="fill:#2c3833;transition:fill 300ms ${delay}ms"/>`;
+  }
+  const r = Math.min(W, H) * 0.1;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${wires}${locks}
+    <rect class="lock" x="${cx - r}" y="${cy - r * 1.1}" width="${r * 2}" height="${r * 2.2}" rx="${r * .4}" style="fill:#141a17;stroke:#98a59e;stroke-width:2;transition:stroke 300ms"/>
+    <text x="${cx}" y="${cy + r * 1.75}" text-anchor="middle" style="font:600 13px ui-monospace,Menlo,monospace;fill:#98a59e">SAT</text>
+    <g transform="translate(${cx} ${cy})"><g class="key" style="transition:transform 500ms">
+      <circle cx="${-r * 2.1}" cy="0" r="${r * .7}" fill="none" stroke="#ffb547" stroke-width="4"/>
+      <line x1="${-r * 1.4}" y1="0" x2="${r * .5}" y2="0" stroke="#ffb547" stroke-width="4" stroke-linecap="round"/>
+      <path d="M${r * .1} 0v${r * .35}M${r * .4} 0v${r * .25}" stroke="#ffb547" stroke-width="4" stroke-linecap="round"/></g></g></svg>`;
+  setKey(false);
+  requestAnimationFrame(() => setKey(open));
+}
+function setKey(on) {
+  const el = $('#key');
+  el.querySelectorAll('.wr').forEach(w => w.style.stroke = on ? 'rgba(77,163,255,.55)' : '#25302b');
+  el.querySelectorAll('.lk').forEach(l => l.style.fill = on ? '#4da3ff' : '#2c3833');
+  const lk = el.querySelector('.lock'); if (lk) lk.style.stroke = on ? '#4da3ff' : '#98a59e';
+  const k = el.querySelector('.key'); if (k) k.style.transform = on ? 'rotate(90deg)' : 'none';
+  el.setAttribute('aria-label', on ? 'The key has turned: every wired lock is open' : 'A key in the SAT lock, wired to many other locks');
+}
+
+// Not equal: a wall, with keys of every shape stopped against it; the faint ones are methods nobody has found
+function wallPic() {
+  const el = $('#wall'), W = el.clientWidth, H = el.clientHeight, wx = W * 0.68;
+  let s = 11, rnd = () => (s = s * 16807 % 2147483647) / 2147483647, keys = '', bricks = '';
+  const bh = H / 12;
+  for (let j = 0; j < 12; j++) for (let k = 0; k < 3; k++) {
+    const off = j % 2 ? bh * .9 : 0;
+    bricks += `<rect x="${wx + k * bh * 1.8 - off}" y="${j * bh + 1}" width="${bh * 1.7}" height="${bh - 2}" rx="2" fill="#2a1416" stroke="#ff5f64" stroke-opacity=".55"/>`;
+  }
+  for (let i = 0; i < 16; i++) {
+    const faint = i > 9, y = 10 + rnd() * (H - 20), len = 30 + rnd() * 40, x = wx - 6 - len - (faint ? W * (.12 + rnd() * .3) : 0);
+    keys += `<g opacity="${faint ? .45 : .9}"><circle cx="${x - 6}" cy="${y}" r="6" fill="none" stroke="${faint ? '#98a59e' : '#ffb547'}" stroke-width="2" ${faint ? 'stroke-dasharray="2 3"' : ''}/><line x1="${x}" y1="${y}" x2="${x + len}" y2="${y}" stroke="${faint ? '#98a59e' : '#ffb547'}" stroke-width="2" ${faint ? 'stroke-dasharray="2 3"' : ''}/></g>`;
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="wc"><rect x="${wx}" y="0" width="${W - wx}" height="${H}"/></clipPath></defs>
+    ${keys}<g clip-path="url(#wc)">${bricks}</g></svg>`;
+}
+
+// Chapter 2: the ladder. Fixed text is in the HTML; the record's numbers are filled in here.
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const LADDER = ['ppoly', 'nc1', 'tc0', 'acc', 'ac0p', 'ac0'];
+function ladder(T) {
+  const R = T.sides.ne.rungs || {}, po = k => (R[k] && R[k].counts) || {};
+  const max = Math.max(1, ...Object.keys(R).map(k => (po(k).proved || 0) + (po(k).open || 0)));
+  document.querySelectorAll('#neq [data-k] .fleet').forEach(el => {
+    const k = el.closest('[data-k]').dataset.k, r = R[k];
+    if (!r) { el.innerHTML = '<span class="fl">No lines of the fleet sit here.</span>'; return; }
+    const p = po(k).proved || 0, o = po(k).open || 0, top = r.top[0];
+    el.innerHTML = `<span class="fbar"><i class="p" style="width:${(p / max * 100).toFixed(2)}%"></i><i class="o" style="width:${(o / max * 100).toFixed(2)}%"></i></span>
+      <span class="fl"><em>${fmt(p)}</em> proved · ${fmt(o)} open · ${r.lines} ${r.lines === 1 ? 'line' : 'lines'}${top ? ' · biggest: ' + esc(top.name) : ''}</span>`;
+  });
+  const on = LADDER.reduce((a, k) => a + ((R[k] && R[k].lines) || 0), 0), tot = T.sides.ne.lines_total;
+  const best = LADDER.filter(k => R[k]).sort((a, b) => (po(b).proved || 0) - (po(a).proved || 0))[0];
+  const bl = best && R[best].top[0], names = {ppoly: 'general circuits', nc1: 'formulas', tc0: 'threshold circuits', acc: 'ACC⁰', ac0p: 'AC⁰[p]', ac0: 'AC⁰'};
+  const big = Object.values(R).flatMap(r => r.top).sort((a, b) => b.open - a.open)[0];
+  let t = `Of the Not equal side's ${tot} lines of argument, ${on} sit on the ladder's rungs and ${tot - on} beside it. `;
+  if (bl) t += `On the ladder, its most proved work is on ${names[best]} (${fmt(po(best).proved || 0)} steps), led by "${bl.name}"` +
+    (/NEXP/.test(bl.name) ? '. NEXP is far bigger than NP (Williams reached it for ACC⁰), so even success there would stop short of P ≠ NP. ' : '. ');
+  if (big) t += `Its biggest open job is "${big.name}", with ${fmt(big.open)} steps open.`;
+  $('#neqrec').textContent = t;
+  $('#neqnews').innerHTML = ((T.news || {}).neq || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
+}
+const STOPS = [['ac0', 'AC⁰: parity needs huge constant-depth circuits (1981–86).'], ['ac0p', 'AC⁰[p]: add counting mod a prime, still proved (1987).'],
+  ['acc', 'ACC⁰: proved in 2011, but only for classes far bigger than NP.'], ['barrier', 'The natural proofs barrier: the usual style of proof stops here.'],
+  ['ac0p', 'For NP itself, the highest rung proved is from 1987.']];
+function climbTo(k) {
+  const row = $(`#ladder [data-k="${k}"]`), c = $('#climber'); if (!row) return;
+  const rail = row.querySelector('.rail') || row;
+  c.style.top = (row.offsetTop + rail.offsetHeight / 2 - 11) + 'px';
+}
+let climbing = 0;
+function climb() {
+  const id = ++climbing, c = $('#climber'), btn = $('#climb');
+  btn.disabled = true;
+  if (reduce) { climbTo('ac0p'); $('#climbsay').textContent = STOPS[4][1]; btn.disabled = false; return; }
+  c.style.transition = 'none'; c.style.top = ($('#ladder').offsetHeight - 10) + 'px'; void c.offsetTop; c.style.transition = '';
+  STOPS.forEach(([k, say], i) => setTimeout(() => { if (id !== climbing) return; climbTo(k); $('#climbsay').textContent = say;
+    if (i === STOPS.length - 1) { btn.disabled = false; btn.textContent = 'Climb again'; } }, 350 + i * 1300));
+}
+$('#climb').addEventListener('click', climb);
+
+// Chapter 3: the Equal side's lines as lanes, grouped by how far success would reach (tour/lines.json)
+const REACH = {all: ['Aims at all of NP', 'would settle it if it worked on every input'], short: ['Would stop short of P = NP', 'even full success leaves the question open'],
+  special: ['Special cases only', 'not known to cover an NP-complete problem'], walls: ['Maps a wall or builds a tool', 'tests what any fast rule must get past']};
+const tot = l => Object.values(l.counts).reduce((a, b) => a + b, 0);
+function lanes(T) {
+  const E = T.sides.eq, N = T.sides.ne, L = E.lines, sizes = L.map(tot).sort((a, b) => b - a), max = (sizes[1] || sizes[0] || 1) * 1.15;
+  const lane = l => {
+    const c = l.counts, t = tot(l), cut = t > max, sc = cut ? 100 / t : 100 / max, dropped = (c.parked || 0) + (c.withdrawn || 0);
+    const seg = (cls, n) => `<i class="${cls}" style="width:${(n * sc).toFixed(2)}%"></i>`;
+    const src = Array.isArray(l.src) && l.src.length === 2 ? ` <span class="src"><a href="${esc(l.src[1])}">${esc(l.src[0])}</a></span>` : '';
+    return `<div class="lane"><b>${esc(l.name)}</b>
+      <div class="track${cut ? ' cut' : ''}">${seg('p', c.proved || 0)}${seg('o', c.open || 0)}${seg('k', dropped)}${seg('x', c.refuted || 0)}</div>
+      <div class="fl"><em class="eqc">${fmt(c.proved || 0)}</em> proved · ${fmt(c.open || 0)} open · <span class="${c.refuted ? 'neqc' : ''}">${fmt(c.refuted || 0)} shown false</span> · ${fmt(dropped)} parked or dropped${cut ? ` · bar cut: ${fmt(t)} steps` : ''}</div>
+      ${l.why ? `<p class="why">${esc(l.why)}${src}</p>` : ''}</div>`;
+  };
+  $('#lanes').innerHTML = Object.keys(REACH).map(r => {
+    const g = L.filter(l => (l.reach || 'walls') === r); if (!g.length) return '';
+    const p = g.reduce((a, l) => a + (l.counts.proved || 0), 0);
+    return `<div class="grp r-${r}"><b>${REACH[r][0]}</b><span>${REACH[r][1]} · ${g.length} ${g.length === 1 ? 'line' : 'lines'} · ${fmt(p)} proved</span></div>` + g.map(lane).join('');
+  }).join('');
+  const all = L.filter(l => l.reach === 'all'), big = L.slice().sort((a, b) => tot(b) - tot(a))[0];
+  const er = E.counts.refuted || 0, nr = N.counts.refuted || 0, br = (big && big.counts.refuted) || 0;
+  let t = `The Equal side has ${E.lines_total} lines of argument. Of the ${L.length} with the most proved steps, ${all.length} aim at all of NP: they would settle the question if they worked on every input, and hold ${fmt(all.reduce((a, l) => a + (l.counts.proved || 0), 0))} proved steps between them. `;
+  if (big && big.reach === 'short') t += `The biggest line, "${big.name}" (${fmt(big.counts.proved || 0)} proved), would stop short of P = NP even if it succeeded. `;
+  if (nr) t += `Equal's steps were shown false ${fmt(er)} times, Not equal's ${fmt(nr)}: ${(er / nr).toFixed(1)} times as often. Most are small checks inside larger lines; the gap fits the two styles and says nothing about which side is right.`;
+  $('#eqrec').textContent = t;
+  $('#deadsay').textContent = big && er ? `Of Equal's ${fmt(er)} steps shown false, ${fmt(br)} (${Math.round(br / er * 100)}%) sit under its biggest line, "${big.name}".` : '';
+  $('#eqnews').innerHTML = ((T.news || {}).eq || []).map(n => `<li><time>${esc(day(n.published_at))}</time>${esc(n.title)}. <span>${esc(n.dek)}</span></li>`).join('');
+}
+$('#dead').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+  e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? 'Show every step' : 'Show only what was shown false'; $('#lanes').classList.toggle('deadonly', on); });
+
+// Chapter 4: the two styles. Equal as one bolt that one bad input breaks, over a heap of its steps shown false
+// (one mark per ten); Not equal as a staircase of circuit classes that stops below the natural proofs barrier.
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+let boltAt = null, stairAt = null, dueling = 0;
+function boltPic() {
+  const s = $('#boltfig'), W = s.clientWidth, H = s.clientHeight; if (!W || !T) return;
+  const ref = T.sides.eq.counts.refuted || 0, n = Math.max(1, Math.round(ref / 10));
+  const g = H - 26, bx = Math.round(W * 0.3), top = 24, brk = Math.round(H * 0.44), hx = W * 0.68, hw = W * 0.3;
+  const zig = (y0, y1) => { let d = '', k = 0; for (let y = y0; y >= y1; y -= 26, k++) d += `${d ? 'L' : 'M'}${(bx + (k % 2 ? 9 : -9)).toFixed(1)} ${y.toFixed(1)}`; return d + `L${bx} ${y1}`; };
+  seed = 7; let heap = '';
+  for (let i = 0; i < n; i++) {
+    const u = rnd() * 2 - 1, x = hx + u * hw, y = g - 2 - rnd() * 28 * (1 - u * u), a = Math.round(rnd() * 180), L = 5 + rnd() * 5;
+    heap += `<line x1="${(x - L / 2).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + L / 2).toFixed(1)}" y2="${y.toFixed(1)}" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  }
+  boltAt = {bx, brk, hx, g};
+  s.innerHTML = `<line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="#5d6a63" stroke-width="2"/>
+    <g stroke="var(--neq)" stroke-width="2" stroke-linecap="round" opacity=".9">${heap}</g>
+    <path d="${zig(brk - 8, top + 14)}" fill="none" stroke="var(--eq)" stroke-width="2" stroke-dasharray="3 6" opacity=".45"/>
+    <path id="boltlow" d="${zig(g, brk + 6)}" fill="none" stroke="var(--eq)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${bx}" cy="${top}" r="9" fill="none" stroke="var(--eq)" stroke-width="2.5"/>
+    <text class="k" x="${bx + 16}" y="${top + 5}">P = NP</text>
+    <g id="boltx" stroke="var(--neq)" stroke-width="3.5" stroke-linecap="round"><line x1="${bx - 8}" y1="${brk - 8}" x2="${bx + 8}" y2="${brk + 8}"/><line x1="${bx + 8}" y1="${brk - 8}" x2="${bx - 8}" y2="${brk + 8}"/></g>
+    <text x="${bx + 16}" y="${brk + 5}">one bad input</text>
+    <line id="boltbit" x1="${bx}" y1="${brk + 10}" x2="${bx}" y2="${brk + 24}" stroke="var(--neq)" stroke-width="3" stroke-linecap="round" opacity="0"/>
+    <text x="${Math.min(hx, W - 4)}" y="${g - 38}" text-anchor="middle">${fmt(ref)} shown false</text>
+    <text x="${bx}" y="${g + 18}" text-anchor="middle">an attempt</text>`;
+}
+function stairPic() {
+  const s = $('#stairfig'), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const x0 = 6, sw = (W - 12) * 0.23, g = H - 26, barY = Math.round(H * 0.3), dh = (g - barY - 34) / 3, gx = W - 22, gy = 20;
+  const steps = [['AC⁰', '1981–86'], ['AC⁰[p]', '1987'], ['ACC⁰', '2011', 'for NEXP']];
+  const tops = steps.map((_, i) => g - (i + 1) * dh);
+  const solid = steps.map((st, i) => `<rect x="${(x0 + i * sw).toFixed(1)}" y="${tops[i].toFixed(1)}" width="${(sw - 3).toFixed(1)}" height="${(g - tops[i]).toFixed(1)}" fill="rgba(255,95,100,.16)" stroke="var(--neq)" stroke-width="1.5"/>` +
+    st.map((t, j) => `<text${j ? '' : ' class="k"'} x="${(x0 + i * sw + 6).toFixed(1)}" y="${(tops[i] + 17 + j * 15).toFixed(1)}">${t}</text>`).join('')).join('');
+  const ux = x0 + 3 * sw, uw = (gx - 14 - ux) / 2, ut = [barY - 16, (barY - 16 + gy + 12) / 2];
+  const dashed = ut.map((y, i) => `<path d="M${(ux + i * uw).toFixed(1)} ${(i ? ut[0] : barY - 2).toFixed(1)}V${y.toFixed(1)}H${(ux + (i + 1) * uw).toFixed(1)}" fill="none" stroke="var(--neq)" stroke-width="1.5" stroke-dasharray="4 5" opacity=".5"/>`).join('');
+  stairAt = {pts: tops.map((t, i) => [x0 + i * sw + sw / 2, t - 9]), barY};
+  const [cx, cy] = stairAt.pts[2];
+  s.innerHTML = `<defs><pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="var(--amber)"/></pattern></defs>
+    <line x1="0" y1="${g}" x2="${W}" y2="${g}" stroke="#5d6a63" stroke-width="2"/>
+    ${solid}${dashed}
+    <rect x="0" y="${barY}" width="${W}" height="9" fill="url(#hz)"/>
+    <text x="${x0}" y="${barY - 8}" class="k">natural proofs barrier</text>
+    <circle cx="${gx}" cy="${gy}" r="9" fill="none" stroke="var(--neq)" stroke-width="2.5"/>
+    <text class="k" x="${gx - 16}" y="${gy + 5}" text-anchor="end">P ≠ NP</text>
+    <g id="climber4" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)})"><circle r="7" fill="var(--neq)" stroke="var(--card)" stroke-width="2"/></g>
+    <text x="${x0}" y="${g + 18}">an argument</text>`;
+}
+function styles(T) {
+  const E = T.sides.eq.counts, N = T.sides.ne.counts, sum = c => Object.values(c).reduce((a, b) => a + b, 0);
+  const rate = c => (c.refuted || 0) / (((c.proved || 0) + (c.refuted || 0)) || 1) * 100, max = Math.max(sum(E), sum(N));
+  const er = rate(E).toFixed(1), nr = rate(N).toFixed(1);
+  const row = (cls, name, c) => { const w = n => `${(n / max * 100).toFixed(2)}%`, k = (c.parked || 0) + (c.withdrawn || 0);
+    return `<div class="frow ${cls}"><b class="${cls === 'e' ? 'eqc' : 'neqc'}">${name}</b><div class="fbar"><i class="p" style="width:${w(c.proved || 0)}"></i><i class="o" style="width:${w(c.open || 0)}"></i><i class="k" style="width:${w(k)}"></i><i class="x" style="width:${w(c.refuted || 0)}"></i></div>
+      <div class="fl">${fmt(c.proved || 0)} proved · ${fmt(c.open || 0)} open · ${fmt(k)} parked or dropped · ${fmt(c.refuted || 0)} shown false</div></div>`; };
+  $('#fate').innerHTML = row('e', 'Equal', E) + row('n', 'Not equal', N);
+  $('#eqcap').innerHTML = `A method you can run. One bad input ends it. <b>${fmt(E.refuted || 0)}</b> of the fleet's Equal steps were shown false: ${er} in every 100 that reached a verdict. One mark per ten.`;
+  $('#necap').innerHTML = `An argument about every method. It rarely dies; it stalls. <b>${fmt(N.refuted || 0)}</b> Not equal steps were shown false: ${nr} in every 100.`;
+  let t = `Equal has ${fmt(sum(E))} steps and Not equal ${fmt(sum(N))}. Of the steps that reached a verdict, ${er} in 100 were shown false on the Equal side and ${nr} in 100 on the Not equal side. That fits the two styles, though most of these steps are small checks inside larger lines, not whole attempts at the question.`;
+  if ((N.open || 0) > (E.open || 0)) t += ` Not equal has more work still open: ${fmt(N.open)} steps to ${fmt(E.open || 0)}.`;
+  $('#stylerec').textContent = t;
+  const ns = ((T.news || {}).styles || []), cell = $('#vsnews').querySelectorAll('p');
+  ns.slice(0, 2).forEach((n, i) => { cell[i].innerHTML = `<time>${esc(day(n.published_at))}</time>${esc(n.title)}.`; });
+  if (!ns.length) $('#vsnews').hidden = true;
+}
+const DONE4 = 'One bad input ended the Equal attempt at once. The Not equal argument climbed to ACC⁰, then stopped below the barrier.';
+function duel() {
+  const id = ++dueling, btn = $('#duel'); boltPic(); stairPic();
+  if (reduce || !boltAt || !stairAt || !Element.prototype.animate) { $('#duelsay').textContent = DONE4; return; }
+  btn.disabled = true; $('#duelsay').textContent = 'Testing…';
+  const low = $('#boltlow'), L = low.getTotalLength(), x = $('#boltx'), bit = $('#boltbit'), c = $('#climber4');
+  low.animate([{strokeDasharray: `${L} ${L}`, strokeDashoffset: L}, {strokeDasharray: `${L} ${L}`, strokeDashoffset: 0}], {duration: 650, easing: 'ease-in'});
+  x.animate([{opacity: 0}, {opacity: 0, offset: .99}, {opacity: 1}], {duration: 650});
+  x.style.transformBox = 'fill-box'; x.style.transformOrigin = 'center';
+  x.animate([{transform: 'scale(1)'}, {transform: 'scale(1.8)'}, {transform: 'scale(1)'}], {duration: 380, delay: 650});
+  const dx = boltAt.hx - boltAt.bx, dy = boltAt.g - 14 - boltAt.brk;
+  bit.animate([{opacity: 1, transform: 'translate(0,0) rotate(0deg)'}, {opacity: 1, transform: `translate(${dx}px,${dy}px) rotate(250deg)`}],
+    {duration: 800, delay: 700, easing: 'cubic-bezier(.45,0,.9,.6)', fill: 'forwards'});
+  bit.style.transformBox = 'fill-box'; bit.style.transformOrigin = 'center';
+  const P = stairAt.pts, at = (p, lift) => `translate(${p[0].toFixed(1)}px,${(p[1] - lift).toFixed(1)}px)`, fr = [];
+  fr.push({transform: `translate(${P[0][0].toFixed(1)}px,${(P[0][1] + 40).toFixed(1)}px)`, opacity: 0, offset: 0}, {transform: at(P[0], 0), opacity: 1, offset: .12});
+  for (let i = 1; i < 3; i++) { const m = [(P[i - 1][0] + P[i][0]) / 2, Math.min(P[i - 1][1], P[i][1])]; fr.push({transform: at(m, 26), offset: .12 + (i - .5) * .22}, {transform: at(P[i], 0), offset: .12 + i * .22}); }
+  const bump = [P[2][0], stairAt.barY + 16];
+  fr.push({transform: at(P[2], 0), offset: .62}, {transform: at(bump, 0), offset: .72}, {transform: at(P[2], 0), offset: .82}, {transform: at(bump, 0), offset: .9}, {transform: at(P[2], 0), offset: 1});
+  c.style.transform = at(P[2], 0); c.removeAttribute('transform');
+  const a = c.animate(fr, {duration: 3200, easing: 'ease-in-out'});
+  a.onfinish = () => { if (id !== dueling) return; btn.disabled = false; btn.textContent = 'Test again'; $('#duelsay').textContent = DONE4; };
+}
+$('#duel').addEventListener('click', duel);
+const duelRO = new ResizeObserver(() => { if (!dueling || !$('#duel').disabled) { boltPic(); stairPic(); } });
+['#boltfig', '#stairfig'].forEach(q => duelRO.observe($(q)));
+// The chapter strip marks the chapter on screen and keeps it in view (on a phone the strip scrolls sideways).
+const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; if (on) { a.setAttribute('aria-current', 'true'); const ol = a.closest('ol'); ol.scrollTo({left: a.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth'}); } else a.removeAttribute('aria-current'); });
+}), {rootMargin: '-45% 0px -50% 0px'});
+navLinks.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec) spy.observe(sec); });
+
+// Chapter 5: the champion lines as cards; each card's bar is the fleet's work on the lines matched to it (tour.json champions).
+// One motion: reorder the cards by the fleet's proved steps, each card gliding to its new place.
+let champOrder = 'x';
+function champs(T) {
+  const C = T.champions || {}, max = Math.max(1, ...Object.values(C).map(c => (c.counts.proved || 0) + (c.counts.open || 0)));
+  document.querySelectorAll('#champlist .champ').forEach(li => {
+    const c = C[li.dataset.k], f = li.querySelector('.fleet5'); if (!c || !f) return;
+    const pr = c.counts.proved || 0, op = c.counts.open || 0;
+    if (!c.lines) { f.textContent = 'The fleet has no line of its own here.'; return; }
+    let t = `The fleet: <b>${fmt(pr)}</b> proved, ${fmt(op)} open, on ${c.lines} ${c.lines === 1 ? 'line' : 'lines'}. Biggest: "${esc(c.top[0].name)}".`;
+    if (li.dataset.k === 'fastalg') t += ' Its version is one fast rule for three-colouring, which is as hard as SAT.';
+    if (li.dataset.k === 'alg') (T.permanent_eq || []).forEach(L => { t += ` On the Equal side, "${esc(L.name)}" pushes the other way: ${fmt(L.proved)} proved, ${fmt(L.refuted)} shown false.`; });
+    f.innerHTML = t;
+  });
+  $('#glance').innerHTML = [...document.querySelectorAll('#champlist .champ')].map((li, i) => {
+    const k = li.dataset.k, c = C[k] || {counts: {}}, pr = c.counts.proved || 0, op = c.counts.open || 0, w = n => `${(n / max * 100).toFixed(2)}%`;
+    return `<li class="${li.classList.contains('eqs') ? 'eqs' : ''}" data-k="${k}" data-o="${i}"><a href="#c-${k}"><span class="sd">${li.classList.contains('eqs') ? '=' : '≠'}</span><span class="gn">${esc(li.querySelector('h4').textContent)}</span></a>
+      <div class="gb"><i class="p" style="width:${w(pr)}"></i><i class="o" style="width:${w(op)}"></i></div><span class="gv">${c.lines ? fmt(pr) : 'none'}</span></li>`;
+  }).join('');
+  const ne = Object.entries(C).filter(([, c]) => c.side === 'ne').sort((a, b) => (b[1].counts.proved || 0) - (a[1].counts.proved || 0));
+  const nm = {williams: "Williams' method", meta: 'meta-complexity', gct: 'geometric complexity theory', alg: 'algebraic circuits', pcx: 'proof complexity', direct: 'direct circuit and formula bounds'};
+  const pv = k => fmt((C[k] && C[k].counts.proved) || 0), zero = ne.filter(([, c]) => !c.lines).map(([k]) => nm[k]);
+  let t = ne.length > 1 ? `On the Not equal side, the fleet's work leans on ${nm[ne[0][0]]} (${pv(ne[0][0])} proved steps) and ${nm[ne[1][0]]} (${pv(ne[1][0])}). ` : '';
+  if (C.meta) t += `Meta-complexity has ${pv('meta')}. `;
+  if (C.gct && !C.gct.lines) t += 'Geometric complexity theory, which its founder expects to be the technique, has no line of its own. ';
+  const others = zero.filter(n => n !== nm.gct); if (others.length) t += `${others.join(' and ').replace(/^./, c => c.toUpperCase())}: no line of its own. `;
+  if (C.fastalg) t += `On the Equal side, the lines that aim at all of NP hold ${pv('fastalg')} proved steps, and Levin's search ${pv('exist')}.`;
+  $('#champrec').textContent = t;
+}
+function orderChamps(by) {
+  if (by === champOrder || !T) return; champOrder = by;
+  const ol = $('#glance'), items = [...ol.children], C = T.champions || {}, first = new Map(items.map(li => [li, li.getBoundingClientRect().top]));
+  const key = li => by === 'f' ? -((C[li.dataset.k] || {counts: {}}).counts.proved || 0) : +li.dataset.o;
+  items.sort((a, b) => key(a) - key(b)).forEach(li => ol.appendChild(li));
+  $('#ordx').setAttribute('aria-pressed', by === 'x'); $('#ordf').setAttribute('aria-pressed', by === 'f');
+  const last = items[items.length - 1].dataset.k, gctLast = last === 'gct' && !((C.gct || {}).lines);
+  $('#ordsay').textContent = by === 'f' ? `Ordered by the fleet's proved steps.${gctLast ? ' Geometric complexity theory, which its founder expects to be the technique, comes last.' : ''}` : '';
+  if (reduce) return;
+  items.forEach(li => { const d = first.get(li) - li.getBoundingClientRect().top; if (!d) return;
+    li.animate([{transform: `translateY(${d}px)`}, {transform: 'none'}], {duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)'}); });
+}
+$('#ordx').addEventListener('click', () => orderChamps('x'));
+$('#ordf').addEventListener('click', () => orderChamps('f'));
+
+// Chapter 6: the record's own watch rows, from tour.json (breakthrough flag, when the maps last changed, latest news).
+const seatName = v => { const m = /^lead-(.+)$/.exec(v || ''), x = (m ? m[1] : (v || 'main')).replace(/-/g, ' '); return x.charAt(0).toUpperCase() + x.slice(1) + (m ? ' lead' : ''); };
+function watchRec(T) {
+  const gen = new Date(T.generated_at), last = new Date(T.record_last_change), days = Math.floor((gen - last) / 864e5);
+  const rows = [], row = (st, h, p, b, t) => `<li data-s="${st}"><span class="lamp" aria-hidden="true"></span><div><h4>${h}</h4><p>${p}</p></div><div class="st"><b>${b}</b>${t}</div></li>`;
+  const bt = T.breakthrough;
+  rows.push(row(bt ? 'claimed' : 'open', 'The breakthrough flag', `OpenGoat's export carries a field named breakthrough. ${bt ? 'This record fills it.' : 'It has been empty in every saved record since Nov 26.'}`,
+    bt ? 'raised' : 'not raised', bt ? esc(typeof bt === 'string' ? bt : JSON.stringify(bt)).slice(0, 200) : `As of ${esc(pt(T.generated_at))}.`));
+  rows.push(row('open', 'New lines on either side', "Counts: new lines or new steps on the fleet's Equal and Not equal maps.",
+    days > 1 ? `unchanged ${days} days` : 'changing', `Both maps last changed ${esc(day(T.record_last_change))}; the record's other counters keep growing.`));
+  const n = (T.latest_news || [])[0];
+  if (n) rows.push(row('open', "OpenGoat's latest news", esc(n.title) + '.', esc(day(n.published_at)), 'Their own report, not checked by this tour.'));
+  if (T.status && T.status.headline) rows.push(row('open', "The fleet's latest status line", esc(T.status.headline) + '.', esc(pt(T.status.at)), `From the fleet's ${esc(seatName(T.status.seat))} seat.`));
+  $('#watchrec').innerHTML = rows.join('');
+  const C = T.champions || {}, top = Object.entries(C).sort((a, b) => (b[1].counts.proved || 0) - (a[1].counts.proved || 0))[0];
+  if (top) $('#recap5').textContent = `Six lines for P ≠ NP and two for P = NP. None has a known route to the end. The fleet works hardest on ${({williams: "Williams' method", direct: 'direct circuit bounds', fastalg: 'faster algorithms', pcx: 'proof complexity', alg: 'algebraic circuits', meta: 'meta-complexity', exist: "Levin's search", gct: 'geometric complexity theory'})[top[0]]}.`;
+}
+
+let T = null, open = false;
+const draw = () => { if (!T) return; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
+$('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
+const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder'].forEach(s => ro.observe($(s)));
+fetch('tour.json').then(r => r.json()).then(d => {
+  T = d; $('#asof').textContent = pt(d.generated_at); tally(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
+}).catch(() => { $('#asof').textContent = '(data failed to load)'; });
+}
+
+// Phone: champion cards open folded; a link to a card opens it.
+{
+  if (window.matchMedia('(max-width:560px)').matches) document.querySelectorAll('.cmore').forEach(d => { d.open = false; });
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#c-"]'); if (!a) return;
+    const d = document.querySelector(a.getAttribute('href') + ' .cmore'); if (d) d.open = true; });
+}

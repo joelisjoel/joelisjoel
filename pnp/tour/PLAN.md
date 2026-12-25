@@ -66,7 +66,7 @@ the bottom of this file.
 6. Chapter 3 (equal), with the lines. Done Dec 24.
 7. Chapters 4–6 (the styles, the champion lines, what to watch). Done Dec 24.
 8. Full check, the private preview, screenshots to Joel. Done Dec 24.
-9. Quality review, through Ops.
+9. Quality review, through Ops. First review Dec 24: fixes done, re-check asked.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
 11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch).
@@ -74,6 +74,19 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Thu Dec 24, 11:36pm PT, Quality review, backlog 9: Quality's first review of chapters 0–6 said "not yet", with three
+  must-fixes, all done. (1) Phone reading order: on narrow screens every chapter but 0 now puts its numbered argument
+  before its figures, chapter 5's cards open folded (a "Best result, barrier, quotes" toggle; a link to a card opens it)
+  and the bar note says the bars show effort, not closeness; chapter 5 on a phone went from about 7,400 px to 4,800.
+  (2) The autumn claims hedged the same way everywhere (RESEARCH C10). (3) A self-only Content-Security-Policy, the script
+  moved to `pages/tour.js`, and no Google Fonts: the display face is a 19 KB subset of the OFL font already vendored for
+  the explainer, in `pages/fonts/` with its licence. My earlier "CSP 0" checks counted violations of a policy the page
+  didn't have; the page now has one, and the check also lists outside requests (none). Should-fixes done too: "Tour's
+  order", "lines that come up most in expert writing and polls", the dated ch5 lede, the 6.2 caveat, Knuth's quote, plain
+  words for NEXP ⊄ P/poly, Frege and Kolmogorov complexity, the ω lower bound, "as of Oct 7", Levin's search. Checked
+  desktop and phone, all chapters: CSP 0, errors 0, no outside requests, no sideways scroll, no overflow inside cards, no
+  usernames. Sent Quality the new head for a re-check. When the tour goes on the site, add the GTM tags and hosts the
+  site's rules require for full-screen views. Next: Quality's re-check, then refresh and backlog 10. Blocked: nothing.
 - Thu Dec 24, 11:22pm PT, iteration 7 done: backlog 7 finished and backlog 8 (full check). No refresh (the last
   is 6 hours old). Chapter 6, what would change the picture: a watch list of six results from the sources, each with a
   lamp (open, claimed, or checked and accepted; only VP ≠ VNP is claimed, none is checked) and a link to its champion

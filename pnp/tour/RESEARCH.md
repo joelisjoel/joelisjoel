@@ -549,7 +549,7 @@ and is not in this file.
 - C8 Chapter 5's champion lines follow STORYBOARD chapter 5 and facts F5.1–F5.15, F2.15, F2.24, F2.26–F2.38,
   F0.7–F0.14, F3.6–F3.9. Each card's "the fleet" line comes from `champions` in `tour.json`
   (`build_tour_data.py`, CHAMPS): each of the fleet's lines is matched by its own statement to at most one champion,
-  as the script's header says. "Experts' order" is this tour's order, not a ranking anyone published. Finding, Dec 24:
+  as the script's header says. "Tour's order" (renamed from "Experts' order" after the Quality review of Dec 24) is not a ranking anyone published. Finding, Dec 24:
   across the Equal and Not equal maps, only one step mentions geometric complexity theory (inside "The algebraic
   route"), so GCT has no line of its own, although Mulmuley, who founded it, said in 2012 "The technique will be
   GCT" (F5.5). Meta-complexity and proof complexity have no ranking quote from an expert (F5.15 is unconfirmed;
@@ -559,3 +559,9 @@ and is not in this file.
   the export's `breakthrough` field is empty in all 13 stripped snapshots in `snapshots/` (Nov 26 to Dec 25), and the
   page says only that, not what would fill it. The status headline is OpenGoat's own text, shown with its seat (a role,
   such as "lead-not-equal"). The closing recap restates the chapters, with their sources.
+- C10 Quality review, Dec 24 (fixed the same night). The autumn claims are now hedged the same way in every chapter: the
+  3-SAT method is "claimed" and "would refute" the Exponential Time Hypothesis (F0.7), and 3SUM and shortest paths are
+  credited to "AI labs and researchers working with them" (F0.9). VP ≠ VNP is "two proofs" (F0.10). Knuth's "human beings
+  will never know" is about the exponent of a fast method, and is now quoted in full, "such a value" (F3 Knuth entry). The
+  ω = 9/4 lower bound is for algebraic circuits. The 6.2 refute ratio in chapter 3 carries chapter 4's caveat (C7). Ch5's
+  lede dates both sides of the disagreement (Aaronson Nov 25, Fortnow June 10), since no later Fortnow statement was found.
