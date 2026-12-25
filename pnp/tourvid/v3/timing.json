@@ -24,151 +24,151 @@
     },
     {
      "id": "a2",
-     "text": "Theorists once expected several famous classes to differ, and proofs showed they were the same. Their intuitions had been wrong.",
+     "text": "Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise. Their intuitions had been wrong.",
      "start": 10.5,
-     "speech": 7.253333333333333,
-     "dur": 8.0
+     "speech": 8.938666666666666,
+     "dur": 9.5
     },
     {
      "id": "a3",
-     "text": "One piece of advice, recalled from John Hopcroft: even if you spend the week proving P \u2260 NP, keep Friday afternoon for trying to prove it equal.",
-     "start": 18.5,
-     "speech": 9.621333333333334,
-     "dur": 10.0
+     "text": "Advice that Lane Hemaspaandra believes came from John Hopcroft: even if you spend the week proving P \u2260 NP, keep Friday afternoon for trying to prove it equal.",
+     "start": 20.0,
+     "speech": 10.730666666666666,
+     "dur": 11.5
     }
    ],
-   "dur": 28.5
+   "dur": 31.5
   },
   {
    "id": "c1",
    "title": "Surprises",
-   "start": 28.5,
+   "start": 31.5,
    "lines": [
     {
      "id": "b1",
-     "text": "Algorithms have surprised us too. In 1979, linear programming, the math of scheduling and shipping, was shown to be solvable in polynomial time.",
-     "start": 28.5,
-     "speech": 9.92,
-     "dur": 10.5
+     "text": "Algorithms have surprised us too. In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time.",
+     "start": 31.5,
+     "speech": 10.901333333333334,
+     "dur": 11.5
     },
     {
      "id": "b2",
-     "text": "In 2002, three researchers proved that testing whether a number is prime is in P.",
-     "start": 39.0,
-     "speech": 5.696,
-     "dur": 6.0
+     "text": "In 2002, Agrawal, Kayal and Saxena proved that testing whether a number is prime is in P.",
+     "start": 43.0,
+     "speech": 6.314666666666667,
+     "dur": 7.0
     },
     {
      "id": "b3",
-     "text": "In 2015, L\u00e1szl\u00f3 Babai found a far faster way to tell whether two networks are the same network in disguise. An error turned up, and he fixed it within days.",
-     "start": 45.0,
-     "speech": 10.368,
-     "dur": 11.0
+     "text": "In 2015, L\u00e1szl\u00f3 Babai found a far faster way to tell whether two networks are the same network in disguise. In 2017, Harald Helfgott found an error, then confirmed the fix Babai made within days.",
+     "start": 50.0,
+     "speech": 13.674666666666667,
+     "dur": 14.0
     },
     {
      "id": "b3b",
      "text": "Leslie Valiant's holographic algorithms found fast methods, almost by accident, for problems that looked hard. Whether they can ever reach an NP-complete problem is still open.",
-     "start": 56.0,
+     "start": 64.0,
      "speech": 10.858666666666666,
      "dur": 11.5
     },
     {
      "id": "b4",
-     "text": "And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths. None is a fast method for an NP-complete problem.",
-     "start": 67.5,
-     "speech": 11.136,
-     "dur": 11.5
+     "text": "And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths. None runs in polynomial time on an NP-complete problem.",
+     "start": 75.5,
+     "speech": 11.690666666666667,
+     "dur": 12.0
     }
    ],
-   "dur": 50.5
+   "dur": 56.0
   },
   {
    "id": "c2",
    "title": "Exists, but unknown",
-   "start": 79.0,
+   "start": 87.5,
    "lines": [
     {
      "id": "c1",
      "text": "The deepest case for equal is stranger. Graph minor theory proves that certain fast tests exist, without giving any way to write most of them down.",
-     "start": 79.0,
+     "start": 87.5,
      "speech": 8.981333333333334,
      "dur": 9.5
     },
     {
      "id": "c2",
-     "text": "Donald Knuth says this tipped the balance for him. He believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive.",
-     "start": 88.5,
-     "speech": 10.090666666666667,
-     "dur": 10.5
+     "text": "Donald Knuth said in 2014 that this tipped the balance. Knuth believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive.",
+     "start": 97.0,
+     "speech": 11.456,
+     "dur": 12.0
     },
     {
      "id": "c3",
-     "text": "About its exponent, he wrote: I also think human beings will never know such a value.",
-     "start": 99.0,
-     "speech": 5.333333333333333,
+     "text": "About its exponent, Knuth wrote: I also think human beings will never know such a value.",
+     "start": 109.0,
+     "speech": 5.546666666666667,
      "dur": 6.0
     },
     {
      "id": "c4",
      "text": "Leonid Levin showed something like it. If P = NP, a program you could write today would already find satisfying settings fast whenever they exist. We just could not prove how fast, and it would be useless in practice.",
-     "start": 105.0,
+     "start": 115.0,
      "speech": 12.842666666666666,
      "dur": 13.5
     },
     {
      "id": "c5",
      "text": "So P = NP might be true and change nothing. As Moshe Vardi put it: the space of algorithms is very large, and we are only at the beginning of its exploration.",
-     "start": 118.5,
+     "start": 128.5,
      "speech": 10.154666666666667,
      "dur": 10.5
     }
    ],
-   "dur": 50.0
+   "dur": 51.5
   },
   {
    "id": "c3",
    "title": "The graveyard",
-   "start": 129.0,
+   "start": 139.0,
    "lines": [
     {
      "id": "d0",
-     "text": "Equal has its graveyard too. When Gerhard Woeginger stopped keeping his list in 2016, it held 116 claimed proofs, in both directions.",
-     "start": 129.0,
-     "speech": 9.749333333333333,
-     "dur": 10.5
+     "text": "Equal has its graveyard too. When Gerhard Woeginger stopped keeping a list in 2016, it held 116 claimed proofs, in both directions.",
+     "start": 139.0,
+     "speech": 9.621333333333334,
+     "dur": 10.0
     },
     {
      "id": "d1",
      "text": "Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.",
-     "start": 139.5,
+     "start": 149.0,
      "speech": 9.578666666666667,
      "dur": 10.0
     },
     {
      "id": "d2",
-     "text": "In OpenGoat's record, Equal has seventy-two lines. Only three aim at all of NP, holding about eighteen hundred checked steps.",
-     "start": 149.5,
-     "speech": 7.957333333333334,
-     "dur": 8.5
+     "text": "In OpenGoat's record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.",
+     "start": 159.0,
+     "speech": 9.066666666666666,
+     "dur": 9.5
     },
     {
      "id": "d3",
      "text": "Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.",
-     "start": 158.0,
+     "start": 168.5,
      "speech": 10.581333333333333,
      "dur": 11.0
     },
     {
      "id": "d4",
      "text": "And Equal's steps were shown false six times as often as Not equal's. Most are small checks, and that says nothing about who is right. It says something about style. That is next.",
-     "start": 169.0,
+     "start": 179.5,
      "speech": 10.24,
      "dur": 11.0
     }
    ],
-   "dur": 51.0
+   "dur": 51.5
   }
  ],
- "total": 180.0,
+ "total": 190.5,
  "hold": 4.0
 }

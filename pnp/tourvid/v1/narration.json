@@ -46,19 +46,19 @@
     },
     {
      "id": "b2",
-     "text": "Quick has a precise meaning: a number of steps that grows like a fixed power of the input, n squared or n cubed, not two to the n."
+     "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n."
     },
     {
      "id": "b3",
-     "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea on his own."
+     "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently."
     },
     {
      "id": "b4",
-     "text": "Every problem in NP can be translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete."
+     "text": "Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete."
     },
     {
      "id": "b5",
-     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Super Mario Bros."
+     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku."
     },
     {
      "id": "b6",
@@ -73,8 +73,8 @@
    "lines": [
     {
      "id": "c1",
-     "text": "Now the two answers. To prove P = NP, you build one thing: a single method, proved correct and fast on every input.",
-     "say": "Now the two answers. To prove P equals NP, you build one thing: a single method, proved correct and fast on every input."
+     "text": "Now the two answers. To prove P = NP, you need just one thing: a single method that is correct and fast on every input.",
+     "say": "Now the two answers. To prove P equals NP, you need just one thing: a single method that is correct and fast on every input."
     },
     {
      "id": "c2",
@@ -91,12 +91,12 @@
     },
     {
      "id": "c5",
-     "text": "The proof is a thought experiment. Give every computer a magic helper. In some worlds, P then equals NP; in others, it does not. An argument that ignores the helper cannot tell them apart."
+     "text": "The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question."
     },
     {
      "id": "c6",
-     "text": "So decades without a proof of P ≠ NP are weak evidence. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
-     "say": "So decades without a proof of P does not equal NP are weak evidence. As Scott Aaronson says, lower bounds are harder to prove than upper bounds."
+     "text": "So decades without a proof of P ≠ NP are only weak evidence against P ≠ NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
+     "say": "So decades without a proof of P does not equal NP are only weak evidence against P does not equal NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds."
     }
    ]
   },
@@ -107,7 +107,7 @@
    "lines": [
     {
      "id": "d1",
-     "text": "That is why the Not equal side starts with weaker machines: circuits, fixed wirings of AND, OR and NOT gates."
+     "text": "That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones."
     },
     {
      "id": "d2",

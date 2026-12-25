@@ -132,57 +132,57 @@
     },
     {
      "id": "d3",
-     "text": "In his words: to separate NEXP from a circuit class, we need only design faster satisfiability algorithms for those circuits.",
+     "text": "Williams wrote that to separate those huge problems from a circuit class, you need only design faster satisfiability algorithms for those circuits.",
      "start": 114.5,
-     "speech": 8.32,
-     "dur": 9.0
+     "speech": 8.896,
+     "dur": 9.5
     },
     {
      "id": "d4",
-     "text": "That is how he proved the ACC\u2070 bound in 2011.",
-     "start": 123.5,
-     "speech": 4.629333333333333,
-     "dur": 5.0
+     "text": "That is how Williams proved, in 2011, that those huge problems have no small circuits, even with counting gates of any modulus.",
+     "start": 124.0,
+     "speech": 8.810666666666666,
+     "dur": 9.5
     },
     {
      "id": "d4b",
-     "text": "Why does it work? Suppose the huge problems did have small circuits. Then the fast checker would let you solve all of them a little faster than a time hierarchy theorem allows. That cannot happen, so the small circuits cannot exist.",
-     "start": 128.5,
-     "speech": 12.672,
-     "dur": 13.0
+     "text": "Why does it work? Suppose the huge problems did have small circuits. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.",
+     "start": 133.5,
+     "speech": 17.578666666666667,
+     "dur": 18.0
     },
     {
      "id": "d4c",
-     "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether his proof truly does.",
-     "start": 141.5,
-     "speech": 9.664,
-     "dur": 10.0
+     "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
+     "start": 151.5,
+     "speech": 9.749333333333333,
+     "dur": 10.5
     },
     {
      "id": "d5",
-     "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. He even jokes about the ultimate barriers to lower bounds, also known as algorithms.",
-     "start": 151.5,
-     "speech": 11.669333333333332,
-     "dur": 12.0
+     "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms.",
+     "start": 162.0,
+     "speech": 12.16,
+     "dur": 12.5
     },
     {
      "id": "d6",
      "text": "This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP \u2260 VNP on the other. Neither settles P vs NP.",
-     "start": 163.5,
+     "start": 174.5,
      "speech": 11.328,
      "dur": 12.0
     },
     {
      "id": "d7",
      "text": "Next: the champion lines, and the ones experts think could one day succeed.",
-     "start": 175.5,
+     "start": 186.5,
      "speech": 4.736,
      "dur": 5.5
     }
    ],
-   "dur": 86.0
+   "dur": 97.0
   }
  ],
- "total": 181.0,
+ "total": 192.0,
  "hold": 4.0
 }

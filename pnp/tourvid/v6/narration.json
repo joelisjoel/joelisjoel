@@ -43,7 +43,7 @@
     },
     {
      "id": "b2",
-     "text": "Second: the next rungs of the ladder. NP itself against counting circuits, or exponential time against threshold circuits."
+     "text": "Second: the next rungs of the ladder. NP itself against counting circuits, or problems checkable in exponential time against threshold circuits."
     },
     {
      "id": "b3",
@@ -80,8 +80,8 @@
     },
     {
      "id": "c3",
-     "text": "Fortnow doubts a proof of P vs NP will come through Lean at all, because complexity theory is messy to formalize.",
-     "say": "Fortnow doubts a proof of P versus NP will come through Lean at all, because complexity theory is messy to formalize."
+     "text": "In June, Fortnow doubted a proof of P vs NP would come through Lean at all, because complexity theory is messy to formalize.",
+     "say": "In June, Fortnow doubted a proof of P versus NP would come through Lean at all, because complexity theory is messy to formalize."
     },
     {
      "id": "c4",
@@ -130,7 +130,7 @@
     },
     {
      "id": "e1",
-     "text": "Bill Gasarch plans another poll if the question is not resolved within the next ten years."
+     "text": "In 2019, Bill Gasarch planned to poll again if the question was still open ten years on."
     },
     {
      "id": "e2",

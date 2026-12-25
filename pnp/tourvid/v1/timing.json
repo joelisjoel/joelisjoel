@@ -53,129 +53,129 @@
     },
     {
      "id": "b2",
-     "text": "Quick has a precise meaning: a number of steps that grows like a fixed power of the input, n squared or n cubed, not two to the n.",
+     "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.",
      "start": 35.5,
-     "speech": 7.8293333333333335,
-     "dur": 8.5
+     "speech": 9.024,
+     "dur": 9.5
     },
     {
      "id": "b3",
-     "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea on his own.",
-     "start": 44.0,
-     "speech": 10.133333333333333,
-     "dur": 10.5
+     "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently.",
+     "start": 45.0,
+     "speech": 10.432,
+     "dur": 11.0
     },
     {
      "id": "b4",
-     "text": "Every problem in NP can be translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.",
-     "start": 54.5,
-     "speech": 10.005333333333333,
-     "dur": 10.5
+     "text": "Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.",
+     "start": 56.0,
+     "speech": 10.453333333333333,
+     "dur": 11.0
     },
     {
      "id": "b5",
-     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Super Mario Bros.",
-     "start": 65.0,
-     "speech": 9.898666666666667,
-     "dur": 10.5
+     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku.",
+     "start": 67.0,
+     "speech": 9.194666666666667,
+     "dur": 9.5
     },
     {
      "id": "b6",
      "text": "They stand or fall together. One key would open every lock.",
-     "start": 75.5,
+     "start": 76.5,
      "speech": 3.904,
      "dur": 4.5
     }
    ],
-   "dur": 53.5
+   "dur": 54.5
   },
   {
    "id": "c2",
    "title": "The asymmetry",
-   "start": 80.0,
+   "start": 81.0,
    "lines": [
     {
      "id": "c1",
-     "text": "Now the two answers. To prove P = NP, you build one thing: a single method, proved correct and fast on every input.",
-     "start": 80.0,
-     "speech": 7.658666666666667,
-     "dur": 8.0
+     "text": "Now the two answers. To prove P = NP, you need just one thing: a single method that is correct and fast on every input.",
+     "start": 81.0,
+     "speech": 7.957333333333334,
+     "dur": 8.5
     },
     {
      "id": "c2",
      "text": "To prove P \u2260 NP, you must rule out every possible method, including ones nobody has imagined yet.",
-     "start": 88.0,
+     "start": 89.5,
      "speech": 7.509333333333333,
      "dur": 8.0
     },
     {
      "id": "c3",
      "text": "That is a statement about all algorithms at once, and we have very few tools for those.",
-     "start": 96.0,
+     "start": 97.5,
      "speech": 5.397333333333333,
      "dur": 6.0
     },
     {
      "id": "c4",
      "text": "Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.",
-     "start": 102.0,
+     "start": 103.5,
      "speech": 11.84,
      "dur": 12.5
     },
     {
      "id": "c5",
-     "text": "The proof is a thought experiment. Give every computer a magic helper. In some worlds, P then equals NP; in others, it does not. An argument that ignores the helper cannot tell them apart.",
-     "start": 114.5,
-     "speech": 11.562666666666667,
-     "dur": 12.0
+     "text": "The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.",
+     "start": 116.0,
+     "speech": 17.322666666666667,
+     "dur": 18.0
     },
     {
      "id": "c6",
-     "text": "So decades without a proof of P \u2260 NP are weak evidence. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
-     "start": 126.5,
-     "speech": 9.28,
-     "dur": 10.0
+     "text": "So decades without a proof of P \u2260 NP are only weak evidence against P \u2260 NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
+     "start": 134.0,
+     "speech": 11.584,
+     "dur": 12.0
     }
    ],
-   "dur": 56.5
+   "dur": 65.0
   },
   {
    "id": "c3",
    "title": "Smaller walls first",
-   "start": 136.5,
+   "start": 146.0,
    "lines": [
     {
      "id": "d1",
-     "text": "That is why the Not equal side starts with weaker machines: circuits, fixed wirings of AND, OR and NOT gates.",
-     "start": 136.5,
-     "speech": 6.890666666666666,
-     "dur": 7.5
+     "text": "That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones.",
+     "start": 146.0,
+     "speech": 12.330666666666668,
+     "dur": 13.0
     },
     {
      "id": "d2",
      "text": "Proving that NP has no small circuits would prove P \u2260 NP. Experts cannot yet prove it even for far bigger classes.",
-     "start": 144.0,
+     "start": 159.0,
      "speech": 8.725333333333333,
      "dur": 9.5
     },
     {
      "id": "d3",
      "text": "In OpenGoat's record, Not equal's biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open.",
-     "start": 153.5,
+     "start": 168.5,
      "speech": 13.205333333333334,
      "dur": 14.0
     },
     {
      "id": "d4",
      "text": "Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it.",
-     "start": 167.5,
+     "start": 182.5,
      "speech": 6.208,
      "dur": 7.0
     }
    ],
-   "dur": 38.0
+   "dur": 43.5
   }
  ],
- "total": 174.5,
+ "total": 189.5,
  "hold": 4.0
 }

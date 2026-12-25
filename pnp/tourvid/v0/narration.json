@@ -32,7 +32,7 @@
     },
     {
      "id": "a3",
-     "text": "This autumn, that silence began to feel strange. AI systems started posting proofs of problems that had stood for decades."
+     "text": "This autumn, that silence began to feel strange. AI systems started posting claimed proofs of problems that had stood for decades."
     }
    ]
   },
@@ -47,8 +47,8 @@
     },
     {
      "id": "b2",
-     "text": "The same week, two researchers working with an Anthropic model sped up 3SUM and shortest paths, past limits believed for half a century.",
-     "say": "The same week, two researchers working with an Anthropic model sped up three-sum and shortest paths, past limits believed for half a century."
+     "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM and for shortest paths between every pair of points, past limits believed for half a century.",
+     "say": "The same week, two researchers working with an Anthropic model claimed faster methods for three-sum and for shortest paths between every pair of points, past limits believed for half a century."
     },
     {
      "id": "b3",
@@ -57,7 +57,8 @@
     },
     {
      "id": "b4",
-     "text": "In November, a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, was verified independently by the Lean community."
+     "text": "In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.",
+     "say": "In November, Levent [Alpöge](/ˈɑːlpəɡeɪ/) announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently."
     },
     {
      "id": "b5",
@@ -71,8 +72,8 @@
     },
     {
      "id": "b7",
-     "text": "The proofs landed all around the question without touching it. Even his confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.",
-     "say": "The proofs landed all around the question without touching it. Even his confidence moved twice: from 97 percent down to 95 after the three-SAT claim, then up to 96 after V P does not equal V N P."
+     "text": "The claims landed all around the question without touching it. Even Aaronson's confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.",
+     "say": "The claims landed all around the question without touching it. Even Aaronson's confidence moved twice: from 97 percent down to 95 after the three-SAT claim, then up to 96 after V P does not equal V N P."
     }
    ]
   },
@@ -88,8 +89,8 @@
     },
     {
      "id": "c2",
-     "text": "Since December 7th, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.",
-     "say": "Since December 7th, the fleet has worked in two programs. Equal tries to prove P equals NP. Not equal tries to prove they differ."
+     "text": "Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.",
+     "say": "Since early December, the fleet has worked in two programs. Equal tries to prove P equals NP. Not equal tries to prove they differ."
     },
     {
      "id": "c3",

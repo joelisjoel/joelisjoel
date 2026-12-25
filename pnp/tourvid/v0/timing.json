@@ -31,151 +31,151 @@
     },
     {
      "id": "a3",
-     "text": "This autumn, that silence began to feel strange. AI systems started posting proofs of problems that had stood for decades.",
+     "text": "This autumn, that silence began to feel strange. AI systems started posting claimed proofs of problems that had stood for decades.",
      "start": 20.5,
-     "speech": 7.68,
-     "dur": 8.0
+     "speech": 8.128,
+     "dur": 8.5
     }
    ],
-   "dur": 28.5
+   "dur": 29.0
   },
   {
    "id": "c1",
    "title": "An autumn of proofs",
-   "start": 28.5,
+   "start": 29.0,
    "lines": [
     {
      "id": "b1",
      "text": "In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean.",
-     "start": 28.5,
+     "start": 29.0,
      "speech": 7.808,
      "dur": 8.5
     },
     {
      "id": "b2",
-     "text": "The same week, two researchers working with an Anthropic model sped up 3SUM and shortest paths, past limits believed for half a century.",
-     "start": 37.0,
-     "speech": 8.234666666666667,
-     "dur": 9.0
+     "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM and for shortest paths between every pair of points, past limits believed for half a century.",
+     "start": 37.5,
+     "speech": 11.050666666666666,
+     "dur": 11.5
     },
     {
      "id": "b3",
      "text": "In late October, both labs claimed a faster method for 3-SAT. If it holds, it refutes a famous guess, the Exponential Time Hypothesis.",
-     "start": 46.0,
+     "start": 49.0,
      "speech": 8.938666666666666,
      "dur": 9.5
     },
     {
      "id": "b4",
-     "text": "In November, a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, was verified independently by the Lean community.",
-     "start": 55.5,
-     "speech": 9.216,
-     "dur": 10.0
+     "text": "In November, Levent Alp\u00f6ge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.",
+     "start": 58.5,
+     "speech": 10.432,
+     "dur": 11.0
     },
     {
      "id": "b5",
      "text": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP \u2260 VNP, the algebraic cousin of our question. Human experts are still checking them.",
-     "start": 65.5,
+     "start": 69.5,
      "speech": 12.266666666666667,
      "dur": 13.0
     },
     {
      "id": "b6",
      "text": "But notice what is missing. As Scott Aaronson wrote in October: P \u2260 NP is not there.",
-     "start": 78.5,
+     "start": 82.5,
      "speech": 6.634666666666667,
      "dur": 7.0
     },
     {
      "id": "b7",
-     "text": "The proofs landed all around the question without touching it. Even his confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP \u2260 VNP.",
-     "start": 85.5,
-     "speech": 13.610666666666667,
-     "dur": 14.0
+     "text": "The claims landed all around the question without touching it. Even Aaronson's confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP \u2260 VNP.",
+     "start": 89.5,
+     "speech": 14.165333333333333,
+     "dur": 14.5
     }
    ],
-   "dur": 71.0
+   "dur": 75.0
   },
   {
    "id": "c2",
    "title": "OpenGoat's attack",
-   "start": 99.5,
+   "start": 104.0,
    "lines": [
     {
      "id": "c1",
      "text": "One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.",
-     "start": 99.5,
+     "start": 104.0,
      "speech": 9.664,
      "dur": 10.0
     },
     {
      "id": "c2",
-     "text": "Since December 7th, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.",
-     "start": 109.5,
-     "speech": 8.341333333333333,
-     "dur": 9.0
+     "text": "Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.",
+     "start": 114.0,
+     "speech": 8.192,
+     "dur": 8.5
     },
     {
      "id": "c3",
      "text": "A third program, called Truth, collects facts that either side can use. It does not take a side.",
-     "start": 118.5,
+     "start": 122.5,
      "speech": 6.1226666666666665,
      "dur": 6.5
     },
     {
      "id": "c4",
      "text": "Every attempt is broken into small claims called lemmas. As of Christmas Eve, the record holds 379,000 of them, and 286,000 have been checked.",
-     "start": 125.0,
+     "start": 129.0,
      "speech": 10.858666666666666,
      "dur": 11.5
     },
     {
      "id": "c5",
      "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. Right now Not equal pulls 530 to Equal's 442.",
-     "start": 136.5,
+     "start": 140.5,
      "speech": 9.834666666666667,
      "dur": 10.5
     },
     {
      "id": "c6",
      "text": "But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.",
-     "start": 147.0,
+     "start": 151.0,
      "speech": 6.250666666666667,
      "dur": 7.0
     },
     {
      "id": "c7",
      "text": "And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.",
-     "start": 154.0,
+     "start": 158.0,
      "speech": 6.4,
      "dur": 7.0
     }
    ],
-   "dur": 61.5
+   "dur": 61.0
   },
   {
    "id": "c3",
    "title": "The tour ahead",
-   "start": 161.0,
+   "start": 165.0,
    "lines": [
     {
      "id": "d1",
      "text": "So, where does it stand? Open. No accepted proof either way.",
-     "start": 161.0,
+     "start": 165.0,
      "speech": 4.032,
      "dur": 4.5
     },
     {
      "id": "d2",
      "text": "In this series we go deeper. Next: why the two answers need completely different kinds of proof.",
-     "start": 165.5,
+     "start": 169.5,
      "speech": 5.930666666666666,
      "dur": 6.5
     },
     {
      "id": "d3",
      "text": "Then the case for not equal, the case for equal, how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.",
-     "start": 172.0,
+     "start": 176.0,
      "speech": 9.130666666666666,
      "dur": 9.5
     }
@@ -183,6 +183,6 @@
    "dur": 20.5
   }
  ],
- "total": 181.5,
+ "total": 185.5,
  "hold": 4.0
 }

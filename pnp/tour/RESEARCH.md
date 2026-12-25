@@ -565,3 +565,25 @@ and is not in this file.
   will never know" is about the exponent of a fast method, and is now quoted in full, "such a value" (F3 Knuth entry). The
   ω = 9/4 lower bound is for algebraic circuits. The 6.2 refute ratio in chapter 3 carries chapter 4's caveat (C7). Ch5's
   lede dates both sides of the disagreement (Aaronson Nov 25, Fortnow June 10), since no later Fortnow statement was found.
+
+C11. Chapter-video scripts, Quality's review (Dec 25). The seven narration scripts (`../tourvid/_gen/scripts.py`)
+  follow this file; Quality's script review changed these:
+  - F1.6 correction for the videos: generalized Super Mario Bros. was shown PSPACE-complete in 2016 (Demaine, Viglietta
+    and Williams, FUN 2016), harder than NP-complete unless NP = PSPACE, so it is not an example of an NP-complete
+    problem; the 2014 list that named it predates that. The videos use Sudoku: generalized Sudoku (n²×n² grids) is
+    NP-complete (Yato and Seta, 2003). [Quality, search; Yato–Seta from memory, not re-checked]
+  - Circuits in general are at least as strong as programs (P ⊆ P/poly), so "no small circuits for NP" gives P ≠ NP
+    (F2.19); the weak machines are restricted circuits, not circuits as such. Lower bounds for AC⁰ and monotone
+    circuits are for small circuits (F2.21, F2.22); any function has a shallow circuit if it may be huge.
+  - Credits: Levent Alpöge announced the GRH proof (F0.16); Harald Helfgott found the 2017 error in Babai's proof and
+    confirmed the fix (F3.5); the Friday-afternoon advice is Lane Hemaspaandra's memory of advice Hemaspaandra believes came from
+    Hopcroft (F3.2); Mulmuley co-founded GCT with Milind Sohoni (F2.33); Khachiyan (F3.3), Agrawal, Kayal and Saxena
+    (F3.4) are named.
+  - Dates on views: Gowers and Mulmuley are from the 2012 poll; Fortnow's doubt about Lean is from June; Knuth's view
+    is from 2014; Gasarch's next-poll plan is from 2019, so its ten years run to about 2029 (F6.7).
+  - Hedges as on the tour: the autumn results are "claimed proofs"; relativization is an argument that works the same
+    whatever the helper (oracle) does (F2.16); ETH is "the limit most experts assumed", a conjecture (F0.7); doing
+    noticeably better than greedy set cover is NP-hard (F2.8).
+  - Williams' method in plain words: guessing a small circuit and checking it with a faster satisfiability algorithm
+    would solve the huge problems a little faster than the time hierarchy theorem allows; that theorem says more time
+    always lets you solve more problems (F2.28).

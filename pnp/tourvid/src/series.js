@@ -11,7 +11,7 @@ export const TITLES = ['Where it stands', 'Two kinds of proof', 'The case for no
 export const TD = await (await fetch('../data/tour.json', { cache: 'no-store' })).json();
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const SIDE = { eq: { name: 'Equal', sym: 'P = NP', color: C.eq }, ne: { name: 'Not equal', sym: 'P ≠ NP', color: C.neq } };
-const day = iso => new Date(iso).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+const day = iso => new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' });
 export const RECORD_DAY = day(TD.generated_at);
 
 // The ground every scene starts from: the tug of war's night pitch with a faint grid.

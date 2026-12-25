@@ -98,25 +98,23 @@
     },
     {
      "id": "d3",
-     "text": "In his words: to separate NEXP from a circuit class, we need only design faster satisfiability algorithms for those circuits.",
-     "say": "In his words: to separate N-E-X-P from a circuit class, we need only design faster satisfiability algorithms for those circuits."
+     "text": "Williams wrote that to separate those huge problems from a circuit class, you need only design faster satisfiability algorithms for those circuits."
     },
     {
      "id": "d4",
-     "text": "That is how he proved the ACC⁰ bound in 2011.",
-     "say": "That is how he proved the [A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/) bound in 2011."
+     "text": "That is how Williams proved, in 2011, that those huge problems have no small circuits, even with counting gates of any modulus."
     },
     {
      "id": "d4b",
-     "text": "Why does it work? Suppose the huge problems did have small circuits. Then the fast checker would let you solve all of them a little faster than a time hierarchy theorem allows. That cannot happen, so the small circuits cannot exist."
+     "text": "Why does it work? Suppose the huge problems did have small circuits. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist."
     },
     {
      "id": "d4c",
-     "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether his proof truly does."
+     "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does."
     },
     {
      "id": "d5",
-     "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. He even jokes about the ultimate barriers to lower bounds, also known as algorithms."
+     "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms."
     },
     {
      "id": "d6",

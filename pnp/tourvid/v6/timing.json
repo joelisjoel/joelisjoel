@@ -46,115 +46,115 @@
     },
     {
      "id": "b2",
-     "text": "Second: the next rungs of the ladder. NP itself against counting circuits, or exponential time against threshold circuits.",
+     "text": "Second: the next rungs of the ladder. NP itself against counting circuits, or problems checkable in exponential time against threshold circuits.",
      "start": 26.5,
-     "speech": 7.36,
-     "dur": 8.0
+     "speech": 8.554666666666666,
+     "dur": 9.0
     },
     {
      "id": "b3",
      "text": "Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs. None is known.",
-     "start": 34.5,
+     "start": 35.5,
      "speech": 8.170666666666667,
      "dur": 8.5
     },
     {
      "id": "b4",
      "text": "Fourth: is finding the smallest circuit for a function NP-hard? Nobody knows, and the answer sits at the heart of meta-complexity.",
-     "start": 43.0,
+     "start": 44.0,
      "speech": 7.978666666666666,
      "dur": 8.5
     },
     {
      "id": "b5",
      "text": "Fifth: VP \u2260 VNP. Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits.",
-     "start": 51.5,
+     "start": 52.5,
      "speech": 9.152,
      "dur": 9.5
     },
     {
      "id": "b6",
      "text": "And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright.",
-     "start": 61.0,
+     "start": 62.0,
      "speech": 8.64,
      "dur": 9.0
     }
    ],
-   "dur": 53.5
+   "dur": 54.5
   },
   {
    "id": "c2",
    "title": "Reading a claim",
-   "start": 70.0,
+   "start": 71.0,
    "lines": [
     {
      "id": "c1",
      "text": "When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says.",
-     "start": 70.0,
+     "start": 71.0,
      "speech": 8.618666666666666,
      "dur": 9.0
     },
     {
      "id": "c2",
      "text": "So far, Aaronson noted in November, not one of the AI results with Lean certificates has needed to be retracted.",
-     "start": 79.0,
+     "start": 80.0,
      "speech": 7.424,
      "dur": 8.0
     },
     {
      "id": "c3",
-     "text": "Fortnow doubts a proof of P vs NP will come through Lean at all, because complexity theory is messy to formalize.",
-     "start": 87.0,
-     "speech": 7.36,
-     "dur": 8.0
+     "text": "In June, Fortnow doubted a proof of P vs NP would come through Lean at all, because complexity theory is messy to formalize.",
+     "start": 88.0,
+     "speech": 7.957333333333334,
+     "dur": 8.5
     },
     {
      "id": "c4",
      "text": "And ask whether a result is about the question itself or a cousin. VP \u2260 VNP is a cousin: it does not imply P \u2260 NP, and no implication in that direction is known.",
-     "start": 95.0,
+     "start": 96.5,
      "speech": 12.309333333333333,
      "dur": 13.0
     }
    ],
-   "dur": 38.0
+   "dur": 38.5
   },
   {
    "id": "c3",
    "title": "In the record",
-   "start": 108.0,
+   "start": 109.5,
    "lines": [
     {
      "id": "d1",
      "text": "In OpenGoat's record, watch three signals.",
-     "start": 108.0,
+     "start": 109.5,
      "speech": 3.136,
      "dur": 3.5
     },
     {
      "id": "d2",
      "text": "Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.",
-     "start": 111.5,
+     "start": 113.0,
      "speech": 6.976,
      "dur": 7.5
     },
     {
      "id": "d3",
      "text": "Watch for new lines on either map. Both have been unchanged since Dec 13, while the counters keep growing.",
-     "start": 119.0,
+     "start": 120.5,
      "speech": 6.784,
      "dur": 7.5
     },
     {
      "id": "d3b",
      "text": "And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.",
-     "start": 126.5,
+     "start": 128.0,
      "speech": 7.488,
      "dur": 8.0
     },
     {
      "id": "d4",
      "text": "And watch their news. The latest, on Christmas Eve: they checked a fact about four-by-four grids that rules out one shortcut to a hard calculation.",
-     "start": 134.5,
+     "start": 136.0,
      "speech": 8.874666666666666,
      "dur": 9.5
     }
@@ -164,33 +164,33 @@
   {
    "id": "c4",
    "title": "Still open",
-   "start": 144.0,
+   "start": 145.5,
    "lines": [
     {
      "id": "e0",
      "text": "So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.",
-     "start": 144.0,
+     "start": 145.5,
      "speech": 6.378666666666667,
      "dur": 7.0
     },
     {
      "id": "e1",
-     "text": "Bill Gasarch plans another poll if the question is not resolved within the next ten years.",
-     "start": 151.0,
-     "speech": 5.397333333333333,
-     "dur": 6.0
+     "text": "In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.",
+     "start": 152.5,
+     "speech": 6.4,
+     "dur": 7.0
     },
     {
      "id": "e2",
      "text": "Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.",
-     "start": 157.0,
+     "start": 159.5,
      "speech": 7.381333333333333,
      "dur": 8.0
     }
    ],
-   "dur": 21.0
+   "dur": 22.0
   }
  ],
- "total": 165.0,
+ "total": 167.5,
  "hold": 4.0
 }

@@ -28,7 +28,7 @@
     },
     {
      "id": "a2",
-     "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those he counts as experts."
+     "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts."
     },
     {
      "id": "a3",
@@ -48,8 +48,8 @@
     },
     {
      "id": "b2",
-     "text": "That argument took a hit this autumn: a claimed new 3-SAT method beats the old limit, though it is still far from fast. Aaronson lowered his confidence from 97 to 95 percent.",
-     "say": "That argument took a hit this autumn: a claimed new three-SAT method beats the old limit, though it is still far from fast. Aaronson lowered his confidence from 97 to 95 percent."
+     "text": "That argument took a hit this autumn: a claimed new 3-SAT method beats the limit most experts assumed, though it is still far from fast. Aaronson's confidence fell from 97 to 95 percent.",
+     "say": "That argument took a hit this autumn: a claimed new three-SAT method beats the limit most experts assumed, though it is still far from fast. Aaronson's confidence fell from 97 to 95 percent."
     },
     {
      "id": "b3",
@@ -57,8 +57,8 @@
     },
     {
      "id": "b4",
-     "text": "In set cover, the simple greedy method gets within a factor of about log n, and doing any better is NP-hard. If P = NP, why would so many fences line up so neatly?",
-     "say": "In set cover, the simple greedy method gets within a factor of about log n, and doing any better is NP-hard. If P equals NP, why would so many fences line up so neatly?"
+     "text": "In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard. If P = NP, why would so many fences line up so neatly?",
+     "say": "In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard. If P equals NP, why would so many fences line up so neatly?"
     },
     {
      "id": "b5",
@@ -74,16 +74,16 @@
    "lines": [
     {
      "id": "c1",
-     "text": "But belief is not proof. Proof attempts climb a ladder of circuits, from weak machines toward real computers."
+     "text": "But belief is not proof. Proof attempts climb a ladder, from weak, restricted circuits toward circuits as strong as any computer."
     },
     {
      "id": "c2",
-     "text": "The bottom rungs fell in the 1980s. Shallow circuits cannot compute parity. Circuits without NOT gates cannot find cliques."
+     "text": "The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity. Small circuits without NOT gates cannot find cliques."
     },
     {
      "id": "c3",
-     "text": "In 1987, even with gates that count modulo a prime, majority still needs exponential size.",
-     "say": "In 1987, even with gates that count [modulo](/mˈɑːdʒəloʊ/) a prime, majority still needs exponential size."
+     "text": "In 1987: even shallow circuits with gates that count modulo a prime need exponential size to compute majority.",
+     "say": "In 1987: even shallow circuits with gates that count [modulo](/mˈɑːdʒəloʊ/) a prime need exponential size to compute majority."
     },
     {
      "id": "c4",
@@ -118,18 +118,18 @@
     },
     {
      "id": "d5",
-     "text": "Here is the twist. November's proofs of VP ≠ VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.",
-     "say": "Here is the twist. November's proofs of V P does not equal V N P use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier."
+     "text": "Here is the twist. November's claimed proofs of VP ≠ VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.",
+     "say": "Here is the twist. November's claimed proofs of V P does not equal V N P use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier."
     },
     {
      "id": "d6",
-     "text": "They do not imply P ≠ NP. But after them, he nudged his confidence back up to 96 percent.",
-     "say": "They do not imply P does not equal NP. But after them, he nudged his confidence back up to 96 percent."
+     "text": "They do not imply P ≠ NP, but afterwards Aaronson's confidence rose back to 96 percent.",
+     "say": "They do not imply P does not equal NP, but afterwards Aaronson's confidence rose back to 96 percent."
     },
     {
      "id": "d7",
-     "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. Only about one in a hundred of its settled steps was shown false. Next, the case for equal.",
-     "say": "In Open Goat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. Only about one in a hundred of its settled steps was shown false. Next, the case for equal."
+     "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.",
+     "say": "In Open Goat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false."
     }
    ]
   }

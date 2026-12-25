@@ -23,7 +23,9 @@ if [ "${MUSIC:-1}" = 0 ]; then
 elif [ "${MUSIC}" = house ]; then
   SCORE=${SCORE:-audio/score_78.flac}
   # the score is longer than most of these videos: fade it over the end card's last 3 s
-  FADE_AT=$(python3 -c "import json;t=json.load(open('timing.json'));print(max(0,t['total']+t['hold']-3))")
+  # (or over the score's own last 3 s, when the video runs longer than the score)
+  SDUR=$("$FF" -hide_banner -i "$SCORE" 2>&1 | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | awk -F: '{print $1*3600+$2*60+$3}')
+  FADE_AT=$(python3 -c "import json;t=json.load(open('timing.json'));print(max(0,min(t['total']+t['hold'],$SDUR)-3))")
   VG=$(python3 -c "print(f'{-26.8 - ($(lufs audio/vo_fx.wav)):.2f}')"); MG=$(python3 -c "print(f'{-24 - ($(lufs "$SCORE")):.2f}')")
   echo "voice ${VG} dB, music ${MG} dB then x0.7 ($SCORE)"
   "$FF" -hide_banner -loglevel error -y -i audio/vo_fx.wav -i "$SCORE" -filter_complex \

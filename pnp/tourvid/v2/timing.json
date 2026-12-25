@@ -24,165 +24,165 @@
     },
     {
      "id": "a2",
-     "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those he counts as experts.",
+     "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts.",
      "start": 8.5,
-     "speech": 13.546666666666667,
-     "dur": 14.0
+     "speech": 13.930666666666667,
+     "dur": 14.5
     },
     {
      "id": "a3",
      "text": "Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive.",
-     "start": 22.5,
+     "start": 23.0,
      "speech": 6.890666666666666,
      "dur": 7.5
     }
    ],
-   "dur": 30.0
+   "dur": 30.5
   },
   {
    "id": "c1",
    "title": "The evidence",
-   "start": 30.0,
+   "start": 30.5,
    "lines": [
     {
      "id": "b1",
      "text": "Why so sure, without a proof? First, the search. For half a century, with every incentive, nobody has found a fast method for an NP-complete problem.",
-     "start": 30.0,
+     "start": 30.5,
      "speech": 9.109333333333334,
      "dur": 9.5
     },
     {
      "id": "b2",
-     "text": "That argument took a hit this autumn: a claimed new 3-SAT method beats the old limit, though it is still far from fast. Aaronson lowered his confidence from 97 to 95 percent.",
-     "start": 39.5,
-     "speech": 11.52,
-     "dur": 12.0
+     "text": "That argument took a hit this autumn: a claimed new 3-SAT method beats the limit most experts assumed, though it is still far from fast. Aaronson's confidence fell from 97 to 95 percent.",
+     "start": 40.0,
+     "speech": 12.309333333333333,
+     "dur": 13.0
     },
     {
      "id": "b3",
      "text": "Second, the electric fence. For many problems, the best known method and the best hardness proof meet at exactly the same line.",
-     "start": 51.5,
+     "start": 53.0,
      "speech": 7.808,
      "dur": 8.5
     },
     {
      "id": "b4",
-     "text": "In set cover, the simple greedy method gets within a factor of about log n, and doing any better is NP-hard. If P = NP, why would so many fences line up so neatly?",
-     "start": 60.0,
-     "speech": 10.688,
-     "dur": 11.0
+     "text": "In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard. If P = NP, why would so many fences line up so neatly?",
+     "start": 61.5,
+     "speech": 11.157333333333334,
+     "dur": 11.5
     },
     {
      "id": "b5",
      "text": "Third, the world it would make. If P = NP, Aaronson wrote, everyone who could appreciate a symphony would be Mozart.",
-     "start": 71.0,
+     "start": 73.0,
      "speech": 7.68,
      "dur": 8.0
     }
    ],
-   "dur": 49.0
+   "dur": 50.5
   },
   {
    "id": "c2",
    "title": "The ladder",
-   "start": 79.0,
+   "start": 81.0,
    "lines": [
     {
      "id": "c1",
-     "text": "But belief is not proof. Proof attempts climb a ladder of circuits, from weak machines toward real computers.",
-     "start": 79.0,
-     "speech": 6.677333333333333,
-     "dur": 7.0
+     "text": "But belief is not proof. Proof attempts climb a ladder, from weak, restricted circuits toward circuits as strong as any computer.",
+     "start": 81.0,
+     "speech": 7.594666666666667,
+     "dur": 8.0
     },
     {
      "id": "c2",
-     "text": "The bottom rungs fell in the 1980s. Shallow circuits cannot compute parity. Circuits without NOT gates cannot find cliques.",
-     "start": 86.0,
-     "speech": 8.448,
-     "dur": 9.0
+     "text": "The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity. Small circuits without NOT gates cannot find cliques.",
+     "start": 89.0,
+     "speech": 8.896,
+     "dur": 9.5
     },
     {
      "id": "c3",
-     "text": "In 1987, even with gates that count modulo a prime, majority still needs exponential size.",
-     "start": 95.0,
-     "speech": 7.189333333333333,
-     "dur": 7.5
+     "text": "In 1987: even shallow circuits with gates that count modulo a prime need exponential size to compute majority.",
+     "start": 98.5,
+     "speech": 8.0,
+     "dur": 8.5
     },
     {
      "id": "c4",
      "text": "For NP itself, that is where the climb stalled. For ordinary circuits, the best bound for any explicit problem is about 3.1 gates per input. Linear, not super-polynomial.",
-     "start": 102.5,
+     "start": 107.0,
      "speech": 10.858666666666666,
      "dur": 11.5
     },
     {
      "id": "c5",
      "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP.",
-     "start": 114.0,
+     "start": 118.5,
      "speech": 8.32,
      "dur": 9.0
     }
    ],
-   "dur": 44.0
+   "dur": 46.5
   },
   {
    "id": "c3",
    "title": "The barriers",
-   "start": 123.0,
+   "start": 127.5,
    "lines": [
     {
      "id": "d1",
      "text": "Why so stuck? Three barriers, each a theorem about proofs themselves.",
-     "start": 123.0,
+     "start": 127.5,
      "speech": 4.288,
      "dur": 5.0
     },
     {
      "id": "d2",
      "text": "Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it.",
-     "start": 128.0,
+     "start": 132.5,
      "speech": 8.021333333333333,
      "dur": 8.5
     },
     {
      "id": "d3",
      "text": "Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.",
-     "start": 136.5,
+     "start": 141.0,
      "speech": 11.136,
      "dur": 11.5
     },
     {
      "id": "d4",
      "text": "Algebrization, 2008: even the algebraic tricks behind some famous results fall short.",
-     "start": 148.0,
+     "start": 152.5,
      "speech": 6.528,
      "dur": 7.0
     },
     {
      "id": "d5",
-     "text": "Here is the twist. November's proofs of VP \u2260 VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.",
-     "start": 155.0,
-     "speech": 11.52,
-     "dur": 12.0
+     "text": "Here is the twist. November's claimed proofs of VP \u2260 VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.",
+     "start": 159.5,
+     "speech": 12.032,
+     "dur": 12.5
     },
     {
      "id": "d6",
-     "text": "They do not imply P \u2260 NP. But after them, he nudged his confidence back up to 96 percent.",
-     "start": 167.0,
-     "speech": 7.210666666666667,
+     "text": "They do not imply P \u2260 NP, but afterwards Aaronson's confidence rose back to 96 percent.",
+     "start": 172.0,
+     "speech": 7.253333333333333,
      "dur": 8.0
     },
     {
      "id": "d7",
-     "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. Only about one in a hundred of its settled steps was shown false. Next, the case for equal.",
-     "start": 175.0,
-     "speech": 10.922666666666666,
-     "dur": 11.5
+     "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.",
+     "start": 180.0,
+     "speech": 9.066666666666666,
+     "dur": 9.5
     }
    ],
-   "dur": 63.5
+   "dur": 62.0
   }
  ],
- "total": 186.5,
+ "total": 189.5,
  "hold": 4.0
 }

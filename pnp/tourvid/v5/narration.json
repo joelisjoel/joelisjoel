@@ -28,7 +28,7 @@
     },
     {
      "id": "a2",
-     "text": "Here are eight that come up most in expert writing and polls. Six aim at not equal, two at equal."
+     "text": "Here are eight that experts name in their writing and in the polls. Six aim at not equal, two at equal."
     }
    ]
   },
@@ -47,16 +47,16 @@
     },
     {
      "id": "b3",
-     "text": "Two: direct attacks on circuits and formulas, rung by rung. Timothy Gowers called a direct attack still the best way to go."
+     "text": "Two: direct attacks on circuits and formulas, rung by rung. Timothy Gowers, in the 2012 poll, called a direct attack still the best way to go."
     },
     {
      "id": "b4",
-     "text": "Three: geometric complexity theory, which uses algebraic geometry and symmetry to show the permanent is no small determinant. Its founder, Ketan Mulmuley: the technique will be GCT.",
-     "say": "Three: geometric complexity theory, which uses algebraic geometry and symmetry to show the permanent is no small determinant. Its founder, Ketan [Mulmuley](/mˈʊlmʊleɪ/): the technique will be GCT."
+     "text": "Three: geometric complexity theory, founded by Ketan Mulmuley and Milind Sohoni, uses algebraic geometry and symmetry to show the permanent is no small determinant. Mulmuley, in the 2012 poll: the technique will be GCT.",
+     "say": "Three: geometric complexity theory, founded by Ketan [Mulmuley](/mˈʊlmʊleɪ/) and Milind Sohoni, uses algebraic geometry and symmetry to show the permanent is no small determinant. [Mulmuley](/mˈʊlmʊleɪ/), in the 2012 poll: the technique will be GCT."
     },
     {
      "id": "b5",
-     "text": "Its simplest tools were ruled out in 2016, and this year's algebraic breakthrough came without it."
+     "text": "Its simplest tools were ruled out in 2016, and this year's claimed algebraic breakthrough came without it."
     },
     {
      "id": "b6",
@@ -101,7 +101,7 @@
     },
     {
      "id": "d3",
-     "text": "Geometric complexity theory, the line its founder expects to win, has no line of its own."
+     "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own."
     },
     {
      "id": "d4",
@@ -125,7 +125,7 @@
     },
     {
      "id": "e3",
-     "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and that he does not expect a proof in his lifetime, by people or machines."
+     "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and did not expect a proof in a lifetime, by people or machines."
     },
     {
      "id": "e4",
