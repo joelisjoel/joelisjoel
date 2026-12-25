@@ -119,49 +119,49 @@
      "id": "c5",
      "text": "So P = NP might be true and change nothing. As Moshe Vardi put it: the space of algorithms is very large, and we are only at the beginning of its exploration.",
      "start": 128.5,
-     "speech": 10.154666666666667,
-     "dur": 10.5
+     "speech": 10.218666666666667,
+     "dur": 11.0
     }
    ],
-   "dur": 51.5
+   "dur": 52.0
   },
   {
    "id": "c3",
    "title": "The graveyard",
-   "start": 139.0,
+   "start": 139.5,
    "lines": [
     {
      "id": "d0",
      "text": "Equal has its graveyard too. When Gerhard Woeginger stopped keeping a list in 2016, it held 116 claimed proofs, in both directions.",
-     "start": 139.0,
+     "start": 139.5,
      "speech": 9.621333333333334,
      "dur": 10.0
     },
     {
      "id": "d1",
      "text": "Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.",
-     "start": 149.0,
+     "start": 149.5,
      "speech": 9.578666666666667,
      "dur": 10.0
     },
     {
      "id": "d2",
      "text": "In OpenGoat's record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.",
-     "start": 159.0,
+     "start": 159.5,
      "speech": 9.066666666666666,
      "dur": 9.5
     },
     {
      "id": "d3",
      "text": "Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.",
-     "start": 168.5,
+     "start": 169.0,
      "speech": 10.581333333333333,
      "dur": 11.0
     },
     {
      "id": "d4",
      "text": "And Equal's steps were shown false six times as often as Not equal's. Most are small checks, and that says nothing about who is right. It says something about style. That is next.",
-     "start": 179.5,
+     "start": 180.0,
      "speech": 10.24,
      "dur": 11.0
     }
@@ -169,6 +169,6 @@
    "dur": 51.5
   }
  ],
- "total": 190.5,
+ "total": 191.0,
  "hold": 4.0
 }
