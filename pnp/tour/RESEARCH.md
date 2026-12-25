@@ -571,7 +571,9 @@ C11. Chapter-video scripts, Quality's review (Dec 25). The seven narration scrip
   - F1.6 correction for the videos: generalized Super Mario Bros. was shown PSPACE-complete in 2016 (Demaine, Viglietta
     and Williams, FUN 2016), harder than NP-complete unless NP = PSPACE, so it is not an example of an NP-complete
     problem; the 2014 list that named it predates that. The videos use Sudoku: generalized Sudoku (n²×n² grids) is
-    NP-complete (Yato and Seta, 2003). [Quality, search; Yato–Seta from memory, not re-checked]
+    NP-complete: Takayuki Yato and Takahiro Seta, "Complexity and Completeness of Finding Another Solution and Its
+    Application to Puzzles", IEICE Trans. Fundamentals E86-A(5), 1052–1060, May 2003 (ASP-complete, hence NP-complete,
+    by reduction from Latin square completion). [Quality, checked]
   - Circuits in general are at least as strong as programs (P ⊆ P/poly), so "no small circuits for NP" gives P ≠ NP
     (F2.19); the weak machines are restricted circuits, not circuits as such. Lower bounds for AC⁰ and monotone
     circuits are for small circuits (F2.21, F2.22); any function has a shallow circuit if it may be huge.
@@ -584,6 +586,8 @@ C11. Chapter-video scripts, Quality's review (Dec 25). The seven narration scrip
   - Hedges as on the tour: the autumn results are "claimed proofs"; relativization is an argument that works the same
     whatever the helper (oracle) does (F2.16); ETH is "the limit most experts assumed", a conjecture (F0.7); doing
     noticeably better than greedy set cover is NP-hard (F2.8).
+  - Williams' 2011 result is for small shallow circuits with counting gates (ACC⁰): NEXP ⊄ ACC⁰. NEXP ⊄ P/poly, for
+    all small circuits, is still open (F0.1, F6.1); the plain-words version keeps "shallow".
   - Williams' method in plain words: guessing a small circuit and checking it with a faster satisfiability algorithm
     would solve the huge problems a little faster than the time hierarchy theorem allows; that theorem says more time
     always lets you solve more problems (F2.28).

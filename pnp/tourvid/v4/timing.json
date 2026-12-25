@@ -139,50 +139,50 @@
     },
     {
      "id": "d4",
-     "text": "That is how Williams proved, in 2011, that those huge problems have no small circuits, even with counting gates of any modulus.",
+     "text": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.",
      "start": 124.0,
-     "speech": 8.810666666666666,
-     "dur": 9.5
+     "speech": 9.386666666666667,
+     "dur": 10.0
     },
     {
      "id": "d4b",
-     "text": "Why does it work? Suppose the huge problems did have small circuits. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.",
-     "start": 133.5,
-     "speech": 17.578666666666667,
-     "dur": 18.0
+     "text": "Why does it work? Suppose the huge problems did have small circuits of that kind. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.",
+     "start": 134.0,
+     "speech": 18.048,
+     "dur": 18.5
     },
     {
      "id": "d4c",
      "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
-     "start": 151.5,
+     "start": 152.5,
      "speech": 9.749333333333333,
      "dur": 10.5
     },
     {
      "id": "d5",
      "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms.",
-     "start": 162.0,
+     "start": 163.0,
      "speech": 12.16,
      "dur": 12.5
     },
     {
      "id": "d6",
      "text": "This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP \u2260 VNP on the other. Neither settles P vs NP.",
-     "start": 174.5,
+     "start": 175.5,
      "speech": 11.328,
      "dur": 12.0
     },
     {
      "id": "d7",
      "text": "Next: the champion lines, and the ones experts think could one day succeed.",
-     "start": 186.5,
+     "start": 187.5,
      "speech": 4.736,
      "dur": 5.5
     }
    ],
-   "dur": 97.0
+   "dur": 98.0
   }
  ],
- "total": 192.0,
+ "total": 193.0,
  "hold": 4.0
 }

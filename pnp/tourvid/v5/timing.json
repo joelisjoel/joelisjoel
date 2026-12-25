@@ -168,22 +168,22 @@
     },
     {
      "id": "e3",
-     "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and did not expect a proof in a lifetime, by people or machines.",
+     "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow's lifetime, by people or machines.",
      "start": 160.0,
-     "speech": 8.917333333333334,
-     "dur": 9.5
+     "speech": 9.706666666666667,
+     "dur": 10.5
     },
     {
      "id": "e4",
      "text": "Peter Shor said it best: I think nobody can see more than 30 years in the future.",
-     "start": 169.5,
+     "start": 170.5,
      "speech": 5.226666666666667,
      "dur": 6.0
     }
    ],
-   "dur": 35.5
+   "dur": 36.5
   }
  ],
- "total": 175.5,
+ "total": 176.5,
  "hold": 4.0
 }

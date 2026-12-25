@@ -82,8 +82,8 @@
     },
     {
      "id": "c3",
-     "text": "In 1987: even shallow circuits with gates that count modulo a prime need exponential size to compute majority.",
-     "say": "In 1987: even shallow circuits with gates that count [modulo](/mˈɑːdʒəloʊ/) a prime need exponential size to compute majority."
+     "text": "In 1987 it was shown that even shallow circuits with gates that count modulo a prime need exponential size to compute majority.",
+     "say": "In 1987 it was shown that even shallow circuits with gates that count [modulo](/mˈɑːdʒəloʊ/) a prime need exponential size to compute majority."
     },
     {
      "id": "c4",

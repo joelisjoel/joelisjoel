@@ -102,11 +102,12 @@
     },
     {
      "id": "d4",
-     "text": "That is how Williams proved, in 2011, that those huge problems have no small circuits, even with counting gates of any modulus."
+     "text": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.",
+     "say": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count [modulo](/mˈɑːdʒəloʊ/) any number."
     },
     {
      "id": "d4b",
-     "text": "Why does it work? Suppose the huge problems did have small circuits. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist."
+     "text": "Why does it work? Suppose the huge problems did have small circuits of that kind. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist."
     },
     {
      "id": "d4c",

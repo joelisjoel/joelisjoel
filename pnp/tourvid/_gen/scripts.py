@@ -82,7 +82,7 @@ V['v2'] = ('The case for not equal', [
  ('c2', 'The ladder', [
   L('c1', 'But belief is not proof. Proof attempts climb a ladder, from weak, restricted circuits toward circuits as strong as any computer.'),  # 2d
   L('c2', 'The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity. Small circuits without NOT gates cannot find cliques.'),  # F2.21, F2.22
-  L('c3', 'In 1987: even shallow circuits with gates that count modulo a prime need exponential size to compute majority.'),  # F2.23
+  L('c3', 'In 1987 it was shown that even shallow circuits with gates that count modulo a prime need exponential size to compute majority.'),  # F2.23
   L('c4', 'For NP itself, that is where the climb stalled. For ordinary circuits, the best bound for any explicit problem is about 3.1 gates per input. Linear, not super-polynomial.'),  # F2.27
   L('c5', 'Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP.')]),  # F2.24
  ('c3', 'The barriers', [
@@ -137,8 +137,8 @@ V['v4'] = ('How the styles differ', [
   L('d1', 'But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them.'),  # F2.28
   L('d2', 'If you can check circuits for satisfiability even slightly faster than brute force, then certain huge problems cannot have small circuits of that kind. A faster algorithm becomes a lower bound.'),  # F2.28
   L('d3', 'Williams wrote that to separate those huge problems from a circuit class, you need only design faster satisfiability algorithms for those circuits.'),  # F2.28
-  L('d4', 'That is how Williams proved, in 2011, that those huge problems have no small circuits, even with counting gates of any modulus.'),  # F2.24
-  L('d4b', 'Why does it work? Suppose the huge problems did have small circuits. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.'),  # F2.28, F2.29
+  L('d4', 'That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.'),  # F2.24
+  L('d4b', 'Why does it work? Suppose the huge problems did have small circuits of that kind. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.'),  # F2.28, F2.29
   L('d4c', 'Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.'),  # F2.29
   L('d5', 'Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms.'),  # F4.4, F4.3
   L('d6', 'This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other. Neither settles P vs NP.'),  # F4.5
@@ -167,7 +167,7 @@ V['v5'] = ('The champion lines', [
  ('c4', 'When?', [
   L('e1', 'So when? In Gasarch\'s 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.'),  # F5.12
   L('e2', 'This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far.'),  # F5.2
-  L('e3', 'In June, before the autumn\'s results, Fortnow said we do not even have a viable approach, and did not expect a proof in a lifetime, by people or machines.'),  # F5.3
+  L('e3', 'In June, before the autumn\'s results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow\'s lifetime, by people or machines.'),  # F5.3
   L('e4', 'Peter Shor said it best: I think nobody can see more than 30 years in the future.')]),  # F5.14
 ])
 V['v6'] = ('What to watch', [

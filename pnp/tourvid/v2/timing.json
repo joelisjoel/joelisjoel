@@ -103,79 +103,79 @@
     },
     {
      "id": "c3",
-     "text": "In 1987: even shallow circuits with gates that count modulo a prime need exponential size to compute majority.",
+     "text": "In 1987 it was shown that even shallow circuits with gates that count modulo a prime need exponential size to compute majority.",
      "start": 98.5,
-     "speech": 8.0,
-     "dur": 8.5
+     "speech": 8.96,
+     "dur": 9.5
     },
     {
      "id": "c4",
      "text": "For NP itself, that is where the climb stalled. For ordinary circuits, the best bound for any explicit problem is about 3.1 gates per input. Linear, not super-polynomial.",
-     "start": 107.0,
+     "start": 108.0,
      "speech": 10.858666666666666,
      "dur": 11.5
     },
     {
      "id": "c5",
      "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP.",
-     "start": 118.5,
+     "start": 119.5,
      "speech": 8.32,
      "dur": 9.0
     }
    ],
-   "dur": 46.5
+   "dur": 47.5
   },
   {
    "id": "c3",
    "title": "The barriers",
-   "start": 127.5,
+   "start": 128.5,
    "lines": [
     {
      "id": "d1",
      "text": "Why so stuck? Three barriers, each a theorem about proofs themselves.",
-     "start": 127.5,
+     "start": 128.5,
      "speech": 4.288,
      "dur": 5.0
     },
     {
      "id": "d2",
      "text": "Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it.",
-     "start": 132.5,
+     "start": 133.5,
      "speech": 8.021333333333333,
      "dur": 8.5
     },
     {
      "id": "d3",
      "text": "Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.",
-     "start": 141.0,
+     "start": 142.0,
      "speech": 11.136,
      "dur": 11.5
     },
     {
      "id": "d4",
      "text": "Algebrization, 2008: even the algebraic tricks behind some famous results fall short.",
-     "start": 152.5,
+     "start": 153.5,
      "speech": 6.528,
      "dur": 7.0
     },
     {
      "id": "d5",
      "text": "Here is the twist. November's claimed proofs of VP \u2260 VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.",
-     "start": 159.5,
+     "start": 160.5,
      "speech": 12.032,
      "dur": 12.5
     },
     {
      "id": "d6",
      "text": "They do not imply P \u2260 NP, but afterwards Aaronson's confidence rose back to 96 percent.",
-     "start": 172.0,
+     "start": 173.0,
      "speech": 7.253333333333333,
      "dur": 8.0
     },
     {
      "id": "d7",
      "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.",
-     "start": 180.0,
+     "start": 181.0,
      "speech": 9.066666666666666,
      "dur": 9.5
     }
@@ -183,6 +183,6 @@
    "dur": 62.0
   }
  ],
- "total": 189.5,
+ "total": 190.5,
  "hold": 4.0
 }
