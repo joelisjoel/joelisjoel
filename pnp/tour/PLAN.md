@@ -69,8 +69,11 @@ the bottom of this file.
 8b. Chapter videos (asked Dec 24): one ~3-minute narrated explainer per chapter, `pnp/tourvid/`. Takes priority over
     9–12 until all seven are with Joel. Videos go to Joel only (phone copies in his chat); nothing published. Done Dec 25:
     all seven drafts sent.
-8c. Before the chapter videos can publish (only after Joel's listen notes, then his yes): fold in his notes; Fortnow's
-    reading once Quality rules; a sources.md per chapter tying every number to tour.json or a RESEARCH fact; the house
+8c. Before the chapter videos can publish (only after Joel's listen notes, then his yes): fold in his notes;
+    room to watch (the voice runs 90-91% of each chapter; add holds of 2 s or more at the big reveals, which re-keys
+    scenes and drops chapter 1 under 150 wpm); captions sit outside title-safe (move the band up about 5%, or add it
+    to the exception line with the corner credits); split v0 b2's 31-word sentence; slow captions v0 d3 and v6 c1;
+    units or a legend for v0's numbers at 2:20-2:33; listen to how "3.1" and "5,760" are read; a sources.md per chapter tying every number to tour.json or a RESEARCH fact; the house
     20261225b encode (sting, cold open, −14 LUFS); Quality's full sagan_qa command on those finals; the publish ask
     carries one line asking for an exception for the tour's own kit (caption band, no corner credit).
 9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
