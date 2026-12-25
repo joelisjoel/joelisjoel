@@ -71,9 +71,8 @@ the bottom of this file.
     all seven drafts sent.
 8c. Before the chapter videos can publish (only after Joel's listen notes, then his yes): fold in his notes;
     room to watch (the voice runs 90-91% of each chapter; add holds of 2 s or more at the big reveals, which re-keys
-    scenes and drops chapter 1 under 150 wpm); captions sit outside title-safe (move the band up about 5%, or add it
-    to the exception line with the corner credits); split v0 b2's 31-word sentence; slow captions v0 d3 and v6 c1;
-    units or a legend for v0's numbers at 2:20-2:33; listen to how "3.1" and "5,760" are read; a sources.md per chapter tying every number to tour.json or a RESEARCH fact; the house
+    scenes and drops chapter 1 under 150 wpm); captions moved inside title-safe Dec 25 (d8812d6); split v0 b2's 31-word sentence; slow captions v0 d3 and v6 c1;
+    units or a legend for v0's numbers at 2:20-2:33; scene text inside title-safe (chapter 0's claim cards sit at the left and right edges); listen to how "3.1" and "5,760" are read; a sources.md per chapter tying every number to tour.json or a RESEARCH fact; the house
     20261225b encode (sting, cold open, −14 LUFS); Quality's full sagan_qa command on those finals; the publish ask
     carries one line asking for an exception for the tour's own kit (caption band, no corner credit).
 9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
@@ -83,6 +82,10 @@ the bottom of this file.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
+- Fri Dec 25, 2:42am PT, chapter videos: second set of seven drafts sent, replacing every earlier copy: Saxena,
+  Agrawal and Fortnow readings (af8fd61) and captions inside title-safe (d8812d6, Ops ruling). Each cut -15 LUFS, no
+  black stretches, no metadata. Title-safe now flags only scene text near the edges (e.g. chapter 0's claim cards):
+  for the holds round in 8c.
 - Fri Dec 25, 2:06am PT, chapter videos: sagan_qa early warning on the seven listen copies (names and pace) sent to
   Quality with full provenance; Quality to rule on the names the recognizer flagged (Vardi and Fortnow first).
   Pre-publish steps are backlog 8c.
