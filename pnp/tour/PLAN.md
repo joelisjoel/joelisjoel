@@ -66,6 +66,8 @@ the bottom of this file.
 6. Chapter 3 (equal), with the lines. Done Dec 24.
 7. Chapters 4–6 (the styles, the champion lines, what to watch). Done Dec 24.
 8. Full check, the private preview, screenshots to Joel. Done Dec 24.
+8b. Chapter videos (asked Dec 24): one ~3-minute narrated explainer per chapter, `pnp/tourvid/`. Takes priority over
+    9–12 until all seven are with Joel. Videos go to Joel only (phone copies in his chat); nothing published.
 9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
@@ -74,6 +76,10 @@ the bottom of this file.
 
 ## Log (newest first)
 
+- Fri Dec 25, 12:04am PT, chapter videos started (asked Dec 24, late evening): "put each chapter into a 3-minute video explainer
+  and go deep." Seven videos, one per chapter, in `pnp/tourvid/` (kit, scripts with fact ids, brief; README). Scripts
+  written and voiced (2:49 to 3:10); scene builders working on all seven; scripts sent to Quality through Ops. Next:
+  check each video's contact sheets, render, encode, send Joel phone copies. Blocked: nothing.
 - Thu Dec 24, 11:39pm PT, Quality re-check: PASS at b98a0ac (phone order, hedges, CSP and fonts, wording, privacy). For the site
   version: match the site's CSP convention (analytics hosts, as the tug page in the site PR), only after that PR merges
   and Joel says go. Next: refresh at the next run, then backlog 10 (design rounds). Blocked: nothing.
