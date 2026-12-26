@@ -78,10 +78,19 @@ the bottom of this file.
 9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
-11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch).
+11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch). Storyboard done Dec 25:
+    `tourvid/v7/STORYBOARD.md` (the tour in three minutes; built only after Joel's notes on v0–v6).
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
 
 ## Log (newest first)
+- Fri Dec 25, 5:20pm PT, iteration 10: backlog 11. No refresh (the record of Dec 25 13:29 UTC is under 12 hours old).
+  Explainer v4 is now the series' front door: one three-minute video, "the tour in three minutes", carrying one question
+  (if almost every expert bets on not equal, why can't anyone prove it, and what would it take?) through eight beats, and
+  ending on the seven chapters. Storyboard in `tourvid/v7/STORYBOARD.md`: 367 words of narration, each line reusing
+  approved chapter wording with its research fact (24 ids, all checked against RESEARCH.md), 84% voice with holds at the
+  reveals, the chapter scenes to reuse beat by beat, and two new pictures (the knot's path as a cold open, the seven
+  chapters as an end card). Nothing visible changed on the tour. Next: backlog 12 (rewrite RUNBOOK steps 1–7 for the
+  tug of war). Blocked: building v4 waits for Joel's notes on the seven chapter drafts.
 - Fri Dec 25, 11:24am PT, iteration 9: backlog 10, second part. No refresh (the record of Dec 25 13:29 UTC is 6 hours old).
   Chapter 3 gets its one motion: "We've been surprised before" is now a map of problems (in P, unsettled, and
   NP-complete behind a wall), the same picture as the chapter 3 video. Play runs 1971 to 2026, one stop per surprise:
