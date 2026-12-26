@@ -81,7 +81,8 @@ shape, for whoever builds it:
   footer's wording) and its contributors, "Narration: synthetic voice".
 - **When neither side changed since the last post, skip the clip** and send Joel a one-line status instead.
 - Voice: Medi 2026-12-02a (`explainer/tools/voice/`), `"voice": {"af_alloy": 0.75, "af_heart": 0.25}`; the series
-  score, Seven Eighths; mix at −15 LUFS through the house `encode.sh`.
+  score, Seven Eighths; mixed by the current house video kit's `encode.sh` (20261225d on Dec 26: two-pass loudness
+  to −14 LUFS, true peak under −2.0 dBTP).
 
 Words (the tug page's own): **the field** (open lemmas pulling; "strength" is this project's fuzzy score of each
 one's promise), **parked** (set aside), **the end zone** (proved and still in service: something open rests on it),
@@ -96,7 +97,7 @@ misreadings; X posts only from links or screenshots Joel sent. Name no contribut
 ## 5. Build and look (not built yet: PLAN backlog 13)
 
 What the clip must pass before Joel sees it, as the tour videos do (`tourvid/README.md`): no black stretches
-(`blackdetect`), −15 LUFS and peak under −1 dBFS, 48 kHz stereo AAC, no metadata (`-map_metadata -1`), captions
+(`blackdetect`), −14 LUFS and true peak under −2.0 dBTP (the house kit's targets), 48 kHz stereo AAC, no metadata (`-map_metadata -1`), captions
 inside title-safe, a 1280x720 poster beside the site copy. Look at frame 0 (the thumbnail), a frame in each line,
 through the spotlight, and the end card; each should land where its line points.
 

@@ -72,17 +72,32 @@ the bottom of this file.
 8c. Before the chapter videos can publish (only after Joel's listen notes, then his yes): fold in his notes;
     room to watch (the voice runs 90-91% of each chapter; add holds of 2 s or more at the big reveals, which re-keys
     scenes and drops chapter 1 under 150 wpm); captions moved inside title-safe Dec 25 (d8812d6); split v0 b2's 31-word sentence; slow captions v0 d3 and v6 c1;
-    units or a legend for v0's numbers at 2:20-2:33; scene text inside title-safe (chapter 0's claim cards sit at the left and right edges); listen to how "3.1" and "5,760" are read; a sources.md per chapter tying every number to tour.json or a RESEARCH fact; the house
-    20261225b encode (sting, cold open, −14 LUFS); Quality's full sagan_qa command on those finals; the publish ask
+    units or a legend for v0's numbers at 2:20-2:33; scene text inside title-safe (chapter 0's claim cards sit at the left and right edges); listen to how "3.1" and "5,760" are read; a sources.md per chapter tying every number to tour.json or a RESEARCH fact (done Dec 26, c5f2e12); the house
+    20261225b encode (sting, cold open, −14 LUFS; 20261225d is current on Dec 26: two-pass loudness, true peak under −2.0 dBTP); Quality's full sagan_qa command on those finals; the publish ask
     carries one line asking for an exception for the tour's own kit (caption band, no corner credit).
 9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
 11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch). Storyboard done Dec 25:
     `tourvid/v7/STORYBOARD.md` (the tour in three minutes; built only after Joel's notes on v0–v6).
-12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked).
+12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked). Done Dec 26
+    (6e101fe): steps 1–3, 6 and 7 run; new `fetch_roots.sh`, `news_v2.py`, `preview_tour.py`.
+13. Build the daily tug-of-war clip (RUNBOOK steps 4–5) from the explainer kit's field and the tug_hist replay; skip
+    the clip when neither side moved. Parked until a side moves (both unchanged since Dec 13 15:16 UTC).
+    Small: a fresh data dir has no titles for refuted units (they are never in `open/`), so `refuted_examples` in
+    tour.json comes out empty; no page or video reads it yet. Fetch those titles if a chapter starts showing them.
 
 ## Log (newest first)
+- Sat Dec 26, 1:02am PT, iteration 11: refresh + backlog 12, and 8c's sources lists. Record of Dec 26 07:15 UTC
+  (fresh fetch of all 7,079 open records). Big news: none (no breakthrough flag, nothing newly proved that names
+  P vs NP, no pull swing of a tenth). Lemmas 392,770 (+7,489), checked 291,713 (+2,717), refuted 44,631 (+92). Both
+  sides unchanged since Dec 13 15:16 UTC; pulls drift down with time (Not equal 528.3 to 525.9, Equal 440.4 to 438.3,
+  ratio 1.20); a few proved units moved from the end zone to the stands as what rested on them closed. OpenGoat's
+  latest headline: "Width three branching program generators still keep a double log seed factor". RUNBOOK steps 1–7
+  rewritten for the tug (6e101fe), its loudness corrected to the house kit's −14 LUFS; a sources.md for each chapter
+  video (c5f2e12). Tour checked headless on desktop, iPhone 13 and reduced motion: no errors, CSP self only. Next:
+  backlog 10's last part (tour stops on the tug page) or 13 when a side moves. Blocked: building v4 and the rest of
+  8c wait for Joel's notes on the seven chapter drafts.
 - Fri Dec 25, 5:20pm PT, iteration 10: backlog 11. No refresh (the record of Dec 25 13:29 UTC is under 12 hours old).
   Explainer v4 is now the series' front door: one three-minute video, "the tour in three minutes", carrying one question
   (if almost every expert bets on not equal, why can't anyone prove it, and what would it take?) through eight beats, and

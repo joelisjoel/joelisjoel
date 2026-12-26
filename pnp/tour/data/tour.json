@@ -64,11 +64,7 @@
      },
      "recent": 4063,
      "last": "2026-12-13T15:16Z",
-     "refuted_examples": [
-      "Test marks 3, 4, 5 (zero based). Exhibit three simultaneous maximizers with overlaps confined to A, or certify that every optimizing choice conflicts.",
-      "Can one fixed pair of optimizers for marks 0 and 1 (zero based) extend to each of the other four marks separately? Only the third rectangle may vary. Prove or refute.",
-      "Determine whether the first anchor admits the 9 by 6 shape at gain 53 or above. Provide a witness or refutation."
-     ]
+     "refuted_examples": []
     },
     {
      "id": "og-f273848a3537",
@@ -121,11 +117,7 @@
      },
      "recent": 1095,
      "last": "2026-12-13T11:09Z",
-     "refuted_examples": [
-      "Characterize equality at the upper second moment bound by a star or an unused row.",
-      "With exactly one heavy column characterize the possible partner pairs before intersection testing.",
-      "With two heavy columns reduce the candidate list to their two orientations."
-     ]
+     "refuted_examples": []
     },
     {
      "id": "og-fbf5bc460390",
@@ -786,12 +778,12 @@
      ]
     }
    },
-   "pull": 528.3,
+   "pull": 525.9,
    "zones": {
     "field": 3345,
     "parked": 149,
-    "endzone": 6686,
-    "stands": 8107,
+    "endzone": 6684,
+    "stands": 8109,
     "refuted": 181,
     "withdrawn": 1318,
     "truth": 0
@@ -837,11 +829,7 @@
      },
      "recent": 8966,
      "last": "2026-12-13T15:16Z",
-     "refuted_examples": [
-      "Verify the right signed path formula at letter 3 with deletion off.",
-      "Classify the dense activation pattern needed to attain the forced triple total at five sixths.",
-      "On the pair killing side take foreign singletons p,q,r,s and normalized links h,i,j into row four. Eliminate the first two links in its activation."
-     ]
+     "refuted_examples": []
     },
     {
      "id": "og-6e280e35b62b",
@@ -1230,12 +1218,12 @@
     }
    },
    "last_change": "2026-12-13T15:16Z",
-   "pull": 440.4,
+   "pull": 438.3,
    "zones": {
     "field": 2604,
     "parked": 981,
-    "endzone": 5754,
-    "stands": 8398,
+    "endzone": 5744,
+    "stands": 8408,
     "refuted": 1131,
     "withdrawn": 2396,
     "truth": 0
@@ -1575,12 +1563,12 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-25T13:29:32.248Z",
+ "generated_at": "2026-12-26T07:15:42.325Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-25T13:20:52.564Z",
-  "seat": "lead-equal",
-  "headline": "Krawtchouk permanent-versus-determinant walls at order six and seven checked in house"
+  "at": "2026-12-26T07:15:16.345Z",
+  "seat": "lead-not-equal",
+  "headline": "Width three branching program generators still keep a double log seed factor"
  },
  "latest_news": [
   {
@@ -1600,9 +1588,9 @@
   }
  ],
  "record": {
-  "lemmas": 385281,
-  "checked": 288996,
-  "refuted": 44539
+  "lemmas": 392770,
+  "checked": 291713,
+  "refuted": 44631
  },
  "history": {
   "keys": [
@@ -2045,7 +2033,25 @@
    1798196400,
    1798200000,
    1798203600,
-   1798205372
+   1798207200,
+   1798210800,
+   1798214400,
+   1798218000,
+   1798221600,
+   1798225200,
+   1798228800,
+   1798232400,
+   1798236000,
+   1798239600,
+   1798243200,
+   1798246800,
+   1798250400,
+   1798254000,
+   1798257600,
+   1798261200,
+   1798264800,
+   1798268400,
+   1798269342
   ],
   "eq": [
    0.0,
@@ -2487,7 +2493,25 @@
    441.0,
    440.9,
    440.8,
-   440.7
+   440.6,
+   440.5,
+   440.4,
+   440.3,
+   440.2,
+   440.0,
+   439.9,
+   439.8,
+   439.7,
+   439.6,
+   439.5,
+   439.4,
+   439.2,
+   439.1,
+   439.0,
+   438.9,
+   438.8,
+   438.7,
+   438.7
   ],
   "ne": [
    0.1,
@@ -2929,7 +2953,25 @@
    531.4,
    531.3,
    531.1,
-   531.1
+   531.0,
+   530.8,
+   530.7,
+   530.6,
+   530.4,
+   530.3,
+   530.1,
+   530.0,
+   529.9,
+   529.7,
+   529.6,
+   529.5,
+   529.3,
+   529.2,
+   529.1,
+   529.0,
+   528.8,
+   528.7,
+   528.7
   ],
   "even": {
    "from": 20,
