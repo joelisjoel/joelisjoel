@@ -445,13 +445,41 @@ function watchRec(T) {
   if (top) $('#recap5').textContent = `Six lines for P ≠ NP and two for P = NP. None has a known route to the end. The fleet works hardest on ${({williams: "Williams' method", direct: 'direct circuit bounds', fastalg: 'faster algorithms', pcx: 'proof complexity', alg: 'algebraic circuits', meta: 'meta-complexity', exist: "Levin's search", gct: 'geometric complexity theory'})[top[0]]}.`;
 }
 
+// Chapter 0, closer: what each rope is made of (tour.json sides.*.strands, build_tour_data.py). Each side's bar is as long
+// as its pull; the solid part is its biggest line's share. Below, the biggest lines' certified cuts, level by level, on
+// one scale, each level centred so the shape of the cutting shows: a fan that widens, or one that narrows.
+function strands(T) {
+  const S = k => T.sides[k].strands;
+  if (!S('eq') || !S('ne')) { $('#strands').hidden = true; return; }
+  const pct = x => Math.round(x * 100), P = k => T.sides[k].pull, max = Math.max(P('eq'), P('ne'), 1);
+  const cls = k => (k === 'eq' ? 'eq' : 'neq'), NAME = {eq: 'Equal', ne: 'Not equal'};
+  const bar = k => { const s = S(k).lead;
+    return `<div class="srow"><div class="sh"><b class="${cls(k)}">${NAME[k]}</b><span>pull ${fmt(Math.round(P(k)))}</span></div>
+      <div class="sbar ${k}" style="width:${(P(k) / max * 100).toFixed(1)}%"><i class="lead" style="width:${(s.share * 100).toFixed(1)}%"></i><i class="rest"></i></div>
+      <p class="fl"><b class="${cls(k)}">${pct(s.share)}%</b> from one line, <b>${esc(s.name)}</b>: ${fmt(s.field)} of the side's ${fmt(s.field_total)} open steps. ${esc(s.try)}</p>
+      <p class="fl">The other ${pct(1 - s.share)}%: its ${fmt(T.sides[k].lines_total - 1)} other lines and smaller threads.</p></div>`; };
+  $('#sbars').innerHTML = bar('eq') + bar('ne');
+  $('#strandsay').textContent = `Look closer and each rope is mostly one strand: ${pct(S('ne').lead.share)}% of Not equal's pull comes from one line of work, and ${pct(S('eq').lead.share)}% of Equal's from another. So the knot's lean mostly shows where the fleet is putting its effort right now, not how the question will come out.`;
+  const tot = l => l[1] + l[2] + l[3], ks = ['eq', 'ne'].filter(k => S(k).cuts.pieces >= 20);
+  const mx = Math.max(1, ...ks.flatMap(k => S(k).cuts.levels.map(tot)));
+  $('#cutfigs').innerHTML = ks.map(k => { const c = S(k).cuts;
+    const rows = c.levels.map(l => `<div class="cutlv"><span>level ${l[0]}</span><div class="cuttrk"><div class="cutbar" style="width:${(tot(l) / mx * 100).toFixed(2)}%"><i class="p" style="flex:${l[1]}"></i><i class="o" style="flex:${l[2]}"></i><i class="x" style="flex:${l[3]}"></i></div></div><span class="cutn">${fmt(tot(l))}</span></div>`).join('');
+    return `<figure class="cutfig ${k}"><figcaption><b class="${cls(k)}">${NAME[k]}</b>${esc(S(k).lead.name)}</figcaption>${rows}</figure>`; }).join('');
+  $('#cutsay').innerHTML = ks.map(k => { const c = S(k).cuts, L = c.levels, s = S(k).lead;
+    const pr = L.reduce((a, l) => a + l[1], 0), op = L.reduce((a, l) => a + l[2], 0);
+    const wide = L.reduce((a, l) => (tot(l) > tot(a) ? l : a), L[0]), first = L[0];
+    const shape = wide === L[L.length - 1] && L.length > 2 ? `its widest level is its deepest, ${fmt(tot(wide))} pieces, ${fmt(wide[2])} of them open: its pieces keep needing cuts of their own`
+      : `${pct(first[1] / Math.max(tot(first), 1))}% of its first-level pieces are proved${L.every((l, i) => !i || tot(l) <= tot(L[i - 1])) ? ', and the levels narrow from there' : ''}`;
+    return `<p><b class="${cls(k)}">${esc(s.name)}</b>: ${fmt(c.cut)} tasks cut into ${fmt(c.pieces)} pieces, ${L.length} levels deep, ${fmt(pr)} proved and ${fmt(op)} open; ${shape}.</p>`; }).join('');
+}
+
 let T = null, open = false;
 const draw = () => { board(story); if (!T) return; replaying++; $('#replay').disabled = false; rope(T); keyPic(); wallPic(); climbTo('ac0p'); };
 $('#replay').addEventListener('click', () => { if (T && T.history) replay(T); });
 $('#turn').addEventListener('click', e => { open = !open; e.target.setAttribute('aria-pressed', open); e.target.textContent = open ? 'Turn it back' : 'Turn the key'; setKey(open); });
 const ro = new ResizeObserver(draw); ['#rope', '#key', '#wall', '#ladder', '#board'].forEach(s => ro.observe($(s)));
 fetch('tour.json').then(r => r.json()).then(d => {
-  T = d; $('#asof').textContent = pt(d.generated_at); if (d.history) { $('#ropesay').textContent = ropeSay(d, 2); $('#replayrow').hidden = false; $('#replay').textContent = 'Replay since ' + day(d.history.keys[d.history.even.from] * 1000); } tally(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
+  T = d; $('#asof').textContent = pt(d.generated_at); if (d.history) { $('#ropesay').textContent = ropeSay(d, 2); $('#replayrow').hidden = false; $('#replay').textContent = 'Replay since ' + day(d.history.keys[d.history.even.from] * 1000); } tally(d); strands(d); ladder(d); lanes(d); styles(d); champs(d); watchRec(d); draw(); boltPic(); stairPic();
 }).catch(() => { $('#asof').textContent = '(data failed to load)'; });
 }
 

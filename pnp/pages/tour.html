@@ -271,7 +271,33 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
 .news li{padding:6px 0;border-top:1px solid var(--rule);font-size:14px}
 .news time{display:block;font:12px var(--mono);color:var(--muted)}
 .news span{color:var(--muted)}
+.strands{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule);padding-top:clamp(20px,3vw,32px)}
+.strands h3{margin:0 0 6px;font:800 clamp(24px,3vw,32px)/1.05 var(--disp)}
+.slede{max-width:68ch;margin:0 0 16px}
+.sbars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.sh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.sh b{font:800 22px/1.1 var(--disp)}.sh span{font:13px var(--mono);color:var(--muted);white-space:nowrap}
+.sbar{display:flex;height:22px;margin:6px 0 8px;border-radius:4px;overflow:hidden}
+.sbar i{display:block}.sbar .rest{flex:1}
+.sbar.eq .lead{background:var(--eq)}.sbar.eq .rest{background:rgba(77,163,255,.25)}
+.sbar.ne .lead{background:var(--neq)}.sbar.ne .rest{background:rgba(255,95,100,.25)}
+.srow .fl{margin:2px 0 0;font-size:14px;color:var(--muted)}.srow .fl b{color:var(--fg);font-weight:600}
+.cutgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);margin-top:26px;align-items:start}
+.cuttext h4{margin:0 0 6px;font:800 20px/1.1 var(--disp)}.cuttext p{margin:0 0 10px}
+.cutfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cutfig{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px}
+.cutfig figcaption{font-size:14px;margin-bottom:10px;color:var(--muted)}.cutfig figcaption b{display:block;font:800 18px/1.1 var(--disp)}
+.cutlv{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.4em;align-items:center;gap:8px;margin:5px 0;font:13px var(--mono);color:var(--muted);white-space:nowrap}
+.cuttrk{display:flex;justify-content:center}.cutbar{display:flex;height:13px;min-width:2px}.cutbar i{display:block}
+.cutn{text-align:right;font-variant-numeric:tabular-nums}
+.cutfig.eq .p{background:var(--eq)}.cutfig.eq .o{box-shadow:inset 0 0 0 1.5px var(--eq)}
+.cutfig.ne .p{background:var(--neq)}.cutfig.ne .o{box-shadow:inset 0 0 0 1.5px var(--neq)}
+.cutbar .x{background:var(--rule)}
+#cutsay p{margin:0 0 8px}
+.ckey{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--muted)}.ckey i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px;background:var(--muted)}.ckey .o{background:none;box-shadow:inset 0 0 0 1.5px var(--muted)}
 @media(max-width:860px){.wide,.wide.two{grid-template-columns:minmax(0,1fr)}.wide .beside{grid-template-columns:repeat(2,minmax(0,1fr))}.wide .rec{margin-top:0}.ch{grid-template-columns:minmax(0,1fr);grid-template-areas:'head' 'body' 'pic';row-gap:16px}#where .ch{grid-template-areas:'head' 'pic' 'body'}}
+@media(max-width:860px){.cutgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.sbars,.cutfigs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.beside,.wide .beside{grid-template-columns:minmax(0,1fr)}.ladder>li{grid-template-columns:40px minmax(0,1fr);column-gap:8px}.ladder>li.barrier{padding-left:52px}.barrier::before{width:24px}.climber{left:9px}.keys{grid-template-columns:minmax(0,1fr)}.keys .fig{aspect-ratio:4/3}.tally{gap:8px}.lede{font-size:17px}}
 @media(max-width:560px){.duel{grid-template-columns:minmax(0,1fr)}.duel .eqf,.duel .nef,.bridge{grid-column:auto;grid-row:auto}.duel svg{height:250px}.vsr{grid-template-columns:repeat(2,minmax(0,1fr))}.vsr>span{grid-column:1/-1}.vsr:first-child>span{display:none}.frow{grid-template-columns:minmax(0,1fr)}.frow .fl{grid-column:auto}}
 @media(max-width:560px){.glance li{grid-template-columns:minmax(0,1fr) 4.2em}.glance a{grid-column:1/-1}.trk{grid-template-columns:minmax(0,1fr);gap:10px}.trk li{padding:0 0 0 28px}.trk li::before{top:20px;bottom:-12px;left:7px;right:auto;width:2px;height:auto}.trk .wall i{left:4px}.mood{grid-template-columns:minmax(0,1fr)}}
@@ -326,7 +352,24 @@ nav a[aria-current]{background:var(--card);box-shadow:inset 0 -2px 0 var(--amber
       </ol>
     </div>
   </div>
-</div></section>
+</div>
+  <div class="wrap strands" id="strands">
+    <h3>What each rope is made of</h3>
+    <p class="slede" id="strandsay"></p>
+    <div class="sbars" id="sbars"></div>
+    <div class="cutgrid">
+      <div class="cuttext">
+        <h4>How a big task becomes pieces</h4>
+        <p>When a task is too big to check in one go, the fleet cuts it into narrower statements, each with its own proof to write and check. The task rests on its pieces. A piece that is still too big is cut again, one level down. In OpenGoat's own words, hard cases are "cut into pieces small enough for one proof file." <span class="src"><a href="https://data.pequalnp.com/data/plan_v2.95b8a1e85377.json">OpenGoat's plan</a></span></p>
+        <div class="note" id="cutsay"></div>
+      </div>
+      <div>
+        <div class="cutfigs" id="cutfigs"></div>
+        <div class="ckey"><span><i></i>proved</span><span><i class="o"></i>open</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="band" id="kinds"><div class="wrap ch">
   <div class="head">

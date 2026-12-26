@@ -103,6 +103,13 @@ it.
   [Fortnow, "Respect the P v NP Problem"](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
 - F0.20 Aaronson (Nov 20, 2026): "so far, not one of the AI results with Lean certificates has needed
   to be retracted." [read] [Aaronson, Nov 20, 2026](https://scottaaronson.blog/?p=10344)
+- F0.21 OpenGoat's own plan says hard small cases are "cut into pieces small enough for one proof file" (its
+  line N3, "next", status read Nov 26, 2026). The record names such pieces in their titles: "piece k of n of a
+  certified cut (depth d): prove the formal statement shown with this task, which is narrower than the task the cut
+  began at", and the task rests on its pieces (its depends_on). Chapter 0's "What each rope is made of" counts
+  them from the record (build_tour_data.py, strands); the covering puzzle's own statement says "linear programs
+  fail on it, so it may park for a certified cut". Covering a table's zeros with all-zero rectangles is a
+  communication-complexity question (C1). [read, record] [OpenGoat's plan, data.pequalnp.com/data/plan_v2.95b8a1e85377.json](https://data.pequalnp.com/data/plan_v2.95b8a1e85377.json)
 
 ---
 

@@ -31,6 +31,12 @@
 #             pull 10 or more until either first pulls three times the other's); BLOOM, from then until the ratio settles (Not equal's peak multiple, and how many
 #             open steps it gained in the hour-block before its peak); STILL, from the first hour after which the ratio
 #             stays within 1% of today's.
+#   strands   with tug_v2.json: what each side's pull is made of. Each line's pull is the strength of the field and parked
+#             units in its work (the root included), from tug_v2's rows; LEAD is the line with the most. Its share is of
+#             the side's summed rows. CUTS: the lead line's "certified cut" pieces (titles "piece k of n of a certified
+#             cut (depth d)": a task cut into narrower statements, each checked on its own; the task rests on its pieces,
+#             and a piece can be cut again, one level deeper), counted by level and status, and how many tasks were cut
+#             (distinct units in the line that rest on a piece).
 # Nothing here is a probability or evidence for either answer: a count of checked steps measures work, not nearness.
 # Usage: build_tour_data.py <og data dir: map.json, prog/og-*.json, contributors.json, open/og-*.json> <out.json> [tug_v2.json]
 # With tug_v2.json (build_tug_v2.py on the same data dir), each side also gets its pull and its tug zones.
@@ -135,7 +141,7 @@ def family(t):
 
 m = J('map.json'); res = {'sides': {}, 'families': [{'key': k, 'label': lab} for k, lab, _ in FAMILIES] +
                           [{'key': 'oth', 'label': 'Other'}]}
-newest = 0
+newest = 0; KEEP = {}
 for p in m['programs']:
     side = SIDE.get(p['title'].split(':')[0].strip())
     if not side: continue
@@ -170,6 +176,7 @@ for p in m['programs']:
                       'refuted_examples': [titles[ids[j]][:220] for j in sorted(b, key=lambda j: -t[j])
                                            if st[j] == 'r' and titles.get(ids[j])][:3]})
     lines.sort(key=lambda L: -L['counts'].get('proved', 0))
+    KEEP[side] = {'ids': ids, 'st': st, 'deps': deps, 'under': under, 'lines': lines}
     cnt = Counter(ST.get(s, 'other') for s in st)
     fam = Counter(); fam_proved = Counter()
     for L in lines: fam[L['family']] += 1; fam_proved[L['family']] += L['counts'].get('proved', 0)
@@ -212,6 +219,33 @@ if TUG:
     tug = json.load(open(TUG)); assert tug['generated_at'] == res['generated_at'], 'tug_v2.json is from another record'
     for k, s in (('eq', '-1'), ('ne', '1')):
         res['sides'][k]['pull'] = tug['sides'][s]['pull']; res['sides'][k]['zones'] = tug['sides'][s]['count']
+CUT = re.compile(r'^piece \d+ of \d+ of a certified cut \(depth (\d+)\)')
+if TUG:
+    for k, s in (('eq', '-1'), ('ne', '1')):
+        ts, K = tug['sides'][s], KEEP[k]; ids, st, deps = K['ids'], K['st'], K['deps']
+        FP = (tug['cats'].index('field'), tug['cats'].index('parked')); F0 = tug['cats'].index('field')
+        row = dict(zip(ts['ids'], ts['rows']))
+        hope = lambda u: row[u][2] / 1000 if u in row and row[u][0] in FP else 0
+        total = sum(hope(u) for u in ts['ids'])
+        root = {u: i for i, u in enumerate(ids)}
+        work = lambda L: K['under'][L['id']] | {root[L['id']]}
+        lead = max(K['lines'], key=lambda L: sum(hope(ids[j]) for j in work(L)))
+        w = work(lead); lp = sum(hope(ids[j]) for j in w)
+        users = {}
+        for j in w:
+            for d in deps[j]: users.setdefault(d, set()).add(j)
+        lv, pieces, cut = Counter(), 0, set()
+        for j in w:
+            mm = CUT.match(titles.get(ids[j]) or '')
+            if not mm: continue
+            pieces += 1; lv[int(mm.group(1)), ST.get(st[j], 'other')] += 1; cut |= users.get(j, set())
+        levels = [[d, lv[d, 'proved'], lv[d, 'open'], sum(v for (dd, x), v in lv.items() if dd == d and x not in ('proved', 'open'))]
+                  for d in sorted({d for d, _ in lv})]
+        res['sides'][k]['strands'] = {
+            'lead': {'id': lead['id'], 'name': lead['name'], 'try': lead['try'], 'units': len(w), 'pull': round(lp, 1),
+                     'share': round(lp / total, 3) if total else 0,
+                     'field': sum(1 for j in w if ids[j] in row and row[ids[j]][0] == F0), 'field_total': ts['count']['field']},
+            'cuts': {'pieces': pieces, 'cut': len(cut), 'levels': levels}}
 res['champions'] = {k: res.get('champions', {}).get(k, {'side': cs, 'lines': 0, 'units': 0, 'counts': {}, 'top': []}) for k, cs, _ in CHAMPS}
 if os.path.exists(os.path.join(D, 'tug_hist.json')):
     th = J('tug_hist.json'); assert abs(th['end'] - datetime.fromisoformat(res['generated_at'].replace('Z', '+00:00')).timestamp()) < 1, 'tug_hist.json is from another record'
@@ -233,5 +267,6 @@ json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=1)
 for k, c in res['champions'].items(): print('  champion', k.ljust(9), c['lines'], 'lines', c['units'], 'units', c['counts'], '|', ', '.join(t['name'][:30] for t in c['top']))
 for s, v in res['sides'].items():
     print(s, v['units'], v['counts'], 'lines', v['lines_total'], 'last', v['last_change'])
+    if 'strands' in v: print('  strands', v['strands']['lead']['name'][:40], v['strands']['lead']['share'], v['strands']['lead']['field'], 'of', v['strands']['lead']['field_total'], 'field; cuts', v['strands']['cuts'])
     for L in v['lines'][:8]: print('   ', L['family'], L['name'][:40].ljust(40), L['units'], L['counts'], 'recent', L['recent'])
     for k, r in v.get('rungs', {}).items(): print('  rung', k.ljust(6), r['lines'], 'lines', r['units'], 'units', r['counts'], '|', ', '.join(t['name'][:30] for t in r['top']))

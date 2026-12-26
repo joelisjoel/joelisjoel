@@ -87,7 +87,23 @@ the bottom of this file.
     Small: a fresh data dir has no titles for refuted units (they are never in `open/`), so `refuted_examples` in
     tour.json comes out empty; no page or video reads it yet. Fetch those titles if a chapter starts showing them.
 
+14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
+    and the biggest lines' certified cuts drawn level by level. Done Dec 26.
+
 ## Log (newest first)
+- Sat Dec 26, 5:28am PT, iteration 12: new backlog 14. No refresh (the record of Dec 26 07:15 UTC is 6 hours old).
+  Backlog 10's last parts (tour stops on the tug page, a link to the tour) still wait until the tour is on the site, so
+  this run looked inside the rope instead. Finding: each side's pull is almost all one line. 76% of Not equal's pull
+  (402 of 526) is the covering puzzle on a 25 by 30 table, 2,409 of its 3,345 open steps; 93% of Equal's (405 of 438)
+  is writing the permanent as a small determinant, 2,437 of its 2,604. Both lines were cut into many pieces (the record's
+  "certified cuts"), in opposite shapes: the puzzle's 2,814 pieces fan out over 8 levels and widen as they go (1,067 at
+  level 8, 775 open); the permanent line's 742 narrow from 477 at level 1 (78% proved) to 6 at level 6. Chapter 0 now
+  has "What each rope is made of": a bar per side (length its pull, solid part its biggest line) and the two cuts drawn
+  level by level on one scale; every number from tour.json (`strands`, build_tour_data.py), OpenGoat's own phrase
+  sourced as F0.21. Dropped on the way: a guess that Equal words its steps as questions (both sides 0.8%). Checked
+  desktop, iPhone 13 and reduced motion: CSP 0, errors 0, no outside requests, no sideways scroll, no usernames. Next:
+  the same breakdown in tour chapter 6's watch list (watch the lead line's share), or 13 when a side moves. Blocked:
+  backlog 10's last parts wait for the tour on the site; v4 and the rest of 8c wait for Joel's notes on the chapter drafts.
 - Sat Dec 26, 1:02am PT, iteration 11: refresh + backlog 12, and 8c's sources lists. Record of Dec 26 07:15 UTC
   (fresh fetch of all 7,079 open records). Big news: none (no breakthrough flag, nothing newly proved that names
   P vs NP, no pull swing of a tenth). Lemmas 392,770 (+7,489), checked 291,713 (+2,717), refuted 44,631 (+92). Both

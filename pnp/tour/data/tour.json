@@ -787,6 +787,72 @@
     "refuted": 181,
     "withdrawn": 1318,
     "truth": 0
+   },
+   "strands": {
+    "lead": {
+     "id": "og-e69ce9fa40a1",
+     "name": "A covering puzzle on a 25 by 30 table",
+     "try": "Show a 25 by 30 table from the order-five affine plane can't be covered by too few all-zero rectangles, a finite case of a communication bound.",
+     "units": 4064,
+     "pull": 402.0,
+     "share": 0.764,
+     "field": 2409,
+     "field_total": 3345
+    },
+    "cuts": {
+     "pieces": 2814,
+     "cut": 758,
+     "levels": [
+      [
+       1,
+       46,
+       103,
+       2
+      ],
+      [
+       2,
+       45,
+       196,
+       0
+      ],
+      [
+       3,
+       26,
+       128,
+       0
+      ],
+      [
+       4,
+       22,
+       115,
+       0
+      ],
+      [
+       5,
+       35,
+       128,
+       0
+      ],
+      [
+       6,
+       59,
+       219,
+       0
+      ],
+      [
+       7,
+       123,
+       500,
+       0
+      ],
+      [
+       8,
+       292,
+       775,
+       0
+      ]
+     ]
+    }
    }
   },
   "eq": {
@@ -1227,6 +1293,60 @@
     "refuted": 1131,
     "withdrawn": 2396,
     "truth": 0
+   },
+   "strands": {
+    "lead": {
+     "id": "og-34ed54be3174",
+     "name": "Write the permanent as a small determinant",
+     "try": "Find how small a determinant can stand in for the permanent, a polynomial believed hard to compute; a small one would be a shock.",
+     "units": 9032,
+     "pull": 405.0,
+     "share": 0.925,
+     "field": 2437,
+     "field_total": 2604
+    },
+    "cuts": {
+     "pieces": 742,
+     "cut": 255,
+     "levels": [
+      [
+       1,
+       370,
+       107,
+       0
+      ],
+      [
+       2,
+       55,
+       78,
+       0
+      ],
+      [
+       3,
+       18,
+       50,
+       0
+      ],
+      [
+       4,
+       10,
+       25,
+       0
+      ],
+      [
+       5,
+       8,
+       15,
+       0
+      ],
+      [
+       6,
+       0,
+       6,
+       0
+      ]
+     ]
+    }
    }
   }
  },
