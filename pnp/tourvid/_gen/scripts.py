@@ -21,7 +21,7 @@ V['v0'] = ('Where it stands', [
  ('c0', 'Where it stands', [TITLE('t0'),
   L('a1', 'If an answer is easy to check, is it also easy to find? That is P vs NP, and after fifty-five years, nobody knows.'),  # F1.1, Cook 1971
   L('a2', 'It is one of the seven Millennium Prize Problems. Since 2000, a proof either way has carried a million-dollar prize. It is still unclaimed.'),  # F0.3
-  L('a3', 'This autumn, that silence began to feel strange. AI systems started posting claimed proofs of problems that had stood for decades.')]),
+  L('a3', 'This autumn, that silence began to feel strange. AI systems started posting claimed proofs of problems that had stood for decades.')]),  # F0.9, F0.16
  ('c1', 'An autumn of claims', [
   L('b1', 'In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean.'),  # F0.6
   L('b2', 'The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM and for shortest paths between every pair of points, past limits believed for half a century.'),  # F0.9
@@ -32,8 +32,8 @@ V['v0'] = ('Where it stands', [
   L('b7', 'The claims landed all around the question without touching it. Even Aaronson\'s confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.')]),  # F2.15
  ('c2', "OpenGoat's attack", [
   L('c1', 'One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.'),  # F0.18
-  L('c2', 'Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.'),
-  L('c3', 'A third program, called Truth, collects facts that either side can use. It does not take a side.'),
+  L('c2', 'Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.'),  # record: map.json, the Equal and Not equal programs (from Dec 7)
+  L('c3', 'A third program, called Truth, collects facts that either side can use. It does not take a side.'),  # record: map.json, Truth's own program title
   L('c4', 'Every attempt is broken into small claims called lemmas. As of Christmas Eve, the record holds 379,000 of them, and 286,000 have been checked.'),  # tour.json record
   L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. Right now Not equal pulls 530 to Equal\'s 442.'),  # tug_v2.json pull
   L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.'),
@@ -47,7 +47,7 @@ V['v1'] = ('Two kinds of proof', [
  ('c0', 'Two kinds of proof', [TITLE('t0'),
   L('a1', 'Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', say='Here is a puzzle. A thousand switches. And a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', speed=0.9),
   L('a2', 'Checking an answer is easy. Set the switches and read down the list. Finding one is another matter.'),
-  L('a3', 'A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.')]),
+  L('a3', 'A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.')]),  # computed: 2^1000 has 302 digits
  ('c1', 'P and NP', [
   L('b1', 'That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find.'),  # F1.1
   L('b2', 'Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.', say='Quick has a precise meaning. A number of steps that grows no faster than a fixed power of the input size: n squared, or n cubed. Not two to the n.', speed=0.9),  # F1.1
@@ -58,7 +58,7 @@ V['v1'] = ('Two kinds of proof', [
  ('c2', 'The asymmetry', [
   L('c1', 'Now the two answers. To prove P = NP, you need just one thing: a single method that is correct and fast on every input.'),  # F1.7
   L('c2', 'To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet.'),
-  L('c3', 'That is a statement about all algorithms at once, and we have very few tools for those.'),
+  L('c3', 'That is a statement about all algorithms at once, and we have very few tools for those.'),  # F2.16, F2.17, F2.18
   L('c4', 'Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.'),  # F1.7, F2.16
   L('c5', 'The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.'),  # F2.16
   L('c6', 'So decades without a proof of P ≠ NP are only weak evidence against P ≠ NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.')]),  # F1.8
@@ -70,7 +70,7 @@ V['v1'] = ('Two kinds of proof', [
 ])
 V['v2'] = ('The case for not equal', [
  ('c0', 'The case for not equal', [TITLE('t0'),
-  L('a1', 'Ask complexity theorists, and most will tell you that P ≠ NP.'),
+  L('a1', 'Ask complexity theorists, and most will tell you that P ≠ NP.'),  # F2.2
   L('a2', 'Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts.'),  # F2.1, F2.2
   L('a3', 'Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive.')]),  # F2.6
  ('c1', 'The evidence', [
@@ -96,7 +96,7 @@ V['v2'] = ('The case for not equal', [
 ])
 V['v3'] = ('The case for equal', [
  ('c0', 'The case for equal', [TITLE('t0'),
-  L('a1', 'If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before.'),
+  L('a1', 'If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before.'),  # F3.1
   L('a2', 'Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise. Their intuitions had been wrong.'),  # F3.1
   L('a3', 'Advice that Lane Hemaspaandra believes came from John Hopcroft: even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal.')]),  # F3.2
  ('c1', 'Surprises', [
@@ -132,7 +132,7 @@ V['v4'] = ('How the styles differ', [
   L('b6', 'Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.')]),  # C7
  ('c2', 'Two kinds of hope', [
   L('c1', 'That is why experts hold two views at once. Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.'),  # F4.1
-  L('c2', 'An algorithm can appear overnight. A lower bound has to get past every barrier first.')]),
+  L('c2', 'An algorithm can appear overnight. A lower bound has to get past every barrier first.')]),  # F2.16, F2.17, F2.18
  ('c3', 'Where they meet', [
   L('d1', 'But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them.'),  # F2.28
   L('d2', 'If you can check circuits for satisfiability even slightly faster than brute force, then certain huge problems cannot have small circuits of that kind. A faster algorithm becomes a lower bound.'),  # F2.28
@@ -147,7 +147,7 @@ V['v4'] = ('How the styles differ', [
 V['v5'] = ('The champion lines', [
  ('c0', 'The champion lines', [TITLE('t0'),
   L('a1', 'If P vs NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one.'),  # F5.7
-  L('a2', 'Here are eight that experts name in their writing and in the polls. Six aim at not equal, two at equal.')]),
+  L('a2', 'Here are eight that experts name in their writing and in the polls. Six aim at not equal, two at equal.')]),  # F5.1, F5.4, F5.5, F5.13; each line is sourced where it plays
  ('c1', 'For not equal', [
   L('b1', 'One: Williams\' algorithmic method, turning faster algorithms into lower bounds. Its best result reaches problems far bigger than NP.'),  # F2.28, F2.24
   L('b2', 'Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance.'),  # F5.4
@@ -160,7 +160,7 @@ V['v5'] = ('The champion lines', [
  ('c2', 'For equal', [
   L('c1', 'For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found.')]),  # F3.7
  ('c3', 'Where the fleet works', [
-  L('d1', 'Now compare where OpenGoat\'s fleet puts its effort, by checked steps on each line.'),
+  L('d1', 'Now compare where OpenGoat\'s fleet puts its effort, by checked steps on each line.'),  # tour.json champions: checked steps per line
   L('d2', 'Williams\' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.'),  # tour.json champions
   L('d3', 'Geometric complexity theory, the line its co-founder expects to win, has no line of its own.'),  # champions.gct
   L('d4', 'Remember, these counts measure effort, not how close a line is to a proof.')]),

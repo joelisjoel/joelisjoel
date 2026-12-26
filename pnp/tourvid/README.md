@@ -16,7 +16,9 @@ Joel on Dec 24, 2026: "put each chapter into a 3-minute video explainer and go d
 | v7 | The tour in three minutes (explainer v4: the series' front door) | storyboard only: `v7/STORYBOARD.md` |
 
 The scripts are written in `_gen/scripts.py`, with the research fact behind each line in a comment; it writes the
-seven `narration.json` files. `BRIEF.md` is the brief for the scene builders.
+seven `narration.json` files. `_gen/sources.py` turns those comments into each video's `sources.md` (every line
+with its start time, what it says and its facts with their links; lines with no source note listed at the end), so a
+reviewer can check a cut line by line. `BRIEF.md` is the brief for the scene builders.
 
 ## How it's made
 
@@ -25,6 +27,7 @@ and `tools/`, copied from `../explainer` (the tug-of-war explainer) and pointed 
 
 ```bash
 python3 _gen/scripts.py                       # narration.json for every video
+python3 _gen/sources.py                       # sources.md for every video (after voicing: it reads timing.json)
 VIDEOS="v0 v1" ./_gen/voice_all.sh            # Kokoro + the Medi voice + the voice track
 V=v2 node tools/preview.mjs --chapter c1 --n 12
 V=v2 node tools/render.mjs --workers 3
