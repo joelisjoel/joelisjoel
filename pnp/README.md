@@ -123,7 +123,12 @@ Style: video/20261128a, voice/20261128a, audio/20261128a (clips from `2026-11-28
 
 ## Data
 
-`pipeline/update.sh <data dir>` fetches the record (about 50 requests, one at a time, plus any
+From Dec 7 (OpenGoat v2: Equal, Not equal and Truth) the run is `RUNBOOK.md` steps 1 to 3: `pipeline/update_v2.sh`
+fetches the record, `fetch_roots.sh` the titles of the tour's line roots, `build_tug_v2.py`, `build_tug_history.py`
+and `build_tour_data.py` build the tug of war's and the tour's data, `news_v2.py` prints what changed (big news
+first) and `preview_tour.py` stages the tour's private preview.
+
+Tug 1 (to Dec 6): `pipeline/update.sh <data dir>` fetches the record (about 50 requests, one at a time, plus any
 side lemma whose record changed; `fetch_side.py` keeps the full records behind the lemma stories), keeps the
 previous `head.json` as `head_prev.json`, and writes
 `<data dir>/out/{field,roots,tug,game}/data.json`. The data dir keeps caches between runs. From Dec 1 it also saves the
