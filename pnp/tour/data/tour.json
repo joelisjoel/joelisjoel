@@ -778,12 +778,12 @@
      ]
     }
    },
-   "pull": 525.9,
+   "pull": 524.6,
    "zones": {
     "field": 3345,
     "parked": 149,
-    "endzone": 6684,
-    "stands": 8109,
+    "endzone": 6683,
+    "stands": 8110,
     "refuted": 181,
     "withdrawn": 1318,
     "truth": 0
@@ -794,7 +794,7 @@
      "name": "A covering puzzle on a 25 by 30 table",
      "try": "Show a 25 by 30 table from the order-five affine plane can't be covered by too few all-zero rectangles, a finite case of a communication bound.",
      "units": 4064,
-     "pull": 402.0,
+     "pull": 400.9,
      "share": 0.764,
      "field": 2409,
      "field_total": 3345
@@ -1284,7 +1284,7 @@
     }
    },
    "last_change": "2026-12-13T15:16Z",
-   "pull": 438.3,
+   "pull": 437.1,
    "zones": {
     "field": 2604,
     "parked": 981,
@@ -1300,7 +1300,7 @@
      "name": "Write the permanent as a small determinant",
      "try": "Find how small a determinant can stand in for the permanent, a polynomial believed hard to compute; a small one would be a shock.",
      "units": 9032,
-     "pull": 405.0,
+     "pull": 404.4,
      "share": 0.925,
      "field": 2437,
      "field_total": 2604
@@ -1683,34 +1683,34 @@
   ]
  },
  "record_last_change": "2026-12-13T15:16Z",
- "generated_at": "2026-12-26T07:15:42.325Z",
+ "generated_at": "2026-12-26T19:14:10.636Z",
  "breakthrough": null,
  "status": {
-  "at": "2026-12-26T07:15:16.345Z",
-  "seat": "lead-not-equal",
-  "headline": "Width three branching program generators still keep a double log seed factor"
+  "at": "2026-12-26T19:10:46.263Z",
+  "seat": "lead-equal",
+  "headline": "Three-colouring determinant size grows at least linearly from seven vertices onward"
  },
  "latest_news": [
+  {
+   "id": "A-447",
+   "title": "Three easy grid sums rebuild a hard one for five-by-five grids hugging the diagonal",
+   "published_at": "2026-12-26T12:03:54.992Z"
+  },
+  {
+   "id": "A-446",
+   "title": "A hard pairing count needs a huge number of easy signed pieces if their weights stay small",
+   "published_at": "2026-12-26T08:05:42.367Z"
+  },
   {
    "id": "A-445",
    "title": "One kind of grid shortcut for three-colouring seven-dot graphs needs at least eight rows",
    "published_at": "2026-12-25T12:04:30.536Z"
-  },
-  {
-   "id": "A-443",
-   "title": "Any formula checking if three bits hold an odd count needs at least ten input reads",
-   "published_at": "2026-12-25T08:03:36.646Z"
-  },
-  {
-   "id": "A-442",
-   "title": "We checked a fact about 4-by-4 grids that rules out one shortcut to a hard calculation",
-   "published_at": "2026-12-24T20:04:58.275Z"
   }
  ],
  "record": {
-  "lemmas": 392770,
-  "checked": 291713,
-  "refuted": 44631
+  "lemmas": 396510,
+  "checked": 293370,
+  "refuted": 44662
  },
  "history": {
   "keys": [
@@ -2171,7 +2171,19 @@
    1798261200,
    1798264800,
    1798268400,
-   1798269342
+   1798272000,
+   1798275600,
+   1798279200,
+   1798282800,
+   1798286400,
+   1798290000,
+   1798293600,
+   1798297200,
+   1798300800,
+   1798304400,
+   1798308000,
+   1798311600,
+   1798312451
   ],
   "eq": [
    0.0,
@@ -2631,7 +2643,19 @@
    438.9,
    438.8,
    438.7,
-   438.7
+   438.6,
+   438.5,
+   438.4,
+   438.3,
+   438.2,
+   438.1,
+   438.0,
+   437.9,
+   437.8,
+   437.7,
+   437.6,
+   437.5,
+   437.5
   ],
   "ne": [
    0.1,
@@ -3091,7 +3115,19 @@
    529.0,
    528.8,
    528.7,
-   528.7
+   528.6,
+   528.5,
+   528.4,
+   528.2,
+   528.1,
+   528.0,
+   527.9,
+   527.8,
+   527.7,
+   527.6,
+   527.4,
+   527.3,
+   527.3
   ],
   "even": {
    "from": 20,

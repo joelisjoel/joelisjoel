@@ -89,8 +89,21 @@ the bottom of this file.
 
 14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
     and the biggest lines' certified cuts drawn level by level. Done Dec 26.
+    Follow-ups done Dec 26: a watch-list row for each side's biggest line (chapter 6) and the finding in the recap.
 
 ## Log (newest first)
+- Sat Dec 26, 11:21am PT, iteration 13: refresh + backlog 14's follow-ups. Record of Dec 26 19:14 UTC (no open record
+  changed; the cache made it quick). Big news: none (no breakthrough flag, nothing newly proved that names P vs NP, no
+  pull swing of a tenth). Lemmas 396,510 (+3,740), checked 293,370 (+1,657), refuted 44,662 (+31). Both sides still
+  unchanged since Dec 13 15:16 UTC; pulls drift down with time (Not equal 524.6, Equal 437.1, ratio 1.20); the biggest
+  lines' shares hold at 76% and 93%. OpenGoat's latest status line: "Three-colouring determinant size grows at least
+  linearly from seven vertices onward". Chapter 6's watch list gains "Each side's biggest line" (if either closes,
+  is refuted or set aside, the knot swings: that shows where the work moved, not who is right), linked to chapter 0's
+  new panel; the recap's chapter 0 line carries the finding. Checked desktop, iPhone 13 and reduced motion: CSP 0,
+  errors 0, no outside requests, no sideways scroll, no usernames. Next: backlog 13 when a side moves; otherwise a new
+  design round (candidates: chapter 5's champion cards say how much of each champion's work sits in its side's biggest
+  line). Blocked: backlog 10's last parts wait for the tour on the site; v4 and the rest of 8c wait for Joel's notes on
+  the chapter drafts.
 - Sat Dec 26, 5:28am PT, iteration 12: new backlog 14. No refresh (the record of Dec 26 07:15 UTC is 6 hours old).
   Backlog 10's last parts (tour stops on the tug page, a link to the tour) still wait until the tour is on the site, so
   this run looked inside the rope instead. Finding: each side's pull is almost all one line. 76% of Not equal's pull

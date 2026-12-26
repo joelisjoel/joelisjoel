@@ -437,6 +437,8 @@ function watchRec(T) {
     bt ? 'raised' : 'not raised', bt ? esc(typeof bt === 'string' ? bt : JSON.stringify(bt)).slice(0, 200) : `As of ${esc(pt(T.generated_at))}.`));
   rows.push(row('open', 'New lines on either side', "Counts: new lines or new steps on the fleet's Equal and Not equal maps.",
     days > 1 ? `unchanged ${days} days` : 'changing', `Both maps last changed ${esc(day(T.record_last_change))}; the record's other counters keep growing.`));
+  const sE = T.sides.eq.strands, sN = T.sides.ne.strands, pc = x => Math.round(x * 100);
+  if (sE && sN) rows.push(`<li data-s="open"><span class="lamp" aria-hidden="true"></span><div><h4>Each side's biggest line</h4><p>Most of each side's pull comes from one line. If either one closes, is refuted or is set aside, the knot will swing. That would show where the work moved, not who is right.</p><a class="ln" href="#strands">Chapter 0: what each rope is made of</a></div><div class="st"><b>${pc(sN.lead.share)}% and ${pc(sE.lead.share)}%</b>Not equal: ${esc(sN.lead.name)}, ${pc(sN.lead.share)}% of its pull. Equal: ${esc(sE.lead.name)}, ${pc(sE.lead.share)}%.</div></li>`);
   const n = (T.latest_news || [])[0];
   if (n) rows.push(row('open', "OpenGoat's latest news", esc(n.title) + '.', esc(day(n.published_at)), 'Their own report, not checked by this tour.'));
   if (T.status && T.status.headline) rows.push(row('open', "The fleet's latest status line", esc(T.status.headline) + '.', esc(pt(T.status.at)), `From the fleet's ${esc(seatName(T.status.seat))} seat.`));
@@ -459,6 +461,7 @@ function strands(T) {
       <p class="fl"><b class="${cls(k)}">${pct(s.share)}%</b> from one line, <b>${esc(s.name)}</b>: ${fmt(s.field)} of the side's ${fmt(s.field_total)} open steps. ${esc(s.try)}</p>
       <p class="fl">The other ${pct(1 - s.share)}%: its ${fmt(T.sides[k].lines_total - 1)} other lines and smaller threads.</p></div>`; };
   $('#sbars').innerHTML = bar('eq') + bar('ne');
+  $('#recap0').textContent = `Open. No accepted proof either way, and the Clay prize is unclaimed. In OpenGoat's tug of war, most of each side's pull is one line of work: ${pct(S('ne').lead.share)}% of Not equal's, ${pct(S('eq').lead.share)}% of Equal's.`;
   $('#strandsay').textContent = `Look closer and each rope is mostly one strand: ${pct(S('ne').lead.share)}% of Not equal's pull comes from one line of work, and ${pct(S('eq').lead.share)}% of Equal's from another. So the knot's lean mostly shows where the fleet is putting its effort right now, not how the question will come out.`;
   const tot = l => l[1] + l[2] + l[3], ks = ['eq', 'ne'].filter(k => S(k).cuts.pieces >= 20);
   const mx = Math.max(1, ...ks.flatMap(k => S(k).cuts.levels.map(tot)));
