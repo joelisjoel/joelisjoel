@@ -36,7 +36,7 @@ function panelTitle(g, title, q, a) {
 function verdict(g, line1, line2, a, color = C.neq) {
   const rows = Array.isArray(line1) ? line1 : [line1], y0 = rows.length > 1 ? 768 : 785;
   rows.forEach((r, i) => g.text(r, PCX, y0 + i * 44, { size: 34, font: 'sans', weight: 700, color, alpha: a }));
-  if (line2) g.text(line2, PCX, rows.length > 1 ? 856 : 838, { size: 28, font: 'sans', color: C.muted, alpha: a });
+  if (line2) g.text(line2, Math.min(PCX, 1822 - g.measure(line2, { size: 28, font: 'sans' }) / 2), rows.length > 1 ? 856 : 838, { size: 28, font: 'sans', color: C.muted, alpha: a });
 }
 
 // The monotone side rung: beside the ladder at the bottom, hatched, because it doesn't carry over (F2.22).
@@ -68,13 +68,11 @@ function rungs(g, s) {
   const t = s.lt;
   ladder(g, { build: seg(t, 1.6, 4.2) });
   // left of the ladder: weak, restricted circuits at the bottom, circuits as strong as any computer at the top
-  const lx = 175, wa = fade(t, 3.3, 3.8), sa = fade(t, 5.3, 5.8);
-  g.text('weak, restricted', lx, rungY('ac0') - 16, { size: 30, font: 'sans', weight: 700, color: C.muted, alpha: wa });
-  g.text('circuits', lx, rungY('ac0') + 24, { size: 30, font: 'sans', weight: 700, color: C.muted, alpha: wa });
-  g.text('circuits as strong', lx, rungY('ppoly') - 16, { size: 30, font: 'sans', weight: 700, color: C.fg, alpha: sa });
-  g.text('as any computer', lx, rungY('ppoly') + 24, { size: 30, font: 'sans', weight: 700, color: C.fg, alpha: sa });
+  const lx = 208, wa = fade(t, 3.3, 3.8), sa = fade(t, 5.3, 5.8);
+  ['weak,', 'restricted', 'circuits'].forEach((r, i) => g.text(r, lx, rungY('ac0') - 36 + i * 38, { size: 30, font: 'sans', weight: 700, color: C.muted, alpha: wa }));
+  ['circuits', 'as strong as', 'any computer'].forEach((r, i) => g.text(r, lx, rungY('ppoly') - 36 + i * 38, { size: 30, font: 'sans', weight: 700, color: C.fg, alpha: sa }));
   // weak to strong: an arrow up between them
-  const k = easeInOut(seg(t, 4.3, 5.5)), ay0 = rungY('ac0') - 60, ay1 = rungY('ppoly') + 60;
+  const k = easeInOut(seg(t, 4.3, 5.5)), ay0 = rungY('ac0') - 78, ay1 = rungY('ppoly') + 78;
   if (k > 0) { g.line(lx, ay0, lx, ay0 - (ay0 - ay1) * k, { color: C.muted, width: 3, glow: 0 }); if (k > 0.98) head(g, lx, ay1, -Math.PI / 2, { color: C.muted, size: 18 }); }
   panelTitle(g, 'A CIRCUIT', 'AND, OR and NOT gates, wired once', fade(t, 0.2, 0.7));
   circuit(g, GENERIC, t);

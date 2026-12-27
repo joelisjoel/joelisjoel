@@ -34,7 +34,7 @@ function fieldHome(g, { lean = 1, rope = 1, dim = 0, mix = [] } = {}) {
 }
 
 // the replay's clock, top centre
-function clock(g, m, a = 1, y = 66) {
+function clock(g, m, a = 1, y = 71) {
   if (a <= 0) return;
   box(g, W / 2 - 250, y - 34, 500, 56, { a: 0.85 * a });
   g.text(F.clockText(m), W / 2, y, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: a });
@@ -179,7 +179,7 @@ const ZX = (s, d) => F.X(F.along(s, d));
 function pull(g, s) {
   const t = s.lt, eA = on(s, 2.6) * off(s, 5.3), fA = on(s, 3.9) * off(s, 5.4);
   fieldHome(g, { lean: easeInOut(seg(t, 5.95, 7.55)), rope: on(s, 0.3, 0.8), mix: [[B_END, eA], [B_FIELD, fA]] });
-  g.text('OUR PULL SCORE', 960, 70, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: on(s, 1.8) });
+  g.text('OUR PULL SCORE', 960, 84, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: on(s, 1.8) });
   for (const sd of [-1, 1]) {
     const col = sd < 0 ? C.eq : C.neq;
     g.text('CHECKED WORK', ZX(sd, 0.675), 140, { size: 44, font: 'title', weight: 700, color: col, alpha: eA });
@@ -187,11 +187,11 @@ function pull(g, s) {
   }
   // the pull, rounded as the narration says it
   const nA = on(s, 5.95), eAa = on(s, 7.55);
-  g.text(fmt(F.N.pull), 1470, 105, { size: 130, font: 'title', weight: 700, color: C.neq, align: 'right', alpha: nA });
-  g.text('NOT EQUAL', 1490, 110, { size: 56, font: 'title', weight: 700, color: C.neq, align: 'left', alpha: nA });
-  g.text(fmt(F.E.pull), 450, 105, { size: 130, font: 'title', weight: 700, color: C.eq, align: 'left', alpha: eAa });
-  g.text('EQUAL', 430, 110, { size: 56, font: 'title', weight: 700, color: C.eq, align: 'right', alpha: eAa });
-  g.text('points, not a probability', 960, 116, { size: 28, font: 'mono', color: C.muted, alpha: nA });
+  g.text(fmt(F.N.pull), 1470, 120, { size: 130, font: 'title', weight: 700, color: C.neq, align: 'right', alpha: nA });
+  g.text('NOT EQUAL', 1490, 125, { size: 56, font: 'title', weight: 700, color: C.neq, align: 'left', alpha: nA });
+  g.text(fmt(F.E.pull), 450, 120, { size: 130, font: 'title', weight: 700, color: C.eq, align: 'left', alpha: eAa });
+  g.text('EQUAL', 430, 125, { size: 56, font: 'title', weight: 700, color: C.eq, align: 'right', alpha: eAa });
+  g.text('points, not a probability', 960, 130, { size: 28, font: 'mono', color: C.muted, alpha: nA });
 }
 
 // ---- c6: effort, not truth. No number of lemmas proves either side; one checked proof would -----------------------

@@ -38,7 +38,7 @@ function circuit(g, s) {
   const na = fade(t, 5.0, 0.3) * (1 - fade(t, 6.7, 0.3));
   if (na > 0) {
     g.with(c => { c.globalAlpha = na; c.strokeStyle = C.amber; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(IX - 218, IN[0].y - 30); c.lineTo(IX - 236, IN[0].y - 30); c.lineTo(IX - 236, IN[3].y + 30); c.lineTo(IX - 218, IN[3].y + 30); c.stroke(); });
-    g.text('n = 4', IX - 252, (IN[0].y + IN[3].y) / 2, { size: 40, font: 'mono', weight: 700, color: C.amber, align: 'right', alpha: na });
+    g.text('n = 4', IX - 205, (IN[0].y + IN[3].y) / 2, { size: 40, font: 'mono', weight: 700, color: C.amber, align: 'right', alpha: na });
   }
   const p1 = gate(g, G1.t, G1.x, G1.y, GS * 0.8, { alpha: 0 }), p2 = gate(g, G2.t, G2.x, G2.y, GS, { alpha: 0 });
   const p3 = gate(g, G3.t, G3.x, G3.y, GS, { alpha: 0 }), p4 = gate(g, G4.t, G4.x, G4.y, GS, { alpha: 0 });

@@ -39,6 +39,10 @@ V=v2 SCORE=<path>/score_78.flac STINGS=<dir> bash tools/encode_house.sh   # -> v
 - **Sound:** `tools/encode_house.sh` follows the house video kit 20261225d: −14 LUFS, true peak under −2.0 dBTP, and the
   series' stings (`sting_pnp_open.flac`, `sting_pnp.flac`) over the 5 s title card and the 6 s end card. The score's
   first 12 bars play twice, joined at the bar line, so it lasts the whole video. `tools/encode_vo.sh` is the older mix.
+- **Text and credit:** the player draws `@joelisjoel` lower right on every frame and keeps the captions clear of it, two rows
+  at most where a sentence allows. After any layout change run `V=v2 node tools/safe_text.mjs`: it measures every word
+  drawn and lists what falls outside title-safe, on the credit or under a caption. (Chapter 4's strip of bits runs off
+  both sides on purpose.)
 - **Room to look:** `HOLD` in `_gen/scripts.py` adds two quiet seconds after three lines in each video. Only hold a line
   drawn as one shot, and tie any closing fade to `s.dur`, or the shot goes dark early.
 - **When a line's words change,** its reveals in `scenes/` are keyed to the old speech: re-measure its pauses

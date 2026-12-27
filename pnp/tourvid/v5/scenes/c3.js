@@ -31,7 +31,7 @@ function chart(g, { o = 0, grow = () => 1, hot = null, dim = () => 1, head = 1, 
     const a = dim(k), na = names(i) * a, gr = easeOut(clamp(grow(i)));
     const isHot = hot === k;
     if (isHot) fillRect(g, 70, y - 32, 1780, 64, 'rgba(255,181,71,0.08)', a);
-    g.text(String(L.n), 104, y + 3, { size: 40, font: 'title', weight: 700, color: col, alpha: na });
+    g.text(String(L.n), 108, y + 3, { size: 40, font: 'title', weight: 700, color: col, alpha: na });
     fitText(g, L.name, 140, y + 2, X0 - 40 - 140, { size: 34, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: na });
     fillRect(g, X0, y - BH / 2, BW, BH, '#121916', na);
     if (!hasLine(k)) { g.text('none', X0 + 24, y + 2, { size: 30, font: 'mono', color: C.muted, align: 'left', alpha: na * clamp(gr * 2) }); return; }

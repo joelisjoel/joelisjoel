@@ -16,6 +16,8 @@ import { G } from './g.js';
 import { clamp, seg, easeOut, rng } from './ease.js';
 
 const CAPTION = { size: 40, maxW: 1560, y: H - 84 };  // bottom row inside title-safe (5% from the edge), Ops ruling Dec 25
+const MARK = { text: '@joelisjoel', size: 28, x: 1824, y: 1000 };          // the house style's lower-right credit, on every frame
+const LAST_ROW = 1270;                                                    // a caption's bottom row stays this narrow, clear of the credit
 const WIPE_S = 0.25;
 
 const V = new URLSearchParams(location.search).get('v') || 'v0';
@@ -63,7 +65,7 @@ export async function createPlayer(canvas, { captions = true, only = null } = {}
       const t = T - timing.total;
       ctx.save(); g.clear();
       try { endCard.draw(g, { t, dur: HOLD, p: t / HOLD, T, frame: Math.round(T * FPS) }); } catch (e) { console.error('end', e); errorCard(g, 'end', e); }
-      ctx.restore(); vignette(g); return;
+      ctx.restore(); mark(g, T); vignette(g); return;
     }
     const i = shots.findIndex(s => T >= s.start && T < s.start + s.dur);
     const sh = shots[i < 0 ? shots.length - 1 : i];
@@ -79,6 +81,7 @@ export async function createPlayer(canvas, { captions = true, only = null } = {}
 
     if (sh.first && sh.chapter.stamp !== false && sh.chapter.id !== timing.chapters[0].id) chapterStamp(g, sh.chapter, T - sh.chapter.start);
     if (captions) caption(g, sh.line, T);
+    mark(g, T);
     vignette(g);
   }
 
@@ -107,7 +110,7 @@ function chapterStamp(g, ch, t) {
   const a = t < 0.12 ? t / 0.12 : clamp((1.8 - t) / 0.3);
   const y = 96, h = 64;
   const w = 130 + g.measure(ch.title.toUpperCase(), { size: 40, font: 'title', weight: 700, spacing: 2 });
-  const x = 64 - (1 - easeOut(t / 0.2)) * 400;
+  const x = 96 - (1 - easeOut(t / 0.2)) * 420;
   g.with(c => { c.globalAlpha = a; c.fillStyle = 'rgba(9,12,11,0.9)'; c.fillRect(x, y - h / 2, w, h); c.fillStyle = C.amber; c.fillRect(x, y + h / 2 - 3, w, 3); });
   g.text(num.padStart(2, '0'), x + 22, y + 2, { size: 26, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: a });
   g.text(ch.title.toUpperCase(), x + 92, y + 3, { size: 40, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: a, spacing: 2 });
@@ -131,7 +134,15 @@ function caption(g, line, T) {
 const capCache = new Map();
 function splitCaption(text, g) {
   if (capCache.has(text)) return capCache.get(text);
-  const sentences = text.match(/[^.!?]+[.!?]*/g).map(s => s.trim()).filter(Boolean);
+  // a sentence too long for two rows is cut at the comma, colon or semicolon nearest its middle
+  const halve = s => {
+    if (wrap(g, s).length <= 2) return [s];
+    const cuts = [...s.matchAll(/[,:;] /g)].map(m => m.index + 1).filter(i => i > 18 && i < s.length - 18);
+    if (!cuts.length) return [s];
+    const c = cuts.reduce((a, b) => Math.abs(b - s.length / 2) < Math.abs(a - s.length / 2) ? b : a);
+    return [...halve(s.slice(0, c)), ...halve(s.slice(c + 1))];
+  };
+  const sentences = text.split(/(?<=[.!?][”’)]*)\s+/).filter(Boolean).flatMap(halve);
   const out = [];
   for (const s of sentences) {
     const last = out.at(-1);
@@ -141,16 +152,22 @@ function splitCaption(text, g) {
   capCache.set(text, out); return out;
 }
 
+// Fewest rows that fit, evened out, with the bottom row clear of the credit in the corner.
 function wrap(g, text) {
-  const words = text.split(' '); const rows = []; let row = '';
-  for (const w of words) {
-    const t = row ? row + ' ' + w : w;
-    if (g.measure(t, { size: CAPTION.size, font: 'sans' }) > CAPTION.maxW && row) { rows.push(row); row = w; } else row = t;
-  }
-  if (row) rows.push(row); return rows;
+  const words = text.split(' '), wd = t => g.measure(t, { size: CAPTION.size, font: 'sans' });
+  const fill = max => { const rows = []; let row = '';
+    for (const w of words) { const t = row ? row + ' ' + w : w; if (row && wd(t) > max) { rows.push(row); row = w; } else row = t; }
+    if (row) rows.push(row); return rows; };
+  const ok = rows => wd(rows.at(-1)) <= LAST_ROW;
+  let best = fill(CAPTION.maxW), n = best.length + (ok(best) ? 0 : 1);
+  for (let max = CAPTION.maxW; max > 500; max -= 20) { const r = fill(max); if (r.length > n) break; if (ok(r)) best = r; }
+  return best;
 }
 
-// A soft vignette: the film's only overlay.
+// The artist's handle, lower right inside title-safe, for the whole video.
+function mark(g, T) { g.text(MARK.text, MARK.x, MARK.y, { size: MARK.size, font: 'mono', weight: 700, color: C.muted, align: 'right', alpha: easeOut(clamp(T / 0.6)) }); }
+
+// A soft vignette.
 function vignette(g) {
   g.with(c => {
     const v = c.createRadialGradient(W / 2, H / 2, H * 0.55, W / 2, H / 2, H * 1.1);

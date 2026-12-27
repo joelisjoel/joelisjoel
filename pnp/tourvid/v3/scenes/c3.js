@@ -101,7 +101,7 @@ const BANDS = (() => {
   });
   return out;
 })();
-const GOAL = 1770, FENCE = (GROUPS.find(G => G.r === 'short') || { end: 1250 }).end;
+const GOAL = 1764, FENCE = (GROUPS.find(G => G.r === 'short') || { end: 1250 }).end;
 
 // The chart's own heading: what the bands are.
 function riverHead(g, a) {
@@ -221,7 +221,7 @@ function refuted(g, s) {
   g.text('most are small checks', X, 580, { size: 36, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: fin(t, 4.0) });
   g.text('says nothing about', X, 650, { size: 36, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 5.3) });
   g.text('who is right', X, 696, { size: 36, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 5.3) });
-  g.text(`next: ${TITLES[4]}`, X, 820, { size: 34, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: fin(t, 8.6) });
+  g.text(`next: ${TITLES[4]}`, X, 820, { size: 32, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: fin(t, 8.6) });
 }
 
 export default {

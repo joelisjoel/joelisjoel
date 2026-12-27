@@ -72,7 +72,7 @@ function eight(g, s) {
     // after the sides are named, the other side's lanes step back a little while one side is lit
     const dim = t < 4.95 ? (ne ? 1 : 1 - 0.55 * hiNe) : (ne ? 1 - 0.45 * hiEq * (1 - seg(t, 5.8, 6.4)) : 1);
     lane(g, i, geo, { col: c, a: 0.9 * dim, ring: c });
-    g.text(String(L.n), 96, LY(i) + 2, { size: 40, font: 'title', weight: 700, color: col, alpha: named * dim });
+    g.text(String(L.n), 108, LY(i) + 2, { size: 40, font: 'title', weight: 700, color: col, alpha: named * dim });
     fitText(g, L.name, 136, LY(i) + 2, geo.x0 - 30 - 136, { size: 36, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: named * dim });
   }
   // the side brackets at the finish

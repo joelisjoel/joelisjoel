@@ -144,8 +144,8 @@ export const ITEMS = [
   { title: 'VP ≠ VNP confirmed, then carried to ordinary circuits', st: 'claimed' },    // F6.5, F0.10, F0.11
   { title: 'SAT faster still, or any NP-complete problem in polynomial time', st: 'open', side: 'eq' },  // F6.6
 ];
-export const LIST = { x: 92, y: 262, step: 100, w: 560, size: 30 };
-export const PANEL = { x: 840, y: 160, w: 1000, h: 700 };
+export const LIST = { x: 98, y: 262, step: 100, w: 556, size: 30 };
+export const PANEL = { x: 840, y: 160, w: 982, h: 700 };
 
 // The list as it stands while item `cur` is named: rows before it shown, row `cur` arriving with progress `rp`,
 // later rows not yet there. `legend` 0..1 adds the key at the bottom. `focus` 0..1 dims the other rows.

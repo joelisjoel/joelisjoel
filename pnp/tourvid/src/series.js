@@ -73,7 +73,6 @@ export function titleCard(n) {
     g.text(`Chapter ${n} of 6`, W / 2, 420, { size: 54, font: 'sans', weight: 700, color: C.muted, alpha: a * out });
     g.text(TITLES[n], W / 2, 540, { size: 150, font: 'title', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.2, 0.9)) * out });
     rope(g, { y: 680, x0: 560, x1: 1360, p: seg(s.t, 0.3, 1.6), lean: 0.4 * easeInOut(seg(s.t, 1.4, 4.4)), alpha: out });
-    g.text('@joelisjoel', 1824, 1000, { size: 28, font: 'mono', weight: 700, color: C.muted, align: 'right', alpha: a * out });
   } };
 }
 
@@ -87,7 +86,6 @@ export function endCard(n) {
     if (n < 6) g.text(`Next: ${TITLES[n + 1]}`, W / 2, 470, { size: 52, font: 'sans', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.3, 0.9)) });
     else g.text('The question is open.', W / 2, 470, { size: 52, font: 'sans', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.3, 0.9)) });
     rope(g, { y: 560, x0: 660, x1: 1260, lean: 0.4, width: 4, alpha: a });
-    g.text('@joelisjoel', 1824, 1000, { size: 28, font: 'mono', weight: 700, color: C.muted, align: 'right', alpha: a });
     const rows = [
       `Record: OpenGoat's public data (opengoat.com/pnp), a project by Ami & Lior, as of ${RECORD_DAY}.`,
       'Pull is our own score of effort and promise, not a probability. Outside facts are dated and sourced in the tour notes.',

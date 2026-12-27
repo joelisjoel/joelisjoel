@@ -248,7 +248,7 @@ function ceiling(g, s) {
 // refuted) (C7); each grid is 100 settled steps with the rounded number shown false lit amber.
 const SIDES = [
   { key: 'eq', name: 'EQUAL', color: C.eq, zone: 'rgba(77,163,255,0.30)', gx: 110, fx: 790, fill: [2.1, 3.6], hot: 5.0, num: 2.6, seed: 17 },
-  { key: 'ne', name: 'NOT EQUAL', color: C.neq, zone: 'rgba(255,95,100,0.30)', gx: 1070, fx: 1745, fill: [6.25, 7.0], hot: 7.15, num: 7.1, seed: 29 },
+  { key: 'ne', name: 'NOT EQUAL', color: C.neq, zone: 'rgba(255,95,100,0.30)', gx: 1040, fx: 1706, fill: [6.25, 7.0], hot: 7.15, num: 7.1, seed: 29 },
 ];
 const HOT = Object.fromEntries(SIDES.map(sd => { const n = Math.round(RATE[sd.key]), r = rng(sd.seed), set = new Set(); while (set.size < n) set.add(Math.floor(r() * 100)); return [sd.key, set]; }));
 function grid100(g, sd, lt, { gy = 300, dim = 0 } = {}) {

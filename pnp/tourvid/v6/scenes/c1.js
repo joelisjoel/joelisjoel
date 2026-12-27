@@ -36,7 +36,7 @@ const ROAD = [
   { x: PX + 110, top: '2011', a: 'NEXP', b: 'not in ACC⁰', st: 'checked', t: 5.0 },        // F2.24
   { x: PX + 360, top: '2018', a: 'NQP', b: 'not in ACC⁰', st: 'checked', t: 5.3 },         // F2.24
   { x: PX + 620, top: 'NEXT', a: 'NEXP', b: 'not in P/poly', st: 'open', t: 5.8, hot: true }, // F6.1
-  { x: PX + 880, top: 'GOAL', a: 'NP not in P/poly', b: 'gives P ≠ NP', st: 'open', t: 6.3, far: true },  // F2.19
+  { x: PX + 860, top: 'GOAL', a: 'NP not in P/poly', b: 'gives P ≠ NP', st: 'open', t: 6.3, far: true },  // F2.19
 ];
 function road(g, s, t) {
   head(g, "WILLIAMS' ROAD", fade(t, 4.5, 5.0), C.fg, 72);

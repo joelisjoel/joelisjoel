@@ -162,7 +162,7 @@ function funnel(g, s) {
   lock(g, SB.x, SB.y, SB.s, { color: opened > 0 ? C.eq : C.tru, width: 5, open: opened, alpha: fade(t, 0, 0.3) });
   const kp = easeOut(seg(t, 3.65, 4.6));
   if (kp > 0) key(g, lerp(W + 260, SB.x + 4, kp), SB.y - SB.s * 0.37 + SB.s * 0.74 * 0.4, 150, { rot: Math.PI, color: C.amber, width: 9 });
-  g.text('a fast method', 1700, 360, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 4.0) });
+  g.text('a fast method', 1682, 360, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 4.0) });
   g.text('SAT', SB.x, 690, { size: 90, font: 'title', weight: 700, color: C.fg, alpha: fade(t, 0, 0.3) });
   const st = backOut(seg(t, 8.2, 8.7));
   if (st > 0) {

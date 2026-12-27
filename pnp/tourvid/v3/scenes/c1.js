@@ -61,7 +61,7 @@ function timeline(g, s, T) {
     const al = fin(T, t0, 0.3) * (1 - fin(T, t1, 0.2));
     if (al <= 0) continue;
     const w = g.measure(txt, { size: 32, font: 'mono', weight: 700 });
-    const x = clamp(yx(y), 80 + w / 2, W - 80 - w / 2);
+    const x = clamp(yx(y), 98 + w / 2, W - 98 - w / 2);
     g.text(txt, x, TL.y - 46, { size: 32, font: 'mono', weight: 700, color: col, alpha: al });
   }
 }
@@ -136,7 +136,7 @@ function map(g, s) {
   }
   const as = fin(T, ev(s, 'sat'));
   if (as > 0) {
-    const x = Z.np[0] + 24 + tokenW(g, '3-SAT') + 20;
+    const x = Z.np[0] + 24 + tokenW(g, '3-SAT') + 16;
     g.text('faster, claimed', x, ROW[2] - 16, { size: 28, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: as });
     g.text('still far from polynomial', x, ROW[2] + 20, { size: 28, font: 'mono', color: C.fg, align: 'left', alpha: as });
   }

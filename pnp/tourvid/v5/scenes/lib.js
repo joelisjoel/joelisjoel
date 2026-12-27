@@ -128,7 +128,7 @@ export function sup(g, base, exp, x, y, { size = 48, font = 'mono', weight = 700
 // The track for one line, as on the tour's cards: a filled dot (best so far), an amber wall (must beat), a hollow ring
 // (would reach). Solid up to the dot, faint to the wall, dashed past it: no line reaches its end.
 // r = [best, wall, goal] reveals 0..1; a = overall alpha.
-export const TX = [330, 960, 1590], TRACK_Y = 640;
+export const TX = [348, 960, 1572], TRACK_Y = 640;
 const nb = str => str.replace(/ ([≠=]) /g, '\u00a0$1\u00a0');   // keep "P ≠ NP" on one row
 // skel (0..1) shows the path, glyphs and labels before the texts arrive; by default each station shows with its text.
 export function track(g, L, { y = TRACK_Y, r = [1, 1, 1], a = 1, hot = -1, skel = 0 } = {}) {

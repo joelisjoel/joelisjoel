@@ -6,7 +6,7 @@ import { toggle, tick, rrect, ln, pow, row, braceH, fade } from './lib.js';
 
 // --- the puzzle: 12 visible switches of the thousand, and five rules (a toy instance, not data) ---
 const SW = { n: 12, x0: 240, dx: 106, y: 272 };
-const swX = i => i < SW.n ? SW.x0 + i * SW.dx : SW.x0 + SW.n * SW.dx + 100;   // index 12 = switch 1,000
+const swX = i => i < SW.n ? SW.x0 + i * SW.dx : SW.x0 + SW.n * SW.dx + 86;   // index 12 = switch 1,000
 const swName = i => i < SW.n ? String(i + 1) : fmt(1000);
 // rules: [switch number, wanted on?] — "4 on or 9 off" is the narration's example
 const RULES = [[[4, 1], [9, 0]], [[1, 0], [7, 1]], [[2, 1], [4, 0], [12, 1]], [[9, 1], [3, 1]], [[7, 0], [11, 1]]];
@@ -168,13 +168,13 @@ function odometer(g, s) {
   g.text('TRY EVERY SETTING, IN ORDER', W / 2, 170, { size: 38, font: 'mono', weight: 700, color: C.amber, spacing: 3, alpha: fade(t, 0, 0.3) });
   const y = 430, xs = [];
   for (let i = 0; i < 2; i++) xs.push([230 + i * 112, i + 1, 0]);
-  for (let j = 0; j < TAIL; j++) { const num = 1000 - (TAIL - 1 - j); xs.push([560 + j * 112, num, (n >> (TAIL - 1 - j)) & 1]); }
+  for (let j = 0; j < TAIL; j++) { const num = 1000 - (TAIL - 1 - j); xs.push([546 + j * 112, num, (n >> (TAIL - 1 - j)) & 1]); }
   xs.forEach(([x, num, on], i) => {
     const a = fade(t, i * 0.02, 0.25);
     toggle(g, x, y, on, { w: 66, h: 120, alpha: a, hot: num === 1 ? C.amber : null });
     g.text(fmt(num), x, y + 98, { size: 30, font: 'mono', weight: 700, color: num === 1 ? C.amber : C.muted, alpha: a });
   });
-  g.text('…', 451, y, { size: 56, font: 'mono', weight: 700, color: C.muted });
+  g.text('…', 444, y, { size: 56, font: 'mono', weight: 700, color: C.muted });
   // the first switch's wait: 2^999 settings come before it ever turns on
   const a = easeOut(seg(t, 0.7, 1.2));
   braceH(g, 190, 270, y + 140, { dir: 1, d: 26, color: C.amber, alpha: a });
