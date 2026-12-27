@@ -145,6 +145,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
 ## Log (newest first)
+- Sun Dec 27, 6:26am PT: the review video is live (site PR 50, Quality PASS at a7db694; live files match, clean at desktop and iPhone
+  sizes): joelisjoel.org/projects/pnp/tour/#review. Quality recomputed the numbers and read each OpenGoat quote in context.
+  One nit for the site's next change: the player on the project page is still titled "Guided tour · the case for each side".
+  Next: the record refresh (due from 10:51am PT), a side reading each run, and 18's page on Dec 28. Blocked: expert photos.
 - Sun Dec 27, 6:05am PT, iteration 23: 19 is made and in review (site PR 50). "Is OpenGoat getting closer?", 3:31, on the record of
   Dec 26: eight lines and whom experts back, four tests, three blind spots, and a verdict: steady at checking mathematics, and
   nothing we found shows the question itself is closer. It sits after chapter 6 on the tour page (`#review`) and leads the tour's videos on the
