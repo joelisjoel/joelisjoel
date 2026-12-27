@@ -52,6 +52,12 @@ the bottom of this file.
 - Pages load only their own files (CSP self); check on desktop 1280x900 and iPhone 13 before calling
   anything done.
 
+## Goal for the week (Dec 26 to Jan 2)
+
+The tour is ready to go on the site in one step once Joel says yes: the page at its site address with its data,
+site menu entry and checks prepared here, and the chapter videos' known fixes (8c, the ones that need no notes) done.
+The record stays fresh along the way.
+
 ## Backlog (in order; mark done in the log)
 
 1. Refresh the record (RUNBOOK step 1, data dir in the scratchpad), rebuild `tug_v2.json` and
@@ -90,10 +96,17 @@ the bottom of this file.
 14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
     and the biggest lines' certified cuts drawn level by level. Done Dec 26.
     Follow-ups done Dec 26: a watch-list row for each side's biggest line (chapter 6) and the finding in the recap.
-15. Chapter 5, today's pull: how much of each side's pull sits in the lines experts name, against its biggest line,
-    and each champion card's pull. Done Dec 26.
+15. Chapter 5, today's pull: how much of each side's pull sits in its own champion lines, against its biggest line,
+    and each champion card's pull. Done Dec 26 (note corrected the same day, see the log).
 
 ## Log (newest first)
+- Sat Dec 26, 6:52pm PT, correction to iteration 14: chapter 5's new note said neither side's biggest line is one experts
+  name. Wrong for Equal: "Write the permanent as a small determinant" is the other side of the question geometric
+  complexity theory and algebraic circuits ask (their cards, C3, C6), and if November's VP ≠ VNP proofs hold no small
+  determinant exists. The note now says so, with its source. Also removed: "the fleet chooses its own work", which had
+  no source. The numbers (16% and 1%) are unchanged: each is the share in that side's own champion lines. Checked
+  desktop, iPhone 13 and reduced motion: CSP 0, errors 0. Goal for the week set, above the backlog. Next: refresh, then
+  the tour's site-ready copy. Blocked: going on the site waits for Joel's yes.
 - Sat Dec 26, 5:20pm PT, iteration 14: backlog 15 (new). No refresh (the record of Dec 26 19:14 UTC is 6 hours old).
   Chapter 5 compared where experts look with the fleet's proved and open steps; it now also shows where the pull is
   today. Only 16% of Not equal's pull (82 of 525) and 1% of Equal's (5 of 437) sits in the eight lines the chapter

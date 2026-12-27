@@ -419,10 +419,14 @@ function champs(T) {
   const pc = x => Math.round(x * 100), mx = Math.max(T.sides.eq.pull, T.sides.ne.pull, 1);
   const pr = (k, n, s) => `<div class="pnrow"><b class="${k === 'eq' ? 'eq' : 'neq'}">${n}</b><div><div class="sbar ${k}" style="width:${(T.sides[k].pull / mx * 100).toFixed(1)}%"><i class="lead" style="width:${(s.champ_share * 100).toFixed(1)}%"></i><i class="rest"></i></div></div><span>${pc(s.champ_share)}%</span></div>`;
   $('#pnbars').innerHTML = pr('ne', 'Not equal', sN) + pr('eq', 'Equal', sE);
-  const outside = [sN, sE].filter(s => !s.lead_champ).map(s => `"${s.lead.name}"`);
-  $('#pnsay').innerHTML = esc(`Solid: the share of each side's pull, its open work's strength today, that sits in the lines above. ${pc(sN.champ_share)}% of Not equal's and ${pc(sE.champ_share)}% of Equal's do.` +
-    (outside.length ? ` Most of the rest is ${outside.join(' and ')}, ${outside.length > 1 ? 'neither of them' : 'not'} one of the lines experts name. ` : ' ') +
-    'The fleet chooses its own work; where it pulls hardest says nothing about which line is closest to a proof.') + ' <a href="#strands">Chapter 0: what each rope is made of</a>';
+  // The Equal side's permanent line is the other side of the question two Not equal cards ask, so say so (C3, C6).
+  const twin = (T.permanent_eq || []).some(L => L.name === sE.lead.name);
+  let say = `Pull is the strength of a side's open work today. Solid: the share in that side's own lines above, ${pc(sN.champ_share)}% for Not equal and ${pc(sE.champ_share)}% for Equal.`;
+  if (!sN.lead_champ) say += ` Not equal's biggest line, "${sN.lead.name}", is outside them.`;
+  if (!sE.lead_champ) say += twin ? ` Equal's biggest, "${sE.lead.name}", is the other side of a question two Not equal lines above ask: geometric complexity theory and algebraic circuits try to show no small determinant exists. If November's VP \u2260 VNP proofs hold, none does.`
+    : ` Equal's biggest line, "${sE.lead.name}", is outside them.`;
+  say += ' Pull counts open work, not how close a line is to a proof.';
+  $('#pnsay').innerHTML = esc(say) + (twin && !sE.lead_champ ? ' <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span>' : '') + ' <a href="#strands">Chapter 0: what each rope is made of</a>';
 }
 function orderChamps(by) {
   if (by === champOrder || !T) return; champOrder = by;
