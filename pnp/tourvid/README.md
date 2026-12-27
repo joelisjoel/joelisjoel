@@ -41,7 +41,8 @@ V=v2 SCORE=<path>/score_78.flac STINGS=<dir> bash tools/encode_house.sh   # -> v
   first 12 bars play twice, joined at the bar line, so it lasts the whole video. `tools/encode_vo.sh` is the older mix.
 - **Room to look:** `HOLD` in `_gen/scripts.py` adds two quiet seconds after three lines in each video. Only hold a line
   drawn as one shot, and tie any closing fade to `s.dur`, or the shot goes dark early.
-- **When a line's words change,** its reveals in `scenes/` are keyed to the old speech: re-measure its pauses and move them.
+- **When a line's words change,** its reveals in `scenes/` are keyed to the old speech: re-measure its pauses
+  in `audio/vo_medi/` (Medi speaks about 5% faster than the raw line) and move them.
 
 `data/` (not committed) holds `tour.json`, `tug_v2.json` and `tug_hist.json` from the pipeline. Every number on screen
 is computed from them. Voice: Medi 2026-12-02a (`tools/voice/`). Music: the series score, "Seven Eighths", faded over

@@ -24,7 +24,7 @@ const STOP = { x0: 210, dx: 250, y: 520, r: 36 };
 const sx = (i) => STOP.x0 + i * STOP.dx;
 const COL = [C.muted, C.amber, C.neq, C.eq, C.amber, C.amber, C.amber];
 // when each stop lights: seconds into d2 (stop 1, "Next") or d3 (stops 2-6, as each is named)
-const LIT = [null, ['d2', 1.8], ['d3', 0.3], ['d3', 1.5], ['d3', 3.9], ['d3', 5.9], ['d3', 7.7]];
+const LIT = [null, ['d2', 1.8], ['d3', 0.3], ['d3', 1.4], ['d3', 3.7], ['d3', 5.55], ['d3', 7.3]];
 const lineStart = (s, id) => s.chapter.lines.find((l) => l.id === id).start;
 
 // a key (Equal: one fast method opens every lock) and a wall (Not equal: every method must be stopped), F1.7

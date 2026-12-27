@@ -13,98 +13,98 @@
      "text": "",
      "start": 0.0,
      "speech": 0.0,
-     "dur": 3.0
+     "dur": 5.0
     },
     {
      "id": "a1",
      "text": "If P vs NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one.",
-     "start": 3.0,
+     "start": 5.0,
      "speech": 8.0,
      "dur": 8.5
     },
     {
      "id": "a2",
      "text": "Here are eight that experts name in their writing and in the polls. Six aim at not equal, two at equal.",
-     "start": 11.5,
+     "start": 13.5,
      "speech": 6.336,
      "dur": 7.0
     }
    ],
-   "dur": 18.5
+   "dur": 20.5
   },
   {
    "id": "c1",
    "title": "For not equal",
-   "start": 18.5,
+   "start": 20.5,
    "lines": [
     {
      "id": "b1",
      "text": "One: Williams' algorithmic method, turning faster algorithms into lower bounds. Its best result reaches problems far bigger than NP.",
-     "start": 18.5,
+     "start": 20.5,
      "speech": 8.810666666666666,
      "dur": 9.5
     },
     {
      "id": "b2",
      "text": "Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance.",
-     "start": 28.0,
+     "start": 30.0,
      "speech": 8.170666666666667,
      "dur": 8.5
     },
     {
      "id": "b3",
      "text": "Two: direct attacks on circuits and formulas, rung by rung. Timothy Gowers, in the 2012 poll, called a direct attack still the best way to go.",
-     "start": 36.5,
+     "start": 38.5,
      "speech": 9.365333333333334,
      "dur": 10.0
     },
     {
      "id": "b4",
      "text": "Three: geometric complexity theory, founded by Ketan Mulmuley and Milind Sohoni, uses algebraic geometry and symmetry to show the permanent is no small determinant. Mulmuley, in the 2012 poll: the technique will be GCT.",
-     "start": 46.5,
+     "start": 48.5,
      "speech": 14.698666666666666,
      "dur": 15.0
     },
     {
      "id": "b5",
      "text": "Its simplest tools were ruled out in 2016, and this year's claimed algebraic breakthrough came without it.",
-     "start": 61.5,
+     "start": 63.5,
      "speech": 7.04,
      "dur": 7.5
     },
     {
      "id": "b6",
      "text": "Four: algebraic circuits first, then ordinary ones. VP \u2260 VNP is now claimed and checked in Lean, with human review under way. The question is whether its method carries over.",
-     "start": 69.0,
+     "start": 71.0,
      "speech": 12.181333333333333,
      "dur": 12.5
     },
     {
      "id": "b7",
      "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs.",
-     "start": 81.5,
+     "start": 83.5,
      "speech": 9.941333333333333,
      "dur": 10.5
     },
     {
      "id": "b8",
      "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones.",
-     "start": 92.0,
+     "start": 94.0,
      "speech": 7.104,
-     "dur": 7.5
+     "dur": 9.5
     }
    ],
-   "dur": 81.0
+   "dur": 83.0
   },
   {
    "id": "c2",
    "title": "For equal",
-   "start": 99.5,
+   "start": 103.5,
    "lines": [
     {
      "id": "c1",
      "text": "For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found.",
-     "start": 99.5,
+     "start": 103.5,
      "speech": 11.434666666666667,
      "dur": 12.0
     }
@@ -114,76 +114,76 @@
   {
    "id": "c3",
    "title": "Where the fleet works",
-   "start": 111.5,
+   "start": 115.5,
    "lines": [
     {
      "id": "d1",
      "text": "Now compare where OpenGoat's fleet puts its effort, by checked steps on each line.",
-     "start": 111.5,
+     "start": 115.5,
      "speech": 5.141333333333334,
      "dur": 5.5
     },
     {
      "id": "d2",
      "text": "Williams' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.",
-     "start": 117.0,
+     "start": 121.0,
      "speech": 10.965333333333334,
-     "dur": 11.5
+     "dur": 13.5
     },
     {
      "id": "d3",
      "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own.",
-     "start": 128.5,
+     "start": 134.5,
      "speech": 5.994666666666666,
      "dur": 6.5
     },
     {
      "id": "d4",
      "text": "Remember, these counts measure effort, not how close a line is to a proof.",
-     "start": 135.0,
+     "start": 141.0,
      "speech": 4.48,
      "dur": 5.0
     }
    ],
-   "dur": 28.5
+   "dur": 30.5
   },
   {
    "id": "c4",
    "title": "When?",
-   "start": 140.0,
+   "start": 146.0,
    "lines": [
     {
      "id": "e1",
      "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.",
-     "start": 140.0,
+     "start": 146.0,
      "speech": 10.944,
-     "dur": 11.5
+     "dur": 13.5
     },
     {
      "id": "e2",
      "text": "This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P \u2260 NP is not far.",
-     "start": 151.5,
+     "start": 159.5,
      "speech": 7.957333333333334,
      "dur": 8.5
     },
     {
      "id": "e3",
      "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow's lifetime, by people or machines.",
-     "start": 160.0,
+     "start": 168.0,
      "speech": 9.813333333333333,
      "dur": 10.5
     },
     {
      "id": "e4",
      "text": "Peter Shor said it best: I think nobody can see more than 30 years in the future.",
-     "start": 170.5,
+     "start": 178.5,
      "speech": 5.226666666666667,
      "dur": 6.0
     }
    ],
-   "dur": 36.5
+   "dur": 38.5
   }
  ],
- "total": 176.5,
- "hold": 4.0
+ "total": 184.5,
+ "hold": 6.0
 }

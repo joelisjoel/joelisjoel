@@ -142,14 +142,14 @@ function news(g, s) {
   chip(g, "OPENGOAT'S OWN REPORT, NOT CHECKED BY US", 1720, 220, { color: C.amber, size: 28, align: 'right', alpha: fade(t, 0.5, 0.9) });
   const da = fade(t, 1.5, 1.9);
   g.text(`${pday(NEWS.published_at, true)} · the latest`, 200, 340, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: da });
-  const ta = fade(t, 3.6, 3.9);
+  const ta = fade(t, 3.4, 3.7);
   g.with(c => { c.globalAlpha = ta; c.fillStyle = C.amber; c.fillRect(170, 392, 6, 300); });
-  para(g, NEWS.title + '.', 200, 400, 1000, { size: 52, font: 'sans', weight: 700, color: C.fg, lh: 1.25, reveal: easeOut(seg(t, 3.7, 6.4)) });
+  para(g, NEWS.title + '.', 200, 400, 1000, { size: 52, font: 'sans', weight: 700, color: C.fg, lh: 1.25, reveal: easeOut(seg(t, 3.5, 6.05)) });
   // the grid the report is about, its size read from the title ("4-by-4")
   if (GRID.length !== 2) return;
-  const [nr, nc] = GRID, cell = Math.min(80, 320 / Math.max(nr, nc)), gx = 1400, gy = 380, ga = fade(t, 6.3, 6.7);
+  const [nr, nc] = GRID, cell = Math.min(80, 320 / Math.max(nr, nc)), gx = 1400, gy = 380, ga = fade(t, 6.0, 6.4);
   for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) {
-    const k = i * nc + j, a = ga * fade(t, 6.3 + k * 0.04, 6.5 + k * 0.04);
+    const k = i * nc + j, a = ga * fade(t, 6.0 + k * 0.04, 6.2 + k * 0.04);
     box(g, gx + j * cell, gy + i * cell, cell - 10, cell - 10, { stroke: C.fg, fill: '#111815', width: 2.5, alpha: a });
   }
   g.text(`${nr} × ${nc}`, gx + nc * cell / 2 - 5, gy + nr * cell + 50, { size: 34, font: 'mono', weight: 700, color: C.muted, alpha: ga });

@@ -161,13 +161,13 @@ function lemmas(g, s) {
   // the counters
   const da = on(s, 3.7);
   g.text(`OPENGOAT’S RECORD · ${REC_DAY}`, 960, 230, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: da });
-  const pl = easeOut(seg(t, 5.8, 7.6)), pc = easeOut(seg(t, 8.3, 9.9));
-  g.text(fmt(REC.lemmas * pl), 560, 450, { size: 190, font: 'title', weight: 700, color: C.fg, alpha: on(s, 5.8, 0.3) });
-  g.text('lemmas', 560, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 5.8, 0.3) });
-  g.text(fmt(REC.checked * pc), 1360, 450, { size: 190, font: 'title', weight: 700, color: C.green, alpha: on(s, 8.3, 0.3) });
-  g.text('checked by Lean', 1360, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 8.3, 0.3) });
+  const pl = easeOut(seg(t, 5.45, 7.2)), pc = easeOut(seg(t, 7.85, 9.4));
+  g.text(fmt(REC.lemmas * pl), 560, 450, { size: 190, font: 'title', weight: 700, color: C.fg, alpha: on(s, 5.45, 0.3) });
+  g.text('lemmas', 560, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 5.45, 0.3) });
+  g.text(fmt(REC.checked * pc), 1360, 450, { size: 190, font: 'title', weight: 700, color: C.green, alpha: on(s, 7.85, 0.3) });
+  g.text('checked by Lean', 1360, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 7.85, 0.3) });
   // the checked share as a bar
-  const ba = on(s, 5.9), bx = 360, bw = 1200, by = 690;
+  const ba = on(s, 5.55), bx = 360, bw = 1200, by = 690;
   if (ba > 0) {
     box(g, bx, by - 14, bw * pl, 28, { a: ba, fill: '#26332c' });
     box(g, bx, by - 14, bw * (REC.checked / REC.lemmas) * pc, 28, { a: ba, fill: C.green });
@@ -178,7 +178,7 @@ function lemmas(g, s) {
 const ZX = (s, d) => F.X(F.along(s, d));
 function pull(g, s) {
   const t = s.lt, eA = on(s, 2.6) * off(s, 5.3), fA = on(s, 3.9) * off(s, 5.4);
-  fieldHome(g, { lean: easeInOut(seg(t, 6.3, 8.0)), rope: on(s, 0.3, 0.8), mix: [[B_END, eA], [B_FIELD, fA]] });
+  fieldHome(g, { lean: easeInOut(seg(t, 5.95, 7.55)), rope: on(s, 0.3, 0.8), mix: [[B_END, eA], [B_FIELD, fA]] });
   g.text('OUR PULL SCORE', 960, 70, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: on(s, 1.8) });
   for (const sd of [-1, 1]) {
     const col = sd < 0 ? C.eq : C.neq;
@@ -186,7 +186,7 @@ function pull(g, s) {
     g.text('PROMISE', ZX(sd, 0.27), 140, { size: 44, font: 'title', weight: 700, color: col, alpha: fA });
   }
   // the pull, rounded as the narration says it
-  const nA = on(s, 6.3), eAa = on(s, 8.0);
+  const nA = on(s, 5.95), eAa = on(s, 7.55);
   g.text(fmt(F.N.pull), 1470, 105, { size: 130, font: 'title', weight: 700, color: C.neq, align: 'right', alpha: nA });
   g.text('NOT EQUAL', 1490, 110, { size: 56, font: 'title', weight: 700, color: C.neq, align: 'left', alpha: nA });
   g.text(fmt(F.E.pull), 450, 105, { size: 130, font: 'title', weight: 700, color: C.eq, align: 'left', alpha: eAa });

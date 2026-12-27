@@ -11,7 +11,7 @@ import { box, chip, arrow, dashCircle, Q, question, timeline, TL, tx, DAY, CARD,
 const PLAN = {
   b1: { land: 1.15, rows: [1.15, 1.95, 2.9, 4.0, 5.0] },          // OpenAI · hundreds of results · some checked by Lean
   // Anthropic model · claimed · 3SUM · past limits · half a century · (extra) shortest paths between every pair
-  b2: { land: 2.2, rows: [2.2, 4.6, 8.9, 3.6, 10.4, 5.9] },
+  b2: { land: 2.2, rows: [2.2, 4.35, 8.4, 3.4, 9.85, 5.55] },
   b3: { land: 0.95, rows: [0.95, 2.0, 4.2, 1.3, 7.2] },           // both labs claimed · 3-SAT · if it holds, refutes
   // November · Levent Alpöge announced · Generalized Riemann Hypothesis · verified · (extra) its size, after the name
   b4: { land: 0.75, rows: [0.75, 3.4, 0.95, 8.75, 4.9] },
