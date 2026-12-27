@@ -37,7 +37,7 @@ V['v0'] = ('Where it stands', [
   L('c4', 'Every attempt is broken into small claims called lemmas. On December 26th, the record held 401,000 of them, and 295,000 had been checked.'),  # tour.json record
   L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. On Dec 13, Not equal pulled 757 to Equal\'s 636.'),  # tug_v2.json pull, at the map file's own date (map_state.py)
   L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would settle it.'),
-  L('c7', 'Dec 13 is where OpenGoat\'s map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since.')]),  # tour.json map: 104,308 contributed steps accepted since the file's last change, 101,550 not on it; on screen, each side's lemmas on the map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units), and 401,031 lemmas (record)
+  L('c7', 'Dec 13 is where OpenGoat\'s map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since.')]),  # tour.json map: 104,308 contributed steps accepted since the file's last change, 101,550 not on it; on screen, each side's lemmas on the map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units), and 401,031 lemmas (record); the dots on the upper line are the saved records, data/record_series.json
  ('c3', 'The tour ahead', [
   L('d1', 'So, where does it stand? Open. No accepted proof either way.'),
   L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),
@@ -92,7 +92,7 @@ V['v2'] = ('The case for not equal', [
   L('d4', 'Algebrization, 2008: even the algebraic tricks behind some famous results fall short.'),  # F2.18
   L('d5', 'Here is the twist. November\'s claimed proofs of VP ≠ VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.'),  # F0.14
   L('d6', 'They do not imply P ≠ NP, but afterwards Aaronson\'s confidence rose back to 96 percent.'),  # F0.13, F2.15
-  L('d7', 'In OpenGoat\'s record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.')]),  # tour.json
+  L('d7', 'In OpenGoat\'s record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.')]),  # tour.json sides.ne: 80 lines, 14,793 proved, 181 shown false, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
 ])
 V['v3'] = ('The case for equal', [
  ('c0', 'The case for equal', [TITLE('t0'),
@@ -114,9 +114,9 @@ V['v3'] = ('The case for equal', [
  ('c3', 'The graveyard', [
   L('d0', 'Equal has its graveyard too. When Gerhard Woeginger stopped keeping a list in 2016, it held 116 claimed proofs, in both directions.'),  # F2.14
   L('d1', 'Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.'),  # F3.16
-  L('d2', 'In OpenGoat\'s record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.'),  # tour.json reach all (labelled for the 14 largest lines only, as on the tour page)
-  L('d3', 'Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.'),  # tour.json
-  L('d4', 'And Equal\'s steps were shown false six times as often as Not equal\'s. Most are small checks, and that says nothing about who is right. It says something about style. That is next.')]),  # tour.json 6.2
+  L('d2', 'In OpenGoat\'s record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.'),  # tour.json reach all (labelled for the 14 largest lines only, as on the tour page), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
+  L('d3', 'Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.'),  # tour.json, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
+  L('d4', 'And Equal\'s steps were shown false six times as often as Not equal\'s. Most are small checks, and that says nothing about who is right. It says something about style. That is next.')]),  # tour.json 6.2 = 1,131 / 181 steps shown false (6.1 as a share of settled steps), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
 ])
 V['v4'] = ('How the styles differ', [
  ('c0', 'How the styles differ', [TITLE('t0'),
@@ -128,7 +128,7 @@ V['v4'] = ('How the styles differ', [
   L('b3', 'A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough.'),  # F4.2
   L('b3b', 'The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style.'),  # F4.2, F2.16–F2.18
   L('b4', 'Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.'),  # news A-423, C2
-  L('b5', 'So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.'),  # tour.json rates: Equal 1,131 of 15,283 = 7.4 in 100; Not equal 181 of 14,974 = 1.2 in 100
+  L('b5', 'So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.'),  # tour.json rates: Equal 1,131 of 15,283 = 7.4 in 100; Not equal 181 of 14,974 = 1.2 in 100, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
   L('b6', 'Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.')]),  # C7
  ('c2', 'Two kinds of hope', [
   L('c1', 'That is why experts hold two views at once. Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.'),  # F4.1

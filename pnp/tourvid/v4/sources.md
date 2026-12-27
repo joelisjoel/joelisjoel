@@ -26,7 +26,7 @@ by hand.
 - **0:51** `b4` Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.
   - news A-423, C2
 - **1:02** `b5` So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json rates: Equal 1,131 of 15,283 = 7.4 in 100; Not equal 181 of 14,974 = 1.2 in 100)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json rates: Equal 1,131 of 15,283 = 7.4 in 100; Not equal 181 of 14,974 = 1.2 in 100, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen)
 - **1:13** `b6` Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.
   - C7
 

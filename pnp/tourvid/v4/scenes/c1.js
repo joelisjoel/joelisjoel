@@ -3,7 +3,7 @@
 // argument stalls under a barrier), the asymmetry, OpenGoat's Dec 21 ceiling, and the rates of steps shown false.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
-import { ground, TD, fmt } from '../../src/series.js';
+import { ground, TD, fmt, MAP_DAY } from '../../src/series.js';
 import { machine, wall, hatch, stairs, climber, report, NEWS, numberIn, RATE, card, bitsOf, check, cross, clock, arrow, box, fade, out, mix } from './lib.js';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -278,7 +278,7 @@ function rates(g, s) {
     g.text('shown false', sd.fx, 630, { size: 36, font: 'sans', color: C.amber, alpha: easeOut(seg(lt, sd.hot, sd.hot + 0.4)) });
     g.text(`${fmt(c.refuted)} of ${fmt(c.proved + c.refuted)}`, sd.fx, 700, { size: 30, font: 'mono', color: C.muted, alpha: easeOut(seg(lt, sd.hot + 0.3, sd.hot + 0.7)) });
   });
-  g.text('settled = proved or shown false · OpenGoat\'s record', 960, 830, { size: 30, font: 'mono', color: C.muted, alpha: fade(lt, 4.0) });
+  g.text(`settled = proved or shown false · OpenGoat's record, by ${MAP_DAY}`, 960, 830, { size: 30, font: 'mono', color: C.muted, alpha: fade(lt, 4.0) });
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -308,8 +308,8 @@ function styleGap(g, s) {
   const a = (1 - 0.65 * dim) * fade(lt, 2.75, 0.3);
   g.text(RATE.eq.toFixed(1), 480, 330, { size: 170, font: 'title', weight: 700, color: C.eq, alpha: a });
   g.text(RATE.ne.toFixed(1), 1440, 330, { size: 170, font: 'title', weight: 700, color: C.neq, alpha: a });
-  g.text('in 100 shown false', 480, 440, { size: 34, font: 'sans', color: C.muted, alpha: a });
-  g.text('in 100 shown false', 1440, 440, { size: 34, font: 'sans', color: C.muted, alpha: a });
+  g.text(`in 100 shown false, by ${MAP_DAY}`, 480, 440, { size: 34, font: 'sans', color: C.muted, alpha: a });
+  g.text(`in 100 shown false, by ${MAP_DAY}`, 1440, 440, { size: 34, font: 'sans', color: C.muted, alpha: a });
   // the two styles in miniature: a method broken in one stroke; an argument stalled under a barrier
   machine(g, 480, 600, { w: 210, h: 140, seed: 3, alpha: a, fail: 1 });
   cross(g, 480, 600, 70, { alpha: a, width: 9 });

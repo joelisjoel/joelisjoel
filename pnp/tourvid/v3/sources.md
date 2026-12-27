@@ -47,11 +47,11 @@ by hand.
 - **2:35** `d1` Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.
   - F3.16 (search): A whole family of P = NP attempts is ruled out: no polynomial-size linear program describes the travelling-salesman polytope (Yannakakis 1988/1991 for symmetric programs; Fiorini, Massar, Pokutta, Tiwary, de Wolf, STOC 2012, J. ACM 62(2), 2015 for all). Many c… [arXiv 1111.0837](https://arxiv.org/abs/1111.0837) [Woeginger's page](https://www.win.tue.nl/~gwoegi/P-versus-NP.htm)
 - **2:45** `d2` In OpenGoat's record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json reach all (labelled for the 14 largest lines only, as on the tour page))
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json reach all (labelled for the 14 largest lines only, as on the tour page), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen)
 - **2:55** `d3` Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen)
 - **3:08** `d4` And Equal's steps were shown false six times as often as Not equal's. Most are small checks, and that says nothing about who is right. It says something about style. That is next.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json 6.2)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json 6.2 = 1,131 / 181 steps shown false (6.1 as a share of settled steps), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen)
 
 ## Lines with no source note
 

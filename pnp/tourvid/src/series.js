@@ -13,6 +13,9 @@ export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const SIDE = { eq: { name: 'Equal', sym: 'P = NP', color: C.eq }, ne: { name: 'Not equal', sym: 'P ≠ NP', color: C.neq } };
 const day = iso => new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' });
 export const RECORD_DAY = day(TD.generated_at);
+// Everything counted per side, per line or for Truth comes from OpenGoat's map file, which stopped before the record did:
+// date it with MAP_DAY ("Dec 13"), never with RECORD_DAY.
+export const MAP_DAY = new Date(TD.map.changed_at).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' });
 
 // The ground every scene starts from: the tug of war's night pitch with a faint grid.
 export function ground(g, { grid = 0.5 } = {}) {

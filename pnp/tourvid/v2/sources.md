@@ -59,7 +59,7 @@ by hand.
   - F0.13 (search): VP ≠ VNP does not imply P ≠ NP. The known link runs the other way: VP = VNP over a suitable field would give P/poly = NP/poly; "no implication in the other direction is known" (as the Anthropic paper reportedly says). [aiweekly.co summary of the paper](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified)
   - F2.15 (read): New in 2026: VP ≠ VNP (F0.10), the algebraic analogue of P ≠ NP, "considered a 'warmup' to proving P≠NP since the late 1970s." Aaronson had lowered his confidence in P ≠ NP from 97% to 95% after the ETH refutation (F0.7), and raised it to 96% after VP ≠ VNP. [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
 - **3:08** `d7` In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json sides.ne: 80 lines, 14,793 proved, 181 shown false, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen)
 
 ## Lines with no source note
 

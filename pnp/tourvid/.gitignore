@@ -3,4 +3,5 @@
 */audio/
 */out/
 */captions_chunks.json
-data/
+data/*
+!data/record_series.json

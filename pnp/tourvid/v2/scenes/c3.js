@@ -3,7 +3,7 @@
 // wall, claimed), what that doesn't imply, and the Not equal side in OpenGoat's record.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp, rng } from '../../src/ease.js';
-import { ground, TD, fmt, RECORD_DAY } from '../../src/series.js';
+import { ground, TD, fmt, MAP_DAY } from '../../src/series.js';
 import { fade, header, box, dashed, head, cross, tick, wall, ladder, token, rungY, LAD, LADX, NP_WALL_Y, gauge, hatch } from './lib.js';
 
 // ------------------------------------------------------------------ the road and its three walls
@@ -255,7 +255,7 @@ function record(g, s) {
   ground(g);
   const t = s.lt;
   header(g, 'IN OPENGOAT’S RECORD', fade(t, 0.1, 0.6), 140);
-  g.text(`public data as of ${RECORD_DAY}`, W / 2, 192, { size: 28, font: 'sans', color: C.muted, alpha: fade(t, 0.3, 0.8) });
+  g.text(`counts for each side, by ${MAP_DAY}`, W / 2, 192, { size: 28, font: 'sans', color: C.muted, alpha: fade(t, 0.3, 0.8) });
   g.text('Not equal', 520, 300, { size: 64, font: 'title', weight: 700, color: C.neq, alpha: fade(t, 1.3, 1.8) });
   const l = fade(t, 2.0, 2.6), p = fade(t, 3.2, 3.8);
   g.text(String(NE.lines_total), 520, 450, { size: 150, font: 'title', weight: 700, color: C.fg, alpha: l });

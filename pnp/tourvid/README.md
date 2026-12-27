@@ -54,7 +54,7 @@ V=v2 SCORE=<path>/score_78.flac STINGS=<dir> bash tools/encode_house.sh   # -> v
 - **When a line's words change,** its reveals in `scenes/` are keyed to the old speech: re-measure its pauses
   in `audio/vo_medi/` (Medi speaks about 5% faster than the raw line) and move them.
 
-`data/` (not committed) holds `tour.json`, `tug_v2.json` and `tug_hist.json` from the pipeline, plus `record_series.json` (the record's
+`data/` (not committed, except `record_series.json`) holds `tour.json`, `tug_v2.json` and `tug_hist.json` from the pipeline, plus `record_series.json` (the record's
 totals since Dec 9, from `../snapshots/`; chapter 0's last chart). Every number on screen
 is computed from them. Voice: Medi 2026-12-02a (`tools/voice/`). Music: the series score, "Seven Eighths", faded over
 each end card.

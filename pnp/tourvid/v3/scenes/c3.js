@@ -3,7 +3,7 @@
 // the biggest line stopping short, and how often its steps were shown false (effort and style, not evidence).
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
-import { ground, TD, fmt, TITLES } from '../../src/series.js';
+import { ground, TD, fmt, TITLES, MAP_DAY } from '../../src/series.js';
 import { fin, box, tomb, cross, net } from './lib.js';
 
 // ---- d0: Woeginger's list ------------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ const GOAL = 1764, FENCE = (GROUPS.find(G => G.r === 'short') || { end: 1250 }).
 // The chart's own heading: what the bands are.
 function riverHead(g, a) {
   g.text('EQUAL’S LINES, BY HOW FAR THEY WOULD REACH', W / 2, 150, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: a, spacing: 2 });
-  g.text('thickness: checked steps', W / 2, 202, { size: 28, font: 'mono', color: C.muted, alpha: a });
+  g.text(`thickness: checked steps, by ${MAP_DAY}`, W / 2, 202, { size: 28, font: 'mono', color: C.muted, alpha: a });
 }
 // focus: 'all' or 'big' or null; grow 0..1; t for label timing
 function river(g, s, { grow = 1, focus = null, labels = 1, allLabel = 0, bigLabel = 0, gap = 0, shortOff = 0 } = {}) {
@@ -177,7 +177,7 @@ function record(g, s) {
     const a = fin(t, 1.4 + i * 0.02, 0.2) * fade, lit = i < shownN ? 1 : 1 - 0.75 * fin(t, 3.4, 0.3);
     box(g, TICK0 + i * TICKS, TICKY - 22, 7, 44, { fill: C.eq, r: 2, alpha: a * lit });
   }
-  g.text(`the ${shownN} largest:`, TICK0, TICKY + 52, { size: 28, font: 'mono', color: C.muted, align: 'left', alpha: fin(t, 3.4) * fade });
+  g.text(`the ${shownN} largest, by ${MAP_DAY}:`, TICK0, TICKY + 52, { size: 28, font: 'mono', color: C.muted, align: 'left', alpha: fin(t, 3.4) * fade });
   riverHead(g, fin(t, 5.0, 0.5));
   river(g, s, { grow: seg(t, 3.6, 5.0), focus: t > 4.8 ? 'all' : null, allLabel: fin(t, 4.9, 0.4) * 0.5 + fin(t, 6.5, 0.4) * 0.5 });  // re-keyed Dec 25 to the re-voiced line (pauses 2.96–3.40, 6.08–6.26)
 }
@@ -214,7 +214,7 @@ function refuted(g, s) {
   g.text('NOT EQUAL', 970, base + 80, { size: 48, font: 'title', weight: 700, color: C.neq, spacing: 2 });
   g.text(fmt(ER), 470, topE - 56, { size: 52, font: 'mono', weight: 700, color: C.fg, alpha: fin(t, 2.2) });
   g.text(fmt(NR), 970, topN - 56, { size: 52, font: 'mono', weight: 700, color: C.fg, alpha: fin(t, 0.8) });
-  g.text(`× = ${PER_MARK} steps shown false`, 720, 180, { size: 30, font: 'mono', color: C.muted, alpha: fin(t, 0.5) });
+  g.text(`× = ${PER_MARK} steps shown false, by ${MAP_DAY}`, 720, 180, { size: 30, font: 'mono', color: C.muted, alpha: fin(t, 0.5) });
   const X = 1290;
   g.text(`${RATIO}×`, X, 360, { size: 150, font: 'title', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 1.9) });
   g.text('as often, on Equal’s side', X, 456, { size: 34, font: 'sans', color: C.fg, align: 'left', alpha: fin(t, 2.2) });
