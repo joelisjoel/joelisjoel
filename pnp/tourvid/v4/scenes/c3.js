@@ -149,6 +149,7 @@ function nexpBox(g, a, { B = NB, dashed = true, solid = 0 } = {}) {
 function suppose(g, s) {
   ground(g);
   const lt = s.lt, B = { x: 200, y: 250, w: 760, h: 480 }, cx = B.x + B.w / 2, cy = B.y + 275;
+  g.text('WHY DOES IT WORK?', 960, 150, { size: 96, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 0) * (1 - seg(lt, 0.7, 0.85)) });   // the picture is never empty
   g.text('SUPPOSE', 960, 150, { size: 96, font: 'title', weight: 700, color: C.amber, alpha: fade(lt, 0.85) });
   nexpBox(g, fade(lt, 1.3), { B });
   g.text('the huge problems', B.x + 40, B.y + 130, { size: 34, font: 'sans', color: C.fg, align: 'left', alpha: fade(lt, 1.5) });

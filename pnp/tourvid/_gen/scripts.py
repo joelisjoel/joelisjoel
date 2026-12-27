@@ -29,7 +29,7 @@ V['v0'] = ('Where it stands', [
   L('b4', 'In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.'),  # F0.16
   L('b5', 'Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP ≠ VNP, the algebraic cousin of our question. Human experts are still checking them.'),  # F0.10, F0.11
   L('b6', 'But notice what is missing. As Scott Aaronson wrote in October: P ≠ NP is not there.'),  # F0.1
-  L('b7', 'The claims landed all around the question without touching it. Even Aaronson\'s confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.')]),  # F2.15
+  L('b7', 'The claims landed all around the question without touching it. Even Aaronson\'s confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.')]),  # F2.15, the chart's axis runs from 94% to 98%
  ('c2', "OpenGoat's attack", [
   L('c1', 'One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.'),  # F0.18
   L('c2', 'Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.'),  # record: map.json, the Equal and Not equal programs (from Dec 7)
@@ -37,7 +37,7 @@ V['v0'] = ('Where it stands', [
   L('c4', 'Every attempt is broken into small claims called lemmas. On December 26th, the record held 397,000 of them, and 293,000 had been checked.'),  # tour.json record
   L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. That day, Not equal pulled 525 to Equal\'s 437.'),  # tug_v2.json pull
   L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.'),
-  L('c7', 'And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.')]),  # record_last_change
+  L('c7', 'And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.')]),  # record_last_change; on screen, lemmas on each map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units)
  ('c3', 'The tour ahead', [
   L('d1', 'So, where does it stand? Open. No accepted proof either way.'),
   L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),

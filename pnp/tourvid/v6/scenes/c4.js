@@ -74,7 +74,7 @@ function stillOpen(g, s) {
   });
   rope(g, { y: 660, x0: 460, x1: 1460, lean: 0, p: seg(t, 2.5, 3.5), width: 8, alpha: out });
   g.text('OPEN', W / 2, 500, { size: 200, font: 'title', weight: 700, color: C.fg, alpha: fade(t, 3.4, 3.9) * out });
-  g.text('P vs NP', W / 2, 760, { size: 40, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 3.6, 4.1) * out, spacing: 4 });
+  g.text('P vs NP', W / 2, 760, { size: 40, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 0, 0.4) * out, spacing: 4 });
 }
 
 export default {

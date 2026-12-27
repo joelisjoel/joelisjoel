@@ -102,7 +102,7 @@ function cousin(g, s) {
   ground(g, { grid: 0.3 });
   const t = s.lt, VX = 470, QX = 1450, Y = 400, BY = 730;
   // the question itself, and the cousin
-  const qa = fade(t, 1.0, 1.5), ca = fade(t, 2.4, 2.9);
+  const qa = fade(t, 0, 0.4), ca = fade(t, 2.4, 2.9);
   g.text('the question itself', QX, Y - 120, { size: 32, font: 'sans', color: C.muted, alpha: qa });
   node(g, QX, Y, 460, 140, 'P ≠ NP', { color: C.neq, alpha: qa });
   g.text('a cousin', VX, Y - 120, { size: 32, font: 'sans', color: C.muted, alpha: ca });

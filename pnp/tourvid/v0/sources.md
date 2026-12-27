@@ -33,6 +33,7 @@ by hand.
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
 - **1:34** `b7` The claims landed all around the question without touching it. Even Aaronson's confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.
   - F2.15 (read): New in 2026: VP ≠ VNP (F0.10), the algebraic analogue of P ≠ NP, "considered a 'warmup' to proving P≠NP since the late 1970s." Aaronson had lowered his confidence in P ≠ NP from 97% to 95% after the ETH refutation (F0.7), and raised it to 96% after VP ≠ VNP. [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
+  - the chart's axis runs from 94% to 98%
 
 ## 1:49 OpenGoat's attack
 
@@ -48,7 +49,7 @@ by hand.
   - this project's pull score (pipeline/build_tug_v2.py) over OpenGoat's public record (tug_v2.json pull)
 - **2:38** `c6` But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.
 - **2:45** `c7` And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.
-  - OpenGoat's public record (data.pequalnp.com) (record_last_change)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (record_last_change; on screen, lemmas on each map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units))
 
 ## 2:52 The tour ahead
 
