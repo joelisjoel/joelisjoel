@@ -100,15 +100,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     and each champion card's pull. Done Dec 26 (note corrected the same day, see the log).
 16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Live Dec 26, 8:20pm PT
     (site pull request 29).
-17b. The videos' next cut, before any of them goes to YouTube or X (one re-render for all of it; each adds about 100 MB to the
-    site's history): chapter 0 says "Riemann" as the house lexicon has it, "REE-mahn"; quiet seconds after reveals in chapters
-    0 to 5 (the voice fills 86-87%, guideline 85%); "300" on screen in chapter 1 when it is said; captions over 17 characters
-    a second in chapters 0, 1, 4 and 6; a listen to "Mulmuley" in chapter 5; softer 2-5 kHz music in chapters 5 and 6; a
-    separate caption file for YouTube.
-    Chapters 0, 1 and 6 had theirs on Dec 26 (iteration 18): the map-file lines, "Riemann", "300" on screen, the fastest
-    captions slowed (`speed` with `keyed` in `_gen/scripts.py`: the reveals stretch with the voice). Still open: chapters 2 to
-    5 (side counts there come from the map file, so say "by Dec 13"), more quiet time, and captions a little over 17
-    characters a second.
+17b. What's left before any of the videos goes to YouTube or X: a person's listen to "Mulmuley" (chapter 5) and the other names the
+    checker mishears (Khachiyan, Agrawal, Knuth, Vardi and Woeginger in chapter 3); a separate caption file; and for chapters 0 and 6,
+    at their next cut, the two-corner credits and the quieter music chapters 1 to 5 have. Chapters 1 to 5 had the rest in iteration 24.
+    Each five-chapter re-render adds about 75 MB to the site's history, so cut again only for a real change.
 16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
     3's 14 lines (684 words: show the six that matter most, fold the rest) and its four news items (251: show two); chapter
@@ -132,19 +127,21 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       week reads "since Dec 27". The readings stay in the repo with their times, so anyone can recount a day.
 19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Made Dec 27 (site PR 50). For its next cut: the experts'
     photos once their licenses can be read, a listen to "Mulmuley" and "lemmas", and less than 85% voice.
-19b. Chapter 5's next cut, from Quality's pass on site PR 41 (Dec 27): a faint "no line" in geometric complexity theory's place
-    from the start of the field; the "not shown" footnotes out of the caption band; EQUAL, NOT EQUAL and the footnotes inside
-    the 5% title-safe margin; more room to watch in chapters 3 and 5 (87% and 86% voice).
-19c. Voice notes for the next cut of chapters 2 and 3 (Dec 27; change the script only when the line is re-voiced):
-    "Kayal" in chapter 3's `b2` is a hand-written /kˈaɪəl/, heard as "Kyle"; the house lexicon now has /kəjˈɑːl/. Three label
-    lines need their years in words in `say`: "Relativization, 1975", "Natural proofs, 1994" and "Algebrization, 2008". The
-    house tool writes the other years once its update merges ("twenty nineteen").
-19d. House rule from Dec 27: a video's first frame is a finished title card over a hero shot of its picture, and that frame is
-    the thumbnail. Chapter 0 has it, and so does chapter 6 (`tourvid/src/hero.js`). Give chapters 1 to 5 theirs at their next cut.
+19b, 19c, 19d. Done Dec 27 (iteration 24): chapter 5's field, the voice notes, and a title card over a picture of its own for each of
+    chapters 1 to 5 (`tourvid/src/covers.js`). A new video needs both from the start: a finished cover on frame one, and every
+    name heard on its own from the clean voice track before the render.
 20. The page rule from Dec 26: the videos are the product; each chapter has 100 to 300 words and no trivial interactions.
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
 ## Log (newest first)
+- Sun Dec 27, 12:40pm PT, iteration 24: the record is refreshed (19:16 UTC: 405,001 lemmas, 296,908 checked, 44,790 refuted; no big
+  news), and chapters 1 to 5 are recut and in review (site PR 51). Each opens on its own picture: a key meeting a wall, the ladder,
+  a dashed key among dots, a bridge, the champion lines. No scene opens on an empty screen now, the music is quieter, and the
+  voice takes 83 to 85%. Two names were really misread, not just misheard by the checker: "Kayal and Saxena" ran together, and
+  "Moshe" came out as one syllable; both are re-voiced. The checker's "caption contrast 3.4 to 1" is the corner credit, not the
+  captions (they are about 16 to 1). An eighth side reading is saved for 18.
+  Next: Quality's verdict on PR 51, then merge and check it live; the live rope (18) on Mon Dec 28, once there are 24 hours of
+  readings (from 3:50am PT). Blocked: expert photos (the photo hosts).
 - Sun Dec 27, 6:26am PT: the review video is live (site PR 50, Quality PASS at a7db694; live files match, clean at desktop and iPhone
   sizes): joelisjoel.org/projects/pnp/tour/#review. Quality recomputed the numbers and read each OpenGoat quote in context.
   One nit for the site's next change: the player on the project page is still titled "Guided tour · the case for each side".
