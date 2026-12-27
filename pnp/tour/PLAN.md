@@ -134,7 +134,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
 ## Log (newest first)
-- Sun Dec 27, 12:40pm PT, iteration 24: the record is refreshed (19:16 UTC: 405,001 lemmas, 296,908 checked, 44,790 refuted; no big
+- Sun Dec 27, 12:22pm PT, iteration 24: the record is refreshed (19:16 UTC: 405,001 lemmas, 296,908 checked, 44,790 refuted; no big
   news), and chapters 1 to 5 are recut and in review (site PR 51). Each opens on its own picture: a key meeting a wall, the ladder,
   a dashed key among dots, a bridge, the champion lines. No scene opens on an empty screen now, the music is quieter, and the
   voice takes 83 to 85%. Two names were really misread, not just misheard by the checker: "Kayal and Saxena" ran together, and
