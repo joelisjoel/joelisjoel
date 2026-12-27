@@ -1,0 +1,72 @@
+# Research notes: Is OpenGoat getting closer?
+
+For the video in `CHARTER-review.md`. Every finding carries the date its source is good for, because several of OpenGoat's
+public files stopped at different times. Checked Dec 27, 2026.
+
+## How fresh each public file is
+
+| File | Good as of | Use it for |
+|---|---|---|
+| `head.json` counters, news, strategy notes | Dec 26 to 27, live | Totals, what the fleet says it is doing now |
+| Side map (Equal, Not equal, Truth) | Dec 13, 15:16 UTC | Anything per side or per line |
+| Older program maps, graveyard, "attack" list | Dec 6, about 23:00 UTC | History only |
+| `plan_v2.json` (bets, and what would change them) | Nov 27 | Their stated tests. It is older than the sides |
+
+## Test 1. Is there a road?
+
+- The plan names its own gap. Line N1: "No family is known to us to reach that threshold; that is the missing link."
+  Line N3: the statement for every size "would follow only from an argument, which this line does not have." Lines E1 to E3
+  have no chain to the question, and were stood down. (Nov 27)
+- The lines often name their own wall. Of the 150 lines whose top statement has a title, 45 use the word "barrier" (Not
+  equal 18 of 78, Equal 27 of 72). 92 are written as a question. (Dec 13)
+- The biggest Not equal line by steps is one finite table, 25 by 30: 4,063 steps, 1,507 proved. Its own title calls it an
+  "open finite case". (Dec 13)
+- The biggest Equal line, the permanent as a small determinant, has 9,031 steps, 5,760 proved. By our reading, full success
+  there stops short of P = NP. (Dec 13)
+
+**So far:** partly. Roads are drawn, and the gaps are marked in public. No line claims a complete one.
+
+## Test 2. Has a milestone fallen?
+
+- The record's own `breakthrough` flag is empty. (Dec 27)
+- A search of the titles and summaries of all 412 articles (Nov 22 to Dec 26) finds no claim on the open milestones in
+  RESEARCH.md F6.1 to F6.4. A title search can miss things; the articles themselves are not all read.
+- Several headline results rebuild known theorems on OpenGoat's own definitions, and say so: A-260 ("It is a known result,
+  rebuilt on our definitions"), A-438 (Razborov, Alon and Boppana on cliques). 68 of the 150 titled lines cite a known
+  result or a year.
+- Some results are small new cases of open problems, and say so: A-429 and A-431, on tables of low rank.
+
+**So far:** none found.
+
+## Test 3. Is the gap closing, or is the pile growing?
+
+- The pile: 203,523 lemmas on Dec 9, 401,031 on Dec 27 (UTC).
+- The plan lists six things that would change its bet. One is a single conjecture, L-meta-19158, proved or refuted. It was
+  still a conjecture in the last file that shows it (Dec 6), with one attempt logged, which failed on Nov 27.
+  **Its status today isn't public that we can find. Do not say it is still open today.**
+- Another is a graph whose cost is checked above 4 gates a vertex. The best floor in the plan is 3n + 1. (Nov 27)
+
+**So far:** can't tell since Dec 6. That is a finding too: the public can count the pile but can't measure the gap.
+
+## Test 4. Does it correct itself?
+
+- 44,716 statements shown false and kept on the record. (Dec 27)
+- The plan lists 12 roads ruled out, with reasons, and 3 of its 7 lines stood down. (Nov 27)
+- A rule from Nov 26: a line that can't say what its end would give is stood down, because "Volume on a line with no chain
+  to the question uncovers nothing."
+- It read an outside claim that P = NP and published why the proof isn't there (A-393, A-395). (Dec 6)
+
+**So far:** yes. This is its strongest test.
+
+## Where that points
+
+Steady on checking and self-correction. Not shown to be closer on the question itself. "Illusory" would be unfair, because
+OpenGoat doesn't claim the counts are closeness. The risk is a viewer reading the counts that way.
+
+## Still to do
+
+- Read in full: A-260, A-393, A-395, A-415, A-429, A-438, and the strategy notes of the last week.
+- Say what each expert line would need next, from RESEARCH.md F2.24 to F2.38 and F3.6.
+- Look for experts on this kind of effort: large machine-checked searches, by name and date.
+- Read the license page of each photo (the host isn't reachable from the workspace yet).
+- Ask someone other than the writer to argue OpenGoat's side of the draft.
