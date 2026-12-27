@@ -199,8 +199,7 @@ V['v6'] = ('What to watch', [
 ])
 V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 11): a follow-on to the tour, published by date. The record of Dec 27, 06:51 UTC
  ('c0', 'Is OpenGoat getting closer?', [TITLE('t0'),
-  L('a1', 'OpenGoat\'s AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?'),  # tour.json record: 401,031 and 295,302 checked (Dec 27, 06:51 UTC), F7.11
-  L('a2', 'A review of the approach: where the effort goes, what it has reached, and its blind spots.')]),
+  L('a1', 'OpenGoat\'s AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?')]),  # tour.json record: 401,031 and 295,302 checked (Dec 27, 06:51 UTC), F7.11
  ('c1', 'Eight lines of attack', [
   L('b1', 'We follow eight lines of attack. Most have won something easier. None has reached P vs NP.'),  # F2.22, F2.24, F2.34, F2.37, F2.30, F0.10, F3.4, F3.6
   L('b2', 'Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams\' method, Timothy Gowers picked direct circuit bounds, and Ketan Mulmuley picked geometric complexity theory.'),  # F7.9, F5.4, F5.5, F5.6, F2.33
@@ -212,8 +211,8 @@ V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 1
   L('d2b', 'And on the Not equal side, one line says of itself: today, no method on record.'),  # F7.13
   L('d3', 'Two: has OpenGoat reached a milestone? None that we found. On December 24th, it machine-checked a famous limit on circuits without NOT gates. The argument dates from the 1980s.')]),  # F7.11, F7.3, F2.22
  ('c3', 'The line it closed', [
-  L('e1', 'Three: is the gap closing? Follow one line. Its goal: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed.'),  # F7.4
-  L('e2', 'Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many, and the proof checked.'),  # F7.4, F7.6
+  L('e1', 'Three: is the gap closing? Take one line. The aim: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed.'),  # F7.4
+  L('e2', 'Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many.'),  # F7.4, F7.6
   L('e3', 'Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count.'),  # F7.5
   L('e4', 'A floor that easy and hard problems share can\'t tell them apart. So OpenGoat closed the line, and wrote: it is not by itself progress on P vs NP.')]),  # F7.5
  ('c4', 'Corrections and blind spots', [
@@ -228,7 +227,7 @@ V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 1
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['b6', 'c2', 'd3'], 'v2': ['b5', 'c5', 'd5'], 'v3': ['c3', 'c5', 'd3'],
-        'v4': ['b5', 'c2', 'd4c'], 'v5': ['b8', 'd2', 'e1'], 'v6': ['c4', 'd2', 'e2'], 'v8': ['b1']}
+        'v4': ['b5', 'c2', 'd4c'], 'v5': ['b8', 'd2', 'e1'], 'v6': ['c4', 'd2', 'e2'], 'v8': ['b1', 'b4', 'e3', 'g1']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): byid[i]['hold'] = 2.0

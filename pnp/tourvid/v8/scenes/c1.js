@@ -14,7 +14,7 @@ const FAR = {
   exist: ['fast tests for graph families', 'won'],               // F3.6: Robertson and Seymour
 };
 const PICK = { williams: 'Lipton', direct: 'Gowers', gct: 'Mulmuley' };   // F5.4, F5.6, F5.5 (one poll, 2012)
-const Y0 = 262, ROW = 77, X = { name: 160, road: 640, full: 1150, pick: 1250, bar: 1480, end: 1824 };
+const Y0 = 262, ROW = 75, X = { name: 160, road: 640, full: 1150, pick: 1250, bar: 1480, end: 1824 };
 const yOf = i => Y0 + i * ROW;
 const ALL = TD.sides.eq.units + TD.sides.ne.units, REST = ALL - Object.values(CH).reduce((n, c) => n + (c.units || 0), 0);   // F7.12
 const MAXP = Math.max(...LINES.map(L => proved(L.k)));
@@ -49,9 +49,9 @@ function far(g, s) {   // b1: names, then what each has won, then the full probl
   const kx = 1575, ky = yOf(3.5), a = fade(t, 4.3, 4.9), p = easeOut(seg(t, 4.4, 5.6));
   LINES.forEach((L, i) => { const x0 = X.full + 26, y0 = yOf(i), x1 = kx - 250, y1 = ky + (i - 3.5) * 16; dashed(g, x0, y0, lerp(x0, x1, p), lerp(y0, y1, p), { color: colOf(L.k), width: 4, a: a * 0.7, dash: [3, 15] }); });
   knot(g, kx, ky, 0.95, { a });
-  g.dot(110, 884, 10, { color: C.fg, alpha: fade(t, 2.6, 3.1) }); g.text('won', 130, 885, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 2.6, 3.1) });
-  g.circle(222, 884, 9, { color: C.amber, width: 4, glow: 0, alpha: fade(t, 3.2, 3.7) }); g.text('claimed, under human review', 242, 885, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 3.2, 3.7) });
-  g.circle(700, 884, 9, { color: C.muted, width: 4, glow: 0, alpha: fade(t, 3.2, 3.7) }); g.text('not yet', 720, 885, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 3.2, 3.7) });
+  g.dot(110, 846, 10, { color: C.fg, alpha: fade(t, 2.6, 3.1) }); g.text('won', 130, 847, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 2.6, 3.1) });
+  g.circle(222, 846, 9, { color: C.amber, width: 4, glow: 0, alpha: fade(t, 3.2, 3.7) }); g.text('claimed, under human review', 242, 847, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 3.2, 3.7) });
+  g.circle(700, 846, 9, { color: C.muted, width: 4, glow: 0, alpha: fade(t, 3.2, 3.7) }); g.text('not yet', 720, 847, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 3.2, 3.7) });
 }
 
 // b2, b3: three name cards from one poll (F7.9). Photos wait until each license can be read; until then, name cards.
@@ -64,12 +64,12 @@ function cards(g, { a = () => 1, on = () => 1, odds = 0 }) {
   g.text('ONE POLL, 2012: THE BEST ROAD TO AN ANSWER?', W / 2, 190, { size: 58, font: 'title', weight: 700, color: C.amber, alpha: a(-1), spacing: 2 });
   CARDS.forEach((c, i) => {
     const x = 96 + i * 588, w = 552, y = 256, al = a(i), o = on(i), col = colOf(c.k);
-    roundRect(g, x, y, w, 500, 16, { fill: '#111815', stroke: o > 0.5 ? col : C.rule, width: 4, a: al });
+    roundRect(g, x, y, w, 478, 16, { fill: '#111815', stroke: o > 0.5 ? col : C.rule, width: 4, a: al });
     g.circle(x + 92, y + 98, 56, { color: C.fg, width: 4, glow: 0, alpha: al, fill: C.bg }); g.text(c.ini, x + 92, y + 102, { size: 54, font: 'title', weight: 700, color: C.fg, alpha: al });
     g.text(c.who, x + 168, y + (c.note ? 80 : 98), { size: 42, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: al }); if (c.note) g.text(c.note, x + 170, y + 126, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: al });
     roundRect(g, x + 32, y + 186, w - 64, 76, 10, { fill: col, a: al * o }); fitText(g, LINE[c.k].name, x + w / 2, y + 226, w - 100, { size: 42, font: 'sans', weight: 700, color: C.bg, alpha: al * o });
     wrap(g, `“${c.q}”`, w - 72, 42, 'sans', 400).forEach((r, j) => g.text(r, x + 36, y + 318 + j * 55, { size: 42, font: 'sans', color: C.fg, align: 'left', alpha: al * o }));
-    if (odds > 0) { roundRect(g, x, y + 536, w, 84, 12, { stroke: C.amber, width: 3, dash: [12, 10], a: odds }); g.text('odds: none published', x + w / 2, y + 580, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: odds }); }
+    if (odds > 0) { roundRect(g, x, y + 510, w, 80, 12, { stroke: C.amber, width: 3, dash: [12, 10], a: odds }); g.text('odds: none published', x + w / 2, y + 552, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: odds }); }
   });
 }
 function poll(g, s) { const t = s.lt; ground(g, { grid: 0.25 }); cards(g, { a: i => i < 0 ? fade(t, 0, 0.35) : Math.max(0.3 * fade(t, 0.3 + i * 0.12, 0.8 + i * 0.12), fade(t, CARDS[i].at - 0.15, CARDS[i].at + 0.25)), on: i => fade(t, CARDS[i].on, CARDS[i].on + 0.4) }); }
@@ -79,7 +79,7 @@ function effort(g, s) {   // b4: the picks fill in, the bars grow; then Lipton's
   const t = s.lt, hot = t < 3.5 ? [] : t < 7.4 ? ['williams'] : t < 10.5 ? ['direct'] : ['gct'];
   ground(g, { grid: 0.25 });
   table(g, { pick: fade(t, 0.2, 0.8), bars: fade(t, 1.0, 1.4), bar: i => seg(t, 1.2 + i * 0.1, 2.6 + i * 0.1), hot, dim: 0.5 });
-  const a = fade(t, 12.2, 12.8); g.text(`${fmt(REST)} of ${fmt(ALL)} steps were on none of the eight`, 110, 885, { size: 32, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: a });
-  g.text('effort, not closeness', 1824, 885, { size: 28, font: 'sans', color: C.muted, align: 'right', alpha: fade(t, 2.6, 3.2) });
+  const a = fade(t, 12.2, 12.8); g.text(`${fmt(REST)} of ${fmt(ALL)} steps were on none of the eight`, 110, 847, { size: 32, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: a });
+  g.text('effort, not closeness', 1824, 847, { size: 28, font: 'sans', color: C.muted, align: 'right', alpha: fade(t, 2.6, 3.2) });
 }
 export default { id: 'c1', shots: { b1: [far], b2: [poll], b3: [odds], b4: [effort] } };

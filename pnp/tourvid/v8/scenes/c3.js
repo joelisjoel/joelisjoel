@@ -36,13 +36,13 @@ function goalFlag(g, y, h, a, txt = 'P ≠ NP') { if (a <= 0) return; g.line(X1,
 function goal(g, s) {   // e1
   const t = s.lt, sh = easeInOut(seg(t, 6.3, 7.0)); ground(g, { grid: 0.3 });
   test(g, 3, 'IS THE GAP CLOSING?', { a: fade(t, 0.1, 0.5) });
-  g.text('NOT EQUAL SIDE  ·  FOLLOW ONE LINE', 200, 262, { size: 34, font: 'mono', weight: 700, color: C.neq, align: 'left', alpha: fade(t, 1.7, 2.2) });
+  g.text('NOT EQUAL SIDE  ·  TAKE ONE LINE', 200, 262, { size: 34, font: 'mono', weight: 700, color: C.neq, align: 'left', alpha: fade(t, 1.7, 2.2) });
   const cx = lerp(W / 2, 470, sh); clique(g, cx, 570, lerp(1.12, 0.95, sh), { a: fade(t, 2.8, 3.4), hot: fade(t, 4.3, 5.1) });
   g.text('a clique: everyone is linked', cx, 852, { size: 36, font: 'sans', weight: 700, color: C.neq, alpha: fade(t, 5.1, 5.6) });
   if (sh > 0) {
     g.text('HUGE CIRCUIT', 1330, 330, { size: 60, font: 'title', weight: 700, color: C.fg, alpha: fade(t, 6.9, 7.4), spacing: 2 });
-    const r = rng(3), n = 15, m = 9; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = clamp(seg(t, 6.9, 8.1) * n - i), not = r() < 0.09, x = 960 + i * 53, y = 400 + j * 47, hn = not ? fade(t, 8.5, 9.0) : 0; roundRect(g, x - 20, y - 15, 40, 30, 5, { fill: hn > 0.5 ? C.amber : '#111815', stroke: hn > 0 ? C.amber : C.neq, width: 2.5, a: a * 0.95 }); }
-    roundRect(g, 1148, 836, 40, 30, 5, { fill: C.amber, stroke: C.amber, a: fade(t, 8.5, 9.0) }); g.text('some NOT gates allowed', 1206, 852, { size: 36, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 8.5, 9.0) });
+    const r = rng(3), n = 15, m = 9; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = clamp(seg(t, 6.9, 8.1) * n - i), not = r() < 0.09, x = 960 + i * 53, y = 400 + j * 47, hn = not ? fade(t, 8.1, 8.6) : 0; roundRect(g, x - 20, y - 15, 40, 30, 5, { fill: hn > 0.5 ? C.amber : '#111815', stroke: hn > 0 ? C.amber : C.neq, width: 2.5, a: a * 0.95 }); }
+    roundRect(g, 1148, 836, 40, 30, 5, { fill: C.amber, stroke: C.amber, a: fade(t, 8.1, 8.6) }); g.text('some NOT gates allowed', 1206, 852, { size: 36, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 8.1, 8.6) });
   }
 }
 const YA = 760, HW = 300;
@@ -53,7 +53,7 @@ function hit(g, s) {   // e2: the axis, the flag at its end, then the wall grows
   axis(g, YA, { a: fade(t, 0.1, 0.5), goal: fade(t, 0.5, 1.0) }); goalFlag(g, YA, 330, fade(t, 1.7, 2.3));
   wall(g, X0, lerp(X0, XH, k), YA, HW, C.neq);
   g.text('RULED OUT', lerp(X0, XH, k) / 2 + X0 / 2, YA - HW / 2, { size: 76, font: 'title', weight: 700, color: C.fg, alpha: fade(t, 6.5, 7.0), spacing: 3 });
-  g.text('proved Dec 8, and checked', XH, YA - HW - 40, { size: 36, font: 'sans', weight: 700, color: C.fg, align: 'right', alpha: fade(t, 7.9, 8.4) });
+  g.text('proved Dec 8, and checked', XH, YA - HW - 40, { size: 36, font: 'sans', weight: 700, color: C.fg, align: 'right', alpha: fade(t, 7.1, 7.6) });
   g.text('about half the full count', XH, YA + 40, { size: 32, font: 'sans', weight: 700, color: C.neq, alpha: fade(t, 6.6, 7.1) });
 }
 const XF = lerp(X0, X1, 0.94), YE = 800, HE = 170, YC = 520;

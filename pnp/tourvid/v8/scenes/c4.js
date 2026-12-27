@@ -58,6 +58,6 @@ function counting(g, s) {
   g.text('MILESTONES', 1220, 330, { size: 60, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: fade(t, 3.3, 3.7), spacing: 2 });
   ITEMS.forEach((it, i) => { const a = fade(t, 3.5 + i * 0.1, 3.8 + i * 0.1), x = 1260 + (i % 3) * 190, y = 470 + Math.floor(i / 3) * 170; lamp(g, x, y, 46, it.st, { alpha: a }); });
   g.text('none fell in the record', 1220, 770, { size: 40, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 4.6, 5.1) });
-  g.text('one claimed elsewhere, under review', 1220, 822, { size: 30, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 4.6, 5.1) });
+  g.text('one claimed elsewhere, under review', 1220, 818, { size: 30, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 4.6, 5.1) });
 }
 export default { id: 'c4', shots: { f1: [corrects], f2: [small], f3: [closedRoad], f4: [counting] } };

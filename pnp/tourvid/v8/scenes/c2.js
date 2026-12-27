@@ -62,7 +62,7 @@ function milestone(g, s) {
     g.text('can’t find big cliques unless they grow', nx, 424, { size: 36, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 7.2, 7.7) });
     g.text('faster than any polynomial', nx, 470, { size: 36, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 7.2, 7.7) });
     // then and now, on one line of years
-    const ty = 660, a1 = fade(t, 5.4, 5.9), a2 = fade(t, 8.7, 9.3), xs = [nx + 60, 1700];
+    const ty = 660, a1 = fade(t, 5.4, 5.9), a2 = fade(t, 8.7, 9.3), xs = [nx + 60, 1660];
     g.line(xs[0], ty, xs[1], ty, { color: C.rule, width: 5, glow: 0, alpha: Math.max(a1, a2) });
     g.dot(xs[1], ty, 16, { color: C.fg, alpha: a1 }); g.text('Dec 24, 2026', xs[1], ty - 56, { size: 36, font: 'mono', weight: 700, color: C.fg, alpha: a1 }); g.text('checked by machine', xs[1] - 20, ty + 52, { size: 32, font: 'sans', color: C.muted, alpha: a1 });
     g.dot(xs[0], ty, 16, { color: C.amber, alpha: a2 }); g.text('1985–87', xs[0], ty - 56, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: a2 }); g.text('first proved', xs[0], ty + 52, { size: 32, font: 'sans', color: C.muted, alpha: a2 });

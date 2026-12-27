@@ -562,7 +562,9 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   401,031 on Dec 27 at 06:51 (295,302 checked): 1.97 times as many in about 20 days. None of the milestones of section 6 turned up in the titles and summaries of its 412 articles (Nov 22 to Dec 26), and
   the record's `breakthrough` flag is empty. [data] snapshots/
 - F7.12 Where the steps were on Dec 13: 12,434 of the 41,050 steps on the two sides were on the eight lines the tour follows,
-  so 70 in 100 were on none of them. Of proved steps, 35 in 100 were on the eight. The eight are this tour's own grouping of
+  so 28,616 of them, 70 in 100, were on none. Proved steps on each: Williams' method 3,474, direct bounds 2,830, faster
+  algorithms 1,820, proof complexity 888, algebraic circuits 825, meta-complexity 157, exists but unknown 116, geometric
+  complexity theory none. Of proved steps, 35 in 100 were on the eight. The eight are this tour's own grouping of
   what experts write about (section 5). [data] tour.json, champions and sides
 - F7.13 Not equal's direction on one slice of clique, read Dec 27, still open: "Show that for some clique size and layer, every
   AND/OR circuit for the slice is larger than every polynomial. Today: no method on record". [read]

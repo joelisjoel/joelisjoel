@@ -9,12 +9,6 @@
    "text": "almost 300,000 of them checked. Is that getting anyone closer to an answer?"
   }
  ],
- "a2": [
-  {
-   "at": 0.0,
-   "text": "A review of the approach: where the effort goes, what it has reached, and its blind spots."
-  }
- ],
  "b1": [
   {
    "at": 0.0,
@@ -98,14 +92,14 @@
  "e1": [
   {
    "at": 0.0,
-   "text": "Three: is the gap closing? Follow one line."
+   "text": "Three: is the gap closing? Take one line."
   },
   {
-   "at": 2.63,
-   "text": "Its goal: show that finding a clique, a group where everyone is linked,"
+   "at": 2.55,
+   "text": "The aim: show that finding a clique, a group where everyone is linked,"
   },
   {
-   "at": 5.73,
+   "at": 5.54,
    "text": "takes huge circuits, even with some NOT gates allowed."
   }
  ],
@@ -115,8 +109,8 @@
    "text": "Allow enough NOT gates, and that would prove P ≠ NP."
   },
   {
-   "at": 4.1,
-   "text": "On December 8th, OpenGoat proved it for about half that many, and the proof checked."
+   "at": 4.17,
+   "text": "On December 8th, OpenGoat proved it for about half that many."
   }
  ],
  "e3": [

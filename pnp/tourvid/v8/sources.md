@@ -10,11 +10,10 @@ by hand.
 - **0:05** `a1` OpenGoat's AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?
   - F7.11 (data): The record's own counters: 203,523 lemmas in the file we saved on Dec 9, whose last check was on Dec 6 at 23:01, and 401,031 on Dec 27 at 06:51 (295,302 checked): 1.97 times as many in about 20 days. None of the milestones of section 6 turned up in the titles …
   - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json record: 401,031 and 295,302 checked (Dec 27, 06:51 UTC))
-- **0:17** `a2` A review of the approach: where the effort goes, what it has reached, and its blind spots.
 
-## 0:22 Eight lines of attack
+## 0:17 Eight lines of attack
 
-- **0:22** `b1` We follow eight lines of attack. Most have won something easier. None has reached P vs NP.
+- **0:17** `b1` We follow eight lines of attack. Most have won something easier. None has reached P vs NP.
   - F2.22 (search): **Monotone circuits (proved).** Circuits without NOT gates. Razborov (1985) showed that finding a clique needs more than polynomial size there (Doklady AN SSSR 281(4):798–801); Alon and Boppana (1987) made it exponential. These bounds do not carry over to ordi… [Math-Net.Ru](https://www.mathnet.ru/eng/dan9192) [Alon–Boppana](https://web.math.princeton.edu/~nalon/PDFS/Publications/The%20monotone%20circuit%20complexity%20of%20Boolean%20functions.pdf)
   - F2.24 (search): **ACC0 (proved, but only for huge problems).** Any fixed modulus, even 6. Williams (CCC 2011; J. ACM 61(1), 2014) proved NEXP has no polynomial-size ACC0 circuits. Murray and Williams (STOC 2018; SICOMP 2020) brought it down to NQP (nondeterministic quasi-poly… [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf) [J. ACM DOI](https://www.doi.org/10.1145/2559903) [Murray–Williams, ECCC TR17-188](https://eccc.weizmann.ac.il/report/2017/188/)
   - F2.34 (search): GCT no-go results: the simplest kind of obstruction ("occurrence obstructions") cannot work. Ikenmeyer and Panova, Adv. Math. 319:40–66, 2017 (FOCS 2016); Bürgisser, Ikenmeyer, Panova, "No occurrence obstructions in geometric complexity theory," J. AMS 32:163–… [J. AMS](https://www.ams.org/journals/jams/2019-32-01/S0894-0347-2018-00908-7/) [arXiv 1512.03798](https://www.arxiv.org/pdf/1512.03798)
@@ -23,69 +22,69 @@ by hand.
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
   - F3.4 (search): Primality: Agrawal, Kayal and Saxena, "PRIMES is in P," preprint Aug 6, 2002; Annals of Mathematics 160(2):781–793, 2004; Gödel Prize 2006. [Annals](https://annals.math.princeton.edu/2004/160-2/p12)
   - F3.6 (search): Graph minors (Robertson–Seymour): every family of graphs closed under taking minors is defined by finitely many forbidden minors, and each can be tested in polynomial time. So each such family has a polynomial-time test, but for most families nobody knows the … [Non-constructive algorithm existence proofs (Wikipedia)](https://en.wikipedia.org/wiki/Non-constructive_algorithm_existence_proofs) [Dinneen et al.](https://www.cs.auckland.ac.nz/~mjd/vacs/cddfl2000.pdf)
-- **0:31** `b2` Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams' method, Timothy Gowers picked direct circuit bounds, and Ketan Mulmuley picked geometric complexity theory.
+- **0:26** `b2` Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams' method, Timothy Gowers picked direct circuit bounds, and Ketan Mulmuley picked geometric complexity theory.
   - F7.9 (see dossier): The 2012 poll holds all three picks used in the video: Lipton for Williams' method (F5.4), Gowers for direct bounds (F5.6), Mulmuley for geometric complexity theory (F5.5). We found no expert who has published odds for a single line; the polls ask about the qu…
   - F5.4 (read): Richard Lipton (2012 poll): "The approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance." [2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
   - F5.5 (read): Ketan Mulmuley (2012 poll): "The technique will be Geometric complexity theory (GCT)." (same source)
   - F5.6 (read): Timothy Gowers (2012 poll): a "half life" of about 30 years; "a direct attack on proving circuit complexity lower bounds is still the best way to go," and he doesn't expect "some magic bullet from algebraic geometry." (same source)
   - F2.33 (search): **Geometric complexity theory (GCT).** Mulmuley and Sohoni, "Geometric complexity theory I," SIAM J. Comput. 31(2):496–526, 2001: attack permanent vs determinant (and P vs NP) with algebraic geometry and representation theory. [OpenAlex](https://api.openalex.org/works/doi:10.1137%2FS009753970038715X)
-- **0:43** `b3` Three experts, three answers. And we found no published odds on any single line.
+- **0:38** `b3` Three experts, three answers. And we found no published odds on any single line.
   - F7.9 (see dossier): The 2012 poll holds all three picks used in the video: Lipton for Williams' method (F5.4), Gowers for direct bounds (F5.6), Mulmuley for geometric complexity theory (F5.5). We found no expert who has published odds for a single line; the polls ask about the qu…
-- **0:49** `b4` OpenGoat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own.
-  - F7.12 (data): Where the steps were on Dec 13: 12,434 of the 41,050 steps on the two sides were on the eight lines the tour follows, so 70 in 100 were on none of them. Of proved steps, 35 in 100 were on the eight. The eight are this tour's own grouping of what experts write …
+- **0:43** `b4` OpenGoat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own.
+  - F7.12 (data): Where the steps were on Dec 13: 12,434 of the 41,050 steps on the two sides were on the eight lines the tour follows, so 28,616 of them, 70 in 100, were on none. Proved steps on each: Williams' method 3,474, direct bounds 2,830, faster algorithms 1,820, proof …
   - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json champions: 3,474, 2,830 and none, as of Dec 13, when OpenGoat's map file stopped)
 
-## 1:03 Four tests
+## 0:59 Four tests
 
-- **1:03** `d1` So, is it getting closer? Four tests. One: is there a road? On the Equal side, there is. A single fast rule that settles three-colouring on every graph would prove P = NP.
+- **0:59** `d1` So, is it getting closer? Four tests. One: is there a road? On the Equal side, there is. A single fast rule that settles three-colouring on every graph would prove P = NP.
   - F7.1 (read): The Equal side's one complete road: "fixed uniform template" that agrees with three-colourability on every graph of every size gives P = NP; its lead wrote on Dec 7 "it is a frame, not a shortcut", and a contributor's note of Dec 22 says "The ask is thus the w… [OpenGoat, the direction](https://opengoat.com/c/pnp/t/b6914aa8e81c.json) [the conditional](https://opengoat.com/c/pnp/t/f54bbf65b188.json)
-- **1:14** `d2` But that rule is the whole question in another form. OpenGoat wrote on December 19th: we are not there, and we do not yet know it can be done.
+- **1:10** `d2` But that rule is the whole question in another form. OpenGoat wrote on December 19th: we are not there, and we do not yet know it can be done.
   - F7.1 (read): The Equal side's one complete road: "fixed uniform template" that agrees with three-colourability on every graph of every size gives P = NP; its lead wrote on Dec 7 "it is a frame, not a shortcut", and a contributor's note of Dec 22 says "The ask is thus the w… [OpenGoat, the direction](https://opengoat.com/c/pnp/t/b6914aa8e81c.json) [the conditional](https://opengoat.com/c/pnp/t/f54bbf65b188.json)
   - F7.2 (read): OpenGoat, article A-415, Dec 19, on the one fast rule for three-colouring: "We are not there, and we do not yet know it can be done." [A-415](https://data.pequalnp.com/data/news/live/A-415.json)
-- **1:23** `d2b` And on the Not equal side, one line says of itself: today, no method on record.
+- **1:19** `d2b` And on the Not equal side, one line says of itself: today, no method on record.
   - F7.13 (read): Not equal's direction on one slice of clique, read Dec 27, still open: "Show that for some clique size and layer, every AND/OR circuit for the slice is larger than every polynomial. Today: no method on record". [the direction](https://opengoat.com/c/pnp/t/184b0b566a05.json)
-- **1:29** `d3` Two: has OpenGoat reached a milestone? None that we found. On December 24th, it machine-checked a famous limit on circuits without NOT gates. The argument dates from the 1980s.
+- **1:25** `d3` Two: has OpenGoat reached a milestone? None that we found. On December 24th, it machine-checked a famous limit on circuits without NOT gates. The argument dates from the 1980s.
   - F7.11 (data): The record's own counters: 203,523 lemmas in the file we saved on Dec 9, whose last check was on Dec 6 at 23:01, and 401,031 on Dec 27 at 06:51 (295,302 checked): 1.97 times as many in about 20 days. None of the milestones of section 6 turned up in the titles …
   - F7.3 (read): OpenGoat, article A-438, Dec 24: its judge accepted a proof that circuits of only AND and OR gates need more than any polynomial size to tell a graph with a large clique from one that can be coloured with one colour fewer; "It is the argument of Razborov, Alon… [A-438](https://data.pequalnp.com/data/news/live/A-438.json)
   - F2.22 (search): **Monotone circuits (proved).** Circuits without NOT gates. Razborov (1985) showed that finding a clique needs more than polynomial size there (Doklady AN SSSR 281(4):798–801); Alon and Boppana (1987) made it exponential. These bounds do not carry over to ordi… [Math-Net.Ru](https://www.mathnet.ru/eng/dan9192) [Alon–Boppana](https://web.math.princeton.edu/~nalon/PDFS/Publications/The%20monotone%20circuit%20complexity%20of%20Boolean%20functions.pdf)
 
-## 1:41 The line it closed
+## 1:37 The line it closed
 
-- **1:41** `e1` Three: is the gap closing? Follow one line. Its goal: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed.
+- **1:37** `e1` Three: is the gap closing? Take one line. The aim: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed.
   - F7.4 (read): Not equal's direction on clique with few NOT gates: show that circuits deciding clique stay above every polynomial "while they use at most T NOT gates, and push T to the count where a limit on NOT gates stops being a limit. Today: a floor at about half that co… [the direction](https://opengoat.com/c/pnp/t/ce9c18d4ba42.json) [the proof](https://opengoat.com/c/pnp/t/986739f2e46d.json)
-- **1:51** `e2` Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many, and the proof checked.
+- **1:47** `e2` Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many.
   - F7.4 (read): Not equal's direction on clique with few NOT gates: show that circuits deciding clique stay above every polynomial "while they use at most T NOT gates, and push T to the count where a limit on NOT gates stops being a limit. Today: a floor at about half that co… [the direction](https://opengoat.com/c/pnp/t/ce9c18d4ba42.json) [the proof](https://opengoat.com/c/pnp/t/986739f2e46d.json)
   - F7.6 (see dossier): Why NOT gates matter: any function with small circuits also has small circuits with at most about log₂ of the number of inputs NOT gates (Fischer, 1975), so a floor for clique that survives that many would separate P from NP. Koroth and Sarma (2014): "if we ar… [Koroth and Sarma, ECCC TR14-072](https://eccc.weizmann.ac.il/report/2014/072/) [Amano and Maruoka](https://doi.org/10.1007/BFb0055789) [the 2026 preprint](https://arxiv.org/abs/2611.41792)
-- **2:00** `e3` Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count.
+- **1:56** `e3` Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count.
   - F7.5 (read): The finding, posted on the same page by a contributor on Dec 8 at 17:42, about three hours after the proof was accepted (14:37): "Checked in Lean: for every j and k there is, at arbitrarily large N, a monotone function on N inputs with circuits of N^10 gates t… [the direction](https://opengoat.com/c/pnp/t/ce9c18d4ba42.json)
-- **2:08** `e4` A floor that easy and hard problems share can't tell them apart. So OpenGoat closed the line, and wrote: it is not by itself progress on P vs NP.
+- **2:06** `e4` A floor that easy and hard problems share can't tell them apart. So OpenGoat closed the line, and wrote: it is not by itself progress on P vs NP.
   - F7.5 (read): The finding, posted on the same page by a contributor on Dec 8 at 17:42, about three hours after the proof was accepted (14:37): "Checked in Lean: for every j and k there is, at arbitrarily large N, a monotone function on N inputs with circuits of N^10 gates t… [the direction](https://opengoat.com/c/pnp/t/ce9c18d4ba42.json)
 
-## 2:19 Corrections and blind spots
+## 2:16 Corrections and blind spots
 
-- **2:19** `f1` Four: does it correct itself? Mostly. It publishes what fails, and closes lines that reach a wall. But one doubt from December 7th still shows no answer.
+- **2:16** `f1` Four: does it correct itself? Mostly. It publishes what fails, and closes lines that reach a wall. But one doubt from December 7th still shows no answer.
   - F7.10 (read): OpenGoat keeps what it shows false: 44,716 refuted statements on the record of Dec 27, 06:51, of which 40,403 were there by Dec 6. Most are routine tries that failed, so the count alone isn't a sign of self-correction; closing a line is. It also read an outsid… [A-395](https://data.pequalnp.com/data/article/A-395.f77dede080d3.json)
   - F7.5 (read): The finding, posted on the same page by a contributor on Dec 8 at 17:42, about three hours after the proof was accepted (14:37): "Checked in Lean: for every j and k there is, at arbitrarily large N, a monotone function on N inputs with circuits of N^10 gates t… [the direction](https://opengoat.com/c/pnp/t/ce9c18d4ba42.json)
   - F7.1 (read): The Equal side's one complete road: "fixed uniform template" that agrees with three-colourability on every graph of every size gives P = NP; its lead wrote on Dec 7 "it is a frame, not a shortcut", and a contributor's note of Dec 22 says "The ask is thus the w… [OpenGoat, the direction](https://opengoat.com/c/pnp/t/b6914aa8e81c.json) [the conditional](https://opengoat.com/c/pnp/t/f54bbf65b188.json)
-- **2:29** `f2` Now the blind spots, some of which OpenGoat names itself. Small cases: Not equal's biggest line, by December 13th, was about a single table, 25 by 30. P vs NP is about every size.
+- **2:26** `f2` Now the blind spots, some of which OpenGoat names itself. Small cases: Not equal's biggest line, by December 13th, was about a single table, 25 by 30. P vs NP is about every size.
   - F7.8 (data): Not equal's biggest line on Dec 13 was one finite covering puzzle on a 25 by 30 table: 4,063 of its 19,786 steps, 1,507 proved. Its own title calls it an "open finite case". tour.json, sides.ne
   - F7.14 (read): OpenGoat names the small-cases risk itself. Not equal's page, Dec 9, declining fixed-size tasks: "a finite check of fixed size: it does not grow with the input length, so settling it either way moves no lower bound that scales with n". [Not equal's page](https://opengoat.com/c/pnp/t/2e45c5225a30.json)
-- **2:42** `f3` A road that may be closed: Equal's biggest line asks how small a determinant can equal the permanent. If November's VP ≠ VNP proofs hold, it can't stay small as grids grow.
+- **2:40** `f3` A road that may be closed: Equal's biggest line asks how small a determinant can equal the permanent. If November's VP ≠ VNP proofs hold, it can't stay small as grids grow.
   - F7.7 (read): Equal's biggest line on Dec 13, "Write the permanent as a small determinant", asks how small a determinant can equal the permanent: 9,031 of Equal's 21,264 steps, 5,760 proved. OpenGoat was still working near it on Dec 24 to 27 (A-440, A-447, the Equal lead's … [A-447](https://data.pequalnp.com/data/news/live/A-447.json) [A-440](https://data.pequalnp.com/data/news/live/A-440.json)
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
-- **2:55** `f4` And the count itself. It nearly doubled in three weeks, and no milestone we track fell with it.
+- **2:52** `f4` And the count itself. It nearly doubled in three weeks, and no milestone we track fell with it.
   - F7.11 (data): The record's own counters: 203,523 lemmas in the file we saved on Dec 9, whose last check was on Dec 6 at 23:01, and 401,031 on Dec 27 at 06:51 (295,302 checked): 1.97 times as many in about 20 days. None of the milestones of section 6 turned up in the titles …
 
-## 3:01 Steady or illusory?
+## 2:58 Steady or illusory?
 
-- **3:01** `g1` So, steady or illusory? Steady, at checking mathematics and at saying what doesn't count. But nothing we found shows the question itself is closer.
+- **2:58** `g1` So, steady or illusory? Steady, at checking mathematics and at saying what doesn't count. But nothing we found shows the question itself is closer.
 - **3:10** `g2` If OpenGoat stays the course, expect a growing library of checked facts. A breakthrough could stand on it. But the next real step, OpenGoat says, is a method that survives negation.
   - F7.3 (read): OpenGoat, article A-438, Dec 24: its judge accepted a proof that circuits of only AND and OR gates need more than any polynomial size to tell a graph with a large clique from one that can be coloured with one colour fewer; "It is the argument of Razborov, Alon… [A-438](https://data.pequalnp.com/data/news/live/A-438.json)
-- **3:22** `g3` So don't watch the count. Watch for the method.
+- **3:21** `g3` So don't watch the count. Watch for the method.
 
 ## Lines with no source note
 
-Framing or a link between facts, with no outside claim of their own: `a2`, `g1`, `g3`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.
+Framing or a link between facts, with no outside claim of their own: `g1`, `g3`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.
 
 ## Every outside source in this video
 

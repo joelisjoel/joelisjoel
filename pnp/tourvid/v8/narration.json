@@ -25,10 +25,6 @@
      "id": "a1",
      "text": "OpenGoat's AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?",
      "say": "Open Goat's AI agents have put more than 400,000 lemmas on the record for P versus NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?"
-    },
-    {
-     "id": "a2",
-     "text": "A review of the approach: where the effort goes, what it has reached, and its blind spots."
     }
    ]
   },
@@ -55,7 +51,8 @@
     {
      "id": "b4",
      "text": "OpenGoat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own.",
-     "say": "Open Goat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own."
+     "say": "Open Goat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own.",
+     "hold": 2.0
     }
    ]
   },
@@ -92,16 +89,17 @@
    "lines": [
     {
      "id": "e1",
-     "text": "Three: is the gap closing? Follow one line. Its goal: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed."
+     "text": "Three: is the gap closing? Take one line. The aim: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed."
     },
     {
      "id": "e2",
-     "text": "Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many, and the proof checked.",
-     "say": "Allow enough NOT gates, and that would prove P does not equal NP. On December 8th, Open Goat proved it for about half that many, and the proof checked."
+     "text": "Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many.",
+     "say": "Allow enough NOT gates, and that would prove P does not equal NP. On December 8th, Open Goat proved it for about half that many."
     },
     {
      "id": "e3",
-     "text": "Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count."
+     "text": "Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count.",
+     "hold": 2.0
     },
     {
      "id": "e4",
@@ -142,7 +140,8 @@
    "lines": [
     {
      "id": "g1",
-     "text": "So, steady or illusory? Steady, at checking mathematics and at saying what doesn't count. But nothing we found shows the question itself is closer."
+     "text": "So, steady or illusory? Steady, at checking mathematics and at saying what doesn't count. But nothing we found shows the question itself is closer.",
+     "hold": 2.0
     },
     {
      "id": "g2",
