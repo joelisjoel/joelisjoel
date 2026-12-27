@@ -393,6 +393,8 @@ function champs(T) {
     const pr = c.counts.proved || 0, op = c.counts.open || 0;
     if (!c.lines) { f.textContent = 'The fleet has no line of its own here.'; return; }
     let t = `The fleet: <b>${fmt(pr)}</b> proved, ${fmt(op)} open, on ${c.lines} ${c.lines === 1 ? 'line' : 'lines'}. Biggest: "${esc(c.top[0].name)}".`;
+    const sp = T.sides[c.side] && T.sides[c.side].pull;
+    if (c.pull != null && sp) t += ` Its steps pull ${fmt(Math.round(c.pull))} of ${c.side === 'eq' ? 'Equal' : 'Not equal'}'s ${fmt(Math.round(sp))} today.`;
     if (li.dataset.k === 'fastalg') t += ' Its version is one fast rule for three-colouring, which is as hard as SAT.';
     if (li.dataset.k === 'alg') (T.permanent_eq || []).forEach(L => { t += ` On the Equal side, "${esc(L.name)}" pushes the other way: ${fmt(L.proved)} proved, ${fmt(L.refuted)} shown false.`; });
     f.innerHTML = t;
@@ -411,6 +413,16 @@ function champs(T) {
   const others = zero.filter(n => n !== nm.gct); if (others.length) t += `${others.join(' and ').replace(/^./, c => c.toUpperCase())}: no line of its own. `;
   if (C.fastalg) t += `On the Equal side, the lines that aim at all of NP hold ${pv('fastalg')} proved steps, and Levin's search ${pv('exist')}.`;
   $('#champrec').textContent = t;
+  // Today's pull: how much of each side's pull sits in the lines above (any of them), against its biggest line (chapter 0).
+  const sE = T.sides.eq.strands, sN = T.sides.ne.strands;
+  if (!sE || sE.champ_share == null || !sN || sN.champ_share == null) { $('.pullnow').hidden = true; return; }
+  const pc = x => Math.round(x * 100), mx = Math.max(T.sides.eq.pull, T.sides.ne.pull, 1);
+  const pr = (k, n, s) => `<div class="pnrow"><b class="${k === 'eq' ? 'eq' : 'neq'}">${n}</b><div><div class="sbar ${k}" style="width:${(T.sides[k].pull / mx * 100).toFixed(1)}%"><i class="lead" style="width:${(s.champ_share * 100).toFixed(1)}%"></i><i class="rest"></i></div></div><span>${pc(s.champ_share)}%</span></div>`;
+  $('#pnbars').innerHTML = pr('ne', 'Not equal', sN) + pr('eq', 'Equal', sE);
+  const outside = [sN, sE].filter(s => !s.lead_champ).map(s => `"${s.lead.name}"`);
+  $('#pnsay').innerHTML = esc(`Solid: the share of each side's pull, its open work's strength today, that sits in the lines above. ${pc(sN.champ_share)}% of Not equal's and ${pc(sE.champ_share)}% of Equal's do.` +
+    (outside.length ? ` Most of the rest is ${outside.join(' and ')}, ${outside.length > 1 ? 'neither of them' : 'not'} one of the lines experts name. ` : ' ') +
+    'The fleet chooses its own work; where it pulls hardest says nothing about which line is closest to a proof.') + ' <a href="#strands">Chapter 0: what each rope is made of</a>';
 }
 function orderChamps(by) {
   if (by === champOrder || !T) return; champOrder = by;

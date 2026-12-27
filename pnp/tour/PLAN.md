@@ -90,8 +90,21 @@ the bottom of this file.
 14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
     and the biggest lines' certified cuts drawn level by level. Done Dec 26.
     Follow-ups done Dec 26: a watch-list row for each side's biggest line (chapter 6) and the finding in the recap.
+15. Chapter 5, today's pull: how much of each side's pull sits in the lines experts name, against its biggest line,
+    and each champion card's pull. Done Dec 26.
 
 ## Log (newest first)
+- Sat Dec 26, 5:20pm PT, iteration 14: backlog 15 (new). No refresh (the record of Dec 26 19:14 UTC is 6 hours old).
+  Chapter 5 compared where experts look with the fleet's proved and open steps; it now also shows where the pull is
+  today. Only 16% of Not equal's pull (82 of 525) and 1% of Equal's (5 of 437) sits in the eight lines the chapter
+  follows; each side's biggest line (the covering puzzle, the permanent as a small determinant) is outside them.
+  "Today's pull" under the chapter's bars: a bar per side, solid for that share, and a note that the fleet chooses its
+  own work, so where it pulls hardest says nothing about which line is closest to a proof; linked to chapter 0. Each
+  champion card adds its pull (Williams' method 35, direct circuit bounds 26, ...). Every number from tour.json
+  (champions.*.pull, strands.champ_share and lead_champ, build_tour_data.py). Checked desktop, iPhone 13 and reduced
+  motion: CSP 0, errors 0, no outside requests, no sideways scroll, no usernames. Next: refresh at the next run, then
+  backlog 13 if a side moves, or another design round. Blocked: backlog 10's last parts wait for the tour on the site;
+  v4 and the rest of 8c wait for Joel's notes on the chapter drafts.
 - Sat Dec 26, 11:21am PT, iteration 13: refresh + backlog 14's follow-ups. Record of Dec 26 19:14 UTC (no open record
   changed; the cache made it quick). Big news: none (no breakthrough flag, nothing newly proved that names P vs NP, no
   pull swing of a tenth). Lemmas 396,510 (+3,740), checked 293,370 (+1,657), refuted 44,662 (+31). Both sides still

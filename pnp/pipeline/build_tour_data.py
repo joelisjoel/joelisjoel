@@ -186,6 +186,7 @@ for p in m['programs']:
     for key, cs, test in CHAMPS:
         if cs != side: continue
         g = [L for L in lines if test(L)]; u = set().union(*(under[L['id']] for L in g)) if g else set()
+        KEEP[side].setdefault('champ', {})[key] = u | {ids.index(L['id']) for L in g}
         ch = {'side': side, 'lines': len(g), 'units': len(u), 'counts': dict(Counter(ST.get(st[j], 'other') for j in u)),
               'top': [{'name': L['name'], 'units': L['units'], 'proved': L['counts'].get('proved', 0), 'open': L['counts'].get('open', 0)}
                       for L in sorted(g, key=lambda L: -L['units'])[:3]]}
@@ -246,6 +247,11 @@ if TUG:
                      'share': round(lp / total, 3) if total else 0,
                      'field': sum(1 for j in w if ids[j] in row and row[ids[j]][0] == F0), 'field_total': ts['count']['field']},
             'cuts': {'pieces': pieces, 'cut': len(cut), 'levels': levels}}
+        # how much of the side's pull sits in the lines chapter 5 follows (the champions), each and together
+        ch = K.get('champ', {}); allu = set().union(*ch.values()) if ch else set()
+        for key, u in ch.items(): res['champions'][key]['pull'] = round(sum(hope(ids[j]) for j in u), 1)
+        res['sides'][k]['strands']['champ_share'] = round(sum(hope(ids[j]) for j in allu) / total, 3) if total else 0
+        res['sides'][k]['strands']['lead_champ'] = bool(w & allu and sum(hope(ids[j]) for j in w & allu) > lp / 2)
 res['champions'] = {k: res.get('champions', {}).get(k, {'side': cs, 'lines': 0, 'units': 0, 'counts': {}, 'top': []}) for k, cs, _ in CHAMPS}
 if os.path.exists(os.path.join(D, 'tug_hist.json')):
     th = J('tug_hist.json'); assert abs(th['end'] - datetime.fromisoformat(res['generated_at'].replace('Z', '+00:00')).timestamp()) < 1, 'tug_hist.json is from another record'

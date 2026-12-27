@@ -852,7 +852,9 @@
        0
       ]
      ]
-    }
+    },
+    "champ_share": 0.157,
+    "lead_champ": false
    }
   },
   "eq": {
@@ -1346,7 +1348,9 @@
        0
       ]
      ]
-    }
+    },
+    "champ_share": 0.012,
+    "lead_champ": false
    }
   }
  },
@@ -1419,7 +1423,8 @@
      "proved": 304,
      "open": 0
     }
-   ]
+   ],
+   "pull": 35.3
   },
   "meta": {
    "side": "ne",
@@ -1451,14 +1456,16 @@
      "proved": 18,
      "open": 2
     }
-   ]
+   ],
+   "pull": 4.2
   },
   "gct": {
    "side": "ne",
    "lines": 0,
    "units": 0,
    "counts": {},
-   "top": []
+   "top": [],
+   "pull": 0
   },
   "alg": {
    "side": "ne",
@@ -1490,7 +1497,8 @@
      "proved": 178,
      "open": 12
     }
-   ]
+   ],
+   "pull": 8.6
   },
   "pcx": {
    "side": "ne",
@@ -1522,7 +1530,8 @@
      "proved": 143,
      "open": 9
     }
-   ]
+   ],
+   "pull": 8.6
   },
   "direct": {
    "side": "ne",
@@ -1554,7 +1563,8 @@
      "proved": 212,
      "open": 19
     }
-   ]
+   ],
+   "pull": 25.8
   },
   "fastalg": {
    "side": "eq",
@@ -1586,7 +1596,8 @@
      "proved": 112,
      "open": 0
     }
-   ]
+   ],
+   "pull": 5.2
   },
   "exist": {
    "side": "eq",
@@ -1610,7 +1621,8 @@
      "proved": 11,
      "open": 0
     }
-   ]
+   ],
+   "pull": 0.1
   }
  },
  "permanent_eq": [
