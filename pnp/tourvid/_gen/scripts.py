@@ -5,13 +5,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
     ('VP ≠ VNP', 'V P does not equal V N P'), ('P ≠ NP', 'P does not equal NP'), ('P = NP', 'P equals NP'),
     ('P vs NP', 'P versus NP'), ('3-SAT', 'three-SAT'), ('3SUM', 'three-sum'), ('NEXP', 'N-E-X-P'),
-    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kəjˈɑːl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃə/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Dec 27', 'December twenty-seventh'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
+    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kəjˈɑːl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Dec 27', 'December twenty-seventh'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
 ]
-def say(t):
-    for a, b in SAY: t = t.replace(a, b)
-    return t
+def say(t):   # an override already written by hand in the line is left alone
+    out = re.split(r'(\[[^\]]*\]\(/[^/]*/\))', t)
+    for i in range(0, len(out), 2):
+        for a, b in SAY: out[i] = out[i].replace(a, b)
+    return ''.join(out)
 def L(i, text, **k):
     d = {'id': i, 'text': text}; s = say(text)
+    if 'say' in k: k['say'] = say(k['say'])   # a hand-written `say` gets the name readings too (chapter 3's b2 lost them on Dec 27)
     if s != text: d['say'] = s
     d.update(k); return d
 TITLE = lambda i: {'id': i, 'text': '', 'silent': 5.0}   # the house cold open: the P vs NP opening sting plays over it
