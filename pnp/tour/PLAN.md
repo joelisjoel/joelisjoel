@@ -144,6 +144,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   audio, new pictures) and went live in site PR 41 with chapter 5's field and the short page (Dec 27, 12:26am PT). First research for the review video
   is in `tour/REVIEW-NOTES.md`; it lists how fresh each of OpenGoat's public files is.
   Next: 19. Blocked: the photo host (commons.wikimedia.org, upload.wikimedia.org) isn't reachable from the workspace yet.
+- Sun Dec 27, 5:01am PT: chapter 0 v3 and the corrected chapter 6 are live (site PR 49, Quality PASS at f5b3946, live files match).
+  Next: 18, the tug of war from OpenGoat's two live files; then 19's script. Blocked: nothing.
 - Sun Dec 27, 4:50am PT, iteration 21, second cut: Quality passed chapter 6 and the title cards and sent chapter 0 back. "That picture
   is two weeks old", right after the Dec 13 pull, made the live task totals sound like an update of it, as if Equal had caught up.
   The line and its picture now open on "a different count: tasks". Rule: never put two different counts in before-and-after order.
