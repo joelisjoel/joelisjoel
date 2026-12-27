@@ -1,11 +1,11 @@
 # The seven narrations of the tour videos, one per tour chapter (pnp/pages/tour.html). Sources: pnp/tour/RESEARCH.md
-# (fact ids in the comments) and pnp/tour/data/tour.json (the record of Dec 26, 19:14 UTC). Writes v0..v6/narration.json.
+# (fact ids in the comments) and pnp/tour/data/tour.json (v0, v1 and v6: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v2 to v5: Dec 26, 19:14 UTC). Writes v0..v6/narration.json.
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
     ('VP ≠ VNP', 'V P does not equal V N P'), ('P ≠ NP', 'P does not equal NP'), ('P = NP', 'P equals NP'),
     ('P vs NP', 'P versus NP'), ('3-SAT', 'three-SAT'), ('3SUM', 'three-sum'), ('NEXP', 'N-E-X-P'),
-    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kˈaɪəl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'),
+    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kˈaɪəl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
 ]
 def say(t):
     for a, b in SAY: t = t.replace(a, b)
@@ -24,30 +24,30 @@ V['v0'] = ('Where it stands', [
   L('a3', 'This autumn, that silence began to feel strange. AI systems started posting claimed proofs of problems that had stood for decades.')]),  # F0.9, F0.16
  ('c1', 'An autumn of claims', [
   L('b1', 'In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean.'),  # F0.6
-  L('b2', 'The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM, and for shortest paths between every pair of points. Both went past limits believed for half a century.'),  # F0.9
+  L('b2', 'The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM, and for shortest paths between every pair of points. Both went past limits believed for half a century.', speed=0.93, keyed=11.776),  # F0.9
   L('b3', 'In late October, both labs claimed a faster method for 3-SAT. If it holds, it refutes a famous guess, the Exponential Time Hypothesis.'),  # F0.7
-  L('b4', 'In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.'),  # F0.16
+  L('b4', 'In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.', speed=0.9, keyed=10.475),  # F0.16
   L('b5', 'Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP ≠ VNP, the algebraic cousin of our question. Human experts are still checking them.'),  # F0.10, F0.11
   L('b6', 'But notice what is missing. As Scott Aaronson wrote in October: P ≠ NP is not there.'),  # F0.1
-  L('b7', 'The claims landed all around the question without touching it. Even Aaronson\'s confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.')]),  # F2.15, the chart's axis runs from 94% to 98%
+  L('b7', 'The claims landed all around the question without touching it. Even Aaronson\'s confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.', speed=0.93, keyed=14.059)]),  # F2.15, the chart's axis runs from 94% to 98%
  ('c2', "OpenGoat's attack", [
   L('c1', 'One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.'),  # F0.18
   L('c2', 'Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.'),  # record: map.json, the Equal and Not equal programs (from Dec 7)
-  L('c3', 'A third program, called Truth, collects facts that either side can use. It does not take a side.'),  # record: map.json, Truth's own program title
-  L('c4', 'Every attempt is broken into small claims called lemmas. On December 26th, the record held 397,000 of them, and 293,000 had been checked.'),  # tour.json record
-  L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. That day, Not equal pulled 525 to Equal\'s 437.'),  # tug_v2.json pull
-  L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.'),
-  L('c7', 'And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.')]),  # record_last_change; on screen, lemmas on each map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units)
+  L('c3', 'A third program, called Truth, collects facts that either side can use. It does not take a side.'),  # record: map.json, Truth's own program title; on screen, 25,542 re-checked results by Dec 13, the map file's last change (tug_v2.json, Truth's checked steps)
+  L('c4', 'Every attempt is broken into small claims called lemmas. On December 26th, the record held 401,000 of them, and 295,000 had been checked.'),  # tour.json record
+  L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. On Dec 13, Not equal pulled 757 to Equal\'s 636.'),  # tug_v2.json pull, at the map file's own date (map_state.py)
+  L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would settle it.'),
+  L('c7', 'Dec 13 is where OpenGoat\'s map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since.')]),  # tour.json map: 104,308 contributed steps accepted since the file's last change, 101,550 not on it; on screen, each side's lemmas on the map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units), and 401,031 lemmas (record)
  ('c3', 'The tour ahead', [
   L('d1', 'So, where does it stand? Open. No accepted proof either way.'),
   L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),
-  L('d3', 'Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.')]),
+  L('d3', 'Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.', speed=0.92, keyed=9.941)]),
 ])
 V['v1'] = ('Two kinds of proof', [
  ('c0', 'Two kinds of proof', [TITLE('t0'),
   L('a1', 'Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', say='Here is a puzzle. A thousand switches. And a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', speed=0.9),
   L('a2', 'Checking an answer is easy. Set the switches and read down the list. Finding one is another matter.'),
-  L('a3', 'A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.')]),  # computed: 2^1000 has 302 digits
+  L('a3', 'A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.', speed=0.88, keyed=7.36)]),  # computed: 2^1000 has 302 digits
  ('c1', 'P and NP', [
   L('b1', 'That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find.'),  # F1.1
   L('b2', 'Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.', say='Quick has a precise meaning. A number of steps that grows no faster than a fixed power of the input size: n squared, or n cubed. Not two to the n.', speed=0.9),  # F1.1
@@ -60,13 +60,13 @@ V['v1'] = ('Two kinds of proof', [
   L('c2', 'To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet.'),
   L('c3', 'That is a statement about all algorithms at once, and we have very few tools for those.'),  # F2.16, F2.17, F2.18
   L('c4', 'Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.'),  # F1.7, F2.16
-  L('c5', 'The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.'),  # F2.16
+  L('c5', 'The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.', speed=0.9, keyed=17.323),  # F2.16
   L('c6', 'So decades without a proof of P ≠ NP are only weak evidence against P ≠ NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.')]),  # F1.8
  ('c3', 'Smaller walls first', [
   L('d1', 'That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones.'),  # F2.19
   L('d2', 'Proving that NP has no small circuits would prove P ≠ NP. Experts cannot yet prove it even for far bigger classes.'),  # F2.19, F0.1
   L('d3', 'In OpenGoat\'s record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.'),  # tour.json, F6.1
-  L('d4', 'Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it.')]),
+  L('d4', 'Equal, meanwhile, tries to build one fast method. Next: the case for not equal, and why most experts believe it.')]),
 ])
 V['v2'] = ('The case for not equal', [
  ('c0', 'The case for not equal', [TITLE('t0'),
@@ -177,7 +177,7 @@ V['v6'] = ('What to watch', [
  ('c1', 'Milestones', [
   L('b1', 'First: problems checkable in exponential time, shown to need big circuits. It is the next great step on Williams\' road, and as of October, still open.'),  # F6.1, F0.1
   L('b2', 'Second: the next rungs of the ladder. NP itself against counting circuits, or problems checkable in exponential time against threshold circuits.'),  # F6.2
-  L('b3', 'Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs. None is known.'),  # F6.3
+  L('b3', 'Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs. None is known.', speed=0.9, keyed=8.171),  # F6.3
   L('b4', 'Fourth: is finding the smallest circuit for a function NP-hard? Nobody knows, and the answer sits at the heart of meta-complexity.'),  # F6.4, F2.32
   L('b5', 'Fifth: VP ≠ VNP. Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits.'),  # F6.5
   L('b6', 'And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright.')]),  # F6.6
@@ -189,9 +189,9 @@ V['v6'] = ('What to watch', [
  ('c3', 'In the record', [
   L('d1', 'In OpenGoat\'s record, watch three signals.'),
   L('d2', 'Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.'),  # snapshots
-  L('d3', 'Watch for new lines on either map. Both have been unchanged since Dec 13, while the counters keep growing.'),  # record_last_change
+  L('d3', 'Watch for new lines on either side. OpenGoat\'s map of the two sides stopped updating on Dec 13, while the work went on, so we cannot see them yet.'),  # tour.json map (map_state.py)
   L('d3b', 'And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.'),
-  L('d4', 'And watch their news. The latest, on December 26th: three easy sums on a grid can rebuild a hard one, for certain five-by-five grids.')]),  # latest_news A-447
+  L('d4', 'And watch their news. The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces.')]),  # latest_news A-448
  ('c4', 'Still open', [
   L('e0', 'So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.'),
   L('e1', 'In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.'),  # F6.7

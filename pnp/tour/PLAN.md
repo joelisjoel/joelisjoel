@@ -105,11 +105,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     0 to 5 (the voice fills 86-87%, guideline 85%); "300" on screen in chapter 1 when it is said; captions over 17 characters
     a second in chapters 0, 1, 4 and 6; a listen to "Mulmuley" in chapter 5; softer 2-5 kHz music in chapters 5 and 6; a
     separate caption file for YouTube.
-    **First in that cut:** chapter 0's c5 and c7 and chapter 6's d3 say the maps "have not changed since Dec 13" and give the
-    pull as 525 to 437. OpenGoat's map *file* stopped then; the work didn't. Say so, and give the pull at the file's own
-    date (757 to 636). Until then the site carries a correction beside each (`FIX` in `pipeline/site_tour.py`, tied to the
-    file, so it goes when the new cut lands).
-16b. Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
+    Chapters 0, 1 and 6 had theirs on Dec 26 (iteration 18): the map-file lines, "Riemann", "300" on screen, the fastest
+    captions slowed (`speed` with `keyed` in `_gen/scripts.py`: the reveals stretch with the voice). Still open: chapters 2 to
+    5 (side counts there come from the map file, so say "by Dec 13"), more quiet time, and captions a little over 17
+    characters a second.
+16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
     3's 14 lines (684 words: show the six that matter most, fold the rest) and its four news items (251: show two); chapter
     5's eight "Best result, barrier, quotes" panels, which start open on desktop (about 600: start them closed, as on phones).
@@ -119,6 +119,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
 
 ## Log (newest first)
+- Sat Dec 26, 11:12pm PT, iteration 18: a viewer read chapter 1's caption "Equal, meanwhile, tries to build." as cut off. It was
+  whole, but the sentence had no ending: now "tries to build one fast method." Chapter 0's "One checked proof would." became
+  "would settle it." New cuts of chapters 0, 1 and 6 on the record of Dec 27, 06:51 UTC, with the map-file lines rewritten and
+  their two charts redrawn (0: c7, 6: d3). A date no longer splits over two caption rows. Page: 16b done, by folding the
+  Equal side's smaller lines, older news and the champion cards' details, with every number and source kept. The project page
+  shows no note for a version's first video, so corrections must go in the tour or the video. Truth's count in chapter 0
+  (25,542) also comes from the stopped file and now says "by Dec 13". Two names, "Riemann" and "Alpöge", still trip the
+  speech checker in chapter 0; the phonemes are right, a person should listen. Next: 18. Blocked: nothing.
 - Sat Dec 26, 10:55pm PT, iteration 17: a correction, from a reader's question. The page, two videos and our status notes read
   "OpenGoat's map hasn't changed since Dec 13" as if the work had stopped. The map is one public file, and only the file
   stopped: 101,550 of the 104,308 contributed steps accepted since then aren't on it, and all 46,335 from before are. New

@@ -68,7 +68,7 @@ for ch in cfg["chapters"]:
         if ln["id"] in pinned:
             if slot > pinned[ln["id"]] + 1e-6: over.append(f'{ln["id"]}: speech {speech:.2f} s needs {slot} s, pinned {pinned[ln["id"]]} s')
             slot = pinned[ln["id"]]
-        cht["lines"].append({"id": ln["id"], "text": ln["text"], "start": t, "speech": speech, "dur": slot})
+        cht["lines"].append({"id": ln["id"], "text": ln["text"], "start": t, "speech": speech, "dur": slot, **({"keyed": ln["keyed"]} if "keyed" in ln else {})})   # keyed: the speech its reveals were timed to
         t += slot
     cht["dur"] = t - cht["start"]
     timing["chapters"].append(cht)

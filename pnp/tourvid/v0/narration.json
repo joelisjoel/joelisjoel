@@ -48,7 +48,9 @@
     {
      "id": "b2",
      "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM, and for shortest paths between every pair of points. Both went past limits believed for half a century.",
-     "say": "The same week, two researchers working with an Anthropic model claimed faster methods for three-sum, and for shortest paths between every pair of points. Both went past limits believed for half a century."
+     "say": "The same week, two researchers working with an Anthropic model claimed faster methods for three-sum, and for shortest paths between every pair of points. Both went past limits believed for half a century.",
+     "speed": 0.93,
+     "keyed": 11.776
     },
     {
      "id": "b3",
@@ -58,7 +60,9 @@
     {
      "id": "b4",
      "text": "In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.",
-     "say": "In November, [Levent](/lɛvˈɛnt/) [Alpöge](/ˈɑːlpəɡeɪ/) announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently."
+     "say": "In November, [Levent](/lɛvˈɛnt/) [Alpöge](/ˈɑːlpəɡeɪ/) announced a Lean proof of the Generalized [Riemann](/ɹˈiːmɑːn/) Hypothesis, made with Anthropic models, and the Lean community verified it independently.",
+     "speed": 0.9,
+     "keyed": 10.475
     },
     {
      "id": "b5",
@@ -74,7 +78,9 @@
     {
      "id": "b7",
      "text": "The claims landed all around the question without touching it. Even Aaronson's confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP.",
-     "say": "The claims landed all around the question without touching it. Even [Aaronson's](/ˈɛɹənsənz/) confidence moved twice: from 97 percent down to 95 after the three-SAT claim, then up to 96 after V P does not equal V N P."
+     "say": "The claims landed all around the question without touching it. Even [Aaronson's](/ˈɛɹənsənz/) confidence moved twice: from 97 percent down to 95 after the three-SAT claim, then up to 96 after V P does not equal V N P.",
+     "speed": 0.93,
+     "keyed": 14.059
     }
    ]
   },
@@ -99,21 +105,22 @@
     },
     {
      "id": "c4",
-     "text": "Every attempt is broken into small claims called lemmas. On December 26th, the record held 397,000 of them, and 293,000 had been checked."
+     "text": "Every attempt is broken into small claims called lemmas. On December 26th, the record held 401,000 of them, and 295,000 had been checked."
     },
     {
      "id": "c5",
-     "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. That day, Not equal pulled 525 to Equal's 437.",
+     "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. On Dec 13, Not equal pulled 757 to Equal's 636.",
+     "say": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. On December thirteenth, Not equal pulled 757 to Equal's 636.",
      "hold": 2.0
     },
     {
      "id": "c6",
-     "text": "But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would."
+     "text": "But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would settle it."
     },
     {
      "id": "c7",
-     "text": "And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.",
-     "say": "And the maps of both programs have not changed since December thirteenth, even as the counters keep climbing."
+     "text": "Dec 13 is where OpenGoat's map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since.",
+     "say": "December thirteenth is where Open Goat's map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since."
     }
    ]
   },
@@ -133,7 +140,9 @@
     },
     {
      "id": "d3",
-     "text": "Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture."
+     "text": "Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.",
+     "speed": 0.92,
+     "keyed": 9.941
     }
    ]
   }

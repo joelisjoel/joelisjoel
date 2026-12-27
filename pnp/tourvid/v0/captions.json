@@ -41,11 +41,11 @@
    "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM,"
   },
   {
-   "at": 5.21,
+   "at": 5.3,
    "text": "and for shortest paths between every pair of points."
   },
   {
-   "at": 8.23,
+   "at": 8.4,
    "text": "Both went past limits believed for half a century."
   }
  ],
@@ -65,7 +65,7 @@
    "text": "In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis,"
   },
   {
-   "at": 5.34,
+   "at": 5.53,
    "text": "made with Anthropic models, and the Lean community verified it independently."
   }
  ],
@@ -91,7 +91,7 @@
    "text": "The claims landed all around the question without touching it."
   },
   {
-   "at": 3.36,
+   "at": 3.48,
    "text": "Even Aaronson's confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP."
   }
  ],
@@ -131,8 +131,8 @@
    "text": "Every attempt is broken into small claims called lemmas."
   },
   {
-   "at": 3.42,
-   "text": "On December 26th, the record held 397,000 of them, and 293,000 had been checked."
+   "at": 3.44,
+   "text": "On December 26th, the record held 401,000 of them, and 295,000 had been checked."
   }
  ],
  "c5": [
@@ -142,7 +142,7 @@
   },
   {
    "at": 5.16,
-   "text": "That day, Not equal pulled 525 to Equal's 437."
+   "text": "On Dec 13, Not equal pulled 757 to Equal's 636."
   }
  ],
  "c6": [
@@ -151,14 +151,18 @@
    "text": "But the rope measures effort, not truth. No number of lemmas proves either side."
   },
   {
-   "at": 4.39,
-   "text": "One checked proof would."
+   "at": 4.36,
+   "text": "One checked proof would settle it."
   }
  ],
  "c7": [
   {
    "at": 0.0,
-   "text": "And the maps of both programs have not changed since Dec 13, even as the counters keep climbing."
+   "text": "Dec 13 is where OpenGoat's map stops: the public file that says which side each lemma is on."
+  },
+  {
+   "at": 6.06,
+   "text": "The work did not stop. The record has gained more than 100,000 lemmas since."
   }
  ],
  "d1": [
@@ -183,7 +187,7 @@
    "text": "Then the case for not equal, and the case for equal."
   },
   {
-   "at": 2.8,
+   "at": 2.98,
    "text": "After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture."
   }
  ]

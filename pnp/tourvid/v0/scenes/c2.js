@@ -113,7 +113,7 @@ function truth(g, s) {
     if (p > 0) arrow(g, 960 + dx * 380, by - 14, lerp(960 + dx * 380, 960 + dx * 640, p), lerp(by - 14, by - 140, p), { color: col, width: 6, head: 22 });
   }
   const nT = F.T.count.truth;
-  g.text(`${fmt(nT * easeOut(seg(t, 2.1, 3.2)))} re-checked results`, 960, 730, { size: 40, font: 'mono', weight: 700, color: C.tru, alpha: on(s, 2.1) });
+  g.text(`${fmt(nT * easeOut(seg(t, 2.1, 3.2)))} re-checked results by ${MAP_DAY}`, 960, 730, { size: 40, font: 'mono', weight: 700, color: C.tru, alpha: on(s, 2.1) });
   chip(g, 960, 810, 'TAKES NO SIDE', { color: C.amber, size: 34, a: on(s, 4.25), align: 'center' });
 }
 
@@ -126,6 +126,7 @@ const TALLY = { proved: DEPS.filter((u) => u.cat === 'endzone' || u.cat === 'sta
 const ATT_NAME = F.title(ATT.id).replace(/^Direction:\s*/, '').split('.')[0];
 const SIDECAM = { x: 1400, y: 440, z: 1.5 };
 const B_SIDE = bake({ cam: SIDECAM, a: { labels: 0, rope: 0 }, side: { '-1': 0.4 } });   // the view while the camera rests there
+const MAP_DAY = ptDay(TD.map.changed_at);   // Truth's count comes from the map file, so it is as of the file's last change
 const REC = TD.record, REC_DAY = ptDay(TD.generated_at).toUpperCase();
 function lemmas(g, s) {
   const t = s.lt, zin = easeInOut(seg(t, 0, 1.0)), zout = easeInOut(seg(t, 3.2, 4.2));
@@ -161,11 +162,11 @@ function lemmas(g, s) {
   // the counters
   const da = on(s, 3.7);
   g.text(`OPENGOAT’S RECORD · ${REC_DAY}`, 960, 230, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: da });
-  const pl = easeOut(seg(t, 5.45, 7.2)), pc = easeOut(seg(t, 7.85, 9.4));
+  const pl = easeOut(seg(t, 5.45, 7.2)), pc = easeOut(seg(t, 7.6, 9.2));
   g.text(fmt(REC.lemmas * pl), 560, 450, { size: 190, font: 'title', weight: 700, color: C.fg, alpha: on(s, 5.45, 0.3) });
   g.text('lemmas', 560, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 5.45, 0.3) });
-  g.text(fmt(REC.checked * pc), 1360, 450, { size: 190, font: 'title', weight: 700, color: C.green, alpha: on(s, 7.85, 0.3) });
-  g.text('checked by Lean', 1360, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 7.85, 0.3) });
+  g.text(fmt(REC.checked * pc), 1360, 450, { size: 190, font: 'title', weight: 700, color: C.green, alpha: on(s, 7.6, 0.3) });
+  g.text('checked by Lean', 1360, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 7.6, 0.3) });
   // the checked share as a bar
   const ba = on(s, 5.55), bx = 360, bw = 1200, by = 690;
   if (ba > 0) {
@@ -178,7 +179,7 @@ function lemmas(g, s) {
 const ZX = (s, d) => F.X(F.along(s, d));
 function pull(g, s) {
   const t = s.lt, eA = on(s, 2.6) * off(s, 5.3), fA = on(s, 3.9) * off(s, 5.4);
-  fieldHome(g, { lean: easeInOut(seg(t, 5.95, 7.55)), rope: on(s, 0.3, 0.8), mix: [[B_END, eA], [B_FIELD, fA]] });
+  fieldHome(g, { lean: easeInOut(seg(t, 6.3, 8.6)), rope: on(s, 0.3, 0.8), mix: [[B_END, eA], [B_FIELD, fA]] });
   g.text('OUR PULL SCORE', 960, 84, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: on(s, 1.8) });
   for (const sd of [-1, 1]) {
     const col = sd < 0 ? C.eq : C.neq;
@@ -186,12 +187,12 @@ function pull(g, s) {
     g.text('PROMISE', ZX(sd, 0.27), 140, { size: 44, font: 'title', weight: 700, color: col, alpha: fA });
   }
   // the pull, rounded as the narration says it
-  const nA = on(s, 5.95), eAa = on(s, 7.55);
+  const nA = on(s, 6.3), eAa = on(s, 8.75);
   g.text(fmt(F.N.pull), 1470, 120, { size: 130, font: 'title', weight: 700, color: C.neq, align: 'right', alpha: nA });
   g.text('NOT EQUAL', 1490, 125, { size: 56, font: 'title', weight: 700, color: C.neq, align: 'left', alpha: nA });
   g.text(fmt(F.E.pull), 450, 120, { size: 130, font: 'title', weight: 700, color: C.eq, align: 'left', alpha: eAa });
   g.text('EQUAL', 430, 125, { size: 56, font: 'title', weight: 700, color: C.eq, align: 'right', alpha: eAa });
-  g.text('points, not a probability', 960, 130, { size: 28, font: 'mono', color: C.muted, alpha: nA });
+  g.text('Dec 13 · points, not a probability', 960, 130, { size: 28, font: 'mono', color: C.muted, alpha: nA });
 }
 
 // ---- c6: effort, not truth. No number of lemmas proves either side; one checked proof would -----------------------
@@ -218,51 +219,55 @@ function verdict(g, s) {
   g.text('checked proof', 1360, 335, { size: 38, font: 'sans', color: C.muted, alpha: ra });
   dashCircle(g, 1360, 540, 70, { color: C.amber, width: 4, dash: [12, 10], alpha: ra, offset: -t * 24 });
   g.dot(1360, 540, 16, { color: C.amber, glow: 0, alpha: ra });
-  chip(g, 1360, 730, 'would settle it', { color: C.amber, size: 34, a: on(s, 4.9), align: 'center' });
+  chip(g, 1360, 730, 'would settle it', { color: C.amber, size: 34, a: on(s, 5.3), align: 'center' });
 }
 
-// ---- c7: both maps unchanged since the last change (TD.record_last_change), while the counters keep climbing ---------
+// ---- c7: OpenGoat's map file stops on Dec 13 (TD.map, from map_state.py); the record goes on. Above, every lemma in the
+// record, a dot for each record we saved (data/record_series.json); below, the lemmas on each side's map -----------------
 const KM = F.HI.keys.map((k) => (k - F.HI.start) / 60);
 const TOT = { '-1': F.HI.sides['-1'].count.map((c) => c.slice(1).reduce((a, b) => a + b, 0)), '1': F.HI.sides['1'].count.map((c) => c.slice(1).reduce((a, b) => a + b, 0)) };
-const MC = { x0: 230, x1: 1280, y0: 330, y1: 770 }, MMAX = Math.ceil(Math.max(...TOT['-1'], ...TOT['1']) / 5000) * 5000;
-const mx = (m) => MC.x0 + (MC.x1 - MC.x0) * m / F.H_END, my = (v) => MC.y1 - (MC.y1 - MC.y0) * v / MMAX;
-const DAYS_FROZEN = Math.floor((Date.parse(TD.generated_at) - Date.parse(TD.record_last_change)) / 864e5);
+const SER = (await (await fetch('../data/record_series.json', { cache: 'no-store' })).json()).map(([at, n]) => [F.minOf(at), n]);
+const MC = { x0: 230, x1: 1440 }, REND = F.minOf(TD.generated_at), STOP = F.minOf(TD.map.changed_at);
+const mx = (m) => MC.x0 + (MC.x1 - MC.x0) * m / REND, ry = (v) => 470 - 220 * v / 420000, my = (v) => 790 - 170 * v / 22000;
 function maps(g, s) {
   ground(g, { grid: 0.3 });
-  const t = s.lt, a0 = on(s, 0, 0.4), pr = easeInOut(seg(t, 0.2, 1.4));
-  g.text('EACH PROGRAM’S MAP', MC.x0 - 20, 160, { size: 64, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: a0 });
-  g.text('lemmas on the map', MC.x0 - 20, 220, { size: 30, font: 'mono', color: C.muted, align: 'left', alpha: a0 });
-  for (let v = 0; v <= MMAX; v += 10000) {
-    g.line(MC.x0, my(v), MC.x1, my(v), { color: C.rule, width: v ? 1.5 : 2.5, glow: 0, alpha: a0 });
-    g.text(fmt(v), MC.x0 - 16, my(v), { size: 28, font: 'mono', color: C.muted, align: 'right', alpha: a0 });
-  }
+  const t = s.lt, a0 = on(s, 0, 0.4), pr = easeInOut(seg(t, 0.2, 1.7)), xf = mx(STOP);
+  // below: the map, which stops
+  g.text('THE MAP', MC.x0 - 20, 560, { size: 56, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: a0 });
+  g.text('which side each lemma is on', MC.x0 + 170, 562, { size: 32, font: 'sans', color: C.muted, align: 'left', alpha: on(s, 3.5) });
+  g.line(MC.x0, 790, MC.x1, 790, { color: C.rule, width: 2.5, glow: 0, alpha: a0 });
   for (const iso of ['2026-12-07T08:00:00Z', '2026-12-13T08:00:00Z', '2026-12-19T08:00:00Z', TD.generated_at])
-    g.text(ptDay(iso), mx(F.minOf(iso)), MC.y1 + 40, { size: 28, font: 'mono', color: C.muted, alpha: a0 });
-  for (const [sd, col, nm] of [['-1', C.eq, TD.sides.eq.units], ['1', C.neq, TD.sides.ne.units]]) {
-    const pts = []; KM.forEach((m, k) => { if (m <= F.H_END * pr) pts.push([mx(m), my(TOT[sd][k])]); });
+    g.text(ptDay(iso), mx(F.minOf(iso)), 830, { size: 28, font: 'mono', color: C.muted, alpha: a0 });
+  const fa = on(s, 1.7), na = on(s, 2.2);
+  if (fa > 0) {
+    box(g, xf, 600, MC.x1 - xf, 188, { a: 0.7 * fa, fill: 'rgba(255,181,71,0.07)' });
+    g.with((c) => { c.globalAlpha = fa; c.setLineDash([8, 10]); c.strokeStyle = C.amber; c.lineWidth = 3; c.beginPath(); c.moveTo(xf, 600); c.lineTo(xf, 790); c.stroke(); });
+    g.text('THE FILE STOPS HERE', (xf + MC.x1) / 2, 670, { size: 52, font: 'title', weight: 700, color: C.amber, alpha: na });
+    g.text('no sides recorded after this', (xf + MC.x1) / 2, 726, { size: 30, font: 'sans', color: C.muted, alpha: on(s, 4.4) });
+  }
+  for (const [sd, col, nm, n, dy] of [['-1', C.eq, 'Equal', TD.sides.eq.units, -18], ['1', C.neq, 'Not equal', TD.sides.ne.units, 22]]) {
+    const pts = []; KM.forEach((m, k) => { if (m <= STOP * pr) pts.push([mx(m), my(TOT[sd][k])]); });
     if (pts.length > 1) g.path(pts, { color: col, width: 5, glow: 0 });
-    g.text(fmt(nm), MC.x1 + 16, my(TOT[sd].at(-1)) + (sd === '-1' ? -20 : 20), { size: 34, font: 'mono', weight: 700, color: col, align: 'left', alpha: easeOut(seg(t, 1.3, 1.6)) });
+    const e = pts.at(-1); if (e) g.dot(e[0], e[1], 8, { color: col, glow: 0 });
+    g.text(`${nm} ${fmt(n)}`, MC.x1 + 24, my(TOT[sd].at(-1)) + dy, { size: 32, font: 'mono', weight: 700, color: col, align: 'left', alpha: on(s, 1.7) });
   }
-  // the last change, and the flat stretch since
-  const xf = mx(F.minOf(TD.record_last_change.replace(/Z$/, ':00Z'))), fa = on(s, 1.5);
-  g.with((c) => { c.globalAlpha = fa; c.setLineDash([8, 10]); c.strokeStyle = C.amber; c.lineWidth = 3; c.beginPath(); c.moveTo(xf, MC.y0 - 20); c.lineTo(xf, MC.y1); c.stroke(); });
-  g.text(`${ptDay(TD.record_last_change).toUpperCase()} · LAST CHANGE`, xf + 14, MC.y0 - 20, { size: 28, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fa });
-  const ua = on(s, 2.6), yb = my(Math.min(TOT['-1'].at(-1), TOT['1'].at(-1))) + 50;
-  if (ua > 0) {
-    const x1 = MC.x1;
-    g.path([[xf + 8, yb - 16], [xf + 8, yb], [x1, yb], [x1, yb - 16]], { color: C.amber, width: 3, glow: 0, alpha: ua });
-    g.text(`UNCHANGED · ${DAYS_FROZEN} DAYS`, (xf + x1) / 2, yb + 40, { size: 44, font: 'title', weight: 700, color: C.amber, alpha: ua });
-  }
-  // the counters, still climbing
-  const ca = on(s, 4.0), px = 1640;
-  g.text('THE COUNTERS', px, 330, { size: 44, font: 'title', weight: 700, color: C.fg, alpha: ca });
-  g.text(fmt(TD.record.lemmas), px, 430, { size: 96, font: 'title', weight: 700, color: C.fg, alpha: ca });
-  g.text('lemmas', px, 495, { size: 30, font: 'sans', color: C.muted, alpha: ca });
-  g.text(fmt(TD.record.checked), px, 600, { size: 96, font: 'title', weight: 700, color: C.green, alpha: ca });
-  g.text('checked', px, 665, { size: 30, font: 'sans', color: C.muted, alpha: ca });
-  for (let k = 0; k < 2; k++) {
-    const q = ((t - 4.0) * 0.9 + k * 0.5) % 1; if (t < 4.0) break;
-    arrow(g, px, 790 - 50 * q, px, 740 - 50 * q, { color: C.amber, width: 5, head: 16, alpha: ca * Math.sin(Math.PI * q) });
+  // above: the record, which goes on
+  // (up to the stop at first, quietly, with the map; then on)
+  const ra = a0 * (0.4 + 0.6 * on(s, 6.1)), rp = easeInOut(seg(t, 6.2, 8.8)), m1 = lerp(lerp(SER[0][0], STOP, pr), REND, rp);
+  g.text('THE RECORD', MC.x0 - 20, 190, { size: 56, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: ra });
+  g.text('every lemma, either side or neither', MC.x0 + 240, 192, { size: 32, font: 'sans', color: C.muted, align: 'left', alpha: ra });
+  g.line(MC.x0, 470, MC.x1, 470, { color: C.rule, width: 2.5, glow: 0, alpha: ra });
+  if (ra > 0) {
+    const pts = [[mx(SER[0][0]), ry(SER[0][1])]];
+    for (let i = 1; i < SER.length; i++) {
+      const [am, av] = SER[i - 1], [bm, bv] = SER[i], q = clamp((m1 - am) / (bm - am)); if (q <= 0) break;
+      pts.push([mx(lerp(am, bm, q)), ry(lerp(av, bv, q))]);
+    }
+    if (pts.length > 1) g.path(pts, { color: C.fg, width: 5, glow: 0, alpha: ra });
+    for (const [m, v] of SER) if (m <= m1 + 1) g.dot(mx(m), ry(v), 7, { color: C.fg, glow: 0, alpha: ra });
+    g.with((c) => { c.globalAlpha = 0.7 * fa; c.setLineDash([8, 10]); c.strokeStyle = C.amber; c.lineWidth = 2; c.beginPath(); c.moveTo(xf, 250); c.lineTo(xf, 525); c.stroke(); });
+    g.text(fmt(TD.record.lemmas), MC.x1 + 24, ry(TD.record.lemmas), { size: 72, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: on(s, 8.5) });
+    g.text('more than 100,000 since', (xf + MC.x1) / 2 + 60, 430, { size: 40, font: 'sans', weight: 700, color: C.green, alpha: on(s, 8.9) });
   }
 }
 

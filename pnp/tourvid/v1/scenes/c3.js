@@ -167,16 +167,16 @@ function routeMap(g, s) {
   g.text('each route: one link still unproved', 940, 840, { size: 32, font: 'sans', color: C.muted, alpha: fade(t, 12.0) });
 }
 
-// ---------- d4: Equal, meanwhile, tries to build. Next: the case for not equal.
+// ---------- d4: Equal, meanwhile, tries to build one fast method. Next: the case for not equal.
 function equalBuilds(g, s) {
   ground(g, { grid: 0.35 });
   const t = s.t;
   g.text('EQUAL', W / 2, 250, { size: 110, font: 'title', weight: 700, color: C.eq, alpha: fade(t, 0, 0.3) });
-  g.text('tries to build one method', W / 2, 330, { size: 40, font: 'sans', color: C.muted, alpha: fade(t, 0.5) });
+  g.text('tries to build one fast method', W / 2, 330, { size: 40, font: 'sans', color: C.muted, alpha: fade(t, 0.5) });
   // the blueprint of a whole method, dashed; the built part, solid, still short of it
   const bits = [0.34, 0.2, 0.3, 0.16];
   key(g, 1180, 560, 300, { color: C.muted, width: 5, dash: [10, 10], bits, alpha: fade(t, 0, 0.3) * 0.7 });
-  key(g, 1180, 560, 300, { color: C.eq, width: 12, build: 0.84 * easeOut(seg(t, 0.15, 1.95)), bits });
+  key(g, 1180, 560, 300, { color: C.eq, width: 12, build: 0.84 * easeOut(seg(t, 0.15, 2.7)), bits });
 }
 function next(g, s) {
   ground(g, { grid: 0.35 });
@@ -193,6 +193,6 @@ export default {
     d1: [circuit],
     d2: [smallCircuits],
     d3: [routeMap],
-    d4: [{ draw: equalBuilds, w: 2.0 }, { draw: next, w: 5.0, wipe: true }],
+    d4: [{ draw: equalBuilds, w: 3.05 }, { draw: next, w: 4.45, wipe: true }],
   },
 };

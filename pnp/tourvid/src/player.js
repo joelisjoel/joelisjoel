@@ -55,7 +55,8 @@ export async function createPlayer(canvas, { captions = true, only = null } = {}
 
   function drawShot(sh, T) {
     const t = clamp(T - sh.start, 0, sh.dur - 1e-6);
-    const s = { t, dur: sh.dur, p: t / sh.dur, lt: T - sh.line.start, lp: clamp((T - sh.line.start) / sh.line.dur), line: sh.line, chapter: sh.chapter, T, frame: Math.round(T * FPS) };
+    const k = sh.line.keyed ? sh.line.speech / sh.line.keyed : 1;   // a line spoken slower than its scene was timed to: its reveals stretch with it
+    const s = { t: t / k, dur: sh.dur / k, p: t / sh.dur, lt: (T - sh.line.start) / k, lp: clamp((T - sh.line.start) / sh.line.dur), line: sh.line, chapter: sh.chapter, T, frame: Math.round(T * FPS) };
     ctx.save(); g.clear();
     try { sh.draw(g, s); } catch (e) { console.error(sh.line.id, e); errorCard(g, sh.line.id, e); }
     ctx.restore();
@@ -159,7 +160,7 @@ function splitCaption(text, g) {
 
 // Fewest rows that fit, evened out, with the bottom row clear of the credit in the corner.
 function wrap(g, text) {
-  const words = text.split(' '), wd = t => g.measure(t, { size: CAPTION.size, font: 'sans' });
+  const words = text.replace(/\b(Oct|Nov|Dec|October|November|December) (\d)/g, '$1\u00a0$2').split(' '), wd = t => g.measure(t, { size: CAPTION.size, font: 'sans' });
   const fill = max => { const rows = []; let row = '';
     for (const w of words) { const t = row ? row + ' ' + w : w; if (row && wd(t) > max) { rows.push(row); row = w; } else row = t; }
     if (row) rows.push(row); return rows; };

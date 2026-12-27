@@ -140,7 +140,7 @@ function digits(g, s) {
     g.text('settings', left + pw + 36, 252, { size: 56, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 1.8) });
   }
   // the pour: each digit slides in from the right and settles, left to right, row by row
-  const p0 = 2.8, p1 = 4.5;
+  const p0 = 2.5, p1 = 3.6;
   g.with(c => {
     c.font = `400 ${DIG.size}px "IBM Plex Mono", monospace`; c.textBaseline = 'middle'; c.textAlign = 'left';
     for (let i = 0; i < NDIG; i++) {
@@ -153,10 +153,10 @@ function digits(g, s) {
     }
   });
   const rows = Math.ceil(NDIG / PERROW), bottom = DIG.y0 + (rows - 1) * DIG.lh + 34;
-  const cnt = seg(t, 4.3, 4.9);
+  const cnt = seg(t, 3.6, 3.9);
   if (cnt > 0) {
     braceH(g, DIG.x0, DIG.x0 + PERROW * DIG.cw, bottom + 8, { dir: 1, d: 28, color: C.amber, alpha: cnt });
-    g.text(`${NDIG} digits`, W / 2, bottom + 92, { size: 64, font: 'title', weight: 700, color: C.amber, alpha: cnt });
+    g.text(`more than ${Math.floor(NDIG / 100) * 100} digits: ${NDIG}`, W / 2, bottom + 92, { size: 64, font: 'title', weight: 700, color: C.amber, alpha: cnt });
   }
 }
 

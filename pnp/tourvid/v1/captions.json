@@ -29,7 +29,7 @@
    "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits."
   },
   {
-   "at": 5.18,
+   "at": 5.62,
    "text": "Trying them all is hopeless."
   }
  ],
@@ -127,15 +127,15 @@
    "text": "The proof is a thought experiment."
   },
   {
-   "at": 1.78,
+   "at": 1.99,
    "text": "Give every computer a magic helper that instantly answers one fixed kind of question."
   },
   {
-   "at": 6.2,
+   "at": 6.76,
    "text": "With some helpers, P then equals NP; with others, it does not."
   },
   {
-   "at": 10.17,
+   "at": 11.09,
    "text": "An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question."
   }
  ],
@@ -186,10 +186,10 @@
  "d4": [
   {
    "at": 0.0,
-   "text": "Equal, meanwhile, tries to build."
+   "text": "Equal, meanwhile, tries to build one fast method."
   },
   {
-   "at": 2.09,
+   "at": 3.02,
    "text": "Next: the case for not equal, and why most experts believe it."
   }
  ]

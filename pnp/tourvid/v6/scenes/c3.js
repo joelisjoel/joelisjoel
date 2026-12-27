@@ -1,6 +1,5 @@
 // IN THE RECORD: OpenGoat's own signals, computed from the tour's data. The breakthrough flag (TD.breakthrough; empty in
-// all 16 saved snapshots, Nov 26 to Dec 26: RESEARCH C9), the two maps unchanged since TD.record_last_change while the
-// counters grow, the tug of war read as effort and promise (its real swings, from the replay), and their
+// all 17 saved snapshots, Nov 26 to Dec 26: RESEARCH C9), the lines on OpenGoat's map when its file stopped (TD.map), the tug of war read as effort and promise (its real swings, from the replay), and their
 // latest news (TD.latest_news[0]), labelled as their own report.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp, lerp, blink } from '../../src/ease.js';
@@ -21,11 +20,9 @@ const leanAt = m => { const e = pullAt('-1', m), n = pullAt('1', m); return e + 
 const M_LAST = (Date.parse(TD.record_last_change) / 1000 - HI.start) / 60;
 const M0 = 60;   // the replay starts at Dec 7, 00:00 Pacific (the dates on screen are Pacific, as in series.js)
 const isoAt = m => new Date((HI.start + m * 60) * 1000).toISOString();
-// The record's counters (data/tug_v2.json, the same snapshot as tour.json)
-const COUNTERS = (await (await fetch('../data/tug_v2.json', { cache: 'no-store' })).json()).counters;
 
 // ---- d1: three signals
-const SIGNALS = ['the breakthrough flag', 'new lines on the maps', 'their news'];
+const SIGNALS = ['the breakthrough flag', 'new lines on either side', 'their news'];
 function three(g, s) {
   ground(g, { grid: 0.3 });
   const t = s.lt;
@@ -65,8 +62,8 @@ function flag(g, s) {
   g.text(`${SNAPS} snapshots · the flag empty in all`, W / 2, 784, { size: 30, font: 'mono', color: C.muted, alpha: fade(t, 5.0, 5.4) });
 }
 
-// ---- d3: no new lines on either map since the last change; the counters keep growing
-const LAST = TD.record_last_change, DAYS = Math.floor((new Date(TD.generated_at) - new Date(LAST)) / 864e5);
+// ---- d3: the lines on OpenGoat's map when the file stopped (TD.map); the work went on, so new ones can't be seen yet
+const LAST = TD.map.changed_at;
 const MAPS = [
   { nm: 'EQUAL MAP', n: TD.sides.eq.lines_total, color: C.eq, y: 290 },
   { nm: 'NOT EQUAL MAP', n: TD.sides.ne.lines_total, color: C.neq, y: 430 },
@@ -84,20 +81,17 @@ function maps(g, s) {
     box(g, sx, m.y - 36, 28, 72, { stroke: C.amber, fill: null, width: 2.5, dash: [6, 6], alpha: fade(t, 1.4, 1.8) * on });
     g.text(`${m.n} lines`, sx + 56, m.y, { size: 34, font: 'mono', weight: 700, color: C.fg, align: 'left', alpha: fade(t, 1.3, 1.7) });
   }
-  // unchanged since the last change, up to this record
-  const ua = fade(t, 2.2, 2.6), x1 = MX0 + 80 * STEP, ty = 580;
-  stroke(g, [[MX0, ty], [lerp(MX0, x1, easeInOut(seg(t, 2.2, 3.2))), ty]], { color: C.muted, width: 4, alpha: ua });
-  g.line(MX0, ty - 16, MX0, ty + 16, { color: C.muted, width: 4, glow: 0, alpha: ua });
-  if (t > 3.2) g.line(x1, ty - 16, x1, ty + 16, { color: C.muted, width: 4, glow: 0, alpha: ua });
-  g.text(pday(LAST), MX0, ty + 48, { size: 30, font: 'mono', weight: 700, color: C.fg, alpha: ua });
-  g.text(pday(TD.generated_at), x1, ty + 48, { size: 30, font: 'mono', weight: 700, color: C.fg, alpha: fade(t, 3.1, 3.4) });
-  g.text(`no new lines · unchanged ${DAYS} days`, (MX0 + x1) / 2, ty - 38, { size: 32, font: 'sans', weight: 700, color: C.amber, alpha: fade(t, 3.0, 3.4) });
-  // the counters, which keep growing
-  const ca = fade(t, 4.7, 5.1), cy = 770;
-  g.text(`${fmt(TD.record.lemmas)} lemmas · ${fmt(TD.record.checked)} checked`, 160, cy, { size: 40, font: 'mono', weight: 700, color: C.fg, align: 'left', alpha: ca });
-  const la = fade(t, 5.2, 5.6);
-  arrow(g, 1250, cy + 22, 1250, cy - 26, { color: C.amber, width: 5, head: 18, alpha: la });
-  g.text(`${fmt(COUNTERS.checked_last_hour)} checked in the last hour`, 1280, cy, { size: 32, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: la });
+  // the map file stops; the work goes on; so the slots above stay empty for now
+  const x1 = MX0 + 80 * STEP, ty = 600, xs = MX0 + 230, ua = fade(t, 2.5, 2.9), sa = fade(t, 4.5, 4.9);
+  g.text("OPENGOAT'S MAP", 160, ty, { size: 36, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: ua });
+  stroke(g, [[MX0, ty], [lerp(MX0, xs, easeInOut(seg(t, 2.6, 4.5))), ty]], { color: C.fg, width: 8, alpha: ua });
+  g.line(xs, ty - 26, xs, ty + 26, { color: C.amber, width: 5, glow: 0, alpha: sa });
+  g.text(`file stops ${pday(LAST)}`, xs + 24, ty, { size: 32, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: sa });
+  const wa = fade(t, 6.2, 6.6), wy = 700;
+  g.text('THE WORK', 160, wy, { size: 36, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: wa });
+  const we = lerp(MX0, x1, easeInOut(seg(t, 6.2, 7.3))); arrow(g, MX0, wy, we, wy, { color: C.green, width: 8, head: 26, alpha: wa });
+  g.text(`${fmt(TD.record.lemmas)} lemmas · ${fmt(TD.record.checked)} checked on ${pday(TD.generated_at)}`, MX0, wy + 56, { size: 32, font: 'mono', weight: 700, color: C.fg, align: 'left', alpha: fade(t, 6.6, 7.0) });
+  g.text('new lines: can’t see them yet', W / 2, 840, { size: 40, font: 'sans', weight: 700, color: C.amber, alpha: fade(t, 7.3, 7.7) });
 }
 
 // ---- d3b: the tug of war is effort and promise. Its real swings (the replay, Dec 7 to the record) were news about
@@ -108,7 +102,7 @@ function tug(g, s) {
   ground(g, { grid: 0.3 });
   const t = s.lt, rp = seg(t, 0.1, 1.2), la = fade(t, 0.6, 1.0);
   // the replay: minutes since Dec 7, 07:00 UTC (from M0), played from 3.7 s to 6.2 s into the line; the days up to the last
-  // change on the maps (when the swings happened) take the first 70% of it, the quiet days after the rest
+  // change on the maps (when the swings happened) take the first 70% of it, then it rests
   const rpl = seg(t, 3.7, 6.2), lp = easeInOut(rpl);
   const m = lp < 0.7 ? lerp(M0, M_LAST, lp / 0.7) : lerp(M_LAST, H_END, (lp - 0.7) / 0.3), lean = rpl > 0 && rpl < 1 ? leanAt(m) : LEAN_NOW;
   // the question: a fixed mark in the middle
@@ -128,7 +122,7 @@ function tug(g, s) {
     g.text('a swing: news about the fleet', W / 2, 340, { size: 34, font: 'sans', weight: 700, color: C.fg, alpha: fade(t, 4.2, 4.6) });
   }
   g.text('not about the answer', MID, RY + 160, { size: 38, font: 'sans', weight: 700, color: C.amber, alpha: hot });
-  g.text('our own score, not a probability', W / 2, 800, { size: 28, font: 'sans', color: C.muted, alpha: fade(t, 6.4, 6.8) });
+  g.text(`our own score on ${pday(LAST)}, not a probability`, W / 2, 800, { size: 28, font: 'sans', color: C.muted, alpha: fade(t, 6.4, 6.8) });
 }
 
 // ---- d4: their latest news, as they report it
@@ -147,9 +141,9 @@ function news(g, s) {
   para(g, NEWS.title + '.', 200, 400, 1000, { size: 52, font: 'sans', weight: 700, color: C.fg, lh: 1.25, reveal: easeOut(seg(t, 3.5, 6.05)) });
   // the grid the report is about, its size read from the title ("4-by-4")
   if (GRID.length !== 2) return;
-  const [nr, nc] = GRID, cell = Math.min(80, 320 / Math.max(nr, nc)), gx = 1400, gy = 380, ga = fade(t, 6.0, 6.4);
+  const [nr, nc] = GRID, cell = Math.min(80, 320 / Math.max(nr, nc)), gx = 1400, gy = 380, ga = fade(t, 3.8, 4.2);
   for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) {
-    const k = i * nc + j, a = ga * fade(t, 6.0 + k * 0.04, 6.2 + k * 0.04);
+    const k = i * nc + j, a = ga * fade(t, 3.8 + k * 0.04, 4.0 + k * 0.04);
     box(g, gx + j * cell, gy + i * cell, cell - 10, cell - 10, { stroke: C.fg, fill: '#111815', width: 2.5, alpha: a });
   }
   g.text(`${nr} × ${nc}`, gx + nc * cell / 2 - 5, gy + nr * cell + 50, { size: 34, font: 'mono', weight: 700, color: C.muted, alpha: ga });

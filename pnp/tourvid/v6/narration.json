@@ -48,7 +48,9 @@
     {
      "id": "b3",
      "text": "Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs. None is known.",
-     "say": "Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called [Frege](/fɹˈeɪɡə/) proofs. None is known."
+     "say": "Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called [Frege](/fɹˈeɪɡə/) proofs. None is known.",
+     "speed": 0.9,
+     "keyed": 8.171
     },
     {
      "id": "b4",
@@ -110,8 +112,8 @@
     },
     {
      "id": "d3",
-     "text": "Watch for new lines on either map. Both have been unchanged since Dec 13, while the counters keep growing.",
-     "say": "Watch for new lines on either map. Both have been unchanged since December thirteenth, while the counters keep growing."
+     "text": "Watch for new lines on either side. OpenGoat's map of the two sides stopped updating on Dec 13, while the work went on, so we cannot see them yet.",
+     "say": "Watch for new lines on either side. Open Goat's map of the two sides stopped updating on December thirteenth, while the work went on, so we cannot see them yet."
     },
     {
      "id": "d3b",
@@ -119,7 +121,7 @@
     },
     {
      "id": "d4",
-     "text": "And watch their news. The latest, on December 26th: three easy sums on a grid can rebuild a hard one, for certain five-by-five grids."
+     "text": "And watch their news. The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces."
     }
    ]
   },

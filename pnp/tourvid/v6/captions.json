@@ -41,11 +41,11 @@
    "text": "Third: proofs that must be long."
   },
   {
-   "at": 1.99,
+   "at": 2.15,
    "text": "Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs."
   },
   {
-   "at": 6.6,
+   "at": 7.02,
    "text": "None is known."
   }
  ],
@@ -126,11 +126,11 @@
  "d3": [
   {
    "at": 0.0,
-   "text": "Watch for new lines on either map."
+   "text": "Watch for new lines on either side."
   },
   {
-   "at": 2.21,
-   "text": "Both have been unchanged since Dec 13, while the counters keep growing."
+   "at": 2.43,
+   "text": "OpenGoat's map of the two sides stopped updating on Dec 13, while the work went on, so we cannot see them yet."
   }
  ],
  "d3b": [
@@ -149,8 +149,8 @@
    "text": "And watch their news."
   },
   {
-   "at": 1.46,
-   "text": "The latest, on December 26th: three easy sums on a grid can rebuild a hard one, for certain five-by-five grids."
+   "at": 1.43,
+   "text": "The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces."
   }
  ],
  "e0": [

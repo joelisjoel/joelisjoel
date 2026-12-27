@@ -33,7 +33,9 @@
     },
     {
      "id": "a3",
-     "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless."
+     "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.",
+     "speed": 0.88,
+     "keyed": 7.36
     }
    ]
   },
@@ -99,7 +101,9 @@
     },
     {
      "id": "c5",
-     "text": "The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question."
+     "text": "The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.",
+     "speed": 0.9,
+     "keyed": 17.323
     },
     {
      "id": "c6",
@@ -130,7 +134,7 @@
     },
     {
      "id": "d4",
-     "text": "Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it."
+     "text": "Equal, meanwhile, tries to build one fast method. Next: the case for not equal, and why most experts believe it."
     }
    ]
   }

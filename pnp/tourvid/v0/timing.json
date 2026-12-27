@@ -55,8 +55,9 @@
      "id": "b2",
      "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM, and for shortest paths between every pair of points. Both went past limits believed for half a century.",
      "start": 39.5,
-     "speech": 11.776,
-     "dur": 12.5
+     "speech": 12.117333333333333,
+     "dur": 12.5,
+     "keyed": 11.776
     },
     {
      "id": "b3",
@@ -69,120 +70,123 @@
      "id": "b4",
      "text": "In November, Levent Alp\u00f6ge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.",
      "start": 61.5,
-     "speech": 10.474666666666666,
-     "dur": 11.0
+     "speech": 10.88,
+     "dur": 11.5,
+     "keyed": 10.475
     },
     {
      "id": "b5",
      "text": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP \u2260 VNP, the algebraic cousin of our question. Human experts are still checking them.",
-     "start": 72.5,
+     "start": 73.0,
      "speech": 12.266666666666667,
      "dur": 15.0
     },
     {
      "id": "b6",
      "text": "But notice what is missing. As Scott Aaronson wrote in October: P \u2260 NP is not there.",
-     "start": 87.5,
+     "start": 88.0,
      "speech": 6.485333333333333,
      "dur": 7.0
     },
     {
      "id": "b7",
      "text": "The claims landed all around the question without touching it. Even Aaronson's confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP \u2260 VNP.",
-     "start": 94.5,
-     "speech": 14.058666666666667,
-     "dur": 14.5
+     "start": 95.0,
+     "speech": 14.656,
+     "dur": 15.0,
+     "keyed": 14.059
     }
    ],
-   "dur": 78.0
+   "dur": 79.0
   },
   {
    "id": "c2",
    "title": "OpenGoat's attack",
-   "start": 109.0,
+   "start": 110.0,
    "lines": [
     {
      "id": "c1",
      "text": "One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.",
-     "start": 109.0,
+     "start": 110.0,
      "speech": 9.664,
      "dur": 10.0
     },
     {
      "id": "c2",
      "text": "Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.",
-     "start": 119.0,
+     "start": 120.0,
      "speech": 8.192,
      "dur": 8.5
     },
     {
      "id": "c3",
      "text": "A third program, called Truth, collects facts that either side can use. It does not take a side.",
-     "start": 127.5,
+     "start": 128.5,
      "speech": 6.1226666666666665,
      "dur": 6.5
     },
     {
      "id": "c4",
-     "text": "Every attempt is broken into small claims called lemmas. On December 26th, the record held 397,000 of them, and 293,000 had been checked.",
-     "start": 134.0,
-     "speech": 11.008,
-     "dur": 11.5
+     "text": "Every attempt is broken into small claims called lemmas. On December 26th, the record held 401,000 of them, and 295,000 had been checked.",
+     "start": 135.0,
+     "speech": 10.581333333333333,
+     "dur": 11.0
     },
     {
      "id": "c5",
-     "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. That day, Not equal pulled 525 to Equal's 437.",
-     "start": 145.5,
-     "speech": 10.261333333333333,
-     "dur": 13.0
+     "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. On Dec 13, Not equal pulled 757 to Equal's 636.",
+     "start": 146.0,
+     "speech": 10.965333333333334,
+     "dur": 13.5
     },
     {
      "id": "c6",
-     "text": "But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.",
-     "start": 158.5,
-     "speech": 6.250666666666667,
+     "text": "But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would settle it.",
+     "start": 159.5,
+     "speech": 6.634666666666667,
      "dur": 7.0
     },
     {
      "id": "c7",
-     "text": "And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.",
-     "start": 165.5,
-     "speech": 6.4,
-     "dur": 7.0
+     "text": "Dec 13 is where OpenGoat's map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since.",
+     "start": 166.5,
+     "speech": 11.370666666666667,
+     "dur": 12.0
     }
    ],
-   "dur": 63.5
+   "dur": 68.5
   },
   {
    "id": "c3",
    "title": "The tour ahead",
-   "start": 172.5,
+   "start": 178.5,
    "lines": [
     {
      "id": "d1",
      "text": "So, where does it stand? Open. No accepted proof either way.",
-     "start": 172.5,
+     "start": 178.5,
      "speech": 4.032,
      "dur": 6.5
     },
     {
      "id": "d2",
      "text": "In this series we go deeper. Next: why the two answers need completely different kinds of proof.",
-     "start": 179.0,
+     "start": 185.0,
      "speech": 5.930666666666666,
      "dur": 6.5
     },
     {
      "id": "d3",
      "text": "Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.",
-     "start": 185.5,
-     "speech": 9.941333333333333,
-     "dur": 10.5
+     "start": 191.5,
+     "speech": 10.432,
+     "dur": 11.0,
+     "keyed": 9.941
     }
    ],
-   "dur": 23.5
+   "dur": 24.0
   }
  ],
- "total": 196.0,
+ "total": 202.5,
  "hold": 6.0
 }

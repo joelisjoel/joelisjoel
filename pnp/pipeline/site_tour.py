@@ -63,8 +63,7 @@ body = once(body, '<script src="tour.js" defer></script>', f'<script src="tour.j
 CH = [('where', 'Where it stands'), ('kinds', 'Two kinds of proof'), ('neq', 'The case for not equal'), ('eq', 'The case for equal'),
       ('styles', 'How the styles differ'), ('champs', 'The champion lines'), ('watch', 'What to watch')]
 # a correction beside a video, tied to that exact file: it goes away by itself when the next cut replaces it
-FIX = {'6d762ea9f1': "Correction, Dec 26: the video says both sides' maps haven't changed since Dec 13. The work didn't stop; OpenGoat's map file did. When it stopped, the pull was 757 for Not equal and 636 for Equal. The 525 and 437 in the video are our score fading as that file aged.",
-       'bde7a4f622': "Correction, Dec 26: the video says both maps are unchanged since Dec 13. The work didn't stop; OpenGoat's map file did, so it can't show new lines on either side for now."}
+FIX = {}   # first ten letters of the mp4's sha256 -> the correction
 vids = os.path.join(site, 'projects', 'pnp', 'videos'); shown = []
 for n, (cid, title) in enumerate(CH):
     mp4, jpg = (os.path.join(vids, f'pnp-tour-{n}{x}') for x in ('.mp4', '-poster.jpg'))
