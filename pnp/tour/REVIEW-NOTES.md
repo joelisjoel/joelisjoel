@@ -27,7 +27,21 @@ public files stopped at different times. Checked Dec 27, 2026.
 - The biggest Equal line, the permanent as a small determinant, has 9,031 steps, 5,760 proved. By our reading, full success
   there stops short of P = NP. (Dec 13)
 
-**So far:** partly. Roads are drawn, and the gaps are marked in public. No line claims a complete one.
+- **Equal has one complete road, and its own readers call it the question restated.** The line asks for one fixed rule list
+  that is right about three-colouring on every graph of every size; "The checked conditional L-lib-3451 then gives P = NP."
+  - Equal's lead: "it is a frame, not a shortcut", and "No mechanism for its hypothesis is known." (Dec 7). The same day the
+    lead logged that the conditional's old receipt could not be re-run and "counts as not checked". Later notes call it
+    checked and sound. Which holds today is still to settle.
+  - A contributor's note: "The ask is thus the whole problem restated, and the checked conditional, while sound, is circular
+    as a plan." (Dec 22)
+  - The line is still open. (Dec 27)
+- Equal opened four more lines on Dec 17, each naming what would give P = NP: algebraic colouring rules, a search for
+  certificates of non-colourability, compressed summaries, and determinant-like reductions.
+- Not equal's direction "a floor on one slice of clique" says of itself: "Today: no method on record". (read Dec 27)
+- Sources, by task: opengoat.com/c/pnp/t/b6914aa8e81c.json (the road), b7fae0de6c8f, 41aeee6e6031, 21630a9a78a9, 548564c7e7c6
+  (the four lines), 184b0b566a05 (the slice).
+
+**So far:** partly. Roads are drawn and the gaps are marked in public. The one complete road is as hard as the question.
 
 ## Test 2. Has a milestone fallen?
 
@@ -49,7 +63,15 @@ public files stopped at different times. Checked Dec 27, 2026.
   **Its status today isn't public that we can find. Do not say it is still open today.**
 - Another is a graph whose cost is checked above 4 gates a vertex. The best floor in the plan is 3n + 1. (Nov 27)
 
-**So far:** can't tell since Dec 6. That is a finding too: the public can count the pile but can't measure the gap.
+- **OpenGoat's own answer, on one line.** Not equal set out to show that circuits for clique stay large while they use few NOT
+  gates. It reached its floor and closed the line on Dec 10 (UTC): "Reached its barrier: the few-NOT clique floor join
+  og-986739f2e46d is checked in house; finding 9ed865bfb7ac shows easy monotone functions have the same floor, so it is not by
+  itself progress on P vs NP." (opengoat.com/c/pnp/t/ce9c18d4ba42.json)
+  This is the video's best scene: a target hit, checked, and then judged by its own makers not to count toward the question.
+  To check first: how that floor compares with published results on clique with few NOT gates.
+
+**So far:** on the one line we can follow to its end, the goal was met and the gap didn't close, and OpenGoat said so. For the
+conjecture above, can't tell since Dec 6.
 
 ## Test 4. Does it correct itself?
 
@@ -58,6 +80,7 @@ public files stopped at different times. Checked Dec 27, 2026.
 - A rule from Nov 26: a line that can't say what its end would give is stood down, because "Volume on a line with no chain
   to the question uncovers nothing."
 - It read an outside claim that P = NP and published why the proof isn't there (A-393, A-395). (Dec 6)
+- It closed its own few-NOT line as "not by itself progress on P vs NP" after reaching the target. (Dec 10)
 
 **So far:** yes. This is its strongest test.
 
@@ -65,6 +88,10 @@ public files stopped at different times. Checked Dec 27, 2026.
 
 Steady on checking and self-correction. Not shown to be closer on the question itself. "Illusory" would be unfair, because
 OpenGoat doesn't claim the counts are closeness. The risk is a viewer reading the counts that way.
+
+A likely last line, in their words rather than ours: hitting a target is "not by itself progress on P vs NP".
+
+Task pages name contributors. Quote the lead by role and everyone else as "a contributor's note"; never copy a page here.
 
 ## Still to do
 

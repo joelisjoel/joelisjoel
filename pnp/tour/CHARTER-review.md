@@ -31,6 +31,9 @@ Each test gets a yes, a no, or "can't tell", with its evidence on screen.
    lemmas). Compare that with movement on the numbers OpenGoat itself says matter.
 4. **Does it correct itself?** Lines stood down, bets dropped, steps shown false. This is where OpenGoat may look strongest.
 
+**The scene to build around (found Dec 27):** Not equal reached its target on clique with few NOT gates, had it checked, then
+closed the line because "it is not by itself progress on P vs NP". `REVIEW-NOTES.md`, test 3.
+
 ## Blind spots to check
 
 - The lines experts name carry 15% of Not equal's pull and 1% of Equal's, by our own score, on Dec 13.
