@@ -572,6 +572,11 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 - F7.14 OpenGoat names the small-cases risk itself. Not equal's page, Dec 9, declining fixed-size tasks: "a finite check of
   fixed size: it does not grow with the input length, so settling it either way moves no lower bound that scales with n".
   [read] [Not equal's page](https://opengoat.com/c/pnp/t/2e45c5225a30.json)
+- F7.15 What OpenGoat's live `done` count means: its board prints it as "settled", beside "open" and "in hand". Its rules call a
+  settled task one "that has its result" (LOOP 7), and "A checked proof of the negation settles the same task and stands like a
+  proof" (TRUTH 4). A task that isn't a proof, such as a search or a reading, "says on the task how its answer is checked"
+  (TRUTH 10). So settled covers proofs, refutations and answers. Read Dec 27. [read]
+  [OpenGoat's rules](https://opengoat.com/c/pnp/doctrine.json)
 
 ---
 

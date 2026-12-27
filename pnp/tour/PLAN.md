@@ -125,11 +125,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       No weights, so anyone can check it. It says who did more, not who is right.
     - **Every run:** `python3 pipeline/side_live.py --series snapshots/side_series.json` and commit it. OpenGoat has no history
       per side, so days before Dec 27 can't be filled in. First version on the page once there are 24 hours of readings (Dec 28).
-    - **On the page and in any narration (agreed with the studio, Dec 27):** say what "finished" means in OpenGoat's own terms (look
-      it up in their documents first; our file only copies their `done` count), and that a finished task isn't progress toward a
+    - **On the page and in any narration (agreed with the studio, Dec 27):** use OpenGoat's own word, "settled": its board shows the
+      `done` count as "settled", and a settled task is one "that has its result", a proof, a refutation or an answer (RESEARCH.md
+      F7.15). Say that, and that a settled task isn't progress toward a
       proof. Lead with the week, show a day only beside it, and never call a winner on one day. Until there are seven days, the
       week reads "since Dec 27". The readings stay in the repo with their times, so anyone can recount a day.
-19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Its script can go ahead while 18 collects readings.
+19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Made Dec 27 (site PR 50). For its next cut: the experts'
+    photos once their licenses can be read, a listen to "Mulmuley" and "lemmas", and less than 85% voice.
 19b. Chapter 5's next cut, from Quality's pass on site PR 41 (Dec 27): a faint "no line" in geometric complexity theory's place
     from the start of the field; the "not shown" footnotes out of the caption band; EQUAL, NOT EQUAL and the footnotes inside
     the 5% title-safe margin; more room to watch in chapters 3 and 5 (87% and 86% voice).
@@ -143,6 +145,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
 ## Log (newest first)
+- Sun Dec 27, 6:05am PT, iteration 23: 19 is made and in review (site PR 50). "Is OpenGoat getting closer?", 3:31, on the record of
+  Dec 26: eight lines and whom experts back, four tests, three blind spots, and a verdict: steady at checking mathematics, and
+  nothing we found shows the question itself is closer. It sits after chapter 6 on the tour page (`#review`) and leads the tour's videos on the
+  project page. First piece on the house's two-corner credits (`v8/overlays.json`). A second reader argued OpenGoat's side
+  first, and that changed seven lines; one was a plain error, a finding dated a day too early (`REVIEW-NOTES.md`). Rule: put
+  UTC times next to each other before writing "before" or "after". A sixth reading for 18 is saved.
+  Next: Quality's review of PR 50; then 18 on Dec 28. Blocked: expert photos (the photo hosts), so the video uses name cards.
 - Sat Dec 26, 11:58pm PT, iteration 19: chapter 5's chart at 2:05 is now the tug of war field: Equal's two expert lines left of the rope,
   Not equal's six right, one dot for each step, open ones at the rope, proved ones behind, dated Dec 13 because the counts come
   from the map file. Geometric complexity theory's place is empty. `beyond_champions` in tour.json counts the work not shown,

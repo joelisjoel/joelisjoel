@@ -14,6 +14,7 @@ Joel on Dec 24, 2026: "put each chapter into a 3-minute video explainer and go d
 | v5 | The champion lines | `v5/narration.json` |
 | v6 | What to watch | `v6/narration.json` |
 | v7 | The tour in three minutes (explainer v4: the series' front door) | storyboard only: `v7/STORYBOARD.md` |
+| v8 | Is OpenGoat getting closer? (a review, published by date: `pnp-2026-12-27.mp4`) | `v8/narration.json`; its numbers `_gen/review_data.py` |
 
 The scripts are written in `_gen/scripts.py`, with the research fact behind each line in a comment; it writes the
 seven `narration.json` files. `_gen/sources.py` turns those comments into each video's `sources.md` (every line
