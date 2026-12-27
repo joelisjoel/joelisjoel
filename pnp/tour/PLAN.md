@@ -131,7 +131,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   each step once. The page is rebuilt around the videos: seven of them, 126 to 179 words each (the long page is in
   `pages/tour.html`'s history), with a download link and line-by-line sources under each. Charter written for the review video.
   Then: site PR 40 went live. Chapters 2, 3 and 4 had their side counts dated "by Dec 13" (`MAP_DAY` in `src/series.js`; same
-  audio, new pictures) and went into site PR 41 with chapter 5's field and the short page. First research for the review video
+  audio, new pictures) and went live in site PR 41 with chapter 5's field and the short page (Dec 27, 12:26am PT). First research for the review video
   is in `tour/REVIEW-NOTES.md`; it lists how fresh each of OpenGoat's public files is.
   Next: 19. Blocked: the photo host (commons.wikimedia.org, upload.wikimedia.org) isn't reachable from the workspace yet.
 - Sat Dec 26, 11:12pm PT, iteration 18: a viewer read chapter 1's caption "Equal, meanwhile, tries to build." as cut off. It was
