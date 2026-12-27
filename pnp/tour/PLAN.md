@@ -99,7 +99,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Live Dec 26, 8:20pm PT
     (site pull request 29).
 16b. Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
-    each under 1,200; the two paragraphs over 90 words shorter. Cut or fold; keep every number and source.
+    each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
+    3's 14 lines (684 words: show the six that matter most, fold the rest) and its four news items (251: show two); chapter
+    5's eight "Best result, barrier, quotes" panels, which start open on desktop (about 600: start them closed, as on phones).
 17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, Quality, then
     up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
