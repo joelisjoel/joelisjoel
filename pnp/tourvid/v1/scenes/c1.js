@@ -100,7 +100,7 @@ function cook(g, s) {
   ground(g, { grid: 0.35 });
   const t = s.lt;
   const hot = easeOut(seg(t, 5.0, 5.5));
-  satLock(g, SATL.x, SATL.y, SATL.s, { p: easeOut(seg(t, 0.7, 1.4)), switches: seg(t, 0.15, 0.8), hot });
+  satLock(g, SATL.x, SATL.y, SATL.s, { p: easeOut(seg(t, 0, 0.4)), switches: seg(t, 0, 0.6), hot });
   if (hot > 0) g.circle(SATL.x, SATL.y + 20, 230 + 40 * seg(t, 5.0, 5.8), { color: C.amber, width: 3, glow: 0, alpha: 0.6 * (1 - seg(t, 5.0, 5.8)) });
   g.text('SAT', SATL.x, 700, { size: 120, font: 'title', weight: 700, color: hot > 0 ? C.amber : C.fg, alpha: fade(t, 1.7, 0.3) });
   // the two discoveries, as a short timeline

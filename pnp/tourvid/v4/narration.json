@@ -55,7 +55,8 @@
     },
     {
      "id": "b4",
-     "text": "Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot."
+     "text": "Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.",
+     "hold": 2.0
     },
     {
      "id": "b5",
@@ -105,7 +106,8 @@
     {
      "id": "d4",
      "text": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.",
-     "say": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count [modulo](/mˈɑːdʒəloʊ/) any number."
+     "say": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count [modulo](/mˈɑːdʒəloʊ/) any number.",
+     "hold": 2.0
     },
     {
      "id": "d4b",

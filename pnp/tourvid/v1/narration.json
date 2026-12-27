@@ -25,7 +25,8 @@
      "id": "a1",
      "text": "Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
      "say": "Here is a puzzle. A thousand switches. And a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
-     "speed": 0.9
+     "speed": 0.9,
+     "hold": 2.0
     },
     {
      "id": "a2",
@@ -60,7 +61,8 @@
     },
     {
      "id": "b4",
-     "text": "Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete."
+     "text": "Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.",
+     "hold": 2.0
     },
     {
      "id": "b5",

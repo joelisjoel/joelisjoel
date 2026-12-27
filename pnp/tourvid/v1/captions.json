@@ -26,11 +26,11 @@
  "a3": [
   {
    "at": 0.0,
-   "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits."
+   "text": "A thousand switches have two to the thousandth settings,"
   },
   {
-   "at": 5.62,
-   "text": "Trying them all is hopeless."
+   "at": 3.06,
+   "text": "a number with more than three hundred digits. Trying them all is hopeless."
   }
  ],
  "b1": [
@@ -46,7 +46,11 @@
  "b2": [
   {
    "at": 0.0,
-   "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size,"
+   "text": "Quick has a precise meaning:"
+  },
+  {
+   "at": 1.81,
+   "text": "a number of steps that grows no faster than a fixed power of the input size,"
   },
   {
    "at": 5.91,
@@ -56,11 +60,11 @@
  "b3": [
   {
    "at": 0.0,
-   "text": "Our switch puzzle is called SAT."
+   "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it,"
   },
   {
-   "at": 2.56,
-   "text": "In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently."
+   "at": 6.78,
+   "text": "and Leonid Levin found the same idea independently."
   }
  ],
  "b4": [
@@ -70,7 +74,11 @@
   },
   {
    "at": 3.68,
-   "text": "So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete."
+   "text": "So a fast method for SAT would be a fast method for all of NP."
+  },
+  {
+   "at": 7.7,
+   "text": "We call SAT NP-complete."
   }
  ],
  "b5": [
@@ -92,17 +100,21 @@
  "c1": [
   {
    "at": 0.0,
-   "text": "Now the two answers."
+   "text": "Now the two answers. To prove P = NP, you need just one thing:"
   },
   {
-   "at": 1.47,
-   "text": "To prove P = NP, you need just one thing: a single method that is correct and fast on every input."
+   "at": 4.33,
+   "text": "a single method that is correct and fast on every input."
   }
  ],
  "c2": [
   {
    "at": 0.0,
-   "text": "To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet."
+   "text": "To prove P ≠ NP, you must rule out every possible method,"
+  },
+  {
+   "at": 4.67,
+   "text": "including ones nobody has imagined yet."
   }
  ],
  "c3": [
@@ -114,7 +126,11 @@
  "c4": [
   {
    "at": 0.0,
-   "text": "Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite."
+   "text": "Lance Fortnow puts it this way:"
+  },
+  {
+   "at": 1.85,
+   "text": "our only general trick is to simulate an algorithm and then do the opposite."
   },
   {
    "at": 6.26,
@@ -136,7 +152,11 @@
   },
   {
    "at": 11.09,
-   "text": "An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question."
+   "text": "An argument that works the same whatever the helper does gives the same answer in every world,"
+  },
+  {
+   "at": 15.74,
+   "text": "so it cannot settle the question."
   }
  ],
  "c6": [
@@ -152,11 +172,19 @@
  "d1": [
   {
    "at": 0.0,
-   "text": "That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size."
+   "text": "That is why the Not equal side studies circuits:"
+  },
+  {
+   "at": 2.71,
+   "text": "fixed wirings of AND, OR and NOT gates, one for each input size."
   },
   {
    "at": 6.89,
-   "text": "They are easier to reason about than programs, and the attack starts with weak, restricted ones."
+   "text": "They are easier to reason about than programs,"
+  },
+  {
+   "at": 9.05,
+   "text": "and the attack starts with weak, restricted ones."
   }
  ],
  "d2": [
@@ -172,7 +200,11 @@
  "d3": [
   {
    "at": 0.0,
-   "text": "In OpenGoat's record, the Not equal line with the most checked steps maps routes to one such milestone:"
+   "text": "In OpenGoat's record,"
+  },
+  {
+   "at": 1.43,
+   "text": "the Not equal line with the most checked steps maps routes to one such milestone:"
   },
   {
    "at": 5.8,

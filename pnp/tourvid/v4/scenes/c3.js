@@ -251,9 +251,11 @@ function dodges(g, s) {
 function ironic(g, s) {
   ground(g);
   const lt = s.lt;
-  g.text('IRONIC COMPLEXITY THEORY', 960, 230, { size: 120, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 0.9) });
+  g.text('IRONIC COMPLEXITY THEORY', 960, 230, { size: 120, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 0.6) });
   g.text('Aaronson, 2017', 960, 320, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: fade(lt, 0.3) });
-  machine(g, 500, 590, { w: 320, h: 210, seed: 3, alpha: fade(lt, 4.9) });
+  const wait = 0.28 * fade(lt, 0, 0.35);   // both, dimmed, until each is named
+  machine(g, 500, 590, { w: 320, h: 210, seed: 3, alpha: Math.max(wait, fade(lt, 4.9)) });
+  wall(g, 1330, 470, 220, 240, { rows: 6, alpha: wait });
   g.text('algorithms', 500, 760, { size: 44, font: 'mono', weight: 700, color: C.eq, alpha: fade(lt, 4.9) });
   wall(g, 1330, 470, 220, 240, { rows: 6, p: seg(lt, 3.6, 4.3) });
   g.text('impossibility proofs', 1440, 760, { size: 44, font: 'mono', weight: 700, color: C.neq, alpha: fade(lt, 3.7) });

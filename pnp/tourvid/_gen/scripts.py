@@ -1,11 +1,11 @@
 # The seven narrations of the tour videos, one per tour chapter (pnp/pages/tour.html). Sources: pnp/tour/RESEARCH.md
-# (fact ids in the comments) and pnp/tour/data/tour.json (v0, v1 and v6: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v2 to v5: Dec 26, 19:14 UTC). Writes v0..v6/narration.json.
+# (fact ids in the comments) and pnp/tour/data/tour.json (v0, v6 and v8: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v1 to v5: Dec 27, 19:16 UTC). Writes v0..v6/narration.json.
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
     ('VP ≠ VNP', 'V P does not equal V N P'), ('P ≠ NP', 'P does not equal NP'), ('P = NP', 'P equals NP'),
     ('P vs NP', 'P versus NP'), ('3-SAT', 'three-SAT'), ('3SUM', 'three-sum'), ('NEXP', 'N-E-X-P'),
-    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kˈaɪəl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Dec 27', 'December twenty-seventh'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
+    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kəjˈɑːl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Dec 27', 'December twenty-seventh'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
 ]
 def say(t):
     for a, b in SAY: t = t.replace(a, b)
@@ -87,9 +87,9 @@ V['v2'] = ('The case for not equal', [
   L('c5', 'Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP.')]),  # F2.24
  ('c3', 'The barriers', [
   L('d1', 'Why so stuck? Three barriers, each a theorem about proofs themselves.'),
-  L('d2', 'Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it.'),  # F2.16
-  L('d3', 'Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.'),  # F2.17
-  L('d4', 'Algebrization, 2008: even the algebraic tricks behind some famous results fall short.'),  # F2.18
+  L('d2', 'Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it.', say='Relativization, nineteen seventy-five: an argument that works the same in every world with a magic helper cannot settle it.'),  # F2.16
+  L('d3', 'Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.', say='Natural proofs, nineteen ninety-four: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.'),  # F2.17
+  L('d4', 'Algebrization, 2008: even the algebraic tricks behind some famous results fall short.', say='Algebrization, two thousand eight: even the algebraic tricks behind some famous results fall short.'),  # F2.18
   L('d5', 'Here is the twist. November\'s claimed proofs of VP ≠ VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.'),  # F0.14
   L('d6', 'They do not imply P ≠ NP, but afterwards Aaronson\'s confidence rose back to 96 percent.'),  # F0.13, F2.15
   L('d7', 'In OpenGoat\'s record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.')]),  # tour.json sides.ne: 80 lines, 14,793 proved, 181 shown false, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
@@ -226,8 +226,8 @@ V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 1
   L('g3', 'So don\'t watch the count. Watch for the method.')]),
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
-HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['b6', 'c2', 'd3'], 'v2': ['b5', 'c5', 'd5'], 'v3': ['c3', 'c5', 'd3'],
-        'v4': ['b5', 'c2', 'd4c'], 'v5': ['b8', 'd2', 'e1'], 'v6': ['c4', 'd2', 'e2'], 'v8': ['b1', 'b4', 'e3', 'g1']}
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': ['a2', 'b5', 'c2', 'c5', 'd5'], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
+        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['c4', 'd2', 'e2'], 'v8': ['b1', 'b4', 'e3', 'g1']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): byid[i]['hold'] = 2.0

@@ -18,27 +18,35 @@
  "a3": [
   {
    "at": 0.0,
-   "text": "Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive."
+   "text": "Lance Fortnow, in that last poll:"
+  },
+  {
+   "at": 2.11,
+   "text": "people that think P = NP are like people who think Elvis is still alive."
   }
  ],
  "b1": [
   {
    "at": 0.0,
-   "text": "Why so sure, without a proof? First, the search."
+   "text": "Why so sure, without a proof? First, the search. For half a century, with every incentive,"
   },
   {
-   "at": 3.04,
-   "text": "For half a century, with every incentive, nobody has found a fast method for an NP-complete problem."
+   "at": 5.07,
+   "text": "nobody has found a fast method for an NP-complete problem."
   }
  ],
  "b2": [
   {
    "at": 0.0,
-   "text": "That argument took a hit this autumn: a claimed new 3-SAT method beats the limit most experts assumed, though it is still far from fast."
+   "text": "That argument took a hit this autumn:"
   },
   {
-   "at": 7.87,
-   "text": "Aaronson's confidence fell from 97 to 95 percent."
+   "at": 2.01,
+   "text": "a claimed new 3-SAT method beats the limit most experts assumed,"
+  },
+  {
+   "at": 6.06,
+   "text": "though it is still far from fast. Aaronson's confidence fell from 97 to 95 percent."
   }
  ],
  "b3": [
@@ -54,7 +62,11 @@
  "b4": [
   {
    "at": 0.0,
-   "text": "In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard."
+   "text": "In set cover, the simple greedy method gets within a factor of about log n,"
+  },
+  {
+   "at": 4.08,
+   "text": "and doing noticeably better is NP-hard."
   },
   {
    "at": 6.69,
@@ -74,11 +86,11 @@
  "c1": [
   {
    "at": 0.0,
-   "text": "But belief is not proof."
+   "text": "But belief is not proof. Proof attempts climb a ladder, from weak,"
   },
   {
-   "at": 1.71,
-   "text": "Proof attempts climb a ladder, from weak, restricted circuits toward circuits as strong as any computer."
+   "at": 3.66,
+   "text": "restricted circuits toward circuits as strong as any computer."
   }
  ],
  "c2": [
@@ -114,7 +126,11 @@
  "c5": [
   {
    "at": 0.0,
-   "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP."
+   "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus,"
+  },
+  {
+   "at": 5.16,
+   "text": "but only for problems far bigger than NP."
   }
  ],
  "d1": [
@@ -126,7 +142,11 @@
  "d2": [
   {
    "at": 0.0,
-   "text": "Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it."
+   "text": "Relativization, 1975:"
+  },
+  {
+   "at": 2.85,
+   "text": "an argument that works the same in every world with a magic helper cannot settle it."
   }
  ],
  "d3": [
@@ -162,7 +182,11 @@
  "d6": [
   {
    "at": 0.0,
-   "text": "They do not imply P ≠ NP, but afterwards Aaronson's confidence rose back to 96 percent."
+   "text": "They do not imply P ≠ NP,"
+  },
+  {
+   "at": 2.85,
+   "text": "but afterwards Aaronson's confidence rose back to 96 percent."
   }
  ],
  "d7": [

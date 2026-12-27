@@ -2,7 +2,8 @@
 // Not equal builds a wall that every method must hit.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp, lerp } from '../../src/ease.js';
-import { ground, titleCard } from '../../src/series.js';
+import { ground } from '../../src/series.js';
+import { cover } from '../../src/covers.js';
 import { machine, wall, fade } from './lib.js';
 
 // a1 "Equal and Not equal are not just opposite answers. | They are opposite kinds of work." (pause 2.87–3.18)
@@ -51,7 +52,7 @@ function builds(g, s) {
 export default {
   id: 'c0',
   shots: {
-    t0: [titleCard(4)],
+    t0: [cover(4)],
     a1: [answers],
     a2: [builds],
   },

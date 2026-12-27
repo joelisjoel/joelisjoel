@@ -135,13 +135,14 @@ function routeMap(g, s) {
   ground(g, { grid: 0.35 });
   const t = s.lt;
   g.text("OPENGOAT'S RECORD", 140, 140, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', spacing: 3, alpha: fade(t, 0.05, 0.3) });
-  g.text(BIG.name, 140, 208, { size: 56, font: 'sans', weight: 700, color: C.neq, align: 'left', alpha: fade(t, 1.4, 0.35) });
+  g.text(BIG.name, 140, 208, { size: 56, font: 'sans', weight: 700, color: C.neq, align: 'left', alpha: fade(t, 0.9, 0.35) });
   g.text("Not equal's line with the most checked steps", 140, 262, { size: 32, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 2.0) });
   // routes: from the start, out along four lanes, each a chain of implications
   const rp = k => easeInOut(seg(t, 2.6 + k * 0.25, 4.0 + k * 0.25));
   g.dot(START[0], START[1], 16, { color: C.neq, glow: 0, alpha: fade(t, 2.4, 0.3) });
   LANES.forEach((y, k) => {
     const p = rp(k);
+    g.path([START, [360, y], [LANE_END, y]], { color: C.neq, width: 4, glow: 0, alpha: 0.3 * fade(t, 0, 0.35) });   // the map, waiting
     g.path([START, [360, y], [LANE_END, y]], { color: C.neq, width: 4, glow: 0, alpha: 0.75, progress: p });
     LANE_NODES[k].forEach(x => { if (360 + (LANE_END - 360) * p > x) g.dot(x, y, 8, { color: C.neq, glow: 0 }); });
     g.text(LANE_NAMES[k], 400, y - 38, { size: 28, font: 'mono', color: C.muted, align: 'left', alpha: fade(t, 3.2 + k * 0.25) * (1 - fade(t, 9.65, 0.3)) });

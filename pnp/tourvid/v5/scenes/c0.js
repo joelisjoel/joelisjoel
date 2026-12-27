@@ -3,7 +3,9 @@
 // (for P ≠ NP) and two blue (for P = NP), counted from tour.json's champions.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, lerp, clamp } from '../../src/ease.js';
-import { ground, titleCard, TD } from '../../src/series.js';
+import { ground, TD, MAP_DAY } from '../../src/series.js';
+import { cover } from '../../src/covers.js';
+import { field } from './c3.js';
 import { LINES, colOf, sideOf, wallGlyph, dashed, fitText } from './lib.js';
 
 const N = LINES.length;
@@ -92,7 +94,8 @@ function eight(g, s) {
 export default {
   id: 'c0',
   shots: {
-    t0: [titleCard(5)],
+    t0: [cover(5, (g, t, s) => g.with(c => { c.translate(W / 2, 439); c.scale(1.14, 1.14); c.translate(-W / 2, -548); field(g, s, { head: 0, zones: 1.6, restA: 0 });
+    }) || [['EQUAL', 96, 712, C.eq, 'left'], ['NOT', W - 96, 612, C.neq, 'right'], ['EQUAL', W - 96, 712, C.neq, 'right']].forEach(([str, x, y, color, align]) => g.text(str, x, y, { size: 104, font: 'title', weight: 700, color, align })) || g.text(`one dot, one step, by ${MAP_DAY}`, 96, 150, { size: 28, font: 'mono', color: C.muted, align: 'left' }))],
     a1: [attack],
     a2: [eight],
   },

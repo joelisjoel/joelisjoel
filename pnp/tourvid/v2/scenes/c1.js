@@ -24,17 +24,17 @@ function search(g, s) {
   }
   header(g, '1 · THE SEARCH', fade(t, 1.7, 2.2));
   // the axis, 1971 to now
-  const ax = easeInOut(seg(t, 2.5, 3.3));
+  const ax = easeInOut(seg(t, 1.45, 2.3));
   if (ax > 0) {
     g.line(TL.x0, TL.y, TL.x0 + (TL.x1 - TL.x0) * ax, TL.y, { color: C.tru, width: 4, glow: 0 });
     for (let y = 1980; y < Y1; y += 10) {
-      const x = tx(y), a = fade(t, 2.6 + (y - Y0) / 60, 3.0 + (y - Y0) / 60);
+      const x = tx(y), a = fade(t, 1.6 + (y - Y0) / 60, 1.95 + (y - Y0) / 60);
       g.line(x, TL.y - 10, x, TL.y + 10, { color: C.muted, width: 3, glow: 0, alpha: a });
       g.text(String(y), x, TL.y + 42, { size: 28, font: 'mono', color: C.muted, alpha: a });
     }
-    g.text(String(Y0), TL.x0, TL.y + 42, { size: 32, font: 'mono', weight: 700, color: C.fg, alpha: fade(t, 2.5, 2.9) });
+    g.text(String(Y0), TL.x0, TL.y + 42, { size: 32, font: 'mono', weight: 700, color: C.fg, alpha: fade(t, 1.5, 1.85) });
     g.text('SAT shown NP-complete', TL.x0 - 20, TL.y + 92, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 2.7, 3.2) });
-    g.text(String(Y1), TL.x1, TL.y + 42, { size: 32, font: 'mono', weight: 700, color: C.fg, alpha: fade(t, 3.1, 3.4) });
+    g.text(String(Y1), TL.x1, TL.y + 42, { size: 32, font: 'mono', weight: 700, color: C.fg, alpha: fade(t, 2.2, 2.5) });
   }
   // the search sweeps the years: a band behind an amber head
   const sw = easeInOut(seg(t, 3.0, 7.3)), hx = TL.x0 + (TL.x1 - TL.x0) * sw;

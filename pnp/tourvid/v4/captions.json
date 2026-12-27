@@ -24,7 +24,11 @@
  "b2": [
   {
    "at": 0.0,
-   "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring."
+   "text": "OpenGoat reported an example on December 17th:"
+  },
+  {
+   "at": 3.35,
+   "text": "a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring."
   }
  ],
  "b3": [
@@ -50,7 +54,11 @@
  "b4": [
   {
    "at": 0.0,
-   "text": "Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large,"
+   "text": "Their example, December 21st:"
+  },
+  {
+   "at": 2.21,
+   "text": "a proved ceiling on a classic way of showing formulas must be large,"
   },
   {
    "at": 6.13,
@@ -88,7 +96,11 @@
   },
   {
    "at": 2.8,
-   "text": "Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul."
+   "text": "Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow,"
+  },
+  {
+   "at": 8.42,
+   "text": "and that if not, we are in for the long haul."
   }
  ],
  "c2": [
@@ -172,17 +184,29 @@
  "d5": [
   {
    "at": 0.0,
-   "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms."
+   "text": "Aaronson calls it ironic complexity theory:"
+  },
+  {
+   "at": 2.91,
+   "text": "a duality between impossibility proofs and algorithms."
   },
   {
    "at": 6.09,
-   "text": "Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms."
+   "text": "Aaronson even jokes about the ultimate barriers to lower bounds,"
+  },
+  {
+   "at": 9.49,
+   "text": "also known as algorithms."
   }
  ],
  "d6": [
   {
    "at": 0.0,
-   "text": "This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other."
+   "text": "This autumn both styles moved at once:"
+  },
+  {
+   "at": 2.29,
+   "text": "a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other."
   },
   {
    "at": 8.48,

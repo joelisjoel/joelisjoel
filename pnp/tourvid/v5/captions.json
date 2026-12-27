@@ -32,7 +32,11 @@
  "b2": [
   {
    "at": 0.0,
-   "text": "Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance."
+   "text": "Richard Lipton, in 2012: the approach based on upper bounds,"
+  },
+  {
+   "at": 4.07,
+   "text": "as used by Ryan Williams, seems to me to be the best chance."
   }
  ],
  "b3": [
@@ -62,7 +66,11 @@
  "b5": [
   {
    "at": 0.0,
-   "text": "Its simplest tools were ruled out in 2016, and this year's claimed algebraic breakthrough came without it."
+   "text": "Its simplest tools were ruled out in 2016,"
+  },
+  {
+   "at": 3.39,
+   "text": "and this year's claimed algebraic breakthrough came without it."
   }
  ],
  "b6": [
@@ -82,7 +90,11 @@
  "b7": [
   {
    "at": 0.0,
-   "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system."
+   "text": "Five: proof complexity."
+  },
+  {
+   "at": 1.7,
+   "text": "Show some true statements have no short proofs in any proof system."
   },
   {
    "at": 5.27,
@@ -92,7 +104,11 @@
  "b8": [
   {
    "at": 0.0,
-   "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones."
+   "text": "Six: meta-complexity and hardness magnification,"
+  },
+  {
+   "at": 3.11,
+   "text": "where tiny lower bounds for the right problems would give huge ones."
   }
  ],
  "c1": [
@@ -102,7 +118,11 @@
   },
   {
    "at": 4.57,
-   "text": "And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found."
+   "text": "And eight: existence without construction, the path Knuth expects,"
+  },
+  {
+   "at": 8.14,
+   "text": "a fast method proved to exist but never found."
   }
  ],
  "d1": [
@@ -124,7 +144,11 @@
  "d3": [
   {
    "at": 0.0,
-   "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own."
+   "text": "Geometric complexity theory,"
+  },
+  {
+   "at": 1.79,
+   "text": "the line its co-founder expects to win, has no line of its own."
   }
  ],
  "d4": [
@@ -136,17 +160,21 @@
  "e1": [
   {
    "at": 0.0,
-   "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s."
+   "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100."
   },
   {
-   "at": 9.04,
-   "text": "Eleven said never."
+   "at": 6.66,
+   "text": "Twenty-six guessed the 2020s. Eleven said never."
   }
  ],
  "e2": [
   {
    "at": 0.0,
-   "text": "This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far."
+   "text": "This November, Aaronson wrote: I now feel in my bones,"
+  },
+  {
+   "at": 3.5,
+   "text": "for the first time ever, that a proof of P ≠ NP is not far."
   }
  ],
  "e3": [

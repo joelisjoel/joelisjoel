@@ -18,12 +18,12 @@ const TOP3 = [...KEYS].sort((a, b) => proved(b) - proved(a)).slice(0, 3);
 const REST = { eq: TD.sides.eq.beyond_champions, ne: TD.sides.ne.beyond_champions };   // each step counted once
 
 // the field
-const Y0 = 278, LANE = 98, Y1 = Y0 + NE.length * LANE, MID = (Y0 + Y1) / 2, CX = W / 2, GAP = 96;
-const STRIP = 50, PITCH = 3.1, ROWS = Math.floor(STRIP / PITCH);
+const Y0 = 278, LANE = 90, Y1 = Y0 + NE.length * LANE, MID = (Y0 + Y1) / 2, CX = W / 2, GAP = 96;
+const STRIP = 44, PITCH = 2.8, ROWS = Math.floor(STRIP / PITCH);
 const laneY = k => sideOf(k) === 'eq' ? MID + (EQ.indexOf(k) - EQ.length / 2) * LANE : Y0 + NE.indexOf(k) * LANE;   // the lane's top
 const dirOf = k => sideOf(k) === 'eq' ? -1 : 1;
 const lenOf = k => Math.ceil((proved(k) + open(k)) / ROWS) * PITCH;
-const stripMid = k => laneY(k) + 42 + STRIP / 2;
+const stripMid = k => laneY(k) + 40 + STRIP / 2;
 
 // each lane's dots, drawn once: column by column out from the rope, open steps first
 const LANES = Object.fromEntries(KEYS.filter(hasLine).map(k => {
@@ -39,11 +39,11 @@ const LANES = Object.fromEntries(KEYS.filter(hasLine).map(k => {
 }));
 
 // o: grow(k) 0..1 lane reveal; hot: the lane spoken about; dim(k): alpha; head, names(k), ropeA
-function field(g, s, { grow = () => 1, hot = null, dim = () => 1, head = 1, names = () => 1, ropeA = 1, restA = 1, zones = head } = {}) {
+export function field(g, s, { grow = () => 1, hot = null, dim = () => 1, head = 1, names = () => 1, ropeA = 1, restA = 1, noLine = 0.75, zones = head } = {}) {
   const T = s.T;
   for (const [side, x] of [['eq', 60], ['ne', CX + GAP - 14]]) fillRect(g, x, Y0 - 12, CX - GAP + 14 - 60, Y1 - Y0 + 16, side === 'eq' ? zoneOf('fastalg') : zoneOf('williams'), 0.42 * zones);
-  g.text('EQUAL', 76, 206, { size: 84, font: 'title', weight: 700, color: C.eq, align: 'left', alpha: head });
-  g.text('NOT EQUAL', W - 76, 206, { size: 84, font: 'title', weight: 700, color: C.neq, align: 'right', alpha: head });
+  g.text('EQUAL', 96, 206, { size: 84, font: 'title', weight: 700, color: C.eq, align: 'left', alpha: head });
+  g.text('NOT EQUAL', W - 96, 206, { size: 84, font: 'title', weight: 700, color: C.neq, align: 'right', alpha: head });
   g.text('CHAMPION LINES ON THE FIELD', CX, 158, { size: 50, font: 'title', weight: 700, color: C.fg, alpha: head, spacing: 2 });
   g.text(`one dot, one step, by ${MAP_DAY}`, CX, 206, { size: 28, font: 'mono', color: C.muted, alpha: head });
   // legend: open steps at the rope, proved behind
@@ -65,13 +65,14 @@ function field(g, s, { grow = () => 1, hot = null, dim = () => 1, head = 1, name
     g.text(num, X, ty + 1, { ...o, size: 40, font: 'title', weight: 700, color: col, alpha: na });
     g.text(L.name, X + 34, ty, { ...o, size: 32, font: 'sans', weight: 700, color: C.fg, alpha: na });
     if (hasLine(k) && gr > 0) g.text(cnt, X + 34 + nw + 22, ty, { ...o, size: 36, font: 'mono', weight: 700, color: isHot ? C.amber : col, alpha: a });
+    if (!hasLine(k) && noLine > 0) g.text('no line', X + 34 + nw + 22, ty, { ...o, size: 32, font: 'mono', color: C.muted, alpha: na * noLine });
     const ln = LANES[k]; if (!ln || gr <= 0) return;
-    g.with(c => { c.globalAlpha *= a; c.beginPath(); const w = ln.w * gr; c.rect(d > 0 ? x0 : x0 - w, top + 38, w, STRIP + 8); c.clip(); c.drawImage(ln.cv, d > 0 ? x0 - 3 : x0 - ln.w + 3, top + 39, ln.w, STRIP + 6); });
+    g.with(c => { c.globalAlpha *= a; c.beginPath(); const w = ln.w * gr; c.rect(d > 0 ? x0 : x0 - w, top + 36, w, STRIP + 8); c.clip(); c.drawImage(ln.cv, d > 0 ? x0 - 3 : x0 - ln.w + 3, top + 37, ln.w, STRIP + 6); });
   });
   // the knot
   if (ropeA > 0) { roundRect(g, CX - 74, MID - 27, 148, 54, 27, { fill: C.bg, stroke: C.amber, width: 4, a: ropeA }); g.text('P ?= NP', CX, MID + 2, { size: 34, font: 'title', weight: 700, color: C.fg, alpha: ropeA }); }
   // what the picture leaves out
-  for (const [side, x, al] of [['eq', 76, 'left'], ['ne', W - 76, 'right']]) g.text(`not shown: ${REST[side].lines} more lines, ${fmt(REST[side].proved)} proved`, x, Y1 + 32, { size: 28, font: 'mono', color: C.muted, align: al, alpha: restA });
+  for (const [side, x, al] of [['eq', 96, 'left'], ['ne', W - 96, 'right']]) g.text(`not shown: ${REST[side].lines} more lines, ${fmt(REST[side].proved)} proved`, x, Y1 + 26, { size: 28, font: 'mono', color: C.muted, align: al, alpha: restA });
 }
 
 // d1: names take their places, then each lane fills out from the rope on "by checked steps"
@@ -93,9 +94,9 @@ function top(g, s) {
 function gct(g, s) {
   ground(g);
   const t = s.lt, k = KEYS.find(x => !hasLine(x)), d = 1 - 0.65 * easeOut(seg(t, 0, 0.5));
-  field(g, s, { dim: kk => kk === k ? 1 : d });
+  field(g, s, { dim: kk => kk === k ? 1 : d, noLine: 0.75 * (1 - easeOut(seg(t, 3.8, 4.1))) });
   if (!k) return;
-  const y = laneY(k) + 40, x = CX + GAP;
+  const y = laneY(k) + 38, x = CX + GAP;
   roundRect(g, x, y, 750, STRIP + 4, 8, { stroke: C.amber, width: 3, a: easeOut(seg(t, 0.2, 0.7)), dash: [12, 10] });
   g.text("co-founder's pick", x + 22, y + STRIP / 2 + 3, { size: 28, font: 'mono', color: C.muted, align: 'left', alpha: easeOut(seg(t, 2.15, 2.75)) });
   g.text('NO LINE OF ITS OWN', x + 728, y + STRIP / 2 + 4, { size: 40, font: 'title', weight: 700, color: C.amber, align: 'right', alpha: easeOut(seg(t, 4.1, 4.6)), spacing: 2 });

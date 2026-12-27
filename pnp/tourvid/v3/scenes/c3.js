@@ -44,8 +44,10 @@ function salesman(g, s) {
   ground(g);
   const t = s.lt;
   g.text('TRAVELING SALESMAN', 520, 260, { size: 52, font: 'title', weight: 700, color: C.fg, alpha: fin(t, 1.5), spacing: 2 });
+  const roads = 0.35 * fin(t, 0, 0.35) * (1 - 0.6 * seg(t, 1.8, 3.1));   // every road the tour could take
+  CITIES.forEach(([a, b], i) => CITIES.slice(i + 1).forEach(([x, y]) => g.line(a, b, x, y, { color: C.muted, width: 2, glow: 0, alpha: roads })));
   g.path(CITIES, { color: C.eq, width: 4, glow: 0, closed: true, progress: seg(t, 1.8, 3.1) });
-  CITIES.forEach(([x, y], i) => g.dot(x, y, 12, { color: C.fg, glow: 0, alpha: fin(t, 0.2 + i * 0.07, 0.3) }));
+  CITIES.forEach(([x, y], i) => g.dot(x, y, 12, { color: C.fg, glow: 0, alpha: fin(t, i * 0.05, 0.25) }));
   g.text('the shortest tour through every city', 520, 820, { size: 30, font: 'sans', color: C.muted, alpha: fin(t, 2.4) });
   const ar = easeOut(seg(t, 3.2, 3.6));
   g.line(880, 560, 880 + 120 * ar, 560, { color: C.muted, width: 4, glow: 0, alpha: ar });

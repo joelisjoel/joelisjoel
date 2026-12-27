@@ -12,7 +12,11 @@
  "a2": [
   {
    "at": 0.0,
-   "text": "Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise."
+   "text": "Theorists once expected some famous classes to differ,"
+  },
+  {
+   "at": 3.17,
+   "text": "or one to be far weaker than another, and proofs showed otherwise."
   },
   {
    "at": 6.74,
@@ -26,7 +30,11 @@
   },
   {
    "at": 4.0,
-   "text": "even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal."
+   "text": "even if you spend the week proving P ≠ NP,"
+  },
+  {
+   "at": 7.41,
+   "text": "keep Friday afternoon for trying to prove it equal."
   }
  ],
  "b1": [
@@ -36,7 +44,11 @@
   },
   {
    "at": 2.37,
-   "text": "In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time."
+   "text": "In 1979, Leonid Khachiyan showed that linear programming,"
+  },
+  {
+   "at": 6.34,
+   "text": "the math of scheduling and shipping, can be solved in polynomial time."
   }
  ],
  "b2": [
@@ -58,7 +70,11 @@
  "b3b": [
   {
    "at": 0.0,
-   "text": "Leslie Valiant's holographic algorithms found fast methods, almost by accident, for problems that looked hard."
+   "text": "Leslie Valiant's holographic algorithms found fast methods,"
+  },
+  {
+   "at": 3.57,
+   "text": "almost by accident, for problems that looked hard."
   },
   {
    "at": 6.65,
@@ -68,11 +84,11 @@
  "b4": [
   {
    "at": 0.0,
-   "text": "And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths."
+   "text": "And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT,"
   },
   {
-   "at": 7.44,
-   "text": "None runs in polynomial time on an NP-complete problem."
+   "at": 5.31,
+   "text": "3SUM and shortest paths. None runs in polynomial time on an NP-complete problem."
   }
  ],
  "c1": [
@@ -82,7 +98,11 @@
   },
   {
    "at": 2.6,
-   "text": "Graph minor theory proves that certain fast tests exist, without giving any way to write most of them down."
+   "text": "Graph minor theory proves that certain fast tests exist,"
+  },
+  {
+   "at": 5.85,
+   "text": "without giving any way to write most of them down."
   }
  ],
  "c2": [
@@ -92,7 +112,11 @@
   },
   {
    "at": 3.71,
-   "text": "Knuth believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive."
+   "text": "Knuth believes P = NP in that sense: a fast method exists,"
+  },
+  {
+   "at": 7.66,
+   "text": "but such a proof will almost surely be nonconstructive."
   }
  ],
  "c3": [
@@ -122,17 +146,21 @@
   },
   {
    "at": 3.38,
-   "text": "As Moshe Vardi put it: the space of algorithms is very large, and we are only at the beginning of its exploration."
+   "text": "As Moshe Vardi put it: the space of algorithms is very large,"
+  },
+  {
+   "at": 7.0,
+   "text": "and we are only at the beginning of its exploration."
   }
  ],
  "d0": [
   {
    "at": 0.0,
-   "text": "Equal has its graveyard too."
+   "text": "Equal has its graveyard too. When Gerhard Woeginger stopped keeping a list in 2016,"
   },
   {
-   "at": 2.09,
-   "text": "When Gerhard Woeginger stopped keeping a list in 2016, it held 116 claimed proofs, in both directions."
+   "at": 5.49,
+   "text": "it held 116 claimed proofs, in both directions."
   }
  ],
  "d1": [
@@ -152,7 +180,11 @@
   },
   {
    "at": 3.42,
-   "text": "Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps."
+   "text": "Of its fourteen biggest, three aim at all of NP,"
+  },
+  {
+   "at": 6.29,
+   "text": "holding about eighteen hundred checked steps."
   }
  ],
  "d3": [
@@ -172,11 +204,11 @@
   },
   {
    "at": 3.99,
-   "text": "Most are small checks, and that says nothing about who is right. It says something about style."
+   "text": "Most are small checks, and that says nothing about who is right."
   },
   {
-   "at": 8.61,
-   "text": "That is next."
+   "at": 6.98,
+   "text": "It says something about style. That is next."
   }
  ]
 }

@@ -65,7 +65,8 @@
     },
     {
      "id": "b7",
-     "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs."
+     "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs.",
+     "hold": 2.0
     },
     {
      "id": "b8",
@@ -103,7 +104,8 @@
     },
     {
      "id": "d3",
-     "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own."
+     "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own.",
+     "hold": 2.0
     },
     {
      "id": "d4",
@@ -129,7 +131,8 @@
     {
      "id": "e3",
      "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow's lifetime, by people or machines.",
-     "say": "In June, before the autumn's results, [Fortnow](/fˈɔːɹtnaʊ/) said we do not even have a viable approach, and did not expect to see a proof in [Fortnow](/fˈɔːɹtnaʊ/)'s lifetime, by people or machines."
+     "say": "In June, before the autumn's results, [Fortnow](/fˈɔːɹtnaʊ/) said we do not even have a viable approach, and did not expect to see a proof in [Fortnow](/fˈɔːɹtnaʊ/)'s lifetime, by people or machines.",
+     "hold": 2.0
     },
     {
      "id": "e4",

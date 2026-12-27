@@ -261,7 +261,9 @@ function decades(g, s) {
   ground(g, { grid: 0.35 });
   const t = s.t, x0 = 260, x1 = 1660, y = 470, p = easeInOut(seg(t, 0.2, 2.8));
   const yx = yr => x0 + (yr - 1971) / (2026 - 1971) * (x1 - x0);
-  ln(g, x0, y, x0 + (x1 - x0) * p, y, { color: C.muted, width: 6 });
+  ln(g, x0, y, x1, y, { color: C.muted, width: 6, alpha: 0.4 });
+  for (let yr = 1972; yr < 2026; yr++) ln(g, yx(yr), y - 8, yx(yr), y + 8, { color: C.muted, width: 2, alpha: 0.45 });   // every year, waiting
+  ln(g, x0, y, x0 + (x1 - x0) * p, y, { color: C.fg, width: 6 });
   for (const yr of [1980, 1990, 2000, 2010, 2020]) {
     const a = clamp((x0 + (x1 - x0) * p - yx(yr)) / 30);
     ln(g, yx(yr), y - 14, yx(yr), y + 14, { color: C.muted, width: 3, alpha: a });
@@ -272,7 +274,7 @@ function decades(g, s) {
   const ea = clamp((p - 0.97) / 0.03);
   g.dot(x1, y, 12, { color: C.fg, glow: 0, alpha: ea });
   g.text('2026', x1, y + 60, { size: 44, font: 'mono', weight: 700, color: C.fg, alpha: ea });
-  g.text('no proof of P ≠ NP yet', W / 2, 360, { size: 52, font: 'sans', weight: 700, color: C.fg, alpha: fade(t, 1.0) });
+  g.text('no proof of P ≠ NP yet', W / 2, 360, { size: 52, font: 'sans', weight: 700, color: C.fg, alpha: fade(t, 0.15) });
   g.text('only weak evidence', W / 2, 670, { size: 110, font: 'title', weight: 700, color: C.amber, alpha: easeOut(seg(t, 3.25, 3.7)) });
   g.text('against P ≠ NP', W / 2, 768, { size: 52, font: 'sans', weight: 700, color: C.fg, alpha: fade(t, 4.45) });
 }

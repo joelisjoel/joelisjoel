@@ -84,27 +84,27 @@
      "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs.",
      "start": 83.5,
      "speech": 9.941333333333333,
-     "dur": 10.5
+     "dur": 12.5
     },
     {
      "id": "b8",
      "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones.",
-     "start": 94.0,
+     "start": 96.0,
      "speech": 7.104,
      "dur": 9.5
     }
    ],
-   "dur": 83.0
+   "dur": 85.0
   },
   {
    "id": "c2",
    "title": "For equal",
-   "start": 103.5,
+   "start": 105.5,
    "lines": [
     {
      "id": "c1",
      "text": "For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found.",
-     "start": 103.5,
+     "start": 105.5,
      "speech": 11.434666666666667,
      "dur": 12.0
     }
@@ -114,76 +114,76 @@
   {
    "id": "c3",
    "title": "Where the fleet works",
-   "start": 115.5,
+   "start": 117.5,
    "lines": [
     {
      "id": "d1",
      "text": "Now compare where OpenGoat's fleet puts its effort, by checked steps on each line.",
-     "start": 115.5,
+     "start": 117.5,
      "speech": 5.141333333333334,
      "dur": 5.5
     },
     {
      "id": "d2",
      "text": "Williams' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.",
-     "start": 121.0,
+     "start": 123.0,
      "speech": 10.965333333333334,
      "dur": 13.5
     },
     {
      "id": "d3",
      "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own.",
-     "start": 134.5,
+     "start": 136.5,
      "speech": 5.994666666666666,
-     "dur": 6.5
+     "dur": 8.5
     },
     {
      "id": "d4",
      "text": "Remember, these counts measure effort, not how close a line is to a proof.",
-     "start": 141.0,
+     "start": 145.0,
      "speech": 4.48,
      "dur": 5.0
     }
    ],
-   "dur": 30.5
+   "dur": 32.5
   },
   {
    "id": "c4",
    "title": "When?",
-   "start": 146.0,
+   "start": 150.0,
    "lines": [
     {
      "id": "e1",
      "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.",
-     "start": 146.0,
+     "start": 150.0,
      "speech": 10.944,
      "dur": 13.5
     },
     {
      "id": "e2",
      "text": "This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P \u2260 NP is not far.",
-     "start": 159.5,
+     "start": 163.5,
      "speech": 7.957333333333334,
      "dur": 8.5
     },
     {
      "id": "e3",
      "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow's lifetime, by people or machines.",
-     "start": 168.0,
+     "start": 172.0,
      "speech": 9.813333333333333,
-     "dur": 10.5
+     "dur": 12.5
     },
     {
      "id": "e4",
      "text": "Peter Shor said it best: I think nobody can see more than 30 years in the future.",
-     "start": 178.5,
+     "start": 184.5,
      "speech": 5.226666666666667,
      "dur": 6.0
     }
    ],
-   "dur": 38.5
+   "dur": 40.5
   }
  ],
- "total": 184.5,
+ "total": 190.5,
  "hold": 6.0
 }

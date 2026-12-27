@@ -63,4 +63,9 @@ each end card.
 **Where cuts go:** `projects/pnp/videos/pnp-tour-<n>.mp4` in the website repo, with a 1280x720 `-poster.jpg` (`tools/poster.sh`), after
 Quality passes that exact file; `../pipeline/site_tour.py` then shows each one under its chapter's heading. They go up as
 drafts for Joel to watch there (Joel, Dec 26). Each re-render adds about 100 MB to the website's history, so re-render
-for a fix or a real change in the story, not for each day's record: every number spoken or shown is dated.
+for a fix or a real change in the story, not for each day's record: every number spoken or shown is dated. The review goes up
+by its date, `pnp-2026-12-27.mp4`.
+
+**Title cards (house rule, Dec 27):** frame one is a finished cover over a hero shot of the chapter's picture, and it is the poster
+too. `src/covers.js` draws chapters 1 to 5 with one idea: a blue key is a fast method, a red wall is a proof that none exists.
+`src/hero.js` draws chapters 0 and 6 over the whole field.

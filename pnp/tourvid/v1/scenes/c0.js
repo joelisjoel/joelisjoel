@@ -1,8 +1,9 @@
 // Chapter 0, "Two kinds of proof": the switch puzzle (SAT made concrete), checking vs finding, and 2^1000.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
-import { ground, titleCard, fmt } from '../../src/series.js';
-import { toggle, tick, rrect, ln, pow, row, braceH, fade } from './lib.js';
+import { ground, fmt } from '../../src/series.js';
+import { cover } from '../../src/covers.js';
+import { toggle, tick, rrect, ln, pow, row, braceH, fade, layer } from './lib.js';
 
 // --- the puzzle: 12 visible switches of the thousand, and five rules (a toy instance, not data) ---
 const SW = { n: 12, x0: 240, dx: 106, y: 272 };
@@ -49,10 +50,10 @@ function rule(g, r, k, { alpha = 1, status = null, hot = false, set = null, unde
 function puzzle(g, s) {
   ground(g, { grid: 0.4 });
   const t = s.lt;
-  g.text('THE SWITCH PUZZLE', 120, 130, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 0.1), spacing: 4 });
+  g.text('THE SWITCH PUZZLE', 120, 130, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 0), spacing: 4 });
   const off = new Array(SW.n + 1).fill(0);
   const hot = t > 3.65 && t < 5.6 ? [4, 9] : [];
-  switches(g, off, { appear: seg(t, 0.95, 1.7), hot });
+  switches(g, off, { appear: seg(t, 0, 0.75), hot });
   // the 1,000 under the last switch gets a word as "a thousand" lands
   g.text('switches', swX(SW.n), SW.y + 132, { size: 28, font: 'sans', color: C.muted, alpha: fade(t, 1.55) });
   RULES.forEach((r, k) => rule(g, r, k, { alpha: fade(t, 2.4 + k * 0.18, 0.3), hot: k === 0 && t > 3.65 && t < 5.6 }));
@@ -126,11 +127,13 @@ const NDIG = BIG.length;   // 302
 const PERROW = 52, DIG = { size: 44, cw: 0, x0: 0, y0: 370, lh: 58 };
 
 // a3a: two to the thousandth settings; its digits pour across the screen
+const THOUSAND = layer(c => { for (let i = 0; i < 1000; i++) { const x = 130 + (i % 50) * 33.5, y = 180 + Math.floor(i / 50) * 33; c.strokeStyle = C.muted; c.globalAlpha = 0.8; c.lineWidth = 1.5; c.beginPath(); c.roundRect(x, y, 14, 25, 7); c.stroke(); c.fillStyle = C.tru; c.beginPath(); c.arc(x + 7, y + 18, 4.6, 0, 7); c.fill(); } });
 function digits(g, s) {
   ground(g, { grid: 0.3 });
   const t = s.lt;
   if (!DIG.cw) { DIG.cw = g.measure('0', { size: DIG.size, font: 'mono' }); DIG.x0 = (W - DIG.cw * PERROW) / 2; }
   g.text(`${fmt(1000)} switches`, W / 2, 112, { size: 36, font: 'mono', weight: 700, color: C.muted, alpha: fade(t, 0.0, 0.3) * (1 - fade(t, 1.0, 0.3)) });
+  const crowd = 1 - seg(t, 1.05, 1.5); if (crowd > 0) g.with(c => { c.globalAlpha = crowd; c.drawImage(THOUSAND, 0, 0); });   // the thousand, before the number
   const k = backOut(seg(t, 1.1, 1.6));
   if (k > 0) {
     const size = 140 * k, sw = g.measure('settings', { size: 56, font: 'sans' });
@@ -188,7 +191,7 @@ function odometer(g, s) {
 export default {
   id: 'c0',
   shots: {
-    t0: [titleCard(1)],
+    t0: [cover(1)],
     a1: [puzzle],
     a2: [check],
     a3: [{ draw: digits, w: 5.1 }, { draw: odometer, w: 2.9 }],

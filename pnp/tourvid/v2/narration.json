@@ -28,7 +28,8 @@
     },
     {
      "id": "a2",
-     "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts."
+     "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts.",
+     "hold": 2.0
     },
     {
      "id": "a3",
@@ -79,7 +80,8 @@
     },
     {
      "id": "c2",
-     "text": "The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity. Small circuits without NOT gates cannot find cliques."
+     "text": "The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity. Small circuits without NOT gates cannot find cliques.",
+     "hold": 2.0
     },
     {
      "id": "c3",
@@ -108,15 +110,18 @@
     },
     {
      "id": "d2",
-     "text": "Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it."
+     "text": "Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it.",
+     "say": "Relativization, nineteen seventy-five: an argument that works the same in every world with a magic helper cannot settle it."
     },
     {
      "id": "d3",
-     "text": "Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits."
+     "text": "Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.",
+     "say": "Natural proofs, nineteen ninety-four: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits."
     },
     {
      "id": "d4",
-     "text": "Algebrization, 2008: even the algebraic tricks behind some famous results fall short."
+     "text": "Algebrization, 2008: even the algebraic tricks behind some famous results fall short.",
+     "say": "Algebrization, two thousand eight: even the algebraic tricks behind some famous results fall short."
     },
     {
      "id": "d5",

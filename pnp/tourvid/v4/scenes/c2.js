@@ -12,7 +12,7 @@ import { machine, hatch, climber, arrow, fade } from './lib.js';
 function views(g, s) {
   ground(g);
   const lt = s.lt, X0 = 300;
-  g.text('Bill Gasarch · 2019 poll', 960, 170, { size: 64, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 2.8) });
+  g.text('Bill Gasarch · 2019 poll', 960, 170, { size: 64, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 2.2) });
   const ma = fade(lt, 3.9);
   const w1 = g.measure('most believe ', { size: 50, font: 'sans', weight: 700 }), w2 = g.measure('P ≠ NP', { size: 50, font: 'mono', weight: 700 });
   g.text('most believe ', 960 - (w1 + w2) / 2, 270, { size: 50, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: ma });
@@ -25,7 +25,7 @@ function views(g, s) {
   for (let x = X0 + 160; x < W; x += 160) g.line(x, 752, x, 768, { color: C.muted, width: 2, glow: 0, alpha: na * 0.6 });
   g.line(X0, 760, W, 760, { color: C.muted, width: 2, glow: 0, alpha: na * 0.6 });
   // two views, first as ghosts, then named: Equal soon, Not equal far off
-  const ghost = 0.22 * fade(lt, 1.2, 0.6);
+  const ghost = 0.45 * fade(lt, 0.4, 0.5);
   const pb = easeOut(seg(lt, 6.6, 7.5)), pr = easeInOut(seg(lt, 8.4, 11.4));
   arrow(g, X0, 500, 560, 500, { color: C.eq, width: 9, head: 30, alpha: Math.max(ghost, pb > 0 ? 1 : 0), p: pb > 0 ? pb : 1 });
   arrow(g, X0, 680, 1980, 680, { color: C.neq, width: 9, head: 30, alpha: Math.max(ghost, pr > 0 ? 1 : 0), p: pr > 0 ? pr : 1 });

@@ -67,17 +67,7 @@ export function rope(g, { y = 540, x0 = 160, x1 = 1760, lean = 0, p = 1, width =
   g.dot(kx, y, 14 * e, { color: C.amber, alpha });
 }
 
-// Title card for the silent first slot: series name, chapter number, title, and the rope drawing itself.
-export function titleCard(n) {
-  return { draw(g, s) {
-    ground(g, { grid: 0.35 });
-    const a = easeOut(seg(s.t, 0, 0.6)), out = 1 - seg(s.t, s.dur - 0.35, s.dur);
-    g.text('P VS NP  ·  A GUIDED TOUR', W / 2, 330, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: a * out, spacing: 6 });
-    g.text(`Chapter ${n} of 6`, W / 2, 420, { size: 54, font: 'sans', weight: 700, color: C.muted, alpha: a * out });
-    g.text(TITLES[n], W / 2, 540, { size: 150, font: 'title', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.2, 0.9)) * out });
-    rope(g, { y: 680, x0: 560, x1: 1360, p: seg(s.t, 0.3, 1.6), lean: 0.4 * easeInOut(seg(s.t, 1.4, 4.4)), alpha: out });
-  } };
-}
+// Title cards: hero.js (chapters 0 and 6) and covers.js (chapters 1 to 5).
 
 // End card, held after the last line: what this was, what's next, and the credits.
 export function endCard(n) {

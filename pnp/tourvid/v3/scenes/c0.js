@@ -2,7 +2,8 @@
 // (classes expected to differ were proved the same), and the old advice to keep Friday afternoon for P = NP.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, backOut, clamp, lerp } from '../../src/ease.js';
-import { ground, titleCard } from '../../src/series.js';
+import { ground } from '../../src/series.js';
+import { cover } from '../../src/covers.js';
 import { fin, box, strike } from './lib.js';
 
 // a1: Gasarch's third poll (SIGACT News, March 2019, asked 2018): 124 answers, 109 said P ≠ NP and 15 said P = NP (F2.1).
@@ -107,7 +108,7 @@ function friday(g, s) {
 export default {
   id: 'c0',
   shots: {
-    t0: [titleCard(3)],
+    t0: [cover(3)],
     a1: [poll],
     a2: [classes],
     a3: [friday],

@@ -2,7 +2,8 @@
 // then Fortnow's line from the last poll.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp } from '../../src/ease.js';
-import { ground, titleCard, wrap } from '../../src/series.js';
+import { ground, wrap } from '../../src/series.js';
+import { cover } from '../../src/covers.js';
 import { fade, header, blend, dashed } from './lib.js';
 
 // a1: "Ask complexity theorists, and most will tell you that P ≠ NP." The equals sign is struck through on "does not
@@ -95,7 +96,7 @@ function elvis(g, s) {
 export default {
   id: 'c0',
   shots: {
-    t0: [titleCard(2)],
+    t0: [cover(2)],
     a1: [symbol],
     a2: [polls],
     a3: [elvis],
