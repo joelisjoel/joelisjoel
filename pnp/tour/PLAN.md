@@ -105,6 +105,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     0 to 5 (the voice fills 86-87%, guideline 85%); "300" on screen in chapter 1 when it is said; captions over 17 characters
     a second in chapters 0, 1, 4 and 6; a listen to "Mulmuley" in chapter 5; softer 2-5 kHz music in chapters 5 and 6; a
     separate caption file for YouTube.
+    **First in that cut:** chapter 0's c5 and c7 and chapter 6's d3 say the maps "have not changed since Dec 13" and give the
+    pull as 525 to 437. OpenGoat's map *file* stopped then; the work didn't. Say so, and give the pull at the file's own
+    date (757 to 636). Until then the site carries a correction beside each (`FIX` in `pipeline/site_tour.py`, tied to the
+    file, so it goes when the new cut lands).
 16b. Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
     3's 14 lines (684 words: show the six that matter most, fold the rest) and its four news items (251: show two); chapter
@@ -115,6 +119,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
 
 ## Log (newest first)
+- Sat Dec 26, 10:55pm PT, iteration 17: a correction, from a reader's question. The page, two videos and our status notes read
+  "OpenGoat's map hasn't changed since Dec 13" as if the work had stopped. The map is one public file, and only the file
+  stopped: 101,550 of the 104,308 contributed steps accepted since then aren't on it, and all 46,335 from before are. New
+  `pipeline/map_state.py` tests this on every refresh. While the file is stale, the pull is held at the file's own date
+  (757 to 636; it had been fading to 525 and 437 for no reason in the record), the rope ends there, every count read from
+  the map carries its date, the watch row says "can't tell yet", and `news_v2.py` says the map is stale. Record refreshed
+  (Dec 27, 06:51 UTC: 401,031 lemmas, 295,302 checked, 44,716 refuted). Next: 16b, then 18. Blocked: nothing.
 - Sat Dec 26, 8:28pm PT, iteration 16: the guided tour is live as a draft (site pull request 29, merged at the version
   Quality passed; checked live on desktop and iPhone 13: errors 0, policy errors 0, contributor names 0 of 391).
   Quality's small notes are fixed in the source: Fortnow and Gasarch lines dated, the covering puzzle's open steps counted

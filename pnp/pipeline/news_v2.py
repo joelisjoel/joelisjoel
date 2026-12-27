@@ -48,11 +48,12 @@ for p in J(os.path.join(D, 'map.json'))['programs']:
 
 name = {'eq': 'Equal', 'ne': 'Not equal'}
 po = {s: old['sides'][s]['pull'] for s in name}; pn = {s: new['sides'][s]['pull'] for s in name}
+moved = any(old['sides'][s][k] != new['sides'][s][k] for s in name for k in ('last_change', 'units', 'counts'))   # a pull can only be news when the map itself changed
 for s in name:
-    if po[s] and abs(pn[s] - po[s]) / po[s] >= 0.10:
+    if moved and po[s] and abs(pn[s] - po[s]) / po[s] >= 0.10:
         big.append(f'{name[s]} pull moved {po[s]} -> {pn[s]} ({(pn[s] - po[s]) / po[s]:+.0%})')
 lead = lambda p: 'eq' if p['eq'] > p['ne'] else 'ne'
-if lead(po) != lead(pn):
+if moved and lead(po) != lead(pn):
     big.append(f'the lead changed: {name[lead(po)]} -> {name[lead(pn)]}')
 
 print('Record', old['generated_at'][:16], '->', new['generated_at'][:16])
@@ -65,6 +66,10 @@ for s in name:
     ch = {k: (so['counts'].get(k, 0), v) for k, v in sn['counts'].items() if so['counts'].get(k, 0) != v}
     print(f"{name[s]}: pull {po[s]} -> {pn[s]}; units {so['units']:,} -> {sn['units']:,}; last change {sn['last_change']}; "
           + (', '.join(f'{k} {a:,} -> {b:,}' for k, (a, b) in ch.items()) or 'counts unchanged'))
+m = new.get('map') or {}
+if m.get('stale'):   # say this in every status: a map that stands still is not a side that stands still
+    print(f"MAP FILE STALE: last changed {m['changed_at'][:16]}; {m['missing']:,} of {m['credited_since']:,} steps credited since then are not on it. "
+          "The side lines above describe the map of that date. Never report them as 'no movement'.")
 print(f"Pull ratio (Not equal / Equal): {po['ne'] / po['eq']:.2f} -> {pn['ne'] / pn['eq']:.2f}")
 st = head.get('status') or {}
 if st.get('headline'): print(f"OpenGoat's latest headline ({st.get('at', '')[:16]}): {st['headline']}")

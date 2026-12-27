@@ -21,7 +21,8 @@ from datetime import datetime
 D, OUT = sys.argv[1:3]
 J = lambda *p: json.load(open(os.path.join(D, *p)))
 head, m = J('head.json'), J('map.json')
-now = datetime.fromisoformat(head['generated_at'].replace('Z', '+00:00')).timestamp()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from map_state import map_state, ts
+MAP = map_state(D); now = ts(MAP['pull_at'])   # ages count to the map's own date when the file has stopped updating: a frozen map must not fade
 SERVICE_MIN, DECAY, PARK = 0.12, 2 / 3, 1 / 6
 SETTLES = re.compile(r'\bP\s*(!=|≠|=|is not|equals|is)\s*NP\b|\bP\s*(?:!=|≠)\s*NP\b|NP\s*(?:⊄|is not (?:in|contained in))\s*P/poly', re.I)
 titles = {}
@@ -94,7 +95,7 @@ for p in m['programs']:
 # compact output: per side, rows [cat, status, hope or service x1000, reach-to-question x1000, deps (field only)]
 CAT = ['field', 'parked', 'endzone', 'stands', 'refuted', 'withdrawn', 'truth']
 STC = {'c': 0, 'j': 1, 'w': 2, 'r': 3, 'b': 4, 'x': 5}
-res = {'generated_at': head['generated_at'], 'counters': head['counters'], 'cats': CAT, 'service_min': SERVICE_MIN, 'sides': {}, 'titles': {}, 'notes': {}}
+res = {'generated_at': head['generated_at'], 'pull_at': MAP['pull_at'], 'map': MAP, 'counters': head['counters'], 'cats': CAT, 'service_min': SERVICE_MIN, 'sides': {}, 'titles': {}, 'notes': {}}
 for s, sd in sides.items():
     us = sd['units']; idx = {u['id']: k for k, u in enumerate(us)}
     rows = []

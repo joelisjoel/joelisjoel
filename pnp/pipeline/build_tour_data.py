@@ -218,6 +218,7 @@ except FileNotFoundError: res['latest_news'] = []
 res['record'] = {k: head['counters'].get(k) for k in ('lemmas', 'checked', 'refuted')}
 if TUG:
     tug = json.load(open(TUG)); assert tug['generated_at'] == res['generated_at'], 'tug_v2.json is from another record'
+    res['map'] = tug['map']   # when the map file last changed, and whether it still keeps up with the record (map_state.py)
     for k, s in (('eq', '-1'), ('ne', '1')):
         res['sides'][k]['pull'] = tug['sides'][s]['pull']; res['sides'][k]['zones'] = tug['sides'][s]['count']
 CUT = re.compile(r'^piece \d+ of \d+ of a certified cut \(depth (\d+)\)')
@@ -255,7 +256,7 @@ if TUG:
         res['sides'][k]['strands']['lead_champ'] = bool(w & allu and sum(hope(ids[j]) for j in w & allu) > lp / 2)
 res['champions'] = {k: res.get('champions', {}).get(k, {'side': cs, 'lines': 0, 'units': 0, 'counts': {}, 'top': []}) for k, cs, _ in CHAMPS}
 if os.path.exists(os.path.join(D, 'tug_hist.json')):
-    th = J('tug_hist.json'); assert abs(th['end'] - datetime.fromisoformat(res['generated_at'].replace('Z', '+00:00')).timestamp()) < 1, 'tug_hist.json is from another record'
+    th = J('tug_hist.json'); assert abs(th['end'] - datetime.fromisoformat(tug['pull_at'].replace('Z', '+00:00')).timestamp()) < 1, 'tug_hist.json is from another record'
     E, N, K = th['sides']['-1']['pull'], th['sides']['1']['pull'], th['keys']
     FIELD = th['cats'].index('field'); EO, NO = [c[FIELD] for c in th['sides']['-1']['count']], [c[FIELD] for c in th['sides']['1']['count']]
     both = lambda i: min(E[i], N[i]) >= 10                     # both sides under way (the first hours are a few steps each)
