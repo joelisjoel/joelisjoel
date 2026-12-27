@@ -134,7 +134,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
 ## Log (newest first)
-- Sun Dec 27, 1:05pm PT: Quality sent PR 51 back with one fix, and it was right. The line re-voiced in iteration 24 (chapter 3, `b2`) was
+- Sun Dec 27, 12:46pm PT: Quality sent PR 51 back with one fix, and it was right. The line re-voiced in iteration 24 (chapter 3, `b2`) was
   written by hand and skipped the name table, so Agrawal, Kayal and Saxena lost their readings. `_gen/scripts.py` now runs
   the table over hand-written lines too. A first note here also said "Moshe" had been read as one syllable: it hadn't, in any cut;
   only a bare test was. It has the house reading again. Rule: when a line is re-voiced, read its new `say` in narration.json.
