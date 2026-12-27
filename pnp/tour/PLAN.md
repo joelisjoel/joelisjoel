@@ -134,6 +134,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
 ## Log (newest first)
+- Sun Dec 27, 1:24pm PT: chapters 1 to 5 are live (site PR 51, Quality PASS at 1dd8d37; the live files match it, clean at desktop and iPhone sizes):
+  joelisjoel.org/projects/pnp/tour/. From the pass, for chapters 0 and 6 at their next cut: the two-corner credits (17b has it).
+  Next: a side reading each run; the live rope (18) on Mon Dec 28; the next record refresh from 11:16pm PT. Blocked: expert photos.
 - Sun Dec 27, 12:46pm PT: Quality sent PR 51 back with one fix, and it was right. The line re-voiced in iteration 24 (chapter 3, `b2`) was
   written by hand and skipped the name table, so Agrawal, Kayal and Saxena lost their readings. `_gen/scripts.py` now runs
   the table over hand-written lines too. A first note here also said "Moshe" had been read as one syllable: it hadn't, in any cut;
