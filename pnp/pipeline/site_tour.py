@@ -91,7 +91,7 @@ def chapter(m):
     if not a: secs.append(s)
     sha = git('log', '-1', '--format=%H', '--', f'tourvid/v{k}/sources.md')   # the commit that last wrote this chapter's sources
     assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
-    nav.append(f'  <li><a href="#{cid}"><b>{'+' if a else k}</b>{title}</a></li>')
+    nav.append(f'  <li><a href="#{cid}"><b>{'+' if a else k}</b>{a.get('nav') or title}</a></li>')
     src = f'/projects/pnp/videos/{name}.mp4?v={q(mp4)}'
     return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">{num}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
             f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/{name}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n'
