@@ -83,7 +83,7 @@ secs, nav = [], []
 def chapter(m):
     k = len(secs); cid, title, text = m.group(1), m.group(2), m.group(3)
     mp4, jpg = (os.path.join(vids, f'pnp-tour-{k}{x}') for x in ('.mp4', '-poster.jpg'))
-    tm = json.loads(rd('tourvid', f'v{k}', 'timing.json')); s = int(tm['total'] + tm['hold'] + 0.5); secs.append(s)
+    tm = json.loads(rd('tourvid', f'v{k}', 'timing.json')); s = int(tm['total'] + tm['hold']); secs.append(s)   # whole seconds, cut like the player's own clock
     sha = git('log', '-1', '--format=%H', '--', f'tourvid/v{k}/sources.md')   # the commit that last wrote this chapter's sources
     assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
     nav.append(f'  <li><a href="#{cid}"><b>{k}</b>{title}</a></li>')

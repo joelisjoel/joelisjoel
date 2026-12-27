@@ -117,8 +117,17 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
 18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
+19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Comes before 18.
+20. The page rule from Dec 26: the videos are the product; each chapter has 100 to 300 words and no trivial interactions.
+    `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
 ## Log (newest first)
+- Sat Dec 26, 11:58pm PT, iteration 19: chapter 5's chart at 2:05 is now the tug of war field: Equal's two expert lines left of the rope,
+  Not equal's six right, one dot for each step, open ones at the rope, proved ones behind, dated Dec 13 because the counts come
+  from the map file. Geometric complexity theory's place is empty. `beyond_champions` in tour.json counts the work not shown,
+  each step once. The page is rebuilt around the videos: seven of them, 126 to 179 words each (the long page is in
+  `pages/tour.html`'s history), with a download link and line-by-line sources under each. Charter written for the review video.
+  Next: 19. Blocked: the photo host (commons.wikimedia.org, upload.wikimedia.org) isn't reachable from the workspace yet.
 - Sat Dec 26, 11:12pm PT, iteration 18: a viewer read chapter 1's caption "Equal, meanwhile, tries to build." as cut off. It was
   whole, but the sentence had no ending: now "tries to build one fast method." Chapter 0's "One checked proof would." became
   "would settle it." New cuts of chapters 0, 1 and 6 on the record of Dec 27, 06:51 UTC, with the map-file lines rewritten and

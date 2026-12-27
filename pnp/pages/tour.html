@@ -21,9 +21,10 @@ h1{margin:0;font:800 clamp(36px,5.4vw,56px)/1.03 var(--disp);letter-spacing:-.01
 .find{margin:10px 0 0;max-width:60ch;font-size:19px;line-height:1.45}
 .asof{margin:10px 0 0;font:13px/1.4 var(--mono);color:var(--muted)}
 .asof a{color:inherit}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
-nav ol{display:flex;gap:4px;margin:0 auto;max-width:1240px;padding:4px max(4vw,16px);list-style:none;overflow-x:auto;scrollbar-width:none}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--rule);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+nav ol{display:flex;gap:4px;margin:0 auto;max-width:1240px;padding:4px 0;list-style:none;overflow-x:auto;scrollbar-width:none}
 nav li{flex:none}
+nav li:first-child a{padding-left:0}
 nav a{display:block;padding:12px 10px;border-radius:6px;font:600 14px/1.2 system-ui,sans-serif;color:var(--fg);text-decoration:none;white-space:nowrap}
 nav a:hover{background:var(--card)}
 nav b{font:600 12px var(--mono);color:var(--muted);margin-right:6px}
