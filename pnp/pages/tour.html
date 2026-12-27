@@ -1,4 +1,4 @@
-<!-- The guided tour: seven videos, each with 100 to 300 words (Joel, Dec 26, item 9: "The explainers are the main product").
+<!-- The guided tour: seven chapters and a review, one video each, each with 100 to 300 words (Joel, Dec 26, item 9: "The explainers are the main product").
      A template: pipeline/site_tour.py fills every {name} from tour.json, tourvid/ and the site's videos. The long page this
      replaced, with its interactive pictures, is in this file's history (before Dec 27, 2026). -->
 <style>
@@ -52,7 +52,7 @@ footer a{color:inherit}
 <header class="band"><div class="wrap">
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
-  <p class="find">Nobody has proved either answer. {n_videos} short videos, {minutes} minutes in all, show what each side would have to prove and which lines of argument look strongest.</p>
+  <p class="find">Nobody has proved either answer. {n_videos} short videos, {minutes} minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>.</p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of {asof} · a draft</p>
 </div></header>
 
@@ -125,6 +125,17 @@ footer a{color:inherit}
     <li>Two AI labs claimed VP ≠ VNP, the algebraic cousin of P ≠ NP, in November. Watch whether experts confirm it, and whether its method works for ordinary circuits. <span class="src"><a href="https://scottaaronson.blog/?p=10362">Aaronson, Nov 24</a></span></li>
     <li>For Equal: a fast method for any NP-complete problem.</li>
     <li>{flag_say}</li>
+  </ul>
+</section>
+
+<section class="band" id="review" data-t="Is OpenGoat getting closer?" data-v="8" data-file="pnp-2026-12-27" data-num="Review, Dec 27">
+  <p class="lede">OpenGoat's record nearly doubled in three weeks. Four tests of whether that brings an answer closer.</p>
+  <ul class="pts">
+    <li><b>Is there a road?</b> Drawn, not built. One fast rule for three-colouring every graph would prove P = NP, but finding that rule is the whole question again. "We are not there, and we do not yet know it can be done." <span class="src">OpenGoat, Dec 19</span></li>
+    <li><b>Has it reached a milestone?</b> None that we found.</li>
+    <li><b>Is the gap closing?</b> Not shown. On Dec 8 it proved a limit on circuits with few NOT gates. Three hours later came the finding that easy problems share that kind of limit, so it can't tell easy from hard. OpenGoat closed the line itself.</li>
+    <li><b>Does it correct itself?</b> Mostly. It publishes what fails. One doubt from Dec 7 still shows no answer.</li>
+    <li>Our reading: steady at checking mathematics, with no sign yet that the question itself is closer. The next real step, OpenGoat says, is "a method that survives negation": one that still works when circuits may use NOT gates. <span class="src">OpenGoat, Dec 24</span></li>
   </ul>
 </section>
 </main>

@@ -1,0 +1,211 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Is OpenGoat getting closer?",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "OpenGoat's AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?",
+     "start": 5.0,
+     "speech": 11.648,
+     "dur": 12.0
+    },
+    {
+     "id": "a2",
+     "text": "A review of the approach: where the effort goes, what it has reached, and its blind spots.",
+     "start": 17.0,
+     "speech": 5.184,
+     "dur": 5.5
+    }
+   ],
+   "dur": 22.5
+  },
+  {
+   "id": "c1",
+   "title": "Eight lines of attack",
+   "start": 22.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "We follow eight lines of attack. Most have won something easier. None has reached P vs NP.",
+     "start": 22.5,
+     "speech": 6.4,
+     "dur": 9.0
+    },
+    {
+     "id": "b2",
+     "text": "Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams' method, Timothy Gowers picked direct circuit bounds, and Ketan Mulmuley picked geometric complexity theory.",
+     "start": 31.5,
+     "speech": 11.690666666666667,
+     "dur": 12.0
+    },
+    {
+     "id": "b3",
+     "text": "Three experts, three answers. And we found no published odds on any single line.",
+     "start": 43.5,
+     "speech": 5.0986666666666665,
+     "dur": 5.5
+    },
+    {
+     "id": "b4",
+     "text": "OpenGoat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own.",
+     "start": 49.0,
+     "speech": 13.546666666666667,
+     "dur": 14.0
+    }
+   ],
+   "dur": 40.5
+  },
+  {
+   "id": "c2",
+   "title": "Four tests",
+   "start": 63.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So, is it getting closer? Four tests. One: is there a road? On the Equal side, there is. A single fast rule that settles three-colouring on every graph would prove P = NP.",
+     "start": 63.0,
+     "speech": 10.688,
+     "dur": 11.0
+    },
+    {
+     "id": "d2",
+     "text": "But that rule is the whole question in another form. OpenGoat wrote on December 19th: we are not there, and we do not yet know it can be done.",
+     "start": 74.0,
+     "speech": 8.661333333333333,
+     "dur": 9.0
+    },
+    {
+     "id": "d2b",
+     "text": "And on the Not equal side, one line says of itself: today, no method on record.",
+     "start": 83.0,
+     "speech": 5.418666666666667,
+     "dur": 6.0
+    },
+    {
+     "id": "d3",
+     "text": "Two: has OpenGoat reached a milestone? None that we found. On December 24th, it machine-checked a famous limit on circuits without NOT gates. The argument dates from the 1980s.",
+     "start": 89.0,
+     "speech": 11.541333333333334,
+     "dur": 12.0
+    }
+   ],
+   "dur": 38.0
+  },
+  {
+   "id": "c3",
+   "title": "The line it closed",
+   "start": 101.0,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Three: is the gap closing? Follow one line. Its goal: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed.",
+     "start": 101.0,
+     "speech": 9.578666666666667,
+     "dur": 10.0
+    },
+    {
+     "id": "e2",
+     "text": "Allow enough NOT gates, and that would prove P \u2260 NP. On December 8th, OpenGoat proved it for about half that many, and the proof checked.",
+     "start": 111.0,
+     "speech": 8.938666666666666,
+     "dur": 9.5
+    },
+    {
+     "id": "e3",
+     "text": "Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count.",
+     "start": 120.5,
+     "speech": 7.210666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "e4",
+     "text": "A floor that easy and hard problems share can't tell them apart. So OpenGoat closed the line, and wrote: it is not by itself progress on P vs NP.",
+     "start": 128.5,
+     "speech": 9.706666666666667,
+     "dur": 10.5
+    }
+   ],
+   "dur": 38.0
+  },
+  {
+   "id": "c4",
+   "title": "Corrections and blind spots",
+   "start": 139.0,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Four: does it correct itself? Mostly. It publishes what fails, and closes lines that reach a wall. But one doubt from December 7th still shows no answer.",
+     "start": 139.0,
+     "speech": 9.685333333333332,
+     "dur": 10.0
+    },
+    {
+     "id": "f2",
+     "text": "Now the blind spots, some of which OpenGoat names itself. Small cases: Not equal's biggest line, by December 13th, was about a single table, 25 by 30. P vs NP is about every size.",
+     "start": 149.0,
+     "speech": 13.077333333333334,
+     "dur": 13.5
+    },
+    {
+     "id": "f3",
+     "text": "A road that may be closed: Equal's biggest line asks how small a determinant can equal the permanent. If November's VP \u2260 VNP proofs hold, it can't stay small as grids grow.",
+     "start": 162.5,
+     "speech": 12.074666666666667,
+     "dur": 12.5
+    },
+    {
+     "id": "f4",
+     "text": "And the count itself. It nearly doubled in three weeks, and no milestone we track fell with it.",
+     "start": 175.0,
+     "speech": 5.525333333333333,
+     "dur": 6.0
+    }
+   ],
+   "dur": 42.0
+  },
+  {
+   "id": "c5",
+   "title": "Steady or illusory?",
+   "start": 181.0,
+   "lines": [
+    {
+     "id": "g1",
+     "text": "So, steady or illusory? Steady, at checking mathematics and at saying what doesn't count. But nothing we found shows the question itself is closer.",
+     "start": 181.0,
+     "speech": 8.874666666666666,
+     "dur": 9.5
+    },
+    {
+     "id": "g2",
+     "text": "If OpenGoat stays the course, expect a growing library of checked facts. A breakthrough could stand on it. But the next real step, OpenGoat says, is a method that survives negation.",
+     "start": 190.5,
+     "speech": 10.773333333333333,
+     "dur": 11.5
+    },
+    {
+     "id": "g3",
+     "text": "So don't watch the count. Watch for the method.",
+     "start": 202.0,
+     "speech": 3.029333333333333,
+     "dur": 3.5
+    }
+   ],
+   "dur": 24.5
+  }
+ ],
+ "total": 205.5,
+ "hold": 6.0
+}

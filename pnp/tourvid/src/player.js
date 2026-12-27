@@ -17,7 +17,11 @@ import { clamp, seg, easeOut, rng } from './ease.js';
 
 const CAPTION = { size: 40, maxW: 1560, y: H - 84 };  // bottom row inside title-safe (5% from the edge), Ops ruling Dec 25
 const MARK = { text: '@joelisjoel', size: 28, x: 1824, y: 1000 };          // the house style's lower-right credit, on every frame
-const LAST_ROW = 1270;                                                    // a caption's bottom row stays this narrow, clear of the credit
+let LAST_ROW = 1270;                                                      // a caption's bottom row stays this narrow, clear of the credit
+// The two-corner credits (house video style 20261227a, Joel's pick of Dec 27), for videos with an overlays.json:
+// { group, date, data, mark, with }. The stamp upper left, "data by" over "art by" lower right; captions stay between.
+let OV = null;
+const OVT = { size: 24, x0: 96, x1: 1824, y0: 72, rows: [972, 1008] };
 const WIPE_S = 0.25;
 
 const V = new URLSearchParams(location.search).get('v') || 'v0';
@@ -25,6 +29,8 @@ export async function createPlayer(canvas, { captions = true, only = null } = {}
   const timing = await (await fetch(`../${V}/timing.json`, { cache: 'no-store' })).json();
   capTimes = await fetch(`../${V}/captions.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}, () => ({}));
   for (const f of [`400 40px ${FONT.mono}`, `700 40px ${FONT.mono}`, `700 40px ${FONT.title}`, `400 40px ${FONT.sans}`, `700 40px ${FONT.sans}`]) await document.fonts.load(f);
+  OV = await fetch(`../${V}/overlays.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null, () => null);
+  if (OV) { CAPTION.size = 38; CAPTION.maxW = 900; LAST_ROW = 880; }
   let endCard = null;
   try { endCard = (await import(`../${V}/scenes/end.js?v=${Date.now()}`)).default; } catch (e) { console.error('end card load failed', e); }
   const HOLD = only ? 0 : (timing.hold || 0);
@@ -111,9 +117,9 @@ function chapterStamp(g, ch, t) {
   if (t > 1.8) return;
   const num = String(ch.n ?? ch.id.replace(/\D/g, ''));
   const a = t < 0.12 ? t / 0.12 : clamp((1.8 - t) / 0.3);
-  const y = 96, h = 64;
-  const w = 130 + g.measure(ch.title.toUpperCase(), { size: 40, font: 'title', weight: 700, spacing: 2 });
-  const x = 96 - (1 - easeOut(t / 0.2)) * 420;
+  const y = OV ? 84 : 96, h = 64;
+  const w = (OV ? 114 : 130) + g.measure(ch.title.toUpperCase(), { size: 40, font: 'title', weight: 700, spacing: 2 });
+  const x = OV ? 1824 - w + (1 - easeOut(t / 0.2)) * 420 : 96 - (1 - easeOut(t / 0.2)) * 420;   // two-corner videos: upper right, clear of the date
   g.with(c => { c.globalAlpha = a; c.fillStyle = 'rgba(9,12,11,0.9)'; c.fillRect(x, y - h / 2, w, h); c.fillStyle = C.amber; c.fillRect(x, y + h / 2 - 3, w, 3); });
   g.text(num.padStart(2, '0'), x + 22, y + 2, { size: 26, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: a });
   g.text(ch.title.toUpperCase(), x + 92, y + 3, { size: 40, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: a, spacing: 2 });
@@ -171,7 +177,15 @@ function wrap(g, text) {
 }
 
 // The artist's handle, lower right inside title-safe, for the whole video.
-function mark(g, T) { g.text(MARK.text, MARK.x, MARK.y, { size: MARK.size, font: 'mono', weight: 700, color: C.muted, align: 'right' }); }   // from frame one, which is the thumbnail
+function mark(g, T) {
+  if (OV) {
+    const o = { size: OVT.size, font: 'mono', color: C.muted };
+    g.text(`${OV.group} · ${OV.date}`, OVT.x0, OVT.y0, { ...o, align: 'left' });
+    [`data by ${OV.data}`, `art by ${OV.mark}${OV.with ? ' + ' + OV.with : ''}`].forEach((t, i) => g.text(t, OVT.x1, OVT.rows[i], { ...o, align: 'right' }));
+    return;
+  }
+  g.text(MARK.text, MARK.x, MARK.y, { size: MARK.size, font: 'mono', weight: 700, color: C.muted, align: 'right' });   // from frame one, which is the thumbnail
+}
 
 // A soft vignette.
 function vignette(g) {

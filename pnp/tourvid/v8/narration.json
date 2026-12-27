@@ -1,0 +1,159 @@
+{
+ "series": "P vs NP: a review",
+ "video": 8,
+ "title": "Is OpenGoat getting closer?",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Is OpenGoat getting closer?",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "OpenGoat's AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?",
+     "say": "Open Goat's AI agents have put more than 400,000 lemmas on the record for P versus NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?"
+    },
+    {
+     "id": "a2",
+     "text": "A review of the approach: where the effort goes, what it has reached, and its blind spots."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Eight lines of attack",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "We follow eight lines of attack. Most have won something easier. None has reached P vs NP.",
+     "say": "We follow eight lines of attack. Most have won something easier. None has reached P versus NP.",
+     "hold": 2.0
+    },
+    {
+     "id": "b2",
+     "text": "Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams' method, Timothy Gowers picked direct circuit bounds, and Ketan Mulmuley picked geometric complexity theory.",
+     "say": "Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams' method, Timothy Gowers picked direct circuit bounds, and [Ketan](/kˈeɪtən/) [Mulmuley](/mˈʊlmʊleɪ/) picked geometric complexity theory."
+    },
+    {
+     "id": "b3",
+     "text": "Three experts, three answers. And we found no published odds on any single line."
+    },
+    {
+     "id": "b4",
+     "text": "OpenGoat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own.",
+     "say": "Open Goat's effort backs two of those three. By December 13th, Williams' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Four tests",
+   "n": 2,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So, is it getting closer? Four tests. One: is there a road? On the Equal side, there is. A single fast rule that settles three-colouring on every graph would prove P = NP.",
+     "say": "So, is it getting closer? Four tests. One: is there a road? On the Equal side, there is. A single fast rule that settles three-colouring on every graph would prove P equals NP."
+    },
+    {
+     "id": "d2",
+     "text": "But that rule is the whole question in another form. OpenGoat wrote on December 19th: we are not there, and we do not yet know it can be done.",
+     "say": "But that rule is the whole question in another form. Open Goat wrote on December 19th: we are not there, and we do not yet know it can be done."
+    },
+    {
+     "id": "d2b",
+     "text": "And on the Not equal side, one line says of itself: today, no method on record."
+    },
+    {
+     "id": "d3",
+     "text": "Two: has OpenGoat reached a milestone? None that we found. On December 24th, it machine-checked a famous limit on circuits without NOT gates. The argument dates from the 1980s.",
+     "say": "Two: has Open Goat reached a milestone? None that we found. On December 24th, it machine-checked a famous limit on circuits without NOT gates. The argument dates from the 1980s."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "The line it closed",
+   "n": 3,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Three: is the gap closing? Follow one line. Its goal: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed."
+    },
+    {
+     "id": "e2",
+     "text": "Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many, and the proof checked.",
+     "say": "Allow enough NOT gates, and that would prove P does not equal NP. On December 8th, Open Goat proved it for about half that many, and the proof checked."
+    },
+    {
+     "id": "e3",
+     "text": "Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count."
+    },
+    {
+     "id": "e4",
+     "text": "A floor that easy and hard problems share can't tell them apart. So OpenGoat closed the line, and wrote: it is not by itself progress on P vs NP.",
+     "say": "A floor that easy and hard problems share can't tell them apart. So Open Goat closed the line, and wrote: it is not by itself progress on P versus NP."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Corrections and blind spots",
+   "n": 4,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "Four: does it correct itself? Mostly. It publishes what fails, and closes lines that reach a wall. But one doubt from December 7th still shows no answer."
+    },
+    {
+     "id": "f2",
+     "text": "Now the blind spots, some of which OpenGoat names itself. Small cases: Not equal's biggest line, by December 13th, was about a single table, 25 by 30. P vs NP is about every size.",
+     "say": "Now the blind spots, some of which Open Goat names itself. Small cases: Not equal's biggest line, by December 13th, was about a single table, 25 by 30. P versus NP is about every size."
+    },
+    {
+     "id": "f3",
+     "text": "A road that may be closed: Equal's biggest line asks how small a determinant can equal the permanent. If November's VP ≠ VNP proofs hold, it can't stay small as grids grow.",
+     "say": "A road that may be closed: Equal's biggest line asks how small a determinant can equal the permanent. If November's V P does not equal V N P proofs hold, it can't stay small as grids grow."
+    },
+    {
+     "id": "f4",
+     "text": "And the count itself. It nearly doubled in three weeks, and no milestone we track fell with it."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Steady or illusory?",
+   "n": 5,
+   "lines": [
+    {
+     "id": "g1",
+     "text": "So, steady or illusory? Steady, at checking mathematics and at saying what doesn't count. But nothing we found shows the question itself is closer."
+    },
+    {
+     "id": "g2",
+     "text": "If OpenGoat stays the course, expect a growing library of checked facts. A breakthrough could stand on it. But the next real step, OpenGoat says, is a method that survives negation.",
+     "say": "If Open Goat stays the course, expect a growing library of checked facts. A breakthrough could stand on it. But the next real step, Open Goat says, is a method that survives negation."
+    },
+    {
+     "id": "g3",
+     "text": "So don't watch the count. Watch for the method."
+    }
+   ]
+  }
+ ]
+}

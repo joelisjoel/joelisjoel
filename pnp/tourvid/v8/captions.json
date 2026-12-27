@@ -1,0 +1,224 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat's AI agents have put more than 400,000 lemmas on the record for P vs NP,"
+  },
+  {
+   "at": 6.22,
+   "text": "almost 300,000 of them checked. Is that getting anyone closer to an answer?"
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "A review of the approach: where the effort goes, what it has reached, and its blind spots."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "We follow eight lines of attack. Most have won something easier. None has reached P vs NP."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams' method,"
+  },
+  {
+   "at": 5.3,
+   "text": "Timothy Gowers picked direct circuit bounds,"
+  },
+  {
+   "at": 7.8,
+   "text": "and Ketan Mulmuley picked geometric complexity theory."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Three experts, three answers. And we found no published odds on any single line."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat's effort backs two of those three."
+  },
+  {
+   "at": 2.56,
+   "text": "By December 13th, Williams' method had about 3,500 proved steps,"
+  },
+  {
+   "at": 7.32,
+   "text": "direct bounds about 2,800, and geometric complexity theory no line of its own."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "So, is it getting closer? Four tests. One: is there a road? On the Equal side, there is."
+  },
+  {
+   "at": 5.25,
+   "text": "A single fast rule that settles three-colouring on every graph would prove P = NP."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "But that rule is the whole question in another form."
+  },
+  {
+   "at": 3.03,
+   "text": "OpenGoat wrote on December 19th: we are not there, and we do not yet know it can be done."
+  }
+ ],
+ "d2b": [
+  {
+   "at": 0.0,
+   "text": "And on the Not equal side, one line says of itself: today, no method on record."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Two: has OpenGoat reached a milestone? None that we found."
+  },
+  {
+   "at": 3.7,
+   "text": "On December 24th, it machine-checked a famous limit on circuits without NOT gates."
+  },
+  {
+   "at": 8.37,
+   "text": "The argument dates from the 1980s."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Three: is the gap closing? Follow one line."
+  },
+  {
+   "at": 2.63,
+   "text": "Its goal: show that finding a clique, a group where everyone is linked,"
+  },
+  {
+   "at": 5.73,
+   "text": "takes huge circuits, even with some NOT gates allowed."
+  }
+ ],
+ "e2": [
+  {
+   "at": 0.0,
+   "text": "Allow enough NOT gates, and that would prove P ≠ NP."
+  },
+  {
+   "at": 4.1,
+   "text": "On December 8th, OpenGoat proved it for about half that many, and the proof checked."
+  }
+ ],
+ "e3": [
+  {
+   "at": 0.0,
+   "text": "Three hours later came an awkward finding."
+  },
+  {
+   "at": 2.58,
+   "text": "Easy problems have the same kind of floor, even much nearer the full count."
+  }
+ ],
+ "e4": [
+  {
+   "at": 0.0,
+   "text": "A floor that easy and hard problems share can't tell them apart."
+  },
+  {
+   "at": 3.68,
+   "text": "So OpenGoat closed the line, and wrote: it is not by itself progress on P vs NP."
+  }
+ ],
+ "f1": [
+  {
+   "at": 0.0,
+   "text": "Four: does it correct itself? Mostly."
+  },
+  {
+   "at": 2.44,
+   "text": "It publishes what fails, and closes lines that reach a wall."
+  },
+  {
+   "at": 5.97,
+   "text": "But one doubt from December 7th still shows no answer."
+  }
+ ],
+ "f2": [
+  {
+   "at": 0.0,
+   "text": "Now the blind spots, some of which OpenGoat names itself."
+  },
+  {
+   "at": 3.59,
+   "text": "Small cases: Not equal's biggest line,"
+  },
+  {
+   "at": 5.29,
+   "text": "by December 13th, was about a single table, 25 by 30. P vs NP is about every size."
+  }
+ ],
+ "f3": [
+  {
+   "at": 0.0,
+   "text": "A road that may be closed:"
+  },
+  {
+   "at": 1.63,
+   "text": "Equal's biggest line asks how small a determinant can equal the permanent."
+  },
+  {
+   "at": 5.79,
+   "text": "If November's VP ≠ VNP proofs hold, it can't stay small as grids grow."
+  }
+ ],
+ "f4": [
+  {
+   "at": 0.0,
+   "text": "And the count itself. It nearly doubled in three weeks, and no milestone we track fell with it."
+  }
+ ],
+ "g1": [
+  {
+   "at": 0.0,
+   "text": "So, steady or illusory?"
+  },
+  {
+   "at": 1.81,
+   "text": "Steady, at checking mathematics and at saying what doesn't count."
+  },
+  {
+   "at": 5.35,
+   "text": "But nothing we found shows the question itself is closer."
+  }
+ ],
+ "g2": [
+  {
+   "at": 0.0,
+   "text": "If OpenGoat stays the course, expect a growing library of checked facts."
+  },
+  {
+   "at": 4.2,
+   "text": "A breakthrough could stand on it."
+  },
+  {
+   "at": 5.75,
+   "text": "But the next real step, OpenGoat says, is a method that survives negation."
+  }
+ ],
+ "g3": [
+  {
+   "at": 0.0,
+   "text": "So don't watch the count. Watch for the method."
+  }
+ ]
+}

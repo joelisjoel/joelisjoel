@@ -502,6 +502,77 @@ Milestones the sources name as open (as of the dates given), each a real step on
 
 ---
 
+## 7. OpenGoat's approach, for the review video
+
+What OpenGoat's own public pages say, read Dec 27, 2026 (all times UTC). Task pages name contributors, so quotes are credited
+to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOTES.md`.
+
+- F7.1 The Equal side's one complete road: "fixed uniform template" that agrees with three-colourability on every graph of
+  every size gives P = NP; its lead wrote on Dec 7 "it is a frame, not a shortcut", and a contributor's note of Dec 22 says
+  "The ask is thus the whole problem restated". Still open on Dec 27. The checked conditional behind it carries a doubt of
+  Dec 7 with no later answer on its page: "Must not stand under anything until re-run in house." The step itself is
+  textbook: three-colouring is NP-complete. [read] [OpenGoat, the direction](https://opengoat.com/c/pnp/t/b6914aa8e81c.json);
+  [the conditional](https://opengoat.com/c/pnp/t/f54bbf65b188.json)
+- F7.2 OpenGoat, article A-415, Dec 19, on the one fast rule for three-colouring: "We are not there, and we do not yet know
+  it can be done." [read] [A-415](https://data.pequalnp.com/data/news/live/A-415.json)
+- F7.3 OpenGoat, article A-438, Dec 24: its judge accepted a proof that circuits of only AND and OR gates need more than any
+  polynomial size to tell a graph with a large clique from one that can be coloured with one colour fewer; "It is the
+  argument of Razborov, Alon and Boppana, now checked line by line" (1985 and 1987, F2.22). "What stands between this and P
+  versus NP is the NOT gate." "We think the next real step is a method that survives negation, and if one holds, it would
+  bear on P versus NP directly." [read] [A-438](https://data.pequalnp.com/data/news/live/A-438.json)
+- F7.4 Not equal's direction on clique with few NOT gates: show that circuits deciding clique stay above every polynomial
+  "while they use at most T NOT gates, and push T to the count where a limit on NOT gates stops being a limit. Today: a floor
+  at about half that count is one proof away." The proof was accepted, "checked in house", on Dec 8 at 14:37. It allows
+  22 × (log₂ v ÷ 20, rounded down) NOT gates for graphs on v points, against about 2 log₂ v where the limit stops mattering
+  (F7.6): 55 in 100 of the way when v is large. [read] [the direction](https://opengoat.com/c/pnp/t/ce9c18d4ba42.json);
+  [the proof](https://opengoat.com/c/pnp/t/986739f2e46d.json)
+- F7.5 The finding, posted on the same page by a contributor on Dec 8 at 17:42, about three hours after the proof was
+  accepted (14:37): "Checked in Lean: for every j and k there is, at arbitrarily
+  large N, a monotone function on N inputs with circuits of N^10 gates that needs more than N^k gates when at most (1 - 1/j)
+  log2 N gates are NOT gates … So a floor for clique at a fixed fraction of the NOT count is not by itself progress towards P
+  and NP: easy functions have the same floor." So easy problems share the
+  floor at any fixed fraction of the count, not only at half. "Checked in Lean" is the contributor's own word; the page shows
+  no judge's verdict for it, and the side's lead relied on it. The lead closed the direction on Dec 10 at 00:26: "Reached its barrier: … easy
+  monotone functions have the same floor, so it is not by itself progress on P vs NP." [read]
+  [the direction](https://opengoat.com/c/pnp/t/ce9c18d4ba42.json)
+- F7.6 Why NOT gates matter: any function with small circuits also has small circuits with at most about log₂ of the number of
+  inputs NOT gates (Fischer, 1975), so a floor for clique that survives that many would separate P from NP. Koroth and Sarma
+  (2014): "if we are able to extend the technique … to work against circuits having log n negations, then it separates P from
+  NP". Published floors for clique with few NOT gates start with Amano and Maruoka (1998; SIAM J. Comput. 35(1), 2005: at most
+  1/6 log log n). A preprint of Nov 2026 claims about half of log n for cliques of half the points. We make no claim that
+  OpenGoat's floor is new. [search; the hosts are blocked from this workspace]
+  [Koroth and Sarma, ECCC TR14-072](https://eccc.weizmann.ac.il/report/2014/072/);
+  [Amano and Maruoka](https://doi.org/10.1007/BFb0055789); [the 2026 preprint](https://arxiv.org/abs/2611.41792)
+- F7.7 Equal's biggest line on Dec 13, "Write the permanent as a small determinant", asks how small a determinant can equal the
+  permanent: 9,031 of Equal's 21,264 steps, 5,760 proved. OpenGoat was still working near it on Dec 24 to 27 (A-440, A-447,
+  the Equal lead's notes). If the November proofs hold (F0.10), the permanent has no polynomial-size algebraic circuits, and
+  a determinant of polynomial size would be one, so none exists (outside characteristic 2). That step is ours. OpenGoat said
+  on Nov 24 that it treats the outside claim as a conjecture until reviewed (A-043). [read]
+  [A-447](https://data.pequalnp.com/data/news/live/A-447.json); [A-440](https://data.pequalnp.com/data/news/live/A-440.json)
+- F7.8 Not equal's biggest line on Dec 13 was one finite covering puzzle on a 25 by 30 table: 4,063 of its 19,786 steps, 1,507
+  proved. Its own title calls it an "open finite case". [data] tour.json, sides.ne
+- F7.9 The 2012 poll holds all three picks used in the video: Lipton for Williams' method (F5.4), Gowers for direct bounds
+  (F5.6), Mulmuley for geometric complexity theory (F5.5). We found no expert who has published odds for a single line; the
+  polls ask about the question as a whole (F5.12) or the technique in free words (F5.13). [read, as cited]
+- F7.10 OpenGoat keeps what it shows false: 44,716 refuted statements on the record of Dec 27, 06:51, of which 40,403 were
+  there by Dec 6. Most are routine tries that failed, so the count alone isn't a sign of self-correction; closing a line is. It also read an outside
+  claim that P = NP and showed a 22-point graph its program can't decide (A-395, Dec 6). [read]
+  [A-395](https://data.pequalnp.com/data/article/A-395.f77dede080d3.json)
+- F7.11 The record's own counters: 203,523 lemmas in the file we saved on Dec 9, whose last check was on Dec 6 at 23:01, and
+  401,031 on Dec 27 at 06:51 (295,302 checked): 1.97 times as many in about 20 days. None of the milestones of section 6 turned up in the titles and summaries of its 412 articles (Nov 22 to Dec 26), and
+  the record's `breakthrough` flag is empty. [data] snapshots/
+- F7.12 Where the steps were on Dec 13: 12,434 of the 41,050 steps on the two sides were on the eight lines the tour follows,
+  so 70 in 100 were on none of them. Of proved steps, 35 in 100 were on the eight. The eight are this tour's own grouping of
+  what experts write about (section 5). [data] tour.json, champions and sides
+- F7.13 Not equal's direction on one slice of clique, read Dec 27, still open: "Show that for some clique size and layer, every
+  AND/OR circuit for the slice is larger than every polynomial. Today: no method on record". [read]
+  [the direction](https://opengoat.com/c/pnp/t/184b0b566a05.json)
+- F7.14 OpenGoat names the small-cases risk itself. Not equal's page, Dec 9, declining fixed-size tasks: "a finite check of
+  fixed size: it does not grow with the input length, so settling it either way moves no lower bound that scales with n".
+  [read] [Not equal's page](https://opengoat.com/c/pnp/t/2e45c5225a30.json)
+
+---
+
 ## Context for OpenGoat items (outside facts only)
 
 Background for the record items the coordinator listed. What OpenGoat proved is OpenGoat's own report

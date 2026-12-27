@@ -4,8 +4,8 @@
     site_tour.py <site repo>      (run from anywhere; reads pages/tour.html, pages/tour.js, pages/fonts/, tour/data/tour.json
                                    and tourvid/v<n>/; writes <site repo>/projects/pnp/tour/)
 
-pages/tour.html is a template. This fills in each chapter's video (projects/pnp/videos/pnp-tour-<n>.mp4 and its poster), its
-length, download link and list of sources, and every number from OpenGoat's record, so the page needs no script to be read.
+pages/tour.html is a template. This fills in each chapter's video (projects/pnp/videos/pnp-tour-<n>.mp4 and its poster; a
+follow-on such as the review names its own file in the template), its length, download link and list of sources, and every number from OpenGoat's record, so the page needs no script to be read.
 The head carries the title, link preview, Tag Manager and the Google hosts its Content-Security-Policy then needs, the same
 as the site's other full-screen views. A chapter over 300 words, or under 100, stops the build (Joel, Dec 26, item 9).
 """
@@ -83,21 +83,24 @@ vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sh
 git = lambda *a: subprocess.run(['git', '-C', here, *a], capture_output=True, text=True, check=True).stdout.strip()
 secs, nav = [], []
 def chapter(m):
-    k = len(secs); cid, title, text = m.group(1), m.group(2), m.group(3)
-    mp4, jpg = (os.path.join(vids, f'pnp-tour-{k}{x}') for x in ('.mp4', '-poster.jpg'))
-    tm = json.loads(rd('tourvid', f'v{k}', 'timing.json')); s = int(tm['total'] + tm['hold']); secs.append(s)   # whole seconds, cut like the player's own clock
+    cid, title, more, text = m.groups(); a = dict(re.findall(r'data-(\w+)="([^"]+)"', more))
+    # a chapter is tourvid/v<k> and pnp-tour-<k>.mp4; a follow-on names its own (data-v, data-file, data-num) and isn't counted as a chapter
+    k = a.get('v') or str(len(secs)); name = a.get('file') or f'pnp-tour-{k}'; num = a.get('num') or f'Chapter {k}'
+    mp4, jpg = (os.path.join(vids, name + x) for x in ('.mp4', '-poster.jpg'))
+    tm = json.loads(rd('tourvid', f'v{k}', 'timing.json')); s = int(tm['total'] + tm['hold'])   # whole seconds, cut like the player's own clock
+    if not a: secs.append(s)
     sha = git('log', '-1', '--format=%H', '--', f'tourvid/v{k}/sources.md')   # the commit that last wrote this chapter's sources
     assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
-    nav.append(f'  <li><a href="#{cid}"><b>{k}</b>{title}</a></li>')
-    src = f'/projects/pnp/videos/pnp-tour-{k}.mp4?v={q(mp4)}'
-    return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">Chapter {k}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
-            f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-{k}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n'
+    nav.append(f'  <li><a href="#{cid}"><b>{'+' if a else k}</b>{title}</a></li>')
+    src = f'/projects/pnp/videos/{name}.mp4?v={q(mp4)}'
+    return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">{num}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
+            f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/{name}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n'
             f'    <figcaption><p>{s // 60}:{s % 60:02d}, with captions and a synthetic voice</p>'
             # the site's own line under every hosted video (_includes/download.html), so it can be saved on a phone
-            f'<p class="download"><a href="{src}" download="pnp-tour-{k}.mp4" aria-label="Download the video: {title}">Download the video</a> (MP4)</p>'
+            f'<p class="download"><a href="{src}" download="{name}.mp4" aria-label="Download the video: {title}">Download the video</a> (MP4)</p>'
             f'<p><a href="https://github.com/joelisjoel/joelisjoel/blob/{sha}/pnp/tourvid/v{k}/sources.md" aria-label="Sources, line by line: {title}">Sources, line by line</a></p></figcaption></figure>\n'
             f'  <div class="txt">\n{text.strip(chr(10))}\n  </div>\n  </div>\n</div></section>')
-body = re.sub(r'<section class="band" id="(\w+)" data-t="([^"]+)">\n(.*?)</section>', chapter, body, flags=re.S)
+body = re.sub(r'<section class="band" id="(\w+)" data-t="([^"]+)"([^>]*)>\n(.*?)</section>', chapter, body, flags=re.S)
 assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])

@@ -197,13 +197,42 @@ V['v6'] = ('What to watch', [
   L('e1', 'In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.'),  # F6.7
   L('e2', 'Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.')]),
 ])
+V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 11): a follow-on to the tour, published by date. The record of Dec 27, 06:51 UTC
+ ('c0', 'Is OpenGoat getting closer?', [TITLE('t0'),
+  L('a1', 'OpenGoat\'s AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?'),  # tour.json record: 401,031 and 295,302 checked (Dec 27, 06:51 UTC), F7.11
+  L('a2', 'A review of the approach: where the effort goes, what it has reached, and its blind spots.')]),
+ ('c1', 'Eight lines of attack', [
+  L('b1', 'We follow eight lines of attack. Most have won something easier. None has reached P vs NP.'),  # F2.22, F2.24, F2.34, F2.37, F2.30, F0.10, F3.4, F3.6
+  L('b2', 'Which would experts bet on? In one 2012 poll, Richard Lipton picked Williams\' method, Timothy Gowers picked direct circuit bounds, and Ketan Mulmuley picked geometric complexity theory.'),  # F7.9, F5.4, F5.5, F5.6, F2.33
+  L('b3', 'Three experts, three answers. And we found no published odds on any single line.'),  # F7.9
+  L('b4', 'OpenGoat\'s effort backs two of those three. By December 13th, Williams\' method had about 3,500 proved steps, direct bounds about 2,800, and geometric complexity theory no line of its own.')]),  # tour.json champions: 3,474, 2,830 and none, as of Dec 13, when OpenGoat's map file stopped; F7.12
+ ('c2', 'Four tests', [
+  L('d1', 'So, is it getting closer? Four tests. One: is there a road? On the Equal side, there is. A single fast rule that settles three-colouring on every graph would prove P = NP.'),  # F7.1
+  L('d2', 'But that rule is the whole question in another form. OpenGoat wrote on December 19th: we are not there, and we do not yet know it can be done.'),  # F7.1, F7.2
+  L('d2b', 'And on the Not equal side, one line says of itself: today, no method on record.'),  # F7.13
+  L('d3', 'Two: has OpenGoat reached a milestone? None that we found. On December 24th, it machine-checked a famous limit on circuits without NOT gates. The argument dates from the 1980s.')]),  # F7.11, F7.3, F2.22
+ ('c3', 'The line it closed', [
+  L('e1', 'Three: is the gap closing? Follow one line. Its goal: show that finding a clique, a group where everyone is linked, takes huge circuits, even with some NOT gates allowed.'),  # F7.4
+  L('e2', 'Allow enough NOT gates, and that would prove P ≠ NP. On December 8th, OpenGoat proved it for about half that many, and the proof checked.'),  # F7.4, F7.6
+  L('e3', 'Three hours later came an awkward finding. Easy problems have the same kind of floor, even much nearer the full count.'),  # F7.5
+  L('e4', 'A floor that easy and hard problems share can\'t tell them apart. So OpenGoat closed the line, and wrote: it is not by itself progress on P vs NP.')]),  # F7.5
+ ('c4', 'Corrections and blind spots', [
+  L('f1', 'Four: does it correct itself? Mostly. It publishes what fails, and closes lines that reach a wall. But one doubt from December 7th still shows no answer.'),  # F7.10, F7.5, F7.1
+  L('f2', 'Now the blind spots, some of which OpenGoat names itself. Small cases: Not equal\'s biggest line, by December 13th, was about a single table, 25 by 30. P vs NP is about every size.'),  # F7.8, F7.14
+  L('f3', 'A road that may be closed: Equal\'s biggest line asks how small a determinant can equal the permanent. If November\'s VP ≠ VNP proofs hold, it can\'t stay small as grids grow.'),  # F7.7, F0.10
+  L('f4', 'And the count itself. It nearly doubled in three weeks, and no milestone we track fell with it.')]),  # F7.11
+ ('c5', 'Steady or illusory?', [
+  L('g1', 'So, steady or illusory? Steady, at checking mathematics and at saying what doesn\'t count. But nothing we found shows the question itself is closer.'),
+  L('g2', 'If OpenGoat stays the course, expect a growing library of checked facts. A breakthrough could stand on it. But the next real step, OpenGoat says, is a method that survives negation.'),  # F7.3
+  L('g3', 'So don\'t watch the count. Watch for the method.')]),
+])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['b6', 'c2', 'd3'], 'v2': ['b5', 'c5', 'd5'], 'v3': ['c3', 'c5', 'd3'],
-        'v4': ['b5', 'c2', 'd4c'], 'v5': ['b8', 'd2', 'e1'], 'v6': ['c4', 'd2', 'e2']}
+        'v4': ['b5', 'c2', 'd4c'], 'v5': ['b8', 'd2', 'e1'], 'v6': ['c4', 'd2', 'e2'], 'v8': ['b1']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): byid[i]['hold'] = 2.0
-    cfg = {'series': 'P vs NP: a guided tour', 'video': int(v[1]), 'title': title,
+    cfg = {'series': 'P vs NP: a guided tour' if v != 'v8' else 'P vs NP: a review', 'video': int(v[1]), 'title': title,
            'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0,
            'chapters': [{'id': cid, 'title': ct, 'n': k, 'lines': lines} for k, (cid, ct, lines) in enumerate(chapters)]}
     os.makedirs(os.path.join(ROOT, v, 'scenes'), exist_ok=True)

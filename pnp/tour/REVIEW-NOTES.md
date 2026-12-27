@@ -67,8 +67,9 @@ public files stopped at different times. Checked Dec 27, 2026.
   gates. It reached its floor and closed the line on Dec 10 (UTC): "Reached its barrier: the few-NOT clique floor join
   og-986739f2e46d is checked in house; finding 9ed865bfb7ac shows easy monotone functions have the same floor, so it is not by
   itself progress on P vs NP." (opengoat.com/c/pnp/t/ce9c18d4ba42.json)
-  This is the video's best scene: a target hit, checked, and then judged by its own makers not to count toward the question.
-  To check first: how that floor compares with published results on clique with few NOT gates.
+  This is the video's best scene: half the goal reached, checked, and then judged by its own makers not to count toward the
+  question. The order, in UTC: proof accepted Dec 8 at 14:37; a contributor's finding that easy problems share the floor, Dec 8
+  at 17:42; line closed Dec 10 at 00:26. Published floors of this kind go back to Amano and Maruoka, 1998 (RESEARCH.md F7.6).
 
 **So far:** on the one line we can follow to its end, the goal was met and the gap didn't close, and OpenGoat said so. For the
 conjecture above, can't tell since Dec 6.
@@ -93,10 +94,15 @@ A likely last line, in their words rather than ours: hitting a target is "not by
 
 Task pages name contributors. Quote the lead by role and everyone else as "a contributor's note"; never copy a page here.
 
+## The script, read by someone arguing OpenGoat's side (Dec 27)
+
+A reader who hadn't written it checked every line against OpenGoat's pages. What changed: the order of the NOT-gate story (I
+had the finding a day too early); "halfway there" became "about half that many", since half the count isn't half the way;
+"experts name eight lines" became "we follow"; the count's three weeks run from Dec 6, when it last moved, not Dec 9; test 4
+went from "yes" to "mostly", because the Dec 7 doubt on Equal's conditional still shows no answer; and the video says that
+OpenGoat names some of the blind spots itself.
+
 ## Still to do
 
-- Read in full: A-260, A-393, A-395, A-415, A-429, A-438, and the strategy notes of the last week.
-- Say what each expert line would need next, from RESEARCH.md F2.24 to F2.38 and F3.6.
-- Look for experts on this kind of effort: large machine-checked searches, by name and date.
-- Read the license page of each photo (the host isn't reachable from the workspace yet).
-- Ask someone other than the writer to argue OpenGoat's side of the draft.
+- Experts on this kind of effort: large machine-checked searches, by name and date. None found so far.
+- Read the license page of each photo (the host isn't reachable from the workspace yet). Name cards until then.
