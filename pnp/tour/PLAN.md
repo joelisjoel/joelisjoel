@@ -98,6 +98,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     and each champion card's pull. Done Dec 26 (note corrected the same day, see the log).
 16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Live Dec 26, 8:20pm PT
     (site pull request 29).
+17b. The videos' next cut, before any of them goes to YouTube or X (one re-render for all of it; each adds about 100 MB to the
+    site's history): chapter 0 says "Riemann" as the house lexicon has it, "REE-mahn"; quiet seconds after reveals in chapters
+    0 to 5 (the voice fills 86-87%, guideline 85%); "300" on screen in chapter 1 when it is said; captions over 17 characters
+    a second in chapters 0, 1, 4 and 6; a listen to "Mulmuley" in chapter 5; softer 2-5 kHz music in chapters 5 and 6; a
+    separate caption file for YouTube.
 16b. Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
     3's 14 lines (684 words: show the six that matter most, fold the rest) and its four news items (251: show two); chapter
@@ -119,7 +124,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   two rows and no longer split "3.1". Sound: programme -14.0 LUFS, true peak -2.2 to -2.3 dBTP. For Quality's ear: the names
   Khachiyan, Knuth, Vardi, Woeginger, Mulmuley, Levent Alpöge and Lior. Two more fixes before review: captions now change
   with the voice (they ran 0.4 s off on average, 1.8 s at most; 213 of 213 pieces confirmed by speech recognition), and
-  no scene in chapters 4 or 6 opens on an empty picture. Next: the videos' own pull request (site 32). Blocked: nothing.
+  no scene in chapters 4 or 6 opens on an empty picture. Live Dec 26, 9:37pm PT (site pull request 32):
+  the live files match the tested ones byte for byte, and the live pages load clean on desktop and iPhone 13. Quality: pass
+  as drafts, with notes for the next cut (backlog 17b). Next: 16b, then 18. Blocked: nothing.
 - Sat Dec 26, 7:27pm PT, iteration 15: the P vs NP pages update is live (site pull request 12, merged at the version Quality passed;
   checked live on desktop and phone; contributor names in the live files: 0 of 391). The tour's site copy is built
   (`pipeline/site_tour.py`): breadcrumb, link preview, Tag Manager with the site's usual policy, `?v=` hashes on tour.js

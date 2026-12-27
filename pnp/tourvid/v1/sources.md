@@ -57,6 +57,10 @@ by hand.
   - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json)
 - **3:12** `d4` Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it.
 
+## Illustration
+
+- 1:20-1:27 rows of padlocks, drawn; no figures (a text reader sees 8s)
+
 ## Lines with no source note
 
 Framing or a link between facts, with no outside claim of their own: `a1`, `a2`, `b6`, `c2`, `d4`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.

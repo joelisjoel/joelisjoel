@@ -12,7 +12,8 @@ DATA = {  # comments that name the record rather than an outside source
 }
 
 # Moments whose on-screen digits are part of the drawing, not figures (start, end in seconds, what they are)
-ILLUS = {'v4': [(11.0, 25.0, "the strip of 0s and 1s is a picture of an input; its digits are made up")]}
+ILLUS = {'v1': [(80.5, 87.0, "rows of padlocks, drawn; no figures (a text reader sees 8s)")],
+         'v4': [(11.0, 25.0, "the strip of 0s and 1s is a picture of an input; its digits are made up")]}
 
 facts, cur = {}, None
 for line in open(RES, encoding='utf-8'):
