@@ -245,7 +245,8 @@ if TUG:
         res['sides'][k]['strands'] = {
             'lead': {'id': lead['id'], 'name': lead['name'], 'try': lead['try'], 'units': len(w), 'pull': round(lp, 1),
                      'share': round(lp / total, 3) if total else 0,
-                     'field': sum(1 for j in w if ids[j] in row and row[ids[j]][0] == F0), 'field_total': ts['count']['field']},
+                     'field': sum(1 for j in w if ids[j] != lead['id'] and ids[j] in row and row[ids[j]][0] == F0),   # its steps, as chapters 2 and 3 count them: not the line itself
+                     'field_total': ts['count']['field']},
             'cuts': {'pieces': pieces, 'cut': len(cut), 'levels': levels}}
         # how much of the side's pull sits in the lines chapter 5 follows (the champions), each and together
         ch = K.get('champ', {}); allu = set().union(*ch.values()) if ch else set()

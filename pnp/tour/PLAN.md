@@ -96,20 +96,26 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     Follow-ups done Dec 26: a watch-list row for each side's biggest line (chapter 6) and the finding in the recap.
 15. Chapter 5, today's pull: how much of each side's pull sits in its own champion lines, against its biggest line,
     and each champion card's pull. Done Dec 26 (note corrected the same day, see the log).
-16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Built Dec 26; next, Quality.
+16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Live Dec 26, 8:20pm PT
+    (site pull request 29).
+16b. Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
+    each under 1,200; the two paragraphs over 90 words shorter. Cut or fold; keep every number and source.
 17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, Quality, then
     up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
 18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
 
 ## Log (newest first)
-- Sat Dec 26, 7:58pm PT, iteration 16 (in progress): backlog 17. All seven chapter videos re-voiced where a number moved,
-  with the 8c fixes, on the record of Dec 26 19:14 UTC. Reveals are now keyed to the Medi voice, which runs about 5%
-  faster than the raw line. Chapters 0-3 and 6 are encoded: programme -14.0 LUFS, true peak -2.2 to -2.4 dBTP, no black
-  stretches. Quality's checker so far: warnings, plus names to confirm by ear (Khachiyan, Knuth, Vardi, Woeginger, Levent
-  Alpöge, Lior), whose readings in `say` look right. `tools/poster.sh` makes each video's still picture. The tour's pull
-  request (29) waits for Quality's review. Next: chapters 4 and 5, the on-screen checks, then the videos' own pull request
-  once the tour is live. Blocked: nothing.
+- Sat Dec 26, 8:28pm PT, iteration 16: the guided tour is live as a draft (site pull request 29, merged at the version
+  Quality passed; checked live on desktop and iPhone 13: errors 0, policy errors 0, contributor names 0 of 391).
+  Quality's small notes are fixed in the source: Fortnow and Gasarch lines dated, the covering puzzle's open steps counted
+  the same way in chapters 0 and 3 (2,408), the pull's 76% next to 72% of the steps explained, Levin's credit, and the
+  long cut sentence split. Its length note is backlog 16b.
+  Backlog 17: all seven videos re-voiced where a number moved, with the 8c fixes, on the record of Dec 26 19:14 UTC.
+  Reveals are keyed to the Medi voice, which runs about 5% faster than the raw line. Quality's checker on my side led to
+  one more render: the credit is on every frame, all text is inside title-safe (`tools/safe_text.mjs`), captions stay to
+  two rows and no longer split "3.1". Sound: programme -14.0 LUFS, true peak -2.2 to -2.3 dBTP. For Quality's ear: the names
+  Khachiyan, Knuth, Vardi, Woeginger, Mulmuley, Levent Alpöge and Lior. Next: the videos' own pull request. Blocked: nothing.
 - Sat Dec 26, 7:27pm PT, iteration 15: the P vs NP pages update is live (site pull request 12, merged at the version Quality passed;
   checked live on desktop and phone; contributor names in the live files: 0 of 391). The tour's site copy is built
   (`pipeline/site_tour.py`): breadcrumb, link preview, Tag Manager with the site's usual policy, `?v=` hashes on tour.js
