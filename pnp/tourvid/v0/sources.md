@@ -49,7 +49,7 @@ by hand.
   - this project's pull score (pipeline/build_tug_v2.py) over OpenGoat's public record (tug_v2.json pull, at the map file's own date (map_state.py))
 - **2:39** `c6` But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would settle it.
 - **2:46** `c7` That picture is two weeks old. By Dec 27, OpenGoat's live site listed about 84,000 tasks on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even.
-  - data/side_live.json (opengoat.com/c/pnp/home.json, Dec 27, 11:58 UTC): Equal 84,555 tasks, Not equal 83,689; the kinds (prove, question, read, compute) from opengoat.com/c/pnp/index.json, the same day. Tasks aren't only lemmas, so these totals don't compare with the Dec 13 map's lemma counts
+  - data/side_live.json (opengoat.com/c/pnp/home.json, Dec 27, 11:58 UTC): Equal 84,555 tasks (53,829 finished, 25,054 unfinished, 5,672 dropped), Not equal 83,689 (50,985 finished, 19,039 unfinished, 13,665 dropped); the kinds (prove, question, read, compute) from opengoat.com/c/pnp/index.json, the same day. Tasks aren't only lemmas, so these totals don't compare with the Dec 13 map's lemma counts
 
 ## 3:00 The tour ahead
 
