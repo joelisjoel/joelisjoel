@@ -148,7 +148,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   audio, new pictures) and went live in site PR 41 with chapter 5's field and the short page (Dec 27, 12:26am PT). First research for the review video
   is in `tour/REVIEW-NOTES.md`; it lists how fresh each of OpenGoat's public files is.
   Next: 19. Blocked: the photo host (commons.wikimedia.org, upload.wikimedia.org) isn't reachable from the workspace yet.
-- Sun Dec 27, 5:10am PT, iteration 22: 18 started. Ten ways to weigh the live open list give ten answers, from 3.2 to 1 for Equal to
+- Sun Dec 27, 5:03am PT, iteration 22: 18 started. Ten ways to weigh the live open list give ten answers, from 3.2 to 1 for Equal to
   3.5 to 1 for Not equal, so no new pull score. The live rope will count finished tasks. First readings saved: from 11:50 to
   13:02 UTC Equal finished 49 and Not equal 62. Next: 19's script; the page change on Dec 28. Blocked: nothing.
 - Sun Dec 27, 5:01am PT: chapter 0 v3 and the corrected chapter 6 are live (site PR 49, Quality PASS at f5b3946, live files match).
