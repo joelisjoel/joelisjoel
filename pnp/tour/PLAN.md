@@ -116,11 +116,15 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, Quality, then
     up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
-18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10). **Now possible in full:**
-    OpenGoat's own site publishes each side live (iteration 21). Totals come from `opengoat.com/c/pnp/home.json`, open tasks with side
-    and parent from `/c/pnp/index.json`, any single step from `/c/pnp/t/<first 12>.json`; `opengoat.com/index.json` lists the
-    routes. Plan: save the open list daily, take the side of a newly finished step from the day it was open (or from its own
-    record), and keep lemmas apart from questions, readings and computations. Then the pull can move past Dec 13.
+18. The tug of war on OpenGoat's live files, and a link from it to the tour (the rest of 10). Sources, both named on the page:
+    `opengoat.com/c/pnp/home.json` (totals per side) and `opengoat.com/c/pnp/index.json` (open tasks). Decided Dec 27 (iteration 22):
+    - **No new pull score from the live list.** It lacks half of what our score weighs (which lemma rests on which), and the
+      winner changes with the weights: Equal leads 3.2 to 1 on lemmas to prove, 1.1 to 1 on open tasks, and trails 1 to 3.5
+      when each task counts at OpenGoat's own price. The old pull stays on the page as a picture of Dec 13, dated.
+    - **The live rope moves by finished work:** tasks each side finished since the last reading, over a day and over the week.
+      No weights, so anyone can check it. It says who did more, not who is right.
+    - **Every run:** `python3 pipeline/side_live.py --series snapshots/side_series.json` and commit it. OpenGoat has no history
+      per side, so days before Dec 27 can't be filled in. First version on the page once there are 24 hours of readings (Dec 28).
 19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Comes before 18.
 19b. Chapter 5's next cut, from Quality's pass on site PR 41 (Dec 27): a faint "no line" in geometric complexity theory's place
     from the start of the field; the "not shown" footnotes out of the caption band; EQUAL, NOT EQUAL and the footnotes inside
@@ -144,6 +148,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   audio, new pictures) and went live in site PR 41 with chapter 5's field and the short page (Dec 27, 12:26am PT). First research for the review video
   is in `tour/REVIEW-NOTES.md`; it lists how fresh each of OpenGoat's public files is.
   Next: 19. Blocked: the photo host (commons.wikimedia.org, upload.wikimedia.org) isn't reachable from the workspace yet.
+- Sun Dec 27, 5:10am PT, iteration 22: 18 started. Ten ways to weigh the live open list give ten answers, from 3.2 to 1 for Equal to
+  3.5 to 1 for Not equal, so no new pull score. The live rope will count finished tasks. First readings saved: from 11:50 to
+  13:02 UTC Equal finished 49 and Not equal 62. Next: 19's script; the page change on Dec 28. Blocked: nothing.
 - Sun Dec 27, 5:01am PT: chapter 0 v3 and the corrected chapter 6 are live (site PR 49, Quality PASS at f5b3946, live files match).
   Next: 18, the tug of war from OpenGoat's two live files; then 19's script. Blocked: nothing.
 - Sun Dec 27, 4:50am PT, iteration 21, second cut: Quality passed chapter 6 and the title cards and sent chapter 0 back. "That picture
