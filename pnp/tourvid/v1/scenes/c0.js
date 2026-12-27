@@ -133,7 +133,7 @@ function digits(g, s) {
   const t = s.lt;
   if (!DIG.cw) { DIG.cw = g.measure('0', { size: DIG.size, font: 'mono' }); DIG.x0 = (W - DIG.cw * PERROW) / 2; }
   g.text(`${fmt(1000)} switches`, W / 2, 112, { size: 36, font: 'mono', weight: 700, color: C.muted, alpha: fade(t, 0.0, 0.3) * (1 - fade(t, 1.0, 0.3)) });
-  const crowd = 1 - seg(t, 1.05, 1.5); if (crowd > 0) g.with(c => { c.globalAlpha = crowd; c.drawImage(THOUSAND, 0, 0); });   // the thousand, before the number
+  const crowd = (1 - 0.84 * seg(t, 1.05, 1.5)) * (1 - seg(t, 2.5, 3.3)); if (crowd > 0) g.with(c => { c.globalAlpha = crowd; c.drawImage(THOUSAND, 0, 0); });   // the thousand, before the number
   const k = backOut(seg(t, 1.1, 1.6));
   if (k > 0) {
     const size = 140 * k, sw = g.measure('settings', { size: 56, font: 'sans' });

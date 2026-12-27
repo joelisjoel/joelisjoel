@@ -16,6 +16,7 @@ function graveyard(g, s) {
   for (let i = 0; i < WOEGINGER.claims; i++) {
     const r = Math.floor(i / PER), c = i % PER, sc = 0.78 + 0.22 * r / (ROWS - 1);
     const base = 486 + r * 110, sp = 56 * sc, x = W / 2 + (c - (PER - 1) / 2) * sp;
+    g.line(x - 24 * sc, base, x + 24 * sc, base, { color: C.muted, width: 4, glow: 0, alpha: 0.75 });   // the empty plots, there from the first frame
     const a = fin(t, t0 + i * dt, 0.25);
     if (a > 0) shown++;
     const rise = easeOut(seg(t, t0 + i * dt, t0 + i * dt + 0.25));
@@ -28,8 +29,8 @@ function graveyard(g, s) {
   const w2 = g.text('P = NP', 120 + w1 + 20, 302, { size: 32, font: 'mono', weight: 700, color: C.eq, align: 'left', alpha: bd });
   g.text('and  P ≠ NP', 120 + w1 + 20 + w2 + 14, 302, { size: 32, font: 'mono', weight: 700, color: C.neq, align: 'left', alpha: bd });
   const n = Math.min(WOEGINGER.claims, Math.round(clamp((t - t0) / (WOEGINGER.claims * dt)) * WOEGINGER.claims));
-  g.text(String(n), W - 120, 214, { size: 150, font: 'title', weight: 700, color: n === WOEGINGER.claims ? C.fg : C.muted, align: 'right', alpha: fin(t, 0.4) });
-  g.text('claimed proofs', W - 120, 312, { size: 34, font: 'sans', color: C.muted, align: 'right', alpha: fin(t, 0.6) });
+  g.text(String(n), W - 120, 214, { size: 150, font: 'title', weight: 700, color: n === WOEGINGER.claims ? C.fg : C.muted, align: 'right', alpha: 0.5 + 0.5 * fin(t, 0.4) });
+  g.text('claimed proofs', W - 120, 312, { size: 34, font: 'sans', color: C.muted, align: 'right' });
 }
 
 // ---- d1: the travelling salesman as a small linear program, ruled out (F3.16: no polynomial-size linear program
@@ -198,7 +199,7 @@ function marksCol(g, n, cx, base, t0, t, color) {
   const cols = 10, sp = 36, x0 = cx - (cols - 1) * sp / 2;
   let top = base;
   for (let i = 0; i < n; i++) {
-    const r = Math.floor(i / cols), c = i % cols, a = fin(t, t0 + i * 0.016, 0.15);
+    const r = Math.floor(i / cols), c = i % cols, a = i < cols ? 1 : fin(t, t0 + (i - cols) * 0.016, 0.15);   // the first row is there from the first frame
     const y = base - r * sp;
     top = Math.min(top, y);
     if (a > 0) cross(g, x0 + c * sp, y, 11, { color, width: 4, alpha: a });
@@ -216,7 +217,7 @@ function refuted(g, s) {
   g.text('NOT EQUAL', 970, base + 80, { size: 48, font: 'title', weight: 700, color: C.neq, spacing: 2 });
   g.text(fmt(ER), 470, topE - 56, { size: 52, font: 'mono', weight: 700, color: C.fg, alpha: fin(t, 2.2) });
   g.text(fmt(NR), 970, topN - 56, { size: 52, font: 'mono', weight: 700, color: C.fg, alpha: fin(t, 0.8) });
-  g.text(`× = ${PER_MARK} steps shown false, by ${MAP_DAY}`, 720, 180, { size: 30, font: 'mono', color: C.muted, alpha: fin(t, 0.5) });
+  g.text(`× = ${PER_MARK} steps shown false, by ${MAP_DAY}`, 720, 180, { size: 30, font: 'mono', color: C.muted });
   const X = 1290;
   g.text(`${RATIO}×`, X, 360, { size: 150, font: 'title', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 1.9) });
   g.text('as often, on Equal’s side', X, 456, { size: 34, font: 'sans', color: C.fg, align: 'left', alpha: fin(t, 2.2) });

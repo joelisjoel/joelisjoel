@@ -27,7 +27,7 @@ PRE="[1:a]asplit=2[s1][s2];[s1]atrim=0:25.5,asetpts=PTS-STARTPTS[a1];[s2]atrim=s
 [0:a]aformat=channel_layouts=stereo,volume=${VG}dB,apad=whole_dur=${END},asplit=2[vo][sc];[sc]atrim=start=0.18,asetpts=PTS-STARTPTS,apad[sck];
 [m][sck]sidechaincompress=threshold=0.017:ratio=${RATIO:-4.5}:attack=25:release=700:knee=4:makeup=1[md];
 [vo][md]amix=inputs=2:normalize=0:duration=shortest"
-LN="I=-14:TP=-2.5:LRA=9"
+LN="I=-14:TP=${TP:--2.5}:LRA=9"   # TP=-3 where the AAC file still peaks over -2.0 (chapter 3, Dec 27)
 MEAS=$("$FF" -hide_banner -nostats -i audio/vo_track.wav -i "$SCORE" -filter_complex "$PRE,loudnorm=$LN:print_format=json[o]" -map "[o]" -f null - 2>&1 | python3 -c '
 import json,re,sys
 j=json.loads(re.findall(r"\{[^{}]*\}",sys.stdin.read())[-1])
