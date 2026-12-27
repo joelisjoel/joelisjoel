@@ -48,7 +48,7 @@ V=v2 SCORE=<path>/score_78.flac STINGS=<dir> bash tools/encode_house.sh   # -> v
 is computed from them. Voice: Medi 2026-12-02a (`tools/voice/`). Music: the series score, "Seven Eighths", faded over
 each end card.
 
-**Where cuts go:** `projects/pnp/videos/pnp-tour-<n>.mp4` in the website repo, with a 1280x720 `-poster.jpg`, after
+**Where cuts go:** `projects/pnp/videos/pnp-tour-<n>.mp4` in the website repo, with a 1280x720 `-poster.jpg` (`tools/poster.sh`), after
 Quality passes that exact file; `../pipeline/site_tour.py` then shows each one under its chapter's heading. They go up as
 drafts for Joel to watch there (Joel, Dec 26). Each re-render adds about 100 MB to the website's history, so re-render
 for a fix or a real change in the story, not for each day's record: every number spoken or shown is dated.

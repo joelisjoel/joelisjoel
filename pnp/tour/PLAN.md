@@ -75,12 +75,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 8b. Chapter videos (asked Dec 24): one ~3-minute narrated explainer per chapter, `pnp/tourvid/`. Takes priority over
     9–12 until all seven are with Joel. Videos go to Joel only (phone copies in his chat); nothing published. Done Dec 25:
     all seven drafts sent.
-8c. Before the chapter videos can publish (only after Joel's listen notes, then his yes): fold in his notes;
-    room to watch (the voice runs 90-91% of each chapter; add holds of 2 s or more at the big reveals, which re-keys
-    scenes and drops chapter 1 under 150 wpm); captions moved inside title-safe Dec 25 (d8812d6); split v0 b2's 31-word sentence; slow captions v0 d3 and v6 c1;
-    units or a legend for v0's numbers at 2:20-2:33; scene text inside title-safe (chapter 0's claim cards sit at the left and right edges); listen to how "3.1" and "5,760" are read; a sources.md per chapter tying every number to tour.json or a RESEARCH fact (done Dec 26, c5f2e12); the house
-    20261225b encode (sting, cold open, −14 LUFS; 20261225d is current on Dec 26: two-pass loudness, true peak under −2.0 dBTP); Quality's full sagan_qa command on those finals; the publish ask
-    carries one line asking for an exception for the tour's own kit (caption band, no corner credit).
+8c. Known fixes before the chapter videos go up. Done Dec 26: three 2 s holds in each video, v0 b2 and d3 split,
+    chapter 0's pull score labelled and its claim cards inside title-safe, a sources.md per chapter, and the house
+    20261225d sound with the series' stings. Left as they are: the voice still talks for 86-87% of each video (the house
+    asks for 85%), and the captions keep the tour's own band (Quality is asked for that exception).
 9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
@@ -99,10 +97,19 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 15. Chapter 5, today's pull: how much of each side's pull sits in its own champion lines, against its biggest line,
     and each champion card's pull. Done Dec 26 (note corrected the same day, see the log).
 16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Built Dec 26; next, Quality.
-17. The seven chapter videos on the site, each beside its chapter: re-render with 8c's known fixes, Quality, then up.
+17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, Quality, then
+    up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
+    19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
 18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
 
 ## Log (newest first)
+- Sat Dec 26, 7:58pm PT, iteration 16 (in progress): backlog 17. All seven chapter videos re-voiced where a number moved,
+  with the 8c fixes, on the record of Dec 26 19:14 UTC. Reveals are now keyed to the Medi voice, which runs about 5%
+  faster than the raw line. Chapters 0-3 and 6 are encoded: programme -14.0 LUFS, true peak -2.2 to -2.4 dBTP, no black
+  stretches. Quality's checker so far: warnings, plus names to confirm by ear (Khachiyan, Knuth, Vardi, Woeginger, Levent
+  Alpöge, Lior), whose readings in `say` look right. `tools/poster.sh` makes each video's still picture. The tour's pull
+  request (29) waits for Quality's review. Next: chapters 4 and 5, the on-screen checks, then the videos' own pull request
+  once the tour is live. Blocked: nothing.
 - Sat Dec 26, 7:27pm PT, iteration 15: the P vs NP pages update is live (site pull request 12, merged at the version Quality passed;
   checked live on desktop and phone; contributor names in the live files: 0 of 391). The tour's site copy is built
   (`pipeline/site_tour.py`): breadcrumb, link preview, Tag Manager with the site's usual policy, `?v=` hashes on tour.js
