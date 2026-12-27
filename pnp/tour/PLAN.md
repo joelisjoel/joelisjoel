@@ -14,6 +14,8 @@ the bottom of this file.
 - Site: `/projects/pnp/tour/`, version 3 of the P vs NP item, written by `pipeline/site_tour.py <site repo>` from the
   files above. It goes up as a draft and is rebuilt as the tour improves: a pull request in the site repo with P vs NP
   files only, a Quality PASS on that exact version, a merge pinned to it, then a check of the live page.
+  Every site update also bumps the P vs NP item's `updated:` date (Pacific) in `_data/home.yml`: the home page shows only
+  projects updated in the last month.
 - The private preview artifact is retired as the place to review; the site is.
 
 ## The tour (first draft; `tour/STORYBOARD.md` supersedes it from Dec 23)
