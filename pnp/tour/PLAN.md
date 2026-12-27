@@ -118,6 +118,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
 18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
 19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Comes before 18.
+19b. Chapter 5's next cut, from Quality's pass on site PR 41 (Dec 27): a faint "no line" in geometric complexity theory's place
+    from the start of the field; the "not shown" footnotes out of the caption band; EQUAL, NOT EQUAL and the footnotes inside
+    the 5% title-safe margin; more room to watch in chapters 3 and 5 (87% and 86% voice).
 20. The page rule from Dec 26: the videos are the product; each chapter has 100 to 300 words and no trivial interactions.
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
