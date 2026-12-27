@@ -1,0 +1,182 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "If nearly every expert says not equal, why take equal seriously?"
+  },
+  {
+   "at": 4.1,
+   "text": "Because this field has been surprised before."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise."
+  },
+  {
+   "at": 6.74,
+   "text": "Their intuitions had been wrong."
+  }
+ ],
+ "a3": [
+  {
+   "at": 0.0,
+   "text": "Advice that Lane Hemaspaandra believes came from John Hopcroft:"
+  },
+  {
+   "at": 4.0,
+   "text": "even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Algorithms have surprised us too."
+  },
+  {
+   "at": 2.37,
+   "text": "In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "In 2002, Agrawal, Kayal and Saxena proved that testing whether a number is prime is in P."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "In 2015, László Babai found a far faster way to tell whether two networks are the same network in disguise."
+  },
+  {
+   "at": 6.88,
+   "text": "In 2017, Harald Helfgott found an error, then confirmed the fix Babai made within days."
+  }
+ ],
+ "b3b": [
+  {
+   "at": 0.0,
+   "text": "Leslie Valiant's holographic algorithms found fast methods, almost by accident, for problems that looked hard."
+  },
+  {
+   "at": 6.65,
+   "text": "Whether they can ever reach an NP-complete problem is still open."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths."
+  },
+  {
+   "at": 7.44,
+   "text": "None runs in polynomial time on an NP-complete problem."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "The deepest case for equal is stranger."
+  },
+  {
+   "at": 2.6,
+   "text": "Graph minor theory proves that certain fast tests exist, without giving any way to write most of them down."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Donald Knuth said in 2014 that this tipped the balance."
+  },
+  {
+   "at": 3.71,
+   "text": "Knuth believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "About its exponent, Knuth wrote: I also think human beings will never know such a value."
+  }
+ ],
+ "c4": [
+  {
+   "at": 0.0,
+   "text": "Leonid Levin showed something like it."
+  },
+  {
+   "at": 2.04,
+   "text": "If P = NP, a program you could write today would already find satisfying settings fast whenever they exist."
+  },
+  {
+   "at": 8.72,
+   "text": "We just could not prove how fast, and it would be useless in practice."
+  }
+ ],
+ "c5": [
+  {
+   "at": 0.0,
+   "text": "So P = NP might be true and change nothing."
+  },
+  {
+   "at": 3.38,
+   "text": "As Moshe Vardi put it: the space of algorithms is very large, and we are only at the beginning of its exploration."
+  }
+ ],
+ "d0": [
+  {
+   "at": 0.0,
+   "text": "Equal has its graveyard too."
+  },
+  {
+   "at": 2.09,
+   "text": "When Gerhard Woeginger stopped keeping a list in 2016, it held 116 claimed proofs, in both directions."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Many claimed proofs of equal wrote the traveling salesman problem as a small linear program."
+  },
+  {
+   "at": 5.25,
+   "text": "In 2012, that whole approach was proved impossible."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "In OpenGoat's record, Equal has seventy-two lines."
+  },
+  {
+   "at": 3.42,
+   "text": "Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps."
+  },
+  {
+   "at": 6.43,
+   "text": "Even total success there would stop short of P = NP."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "And Equal's steps were shown false six times as often as Not equal's."
+  },
+  {
+   "at": 3.99,
+   "text": "Most are small checks, and that says nothing about who is right. It says something about style."
+  },
+  {
+   "at": 8.61,
+   "text": "That is next."
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "Here is a puzzle."
+  },
+  {
+   "at": 1.06,
+   "text": "A thousand switches, and a list of rules, like: switch four on, or switch nine off."
+  },
+  {
+   "at": 5.95,
+   "text": "Can you set the switches so every rule holds?"
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "Checking an answer is easy. Set the switches and read down the list."
+  },
+  {
+   "at": 3.93,
+   "text": "Finding one is another matter."
+  }
+ ],
+ "a3": [
+  {
+   "at": 0.0,
+   "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits."
+  },
+  {
+   "at": 5.18,
+   "text": "Trying them all is hopeless."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "That gap is the whole question. NP is the problems whose answers are quick to check."
+  },
+  {
+   "at": 5.0,
+   "text": "P is the problems whose answers are quick to find."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size,"
+  },
+  {
+   "at": 5.91,
+   "text": "n squared or n cubed, not two to the n."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Our switch puzzle is called SAT."
+  },
+  {
+   "at": 2.56,
+   "text": "In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Every problem in NP can be quickly translated into SAT."
+  },
+  {
+   "at": 3.68,
+   "text": "So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete."
+  }
+ ],
+ "b5": [
+  {
+   "at": 0.0,
+   "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too."
+  },
+  {
+   "at": 4.74,
+   "text": "Today there are tens of thousands, from airline scheduling to Sudoku."
+  }
+ ],
+ "b6": [
+  {
+   "at": 0.0,
+   "text": "They stand or fall together. One key would open every lock."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "Now the two answers."
+  },
+  {
+   "at": 1.47,
+   "text": "To prove P = NP, you need just one thing: a single method that is correct and fast on every input."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "That is a statement about all algorithms at once, and we have very few tools for those."
+  }
+ ],
+ "c4": [
+  {
+   "at": 0.0,
+   "text": "Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite."
+  },
+  {
+   "at": 6.26,
+   "text": "And since 1975 we have known that trick alone cannot settle the question."
+  }
+ ],
+ "c5": [
+  {
+   "at": 0.0,
+   "text": "The proof is a thought experiment."
+  },
+  {
+   "at": 1.78,
+   "text": "Give every computer a magic helper that instantly answers one fixed kind of question."
+  },
+  {
+   "at": 6.2,
+   "text": "With some helpers, P then equals NP; with others, it does not."
+  },
+  {
+   "at": 10.17,
+   "text": "An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question."
+  }
+ ],
+ "c6": [
+  {
+   "at": 0.0,
+   "text": "So decades without a proof of P ≠ NP are only weak evidence against P ≠ NP."
+  },
+  {
+   "at": 6.89,
+   "text": "As Scott Aaronson says, lower bounds are harder to prove than upper bounds."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size."
+  },
+  {
+   "at": 6.89,
+   "text": "They are easier to reason about than programs, and the attack starts with weak, restricted ones."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "Proving that NP has no small circuits would prove P ≠ NP."
+  },
+  {
+   "at": 4.85,
+   "text": "Experts cannot yet prove it even for far bigger classes."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "In OpenGoat's record, the Not equal line with the most checked steps maps routes to one such milestone:"
+  },
+  {
+   "at": 5.8,
+   "text": "that problems checkable in exponential time have no small circuits."
+  },
+  {
+   "at": 9.69,
+   "text": "It has 2,002, and the milestone is still open."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "Equal, meanwhile, tries to build."
+  },
+  {
+   "at": 2.09,
+   "text": "Next: the case for not equal, and why most experts believe it."
+  }
+ ]
+}

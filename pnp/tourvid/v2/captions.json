@@ -1,0 +1,178 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "Ask complexity theorists, and most will tell you that P ≠ NP."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal."
+  },
+  {
+   "at": 5.44,
+   "text": "In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts."
+  }
+ ],
+ "a3": [
+  {
+   "at": 0.0,
+   "text": "Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Why so sure, without a proof? First, the search."
+  },
+  {
+   "at": 3.04,
+   "text": "For half a century, with every incentive, nobody has found a fast method for an NP-complete problem."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "That argument took a hit this autumn: a claimed new 3-SAT method beats the limit most experts assumed, though it is still far from fast."
+  },
+  {
+   "at": 7.87,
+   "text": "Aaronson's confidence fell from 97 to 95 percent."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Second, the electric fence."
+  },
+  {
+   "at": 2.05,
+   "text": "For many problems, the best known method and the best hardness proof meet at exactly the same line."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard."
+  },
+  {
+   "at": 6.69,
+   "text": "If P = NP, why would so many fences line up so neatly?"
+  }
+ ],
+ "b5": [
+  {
+   "at": 0.0,
+   "text": "Third, the world it would make."
+  },
+  {
+   "at": 1.87,
+   "text": "If P = NP, Aaronson wrote, everyone who could appreciate a symphony would be Mozart."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "But belief is not proof."
+  },
+  {
+   "at": 1.71,
+   "text": "Proof attempts climb a ladder, from weak, restricted circuits toward circuits as strong as any computer."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity."
+  },
+  {
+   "at": 5.38,
+   "text": "Small circuits without NOT gates cannot find cliques."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "In 1987 it was shown that even shallow circuits with gates that count modulo a prime need exponential size to compute majority."
+  }
+ ],
+ "c4": [
+  {
+   "at": 0.0,
+   "text": "For NP itself, that is where the climb stalled."
+  },
+  {
+   "at": 2.73,
+   "text": "For ordinary circuits, the best bound for any explicit problem is about 3.1 gates per input."
+  },
+  {
+   "at": 8.23,
+   "text": "Linear, not super-polynomial."
+  }
+ ],
+ "c5": [
+  {
+   "at": 0.0,
+   "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Why so stuck? Three barriers, each a theorem about proofs themselves."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Natural proofs, 1994: if strong encryption exists,"
+  },
+  {
+   "at": 4.04,
+   "text": "a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "Algebrization, 2008: even the algebraic tricks behind some famous results fall short."
+  }
+ ],
+ "d5": [
+  {
+   "at": 0.0,
+   "text": "Here is the twist."
+  },
+  {
+   "at": 1.2,
+   "text": "November's claimed proofs of VP ≠ VNP use a compression step and then diagonalization,"
+  },
+  {
+   "at": 8.0,
+   "text": "which Aaronson says should let them evade the natural proofs barrier."
+  }
+ ],
+ "d6": [
+  {
+   "at": 0.0,
+   "text": "They do not imply P ≠ NP, but afterwards Aaronson's confidence rose back to 96 percent."
+  }
+ ],
+ "d7": [
+  {
+   "at": 0.0,
+   "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps."
+  },
+  {
+   "at": 5.44,
+   "text": "About one in a hundred of its settled steps was shown false."
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "Equal and Not equal are not just opposite answers. They are opposite kinds of work."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "Equal builds a method. Not equal builds a wall that every method must hit."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "An Equal attempt can die in a single stroke."
+  },
+  {
+   "at": 2.93,
+   "text": "One bad input, where the method fails or runs too slowly, and it is over."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "A Not equal attempt rarely dies like that."
+  },
+  {
+   "at": 2.92,
+   "text": "It stalls, against a barrier that says this kind of argument can never go far enough."
+  }
+ ],
+ "b3b": [
+  {
+   "at": 0.0,
+   "text": "The asymmetry is built in. Killing a method takes one example."
+  },
+  {
+   "at": 3.8,
+   "text": "Killing a style of argument takes a theorem about every proof of that style."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large,"
+  },
+  {
+   "at": 6.13,
+   "text": "the method that compares inputs differing in a single spot."
+  }
+ ],
+ "b5": [
+  {
+   "at": 0.0,
+   "text": "So the record differs by style."
+  },
+  {
+   "at": 1.94,
+   "text": "On Equal, about seven in every hundred settled steps were shown false."
+  },
+  {
+   "at": 6.12,
+   "text": "On Not equal, about one in a hundred."
+  }
+ ],
+ "b6": [
+  {
+   "at": 0.0,
+   "text": "Most are small checks inside larger lines."
+  },
+  {
+   "at": 2.94,
+   "text": "The gap fits the two styles, and says nothing about who is right."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "That is why experts hold two views at once."
+  },
+  {
+   "at": 2.8,
+   "text": "Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "An algorithm can appear overnight. A lower bound has to get past every barrier first."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "If you can check circuits for satisfiability even slightly faster than brute force,"
+  },
+  {
+   "at": 4.62,
+   "text": "then certain huge problems cannot have small circuits of that kind."
+  },
+  {
+   "at": 8.46,
+   "text": "A faster algorithm becomes a lower bound."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Williams wrote that to separate those huge problems from a circuit class,"
+  },
+  {
+   "at": 4.09,
+   "text": "you need only design faster satisfiability algorithms for those circuits."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits,"
+  },
+  {
+   "at": 6.18,
+   "text": "even with gates that count modulo any number."
+  }
+ ],
+ "d4b": [
+  {
+   "at": 0.0,
+   "text": "Why does it work? Suppose the huge problems did have small circuits of that kind."
+  },
+  {
+   "at": 4.13,
+   "text": "By guessing a small circuit and checking it with the fast checker,"
+  },
+  {
+   "at": 7.18,
+   "text": "you could solve every one of them a little faster than the time hierarchy theorem allows."
+  },
+  {
+   "at": 11.51,
+   "text": "That theorem says more time always lets you solve more problems."
+  },
+  {
+   "at": 14.98,
+   "text": "So the small circuits cannot exist."
+  }
+ ],
+ "d4c": [
+  {
+   "at": 0.0,
+   "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs,"
+  },
+  {
+   "at": 5.08,
+   "text": "though Williams says it is not completely settled whether that proof truly does."
+  }
+ ],
+ "d5": [
+  {
+   "at": 0.0,
+   "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms."
+  },
+  {
+   "at": 6.09,
+   "text": "Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms."
+  }
+ ],
+ "d6": [
+  {
+   "at": 0.0,
+   "text": "This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other."
+  },
+  {
+   "at": 8.48,
+   "text": "Neither settles P vs NP."
+  }
+ ],
+ "d7": [
+  {
+   "at": 0.0,
+   "text": "Next: the champion lines, and the ones experts think could one day succeed."
+  }
+ ]
+}

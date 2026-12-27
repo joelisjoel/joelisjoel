@@ -1,0 +1,168 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "If P vs NP falls, how might it happen? Experts name a handful of lines of attack."
+  },
+  {
+   "at": 5.2,
+   "text": "None has a proof, or a known route to one."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "Here are eight that experts name in their writing and in the polls."
+  },
+  {
+   "at": 3.49,
+   "text": "Six aim at not equal, two at equal."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "One: Williams' algorithmic method, turning faster algorithms into lower bounds."
+  },
+  {
+   "at": 4.99,
+   "text": "Its best result reaches problems far bigger than NP."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Two: direct attacks on circuits and formulas, rung by rung."
+  },
+  {
+   "at": 3.81,
+   "text": "Timothy Gowers, in the 2012 poll, called a direct attack still the best way to go."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Three: geometric complexity theory, founded by Ketan Mulmuley and Milind Sohoni,"
+  },
+  {
+   "at": 5.05,
+   "text": "uses algebraic geometry and symmetry to show the permanent is no small determinant."
+  },
+  {
+   "at": 9.73,
+   "text": "Mulmuley, in the 2012 poll: the technique will be GCT."
+  }
+ ],
+ "b5": [
+  {
+   "at": 0.0,
+   "text": "Its simplest tools were ruled out in 2016, and this year's claimed algebraic breakthrough came without it."
+  }
+ ],
+ "b6": [
+  {
+   "at": 0.0,
+   "text": "Four: algebraic circuits first, then ordinary ones."
+  },
+  {
+   "at": 3.42,
+   "text": "VP ≠ VNP is now claimed and checked in Lean, with human review under way."
+  },
+  {
+   "at": 8.98,
+   "text": "The question is whether its method carries over."
+  }
+ ],
+ "b7": [
+  {
+   "at": 0.0,
+   "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system."
+  },
+  {
+   "at": 5.27,
+   "text": "It is proved for weak systems, open for ordinary step-by-step proofs."
+  }
+ ],
+ "b8": [
+  {
+   "at": 0.0,
+   "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "For equal, seven: faster algorithms, aimed at every NP problem at once."
+  },
+  {
+   "at": 4.57,
+   "text": "And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Now compare where OpenGoat's fleet puts its effort, by checked steps on each line."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "Williams' method leads, with about 3,500."
+  },
+  {
+   "at": 3.67,
+   "text": "Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "Remember, these counts measure effort, not how close a line is to a proof."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s."
+  },
+  {
+   "at": 9.04,
+   "text": "Eleven said never."
+  }
+ ],
+ "e2": [
+  {
+   "at": 0.0,
+   "text": "This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far."
+  }
+ ],
+ "e3": [
+  {
+   "at": 0.0,
+   "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach,"
+  },
+  {
+   "at": 4.58,
+   "text": "and did not expect to see a proof in Fortnow's lifetime, by people or machines."
+  }
+ ],
+ "e4": [
+  {
+   "at": 0.0,
+   "text": "Peter Shor said it best: I think nobody can see more than 30 years in the future."
+  }
+ ]
+}

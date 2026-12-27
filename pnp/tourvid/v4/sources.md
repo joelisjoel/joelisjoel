@@ -26,7 +26,7 @@ by hand.
 - **0:51** `b4` Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.
   - news A-423, C2
 - **1:02** `b5` So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json rates)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json rates: Equal 1,131 of 15,283 = 7.4 in 100; Not equal 181 of 14,974 = 1.2 in 100)
 - **1:13** `b6` Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.
   - C7
 
@@ -60,6 +60,10 @@ by hand.
 - **3:03** `d6` This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other. Neither settles P vs NP.
   - F4.5 (see dossier): Both styles moved in autumn 2026: algorithms (ETH refuted, F0.7) and lower bounds (VP ≠ VNP, F0.10; ω ≥ 9/4, F0.15). [read, as cited]
 - **3:15** `d7` Next: the champion lines, and the ones experts think could one day succeed.
+
+## Illustration
+
+- 0:11-0:25 the strip of 0s and 1s is a picture of an input; its digits are made up
 
 ## Lines with no source note
 

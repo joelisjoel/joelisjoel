@@ -23,6 +23,7 @@ const WIPE_S = 0.25;
 const V = new URLSearchParams(location.search).get('v') || 'v0';
 export async function createPlayer(canvas, { captions = true, only = null } = {}) {
   const timing = await (await fetch(`../${V}/timing.json`, { cache: 'no-store' })).json();
+  capTimes = await fetch(`../${V}/captions.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}, () => ({}));
   for (const f of [`400 40px ${FONT.mono}`, `700 40px ${FONT.mono}`, `700 40px ${FONT.title}`, `400 40px ${FONT.sans}`, `700 40px ${FONT.sans}`]) await document.fonts.load(f);
   let endCard = null;
   try { endCard = (await import(`../${V}/scenes/end.js?v=${Date.now()}`)).default; } catch (e) { console.error('end card load failed', e); }
@@ -87,6 +88,7 @@ export async function createPlayer(canvas, { captions = true, only = null } = {}
 
   return {
     timing, shots, total, t0,
+    chunks: () => Object.fromEntries(timing.chapters.flatMap(c => c.lines).filter(l => l.text).map(l => [l.id, splitCaption(l.text, g)])),
     frames: Math.round(total * FPS),
     renderFrame(n) { renderAt(t0 + n / FPS + 1e-4); },
     renderAt,
@@ -121,9 +123,12 @@ function caption(g, line, T) {
   const lt = T - line.start;
   if (!line.text || lt > line.speech + 0.25) return;
   const chunks = splitCaption(line.text, g);
+  // when each piece starts being said (v<n>/captions.json, measured from the voice by tools/caption_times.py);
+  // without it, or after a change of text, the pieces share the line by their number of letters
+  const said = capTimes[line.id], ok = said && said.length === chunks.length && said.every((x, k) => x.text === chunks[k]);
   const totalChars = chunks.reduce((a, c) => a + c.length, 0);
   let acc = 0, cur = chunks[0];
-  for (const c of chunks) { if (lt / line.speech >= acc / totalChars) cur = c; acc += c.length; }
+  chunks.forEach((c, k) => { if (ok ? lt >= said[k].at : lt / line.speech >= acc / totalChars) cur = c; acc += c.length; });
   const rows = wrap(g, cur);
   const lh = CAPTION.size * 1.3, top = CAPTION.y - (rows.length - 1) * lh;
   const wmax = Math.max(...rows.map(r => g.measure(r, { size: CAPTION.size, font: 'sans' })));
@@ -131,7 +136,7 @@ function caption(g, line, T) {
   rows.forEach((r, k) => g.text(r, W / 2, top + k * lh, { size: CAPTION.size, font: 'sans', color: C.fg }));
 }
 
-const capCache = new Map();
+const capCache = new Map(); let capTimes = {};
 function splitCaption(text, g) {
   if (capCache.has(text)) return capCache.get(text);
   // a sentence too long for two rows is cut at the comma, colon or semicolon nearest its middle

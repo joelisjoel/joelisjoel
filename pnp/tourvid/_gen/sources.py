@@ -11,6 +11,9 @@ DATA = {  # comments that name the record rather than an outside source
     'record': "OpenGoat's public record (data.pequalnp.com)", 'computed': 'computed (arithmetic in the line itself)',
 }
 
+# Moments whose on-screen digits are part of the drawing, not figures (start, end in seconds, what they are)
+ILLUS = {'v4': [(11.0, 25.0, "the strip of 0s and 1s is a picture of an input; its digits are made up")]}
+
 facts, cur = {}, None
 for line in open(RES, encoding='utf-8'):
     m = re.match(r'- (F\d+\.\d+[a-z]?)\s+(.*)', line)
@@ -69,6 +72,8 @@ for vid in sorted(cites):
                 out.append(f'  - {note + " (" + rest + ")" if note else rest}')
             if not ids and not rest: uncited.append(ln['id'])
         out.append('')
+    if ILLUS.get(vid):
+        out += ['## Illustration', ''] + [f'- {mmss(a)}-{mmss(b)} {what}' for a, b, what in ILLUS[vid]] + ['']
     out += ['## Lines with no source note', '',
             ('Framing or a link between facts, with no outside claim of their own: ' + ', '.join(f'`{u}`' for u in uncited)
              + '. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.')

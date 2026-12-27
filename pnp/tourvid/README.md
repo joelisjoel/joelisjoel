@@ -43,6 +43,12 @@ V=v2 SCORE=<path>/score_78.flac STINGS=<dir> bash tools/encode_house.sh   # -> v
   at most where a sentence allows. After any layout change run `V=v2 node tools/safe_text.mjs`: it measures every word
   drawn and lists what falls outside title-safe, on the credit or under a caption. (Chapter 4's strip of bits runs off
   both sides on purpose.)
+- **Caption timing:** a caption changes when the voice reaches it. `tools/caption_times.py` measures that in the finished
+  voice and writes `v<n>/captions.json` (`_gen/voice_all.sh` runs it; run it again after any change of text, or the player
+  falls back to counting letters, which ran up to 1.8 s late). Checked Dec 26 with speech recognition: 213 of 213 pieces
+  start and end with their own words.
+- **Empty pictures:** `tools/empty_picture.sh v4` lists moments with nothing drawn above the captions.
+- **Small fixes:** `node tools/render.mjs --list frames.json` renders just those frame numbers again.
 - **Room to look:** `HOLD` in `_gen/scripts.py` adds two quiet seconds after three lines in each video. Only hold a line
   drawn as one shot, and tie any closing fade to `s.dur`, or the shot goes dark early.
 - **When a line's words change,** its reveals in `scenes/` are keyed to the old speech: re-measure its pauses

@@ -1,0 +1,190 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "If an answer is easy to check, is it also easy to find?"
+  },
+  {
+   "at": 3.27,
+   "text": "That is P vs NP, and after fifty-five years, nobody knows."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "It is one of the seven Millennium Prize Problems."
+  },
+  {
+   "at": 2.83,
+   "text": "Since 2000, a proof either way has carried a million-dollar prize. It is still unclaimed."
+  }
+ ],
+ "a3": [
+  {
+   "at": 0.0,
+   "text": "This autumn, that silence began to feel strange."
+  },
+  {
+   "at": 3.1,
+   "text": "AI systems started posting claimed proofs of problems that had stood for decades."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM,"
+  },
+  {
+   "at": 5.21,
+   "text": "and for shortest paths between every pair of points."
+  },
+  {
+   "at": 8.23,
+   "text": "Both went past limits believed for half a century."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "In late October, both labs claimed a faster method for 3-SAT."
+  },
+  {
+   "at": 4.07,
+   "text": "If it holds, it refutes a famous guess, the Exponential Time Hypothesis."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis,"
+  },
+  {
+   "at": 5.34,
+   "text": "made with Anthropic models, and the Lean community verified it independently."
+  }
+ ],
+ "b5": [
+  {
+   "at": 0.0,
+   "text": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP ≠ VNP, the algebraic cousin of our question."
+  },
+  {
+   "at": 9.61,
+   "text": "Human experts are still checking them."
+  }
+ ],
+ "b6": [
+  {
+   "at": 0.0,
+   "text": "But notice what is missing. As Scott Aaronson wrote in October: P ≠ NP is not there."
+  }
+ ],
+ "b7": [
+  {
+   "at": 0.0,
+   "text": "The claims landed all around the question without touching it."
+  },
+  {
+   "at": 3.36,
+   "text": "Even Aaronson's confidence moved twice: from 97 percent down to 95 after the 3-SAT claim, then up to 96 after VP ≠ VNP."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "One project attacks the question head on, in public."
+  },
+  {
+   "at": 3.22,
+   "text": "OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Since early December, the fleet has worked in two programs. Equal tries to prove P = NP."
+  },
+  {
+   "at": 5.6,
+   "text": "Not equal tries to prove they differ."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "A third program, called Truth, collects facts that either side can use."
+  },
+  {
+   "at": 4.27,
+   "text": "It does not take a side."
+  }
+ ],
+ "c4": [
+  {
+   "at": 0.0,
+   "text": "Every attempt is broken into small claims called lemmas."
+  },
+  {
+   "at": 3.42,
+   "text": "On December 26th, the record held 397,000 of them, and 293,000 had been checked."
+  }
+ ],
+ "c5": [
+  {
+   "at": 0.0,
+   "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise."
+  },
+  {
+   "at": 5.16,
+   "text": "That day, Not equal pulled 525 to Equal's 437."
+  }
+ ],
+ "c6": [
+  {
+   "at": 0.0,
+   "text": "But the rope measures effort, not truth. No number of lemmas proves either side."
+  },
+  {
+   "at": 4.39,
+   "text": "One checked proof would."
+  }
+ ],
+ "c7": [
+  {
+   "at": 0.0,
+   "text": "And the maps of both programs have not changed since Dec 13, even as the counters keep climbing."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "So, where does it stand? Open. No accepted proof either way."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "In this series we go deeper."
+  },
+  {
+   "at": 1.83,
+   "text": "Next: why the two answers need completely different kinds of proof."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Then the case for not equal, and the case for equal."
+  },
+  {
+   "at": 2.8,
+   "text": "After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture."
+  }
+ ]
+}

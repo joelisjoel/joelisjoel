@@ -75,7 +75,7 @@ V['v2'] = ('The case for not equal', [
   L('a3', 'Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive.')]),  # F2.6
  ('c1', 'The evidence', [
   L('b1', 'Why so sure, without a proof? First, the search. For half a century, with every incentive, nobody has found a fast method for an NP-complete problem.'),  # F2.7
-  L('b2', 'That argument took a hit this autumn: a claimed new 3-SAT method beats the limit most experts assumed, though it is still far from fast. Aaronson\'s confidence fell from 97 to 95 percent.'),  # F0.7, F2.15
+  L('b2', 'That argument took a hit this autumn: a claimed new 3-SAT method beats the limit most experts assumed, though it is still far from fast. Aaronson\'s confidence fell from 97 to 95 percent.'),  # F0.7, F2.15, the scale beside it runs from 90% to 100%
   L('b3', 'Second, the electric fence. For many problems, the best known method and the best hardness proof meet at exactly the same line.'),  # F2.8
   L('b4', 'In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard. If P = NP, why would so many fences line up so neatly?'),  # F2.8
   L('b5', 'Third, the world it would make. If P = NP, Aaronson wrote, everyone who could appreciate a symphony would be Mozart.')]),  # F2.7
@@ -128,7 +128,7 @@ V['v4'] = ('How the styles differ', [
   L('b3', 'A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough.'),  # F4.2
   L('b3b', 'The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style.'),  # F4.2, F2.16–F2.18
   L('b4', 'Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.'),  # news A-423, C2
-  L('b5', 'So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.'),  # tour.json rates
+  L('b5', 'So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.'),  # tour.json rates: Equal 1,131 of 15,283 = 7.4 in 100; Not equal 181 of 14,974 = 1.2 in 100
   L('b6', 'Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.')]),  # C7
  ('c2', 'Two kinds of hope', [
   L('c1', 'That is why experts hold two views at once. Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.'),  # F4.1

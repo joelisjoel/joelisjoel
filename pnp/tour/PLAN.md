@@ -117,7 +117,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Reveals are keyed to the Medi voice, which runs about 5% faster than the raw line. Quality's checker on my side led to
   one more render: the credit is on every frame, all text is inside title-safe (`tools/safe_text.mjs`), captions stay to
   two rows and no longer split "3.1". Sound: programme -14.0 LUFS, true peak -2.2 to -2.3 dBTP. For Quality's ear: the names
-  Khachiyan, Knuth, Vardi, Woeginger, Mulmuley, Levent Alpöge and Lior. Next: the videos' own pull request. Blocked: nothing.
+  Khachiyan, Knuth, Vardi, Woeginger, Mulmuley, Levent Alpöge and Lior. Two more fixes before review: captions now change
+  with the voice (they ran 0.4 s off on average, 1.8 s at most; 213 of 213 pieces confirmed by speech recognition), and
+  no scene in chapters 4 or 6 opens on an empty picture. Next: the videos' own pull request (site 32). Blocked: nothing.
 - Sat Dec 26, 7:27pm PT, iteration 15: the P vs NP pages update is live (site pull request 12, merged at the version Quality passed;
   checked live on desktop and phone; contributor names in the live files: 0 of 391). The tour's site copy is built
   (`pipeline/site_tour.py`): breadcrumb, link preview, Tag Manager with the site's usual policy, `?v=` hashes on tour.js

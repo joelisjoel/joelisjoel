@@ -1,0 +1,178 @@
+{
+ "a0": [
+  {
+   "at": 0.0,
+   "text": "Every chapter of this tour has ended in the same place: open. So what would change that?"
+  }
+ ],
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "No count of steps will settle P vs NP. A few specific results would truly move it."
+  },
+  {
+   "at": 5.46,
+   "text": "Here is what to watch."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "First: problems checkable in exponential time, shown to need big circuits."
+  },
+  {
+   "at": 4.52,
+   "text": "It is the next great step on Williams' road, and as of October, still open."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Second: the next rungs of the ladder."
+  },
+  {
+   "at": 2.22,
+   "text": "NP itself against counting circuits, or problems checkable in exponential time against threshold circuits."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Third: proofs that must be long."
+  },
+  {
+   "at": 1.99,
+   "text": "Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs."
+  },
+  {
+   "at": 6.6,
+   "text": "None is known."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Fourth: is finding the smallest circuit for a function NP-hard?"
+  },
+  {
+   "at": 3.79,
+   "text": "Nobody knows, and the answer sits at the heart of meta-complexity."
+  }
+ ],
+ "b5": [
+  {
+   "at": 0.0,
+   "text": "Fifth: VP ≠ VNP."
+  },
+  {
+   "at": 2.96,
+   "text": "Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits."
+  }
+ ],
+ "b6": [
+  {
+   "at": 0.0,
+   "text": "And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement."
+  },
+  {
+   "at": 5.22,
+   "text": "It does not check that the statement means what the headline says."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "So far, Aaronson noted in November, not one of the AI results with Lean certificates has needed to be retracted."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "In June, Fortnow doubted a proof of P vs NP would come through Lean at all, because complexity theory is messy to formalize."
+  }
+ ],
+ "c4": [
+  {
+   "at": 0.0,
+   "text": "And ask whether a result is about the question itself or a cousin."
+  },
+  {
+   "at": 3.72,
+   "text": "VP ≠ VNP is a cousin: it does not imply P ≠ NP, and no implication in that direction is known."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "In OpenGoat's record, watch three signals."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "Its export carries a field named breakthrough."
+  },
+  {
+   "at": 2.84,
+   "text": "It has been empty in every saved record since November 26th."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Watch for new lines on either map."
+  },
+  {
+   "at": 2.21,
+   "text": "Both have been unchanged since Dec 13, while the counters keep growing."
+  }
+ ],
+ "d3b": [
+  {
+   "at": 0.0,
+   "text": "And read our tug of war for what it is. The pull is effort and promise."
+  },
+  {
+   "at": 4.0,
+   "text": "A swing in it is news about the fleet, not about the answer."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "And watch their news."
+  },
+  {
+   "at": 1.46,
+   "text": "The latest, on December 26th: three easy sums on a grid can rebuild a hard one, for certain five-by-five grids."
+  }
+ ],
+ "e0": [
+  {
+   "at": 0.0,
+   "text": "So the case for not equal is strong but unproved, and the case for equal is a warning against certainty."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "In 2019, Bill Gasarch planned to poll again if the question was still open ten years on."
+  }
+ ],
+ "e2": [
+  {
+   "at": 0.0,
+   "text": "Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour."
+  },
+  {
+   "at": 5.77,
+   "text": "Thanks for watching."
+  }
+ ]
+}
