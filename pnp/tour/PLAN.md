@@ -125,7 +125,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       No weights, so anyone can check it. It says who did more, not who is right.
     - **Every run:** `python3 pipeline/side_live.py --series snapshots/side_series.json` and commit it. OpenGoat has no history
       per side, so days before Dec 27 can't be filled in. First version on the page once there are 24 hours of readings (Dec 28).
-19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Comes before 18.
+    - **On the page and in any narration (agreed with the studio, Dec 27):** say what "finished" means in OpenGoat's own terms (look
+      it up in their documents first; our file only copies their `done` count), and that a finished task isn't progress toward a
+      proof. Lead with the week, show a day only beside it, and never call a winner on one day. Until there are seven days, the
+      week reads "since Dec 27". The readings stay in the repo with their times, so anyone can recount a day.
+19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Its script can go ahead while 18 collects readings.
 19b. Chapter 5's next cut, from Quality's pass on site PR 41 (Dec 27): a faint "no line" in geometric complexity theory's place
     from the start of the field; the "not shown" footnotes out of the caption band; EQUAL, NOT EQUAL and the footnotes inside
     the 5% title-safe margin; more room to watch in chapters 3 and 5 (87% and 86% voice).
