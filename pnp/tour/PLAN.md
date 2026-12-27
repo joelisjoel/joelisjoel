@@ -116,7 +116,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, Quality, then
     up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
-18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
+18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10). **Now possible in full:**
+    OpenGoat's own site publishes each side live (iteration 21). Totals come from `opengoat.com/c/pnp/home.json`, open tasks with side
+    and parent from `/c/pnp/index.json`, any single step from `/c/pnp/t/<first 12>.json`; `opengoat.com/index.json` lists the
+    routes. Plan: save the open list daily, take the side of a newly finished step from the day it was open (or from its own
+    record), and keep lemmas apart from questions, readings and computations. Then the pull can move past Dec 13.
 19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Comes before 18.
 19b. Chapter 5's next cut, from Quality's pass on site PR 41 (Dec 27): a faint "no line" in geometric complexity theory's place
     from the start of the field; the "not shown" footnotes out of the caption band; EQUAL, NOT EQUAL and the footnotes inside
@@ -125,6 +129,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     "Kayal" in chapter 3's `b2` is a hand-written /kˈaɪəl/, heard as "Kyle"; the house lexicon now has /kəjˈɑːl/. Three label
     lines need their years in words in `say`: "Relativization, 1975", "Natural proofs, 1994" and "Algebrization, 2008". The
     house tool writes the other years once its update merges ("twenty nineteen").
+19d. House rule from Dec 27: a video's first frame is a finished title card over a hero shot of its picture, and that frame is
+    the thumbnail. Chapter 0 has it, and so does chapter 6 (`tourvid/src/hero.js`). Give chapters 1 to 5 theirs at their next cut.
 20. The page rule from Dec 26: the videos are the product; each chapter has 100 to 300 words and no trivial interactions.
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
@@ -138,6 +144,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   audio, new pictures) and went live in site PR 41 with chapter 5's field and the short page (Dec 27, 12:26am PT). First research for the review video
   is in `tour/REVIEW-NOTES.md`; it lists how fresh each of OpenGoat's public files is.
   Next: 19. Blocked: the photo host (commons.wikimedia.org, upload.wikimedia.org) isn't reachable from the workspace yet.
+- Sun Dec 27, 4:20am PT, iteration 21: **a correction.** We said no public file shows which side a step after Dec 13 is on. That
+  was wrong: only the old file at data.pequalnp.com stopped. OpenGoat's own site serves live totals per side, every open task
+  with its side, and a record for each step. Checked: all 170 open tasks also on the Dec 13 map have the same side in both;
+  70 sampled steps all opened, 30 of 30 known sides match and all 40 newer ones trace to a side. (Guessing the side from a
+  step's title got 69% right on the latest fifth of the known ones, so no guessing.) New `pipeline/side_live.py`. Chapter 0
+  (c7) and chapter 6 (d3) now show the live counts, and chapter 0 opens on a title card over the field. Page, charter and
+  notes corrected. Live totals count questions, readings and computations too, so they aren't compared with Dec 13's lemmas.
+  Next: Quality, then 19 and 18. Blocked: nothing.
 - Sat Dec 26, 11:12pm PT, iteration 18: a viewer read chapter 1's caption "Equal, meanwhile, tries to build." as cut off. It was
   whole, but the sentence had no ending: now "tries to build one fast method." Chapter 0's "One checked proof would." became
   "would settle it." New cuts of chapters 0, 1 and 6 on the record of Dec 27, 06:51 UTC, with the map-file lines rewritten and

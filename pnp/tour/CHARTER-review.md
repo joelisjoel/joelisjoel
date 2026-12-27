@@ -36,7 +36,7 @@ Each test gets a yes, a no, or "can't tell", with its evidence on screen.
 - The lines experts name carry 15% of Not equal's pull and 1% of Equal's, by our own score, on Dec 13.
 - Equal's biggest line has 41% of its proved steps, and by our reading it stops short of P = NP even if it succeeds.
 - Geometric complexity theory has no line of its own.
-- Since Dec 13 nobody outside can see which side a new step is on.
+- Our own field stops on Dec 13. OpenGoat's live site does show each task's side (found Dec 27), so the video should use it.
 - Small cases against every size: many steps settle one size, and P vs NP is about all of them.
 
 ## Keeping it fair to OpenGoat
@@ -45,7 +45,7 @@ Each test gets a yes, a no, or "can't tell", with its evidence on screen.
 - Say what it does well: open data, steps checked in Lean, dead ends listed in public.
 - Say what our score can't see. Pull is ours, not theirs.
 - "Illusory" is a finding only if tests 1 to 3 all fail. Otherwise the ending says what is steady and what isn't.
-- Never claim a reason for the map's stop, and never give odds of our own.
+- Never claim a reason for the old map file's stop, and never give odds of our own.
 
 ## Photos of the experts
 

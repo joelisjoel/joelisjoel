@@ -140,51 +140,51 @@
     },
     {
      "id": "d3",
-     "text": "Watch for new lines on either side. OpenGoat's map of the two sides stopped updating on Dec 13, while the work went on, so we cannot see them yet.",
+     "text": "Watch for new lines on either side. OpenGoat's live site lists every open task and the side it serves, so a new line can be seen as it opens.",
      "start": 127.5,
-     "speech": 9.344,
-     "dur": 10.0
+     "speech": 9.045333333333334,
+     "dur": 9.5
     },
     {
      "id": "d3b",
      "text": "And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.",
-     "start": 137.5,
+     "start": 137.0,
      "speech": 7.488,
      "dur": 8.0
     },
     {
      "id": "d4",
      "text": "And watch their news. The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces.",
-     "start": 145.5,
+     "start": 145.0,
      "speech": 7.8293333333333335,
      "dur": 8.5
     }
    ],
-   "dur": 39.5
+   "dur": 39.0
   },
   {
    "id": "c4",
    "title": "Still open",
-   "start": 154.0,
+   "start": 153.5,
    "lines": [
     {
      "id": "e0",
      "text": "So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.",
-     "start": 154.0,
+     "start": 153.5,
      "speech": 6.378666666666667,
      "dur": 7.0
     },
     {
      "id": "e1",
      "text": "In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.",
-     "start": 161.0,
+     "start": 160.5,
      "speech": 6.4,
      "dur": 7.0
     },
     {
      "id": "e2",
      "text": "Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.",
-     "start": 168.0,
+     "start": 167.5,
      "speech": 7.381333333333333,
      "dur": 10.0
     }
@@ -192,6 +192,6 @@
    "dur": 24.0
   }
  ],
- "total": 178.0,
+ "total": 177.5,
  "hold": 6.0
 }

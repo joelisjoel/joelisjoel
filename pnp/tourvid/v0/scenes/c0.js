@@ -2,7 +2,8 @@
 // around it.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
-import { ground, rope, titleCard, TD, fmt } from '../../src/series.js';
+import { ground, rope, TD, fmt } from '../../src/series.js';
+import { heroCard } from '../../src/hero.js';
 import { on, off, box, chip, arrow, dashCircle, Q, question } from './lib.js';
 
 // ---- a1, shot A: CHECK a filled grid in a blink; FIND one by a search that fans out ---------------------------------
@@ -180,7 +181,7 @@ function autumn(g, s) {
 export default {
   id: 'c0',
   shots: {
-    t0: [titleCard(0)],
+    t0: [heroCard(0)],
     a1: [{ draw: checkFind, w: 4.85 }, { draw: years, w: 3.65 }],
     a2: [prize],
     a3: [autumn],

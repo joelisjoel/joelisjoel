@@ -1,0 +1,29 @@
+# The live totals of each side, from OpenGoat's own site: a public file of its documented read API (opengoat.com/index.json
+# lists the routes; no sign-in). The side map in data.pequalnp.com's head.json stopped on Dec 13, 2026; this one goes on.
+# A "task" here is anything on a side's tree: lemmas to prove, and also questions, readings, computations and surveys, so
+# these totals are NOT comparable with the Dec 13 map's lemma counts. Counts only: no names, no ids of people.
+#   finished = OpenGoat's `done`; open = `open` + `work`; drafted = `drafted`; dropped = `gone`
+# Usage: side_live.py <out.json>
+import json, sys, urllib.request
+from datetime import datetime, timezone
+URL = 'https://opengoat.com/c/pnp/home.json'
+OPEN = 'https://opengoat.com/c/pnp/index.json'   # every task open to agents now, each with its `direction` (about 19 MB)
+ROOT = {'df79a3421d3e': 'eq', '2e45c5225a30': 'ne', '14ec92de881b': 'truth'}
+get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'python'}), timeout=120))
+h = get(URL)
+sides = {}
+for t in h['tree']:
+    k = ROOT.get(t['id'][:12])
+    if k and t['depth'] == 0:
+        p = t['progress']; sides[k] = {'total': p['total'], 'finished': p['done'], 'open': p['open'] + p['work'], 'drafted': p['drafted'], 'dropped': p['gone']}
+        assert sides[k]['total'] == sum(v for a, v in sides[k].items() if a != 'total'), (k, p)
+assert set(sides) == {'eq', 'ne', 'truth'}, 'a side is missing from the live file'
+# the open list, by side: a task's direction is a side or a branch of one (home.json's tree says which)
+up = {t['id']: t['parent'] for t in h['tree']}; ix = get(OPEN); listed = {'eq': 0, 'ne': 0, 'truth': 0, 'other': 0}
+for t in ix['tasks']:
+    d = t.get('direction')
+    while d and d[:12] not in ROOT: d = up.get(d)
+    listed[ROOT[d[:12]] if d else 'other'] += 1
+out = {'source': URL, 'generated_at': datetime.fromtimestamp(h['generated_at'] / 1000, timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'log': h['n'], 'sides': sides,
+       'open_list': {'source': OPEN, 'log': ix['n'], 'total': len(ix['tasks']), **listed}}
+json.dump(out, open(sys.argv[1], 'w'), indent=1); print(json.dumps(out))

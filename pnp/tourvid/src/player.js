@@ -171,7 +171,7 @@ function wrap(g, text) {
 }
 
 // The artist's handle, lower right inside title-safe, for the whole video.
-function mark(g, T) { g.text(MARK.text, MARK.x, MARK.y, { size: MARK.size, font: 'mono', weight: 700, color: C.muted, align: 'right', alpha: easeOut(clamp(T / 0.6)) }); }
+function mark(g, T) { g.text(MARK.text, MARK.x, MARK.y, { size: MARK.size, font: 'mono', weight: 700, color: C.muted, align: 'right' }); }   // from frame one, which is the thumbnail
 
 // A soft vignette.
 function vignette(g) {

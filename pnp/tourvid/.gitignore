@@ -5,3 +5,4 @@
 */captions_chunks.json
 data/*
 !data/record_series.json
+!data/side_live.json

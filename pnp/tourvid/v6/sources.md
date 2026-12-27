@@ -43,18 +43,18 @@ by hand.
 - **1:54** `d1` In OpenGoat's record, watch three signals.
 - **1:58** `d2` Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.
   - snapshots
-- **2:07** `d3` Watch for new lines on either side. OpenGoat's map of the two sides stopped updating on Dec 13, while the work went on, so we cannot see them yet.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json map (map_state.py))
+- **2:07** `d3` Watch for new lines on either side. OpenGoat's live site lists every open task and the side it serves, so a new line can be seen as it opens.
+  - data/side_live.json, open_list (opengoat.com/c/pnp/index.json, Dec 27): 19,083 open tasks: Equal 9,927, Not equal 8,860, Truth 292, and 4 filed under neither
 - **2:17** `d3b` And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.
 - **2:25** `d4` And watch their news. The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces.
   - latest_news A-448
 
-## 2:34 Still open
+## 2:33 Still open
 
-- **2:34** `e0` So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.
-- **2:41** `e1` In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.
+- **2:33** `e0` So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.
+- **2:40** `e1` In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.
   - F6.7 (read): Gasarch planned another poll "If P=?NP is not resolved within the next 10 years." [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
-- **2:48** `e2` Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.
+- **2:47** `e2` Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.
 
 ## Lines with no source note
 

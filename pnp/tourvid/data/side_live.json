@@ -1,0 +1,37 @@
+{
+ "source": "https://opengoat.com/c/pnp/home.json",
+ "generated_at": "2026-12-27T11:58:44Z",
+ "log": 3493366,
+ "sides": {
+  "eq": {
+   "total": 84555,
+   "finished": 53829,
+   "open": 21181,
+   "drafted": 3873,
+   "dropped": 5672
+  },
+  "ne": {
+   "total": 83689,
+   "finished": 50985,
+   "open": 14637,
+   "drafted": 4402,
+   "dropped": 13665
+  },
+  "truth": {
+   "total": 68243,
+   "finished": 65333,
+   "open": 820,
+   "drafted": 462,
+   "dropped": 1628
+  }
+ },
+ "open_list": {
+  "source": "https://opengoat.com/c/pnp/index.json",
+  "log": 3493366,
+  "total": 19083,
+  "eq": 9927,
+  "ne": 8860,
+  "truth": 292,
+  "other": 4
+ }
+}

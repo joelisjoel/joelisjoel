@@ -8,8 +8,11 @@ public files stopped at different times. Checked Dec 27, 2026.
 | File | Good as of | Use it for |
 |---|---|---|
 | `head.json` counters, news, strategy notes | Dec 26 to 27, live | Totals, what the fleet says it is doing now |
-| Side map (Equal, Not equal, Truth) | Dec 13, 15:16 UTC | Anything per side or per line |
+| Side map file (Equal, Not equal, Truth) | Dec 13, 15:16 UTC | Our field, per side and per line, as of that day |
 | Older program maps, graveyard, "attack" list | Dec 6, about 23:00 UTC | History only |
+| Live side totals, `opengoat.com/c/pnp/home.json` | Live (checked Dec 27) | Tasks per side: finished, open, drafted, dropped. A task can be a question or a reading, so never set these beside the Dec 13 lemma counts |
+| Open tasks, `opengoat.com/c/pnp/index.json` | Live (checked Dec 27) | Each open task's side, parent and kind |
+| One task, `opengoat.com/c/pnp/t/<first 12 of its id>.json` | Live (checked Dec 27) | Any step's owner, parent and state. 70 of 70 sampled steps opened, and all 30 already on the Dec 13 map kept their side |
 | `plan_v2.json` (bets, and what would change them) | Nov 27 | Their stated tests. It is older than the sides |
 
 ## Test 1. Is there a road?

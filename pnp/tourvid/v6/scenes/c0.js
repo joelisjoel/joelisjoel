@@ -1,7 +1,8 @@
 // WHAT TO WATCH, opening: every chapter so far ended on "open"; no count of steps settles it; a few results would.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, lerp } from '../../src/ease.js';
-import { ground, titleCard, TITLES, TD, fmt, RECORD_DAY } from '../../src/series.js';
+import { heroCard } from '../../src/hero.js';
+import { ground, TITLES, TD, fmt, RECORD_DAY } from '../../src/series.js';
 import { fade, lamp, ITEMS, chip } from './lib.js';
 
 // a0: the six earlier chapters, each ending on the word "open" (said at about 3.1 s); then the six words become one.
@@ -59,7 +60,7 @@ function fewResults(g, s) {
 export default {
   id: 'c0',
   shots: {
-    t0: [titleCard(6)],
+    t0: [heroCard(6)],
     a0: [sixOpens],
     a1: [{ draw: noCount, w: 3 }, { draw: fewResults, w: 4.5 }],
   },

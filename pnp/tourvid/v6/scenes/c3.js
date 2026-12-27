@@ -62,7 +62,9 @@ function flag(g, s) {
   g.text(`${SNAPS} snapshots · the flag empty in all`, W / 2, 784, { size: 30, font: 'mono', color: C.muted, alpha: fade(t, 5.0, 5.4) });
 }
 
-// ---- d3: the lines on OpenGoat's map when the file stopped (TD.map); the work went on, so new ones can't be seen yet
+// ---- d3: the lines on each side on Dec 13 (TD.map), the slot where a new one would stand, and OpenGoat's live list of
+// open tasks by side (data/side_live.json, open_list: opengoat.com's own public file)
+const LIVE = await (await fetch('../data/side_live.json', { cache: 'no-store' })).json();
 const LAST = TD.map.changed_at;
 const MAPS = [
   { nm: 'EQUAL MAP', n: TD.sides.eq.lines_total, color: C.eq, y: 290 },
@@ -81,17 +83,18 @@ function maps(g, s) {
     box(g, sx, m.y - 36, 28, 72, { stroke: C.amber, fill: null, width: 2.5, dash: [6, 6], alpha: fade(t, 1.4, 1.8) * on });
     g.text(`${m.n} lines`, sx + 56, m.y, { size: 34, font: 'mono', weight: 700, color: C.fg, align: 'left', alpha: fade(t, 1.3, 1.7) });
   }
-  // the map file stops; the work goes on; so the slots above stay empty for now
-  const x1 = MX0 + 80 * STEP, ty = 600, xs = MX0 + 230, ua = fade(t, 2.5, 2.9), sa = fade(t, 4.5, 4.9);
-  g.text("OPENGOAT'S MAP", 160, ty, { size: 36, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: ua });
-  stroke(g, [[MX0, ty], [lerp(MX0, xs, easeInOut(seg(t, 2.6, 4.5))), ty]], { color: C.fg, width: 8, alpha: ua });
-  g.line(xs, ty - 26, xs, ty + 26, { color: C.amber, width: 5, glow: 0, alpha: sa });
-  g.text(`file stops ${pday(LAST)}`, xs + 24, ty, { size: 32, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: sa });
-  const wa = fade(t, 6.2, 6.6), wy = 700;
-  g.text('THE WORK', 160, wy, { size: 36, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: wa });
-  const we = lerp(MX0, x1, easeInOut(seg(t, 6.2, 7.3))); arrow(g, MX0, wy, we, wy, { color: C.green, width: 8, head: 26, alpha: wa });
-  g.text(`${fmt(TD.record.lemmas)} lemmas · ${fmt(TD.record.checked)} checked on ${pday(TD.generated_at)}`, MX0, wy + 56, { size: 32, font: 'mono', weight: 700, color: C.fg, align: 'left', alpha: fade(t, 6.6, 7.0) });
-  g.text('new lines: can’t see them yet', W / 2, 840, { size: 40, font: 'sans', weight: 700, color: C.amber, alpha: fade(t, 7.3, 7.7) });
+  g.text(`lines on ${pday(LAST)}`, 160, 200, { size: 30, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: fade(t, 0.1, 0.5) });
+  // the live list: every open task, with the side it serves
+  const o = LIVE.open_list, ua = fade(t, 2.4, 2.8), x0 = 160, w = 1600, tot = o.eq + o.ne + o.truth, y = 670;
+  g.text(`OPENGOAT’S LIVE LIST · ${pday(LIVE.generated_at).toUpperCase()}`, x0, 580, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: ua });
+  g.text(`${fmt(o.total)} open tasks`, x0 + w, 580, { size: 34, font: 'mono', weight: 700, color: C.fg, align: 'right', alpha: fade(t, 3.6, 4.0) });
+  let x = x0; const gr = easeInOut(seg(t, 3.4, 5.0));
+  for (const [n, col] of [[o.eq, C.eq], [o.ne, C.neq], [o.truth, C.tru]]) { const bw = w * n / tot; g.with(c => { c.globalAlpha = ua; c.fillStyle = col; c.fillRect(x, y - 34, Math.max(0, Math.min(bw - 4, x0 + w * gr - x)), 68); }); x += bw; }
+  const la = fade(t, 5.0, 5.4);
+  g.text(`Equal ${fmt(o.eq)}`, x0, y + 74, { size: 38, font: 'mono', weight: 700, color: C.eq, align: 'left', alpha: la });
+  g.text(`Not equal ${fmt(o.ne)}`, x0 + w * o.eq / tot, y + 74, { size: 38, font: 'mono', weight: 700, color: C.neq, align: 'left', alpha: la });
+  g.text(`Truth ${fmt(o.truth)}`, x0 + w, y + 74, { size: 38, font: 'mono', weight: 700, color: C.tru, align: 'right', alpha: la });
+  g.text('a new line shows up here, as new open tasks', W / 2, 840, { size: 36, font: 'sans', weight: 700, color: C.amber, alpha: fade(t, 6.3, 6.7) });
 }
 
 // ---- d3b: the tug of war is effort and promise. Its real swings (the replay, Dec 7 to the record) were news about

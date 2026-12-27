@@ -112,8 +112,8 @@
     },
     {
      "id": "d3",
-     "text": "Watch for new lines on either side. OpenGoat's map of the two sides stopped updating on Dec 13, while the work went on, so we cannot see them yet.",
-     "say": "Watch for new lines on either side. Open Goat's map of the two sides stopped updating on December thirteenth, while the work went on, so we cannot see them yet."
+     "text": "Watch for new lines on either side. OpenGoat's live site lists every open task and the side it serves, so a new line can be seen as it opens.",
+     "say": "Watch for new lines on either side. Open Goat's live site lists every open task and the side it serves, so a new line can be seen as it opens."
     },
     {
      "id": "d3b",

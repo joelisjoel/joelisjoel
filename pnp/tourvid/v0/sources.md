@@ -48,14 +48,14 @@ by hand.
 - **2:26** `c5` We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. On Dec 13, Not equal pulled 757 to Equal's 636.
   - this project's pull score (pipeline/build_tug_v2.py) over OpenGoat's public record (tug_v2.json pull, at the map file's own date (map_state.py))
 - **2:39** `c6` But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would settle it.
-- **2:46** `c7` Dec 13 is where OpenGoat's map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json map: 104,308 contributed steps accepted since the file's last change, 101,550 not on it; on screen, each side's lemmas on the map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units), and 401,031 lemmas (record); the dots on the upper line are the saved records, data/record_series.json)
+- **2:46** `c7` That picture is two weeks old. By Dec 27, OpenGoat's live site listed about 84,000 tasks on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even.
+  - data/side_live.json (opengoat.com/c/pnp/home.json, Dec 27, 11:58 UTC): Equal 84,555 tasks, Not equal 83,689; the kinds (prove, question, read, compute) from opengoat.com/c/pnp/index.json, the same day. Tasks aren't only lemmas, so these totals don't compare with the Dec 13 map's lemma counts
 
-## 2:58 The tour ahead
+## 3:00 The tour ahead
 
-- **2:58** `d1` So, where does it stand? Open. No accepted proof either way.
-- **3:05** `d2` In this series we go deeper. Next: why the two answers need completely different kinds of proof.
-- **3:11** `d3` Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.
+- **3:00** `d1` So, where does it stand? Open. No accepted proof either way.
+- **3:06** `d2` In this series we go deeper. Next: why the two answers need completely different kinds of proof.
+- **3:13** `d3` Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.
 
 ## Lines with no source note
 

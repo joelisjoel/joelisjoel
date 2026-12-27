@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
     ('VP ≠ VNP', 'V P does not equal V N P'), ('P ≠ NP', 'P does not equal NP'), ('P = NP', 'P equals NP'),
     ('P vs NP', 'P versus NP'), ('3-SAT', 'three-SAT'), ('3SUM', 'three-sum'), ('NEXP', 'N-E-X-P'),
-    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kˈaɪəl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
+    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kˈaɪəl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Dec 27', 'December twenty-seventh'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
 ]
 def say(t):
     for a, b in SAY: t = t.replace(a, b)
@@ -37,7 +37,7 @@ V['v0'] = ('Where it stands', [
   L('c4', 'Every attempt is broken into small claims called lemmas. On December 26th, the record held 401,000 of them, and 295,000 had been checked.'),  # tour.json record
   L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. On Dec 13, Not equal pulled 757 to Equal\'s 636.'),  # tug_v2.json pull, at the map file's own date (map_state.py)
   L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would settle it.'),
-  L('c7', 'Dec 13 is where OpenGoat\'s map stops: the public file that says which side each lemma is on. The work did not stop. The record has gained more than 100,000 lemmas since.')]),  # tour.json map: 104,308 contributed steps accepted since the file's last change, 101,550 not on it; on screen, each side's lemmas on the map: Equal 21,264, Not equal 19,786 (tour.json, sides.*.units), and 401,031 lemmas (record); the dots on the upper line are the saved records, data/record_series.json
+  L('c7', 'That picture is two weeks old. By Dec 27, OpenGoat\'s live site listed about 84,000 tasks on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even.')]),  # data/side_live.json (opengoat.com/c/pnp/home.json, Dec 27, 11:58 UTC): Equal 84,555 tasks, Not equal 83,689; the kinds (prove, question, read, compute) from opengoat.com/c/pnp/index.json, the same day. Tasks aren't only lemmas, so these totals don't compare with the Dec 13 map's lemma counts
  ('c3', 'The tour ahead', [
   L('d1', 'So, where does it stand? Open. No accepted proof either way.'),
   L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),
@@ -189,7 +189,7 @@ V['v6'] = ('What to watch', [
  ('c3', 'In the record', [
   L('d1', 'In OpenGoat\'s record, watch three signals.'),
   L('d2', 'Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.'),  # snapshots
-  L('d3', 'Watch for new lines on either side. OpenGoat\'s map of the two sides stopped updating on Dec 13, while the work went on, so we cannot see them yet.'),  # tour.json map (map_state.py)
+  L('d3', 'Watch for new lines on either side. OpenGoat\'s live site lists every open task and the side it serves, so a new line can be seen as it opens.'),  # data/side_live.json, open_list (opengoat.com/c/pnp/index.json, Dec 27): 19,083 open tasks: Equal 9,927, Not equal 8,860, Truth 292, and 4 filed under neither
   L('d3b', 'And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.'),
   L('d4', 'And watch their news. The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces.')]),  # latest_news A-448
  ('c4', 'Still open', [

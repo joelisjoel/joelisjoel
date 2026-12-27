@@ -222,53 +222,44 @@ function verdict(g, s) {
   chip(g, 1360, 730, 'would settle it', { color: C.amber, size: 34, a: on(s, 5.3), align: 'center' });
 }
 
-// ---- c7: OpenGoat's map file stops on Dec 13 (TD.map, from map_state.py); the record goes on. Above, every lemma in the
-// record, a dot for each record we saved (data/record_series.json); below, the lemmas on each side's map -----------------
-const KM = F.HI.keys.map((k) => (k - F.HI.start) / 60);
-const TOT = { '-1': F.HI.sides['-1'].count.map((c) => c.slice(1).reduce((a, b) => a + b, 0)), '1': F.HI.sides['1'].count.map((c) => c.slice(1).reduce((a, b) => a + b, 0)) };
-const SER = (await (await fetch('../data/record_series.json', { cache: 'no-store' })).json()).map(([at, n]) => [F.minOf(at), n]);
-const MC = { x0: 230, x1: 1440 }, REND = F.minOf(TD.generated_at), STOP = F.minOf(TD.map.changed_at);
-const mx = (m) => MC.x0 + (MC.x1 - MC.x0) * m / REND, ry = (v) => 470 - 220 * v / 420000, my = (v) => 790 - 170 * v / 22000;
-function maps(g, s) {
-  ground(g, { grid: 0.3 });
-  const t = s.lt, a0 = on(s, 0, 0.4), pr = easeInOut(seg(t, 0.2, 1.7)), xf = mx(STOP);
-  // below: the map, which stops
-  g.text('THE MAP', MC.x0 - 20, 560, { size: 56, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: a0 });
-  g.text('which side each lemma is on', MC.x0 + 170, 562, { size: 32, font: 'sans', color: C.muted, align: 'left', alpha: on(s, 3.5) });
-  g.line(MC.x0, 790, MC.x1, 790, { color: C.rule, width: 2.5, glow: 0, alpha: a0 });
-  for (const iso of ['2026-12-07T08:00:00Z', '2026-12-13T08:00:00Z', '2026-12-19T08:00:00Z', TD.generated_at])
-    g.text(ptDay(iso), mx(F.minOf(iso)), 830, { size: 28, font: 'mono', color: C.muted, alpha: a0 });
-  const fa = on(s, 1.7), na = on(s, 2.2);
-  if (fa > 0) {
-    box(g, xf, 600, MC.x1 - xf, 188, { a: 0.7 * fa, fill: 'rgba(255,181,71,0.07)' });
-    g.with((c) => { c.globalAlpha = fa; c.setLineDash([8, 10]); c.strokeStyle = C.amber; c.lineWidth = 3; c.beginPath(); c.moveTo(xf, 600); c.lineTo(xf, 790); c.stroke(); });
-    g.text('THE FILE STOPS HERE', (xf + MC.x1) / 2, 670, { size: 52, font: 'title', weight: 700, color: C.amber, alpha: na });
-    g.text('no sides recorded after this', (xf + MC.x1) / 2, 726, { size: 30, font: 'sans', color: C.muted, alpha: on(s, 4.4) });
+// ---- c7: the field is two weeks old; OpenGoat's live totals of each side (data/side_live.json, from opengoat.com's own
+// public files) as two piles, a dot for each 100 tasks. Tasks are lemmas and also questions, readings and computations,
+// so this is never set beside the Dec 13 lemma counts. ---------------------------------------------------------------
+const LIVE = await (await fetch('../data/side_live.json', { cache: 'no-store' })).json(), LIVE_DAY = ptDay(LIVE.generated_at).toUpperCase();
+const PILE = { cols: 42, d: 17, base: 742, x: { eq: 133, ne: 1073 } }, PW = (PILE.cols - 1) * PILE.d;
+const topOf = (k) => PILE.base - (LIVE.sides[k].total / 100 / PILE.cols) * PILE.d;
+function piles(g, s) {
+  const t = s.lt, go = easeInOut(seg(t, 1.55, 2.1));
+  if (go < 1) {   // the field as we left it, dated; then the days run on
+    fieldHome(g, { rope: 0, dim: 0.62 * on(s, 0.05, 0.5) });
+    const day = 13 + Math.floor(14 * easeInOut(seg(t, 0.55, 1.5)) + 1e-6);
+    g.text(`DEC ${day}`, 960, 440, { size: 230, font: 'title', weight: 700, color: C.amber, alpha: on(s, 0.05), spacing: 4 });
   }
-  for (const [sd, col, nm, n, dy] of [['-1', C.eq, 'Equal', TD.sides.eq.units, -18], ['1', C.neq, 'Not equal', TD.sides.ne.units, 22]]) {
-    const pts = []; KM.forEach((m, k) => { if (m <= STOP * pr) pts.push([mx(m), my(TOT[sd][k])]); });
-    if (pts.length > 1) g.path(pts, { color: col, width: 5, glow: 0 });
-    const e = pts.at(-1); if (e) g.dot(e[0], e[1], 8, { color: col, glow: 0 });
-    g.text(`${nm} ${fmt(n)}`, MC.x1 + 24, my(TOT[sd].at(-1)) + dy, { size: 32, font: 'mono', weight: 700, color: col, align: 'left', alpha: on(s, 1.7) });
+  if (go <= 0) return;
+  g.with((c) => { c.globalAlpha = go; c.fillStyle = C.bg; c.fillRect(0, 0, W, H); });
+  g.text(`OPENGOAT’S LIVE COUNT · ${LIVE_DAY}`, 960, 110, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: go });
+  const up = easeOut(seg(t, 3.2, 5.6)), aN = on(s, 4.4), aL = on(s, 5.7);
+  for (const [k, nm, col] of [['eq', 'EQUAL', C.eq], ['ne', 'NOT EQUAL', C.neq]]) {
+    const d = LIVE.sides[k], x0 = PILE.x[k], cx = x0 + PW / 2, n = Math.round(d.total / 100), nf = Math.round(d.finished / 100), no = Math.round((d.open + d.drafted) / 100);
+    g.text(nm, cx, 200, { size: 64, font: 'title', weight: 700, color: col, alpha: on(s, 2.6) });
+    g.text(fmt(d.total), cx, 305, { size: 128, font: 'title', weight: 700, color: C.fg, alpha: aN });
+    // finished at the bottom, then unfinished (open, in work or drafted), then dropped
+    for (const [i0, i1, fill, al] of [[0, nf, col, 0.9], [nf, nf + no, '#ffffff', 0.95], [nf + no, n, C.muted, 0.5]]) g.with((c) => {
+      c.fillStyle = fill; c.globalAlpha = al * go; c.beginPath();
+      for (let i = i0; i < Math.min(i1, n * up); i++) { const x = x0 + (i % PILE.cols) * PILE.d, y = PILE.base - Math.floor(i / PILE.cols) * PILE.d; c.moveTo(x + 6, y); c.arc(x, y, 6, 0, 6.2832); }
+      c.fill();
+    });
+    const row = [[`${fmt(d.finished)} finished`, col], [`${fmt(d.open + d.drafted)} unfinished`, '#ffffff'], [`${fmt(d.dropped)} dropped`, C.muted]];
+    const f = { size: 24, font: 'mono', weight: 700 }, wd = row.map(([txt]) => g.measure(txt, f)), xl = x0 - 6, xr = x0 + PW + 6;
+    row.forEach(([txt, cc], i) => g.text(txt, [xl, (xl + wd[0] + xr - wd[2]) / 2, xr][i], 786, { ...f, color: cc, align: ['left', 'center', 'right'][i], alpha: aL }));
   }
-  // above: the record, which goes on
-  // (up to the stop at first, quietly, with the map; then on)
-  const ra = a0 * (0.4 + 0.6 * on(s, 6.1)), rp = easeInOut(seg(t, 6.2, 8.8)), m1 = lerp(lerp(SER[0][0], STOP, pr), REND, rp);
-  g.text('THE RECORD', MC.x0 - 20, 190, { size: 56, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: ra });
-  g.text('every lemma, either side or neither', MC.x0 + 240, 192, { size: 32, font: 'sans', color: C.muted, align: 'left', alpha: ra });
-  g.line(MC.x0, 470, MC.x1, 470, { color: C.rule, width: 2.5, glow: 0, alpha: ra });
-  if (ra > 0) {
-    const pts = [[mx(SER[0][0]), ry(SER[0][1])]];
-    for (let i = 1; i < SER.length; i++) {
-      const [am, av] = SER[i - 1], [bm, bv] = SER[i], q = clamp((m1 - am) / (bm - am)); if (q <= 0) break;
-      pts.push([mx(lerp(am, bm, q)), ry(lerp(av, bv, q))]);
-    }
-    if (pts.length > 1) g.path(pts, { color: C.fg, width: 5, glow: 0, alpha: ra });
-    for (const [m, v] of SER) if (m <= m1 + 1) g.dot(mx(m), ry(v), 7, { color: C.fg, glow: 0, alpha: ra });
-    g.with((c) => { c.globalAlpha = 0.7 * fa; c.setLineDash([8, 10]); c.strokeStyle = C.amber; c.lineWidth = 2; c.beginPath(); c.moveTo(xf, 250); c.lineTo(xf, 525); c.stroke(); });
-    g.text(fmt(TD.record.lemmas), MC.x1 + 24, ry(TD.record.lemmas), { size: 72, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: on(s, 8.5) });
-    g.text('more than 100,000 since', (xf + MC.x1) / 2 + 60, 430, { size: 40, font: 'sans', weight: 700, color: C.green, alpha: on(s, 8.9) });
-  }
+  g.text('1 dot', 960, 560, { size: 30, font: 'sans', color: C.muted, alpha: aL }); g.text('= 100', 960, 598, { size: 30, font: 'sans', color: C.muted, alpha: aL }); g.text('tasks', 960, 636, { size: 30, font: 'sans', color: C.muted, alpha: aL });
+  // what a task is, on the words
+  [['LEMMAS TO PROVE', 7.16, 480], ['QUESTIONS TO ANSWER', 8.16, 960], ['PAPERS TO READ', 9.2, 1440]].forEach(([txt, t0, x]) => chip(g, x, 850, txt, { color: C.fg, size: 32, a: on(s, t0), align: 'center' }));
+  // almost even: one level line across both tops
+  const lv = easeInOut(seg(t, 10.5, 11.3)), y = Math.min(topOf('eq'), topOf('ne')) - 15;
+  if (lv > 0) { g.line(960 - 850 * lv, y, 960 + 850 * lv, y, { color: C.amber, width: 4, glow: 0 });
+    g.text('almost even', 960, y - 36, { size: 36, font: 'sans', weight: 700, color: C.amber, alpha: on(s, 11.0) }); }
 }
 
 export default {
@@ -280,6 +271,6 @@ export default {
     c4: [lemmas],
     c5: [pull],
     c6: [{ draw: effort, w: 2.3 }, { draw: verdict, w: 4.7 }],
-    c7: [maps],
+    c7: [piles],
   },
 };

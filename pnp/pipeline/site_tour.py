@@ -60,8 +60,10 @@ E, N, M, CHAMP = T['sides']['eq'], T['sides']['ne'], T['map'], T['champions']
 MAP_DAY = day(M['changed_at']); lead = ('Not equal', 'Equal', N['pull'] / E['pull']) if N['pull'] >= E['pull'] else ('Equal', 'Not equal', E['pull'] / N['pull'])
 own = 'by our own score of effort and promise. It isn\'t a probability.'
 if M['stale']:
-    map_say = (f"OpenGoat's public map of who is on which side stopped updating on {MAP_DAY}, while the work went on. At that point {lead[0]} "
-               f"pulled {lead[2]:.1f} times as hard as {lead[1]}, {own}")
+    LV = json.load(open(os.path.join(here, 'tourvid', 'data', 'side_live.json')))   # OpenGoat's own live totals (side_live.py)
+    map_say = (f"On {MAP_DAY}, the last day our field covers, {lead[0]} pulled {lead[2]:.1f} times as hard as {lead[1]}, {own} "
+               f"By {day(LV['generated_at'])}, OpenGoat's live site listed {n(LV['sides']['eq']['total'])} tasks for Equal and {n(LV['sides']['ne']['total'])} for Not equal: "
+               "lemmas, and also questions, computations and papers to read.")
 else:
     map_say = f'{lead[0]} pulls {lead[2]:.1f} times as hard as {lead[1]}, {own}'
 per100 = lambda S: f"{100 * S['counts']['refuted'] / (S['counts']['proved'] + S['counts']['refuted']):.1f} in 100"   # of settled steps, as in chapter 4's video
