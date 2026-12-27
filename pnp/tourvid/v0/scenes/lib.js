@@ -101,19 +101,19 @@ export function timeline(g, { a = 1, head = null, dots = [] } = {}) {
 }
 
 // The five claims, as the narration and the research dossier give them (pnp/tour/RESEARCH.md).
-const CW = 560, CH = 214;
+const CW = 524, CH = 214;
 export const CARD = {
   // F0.6: Oct 6, OpenAI releases hundreds of results from one internal model (incl. Unique Games, L = BPL); some have
   // Lean certificates
-  b1: { x: 60, y: 256, w: CW, d: DAY.oct6, date: 'OCT 6 · OPENAI', title: 'HUNDREDS OF RESULTS', detail: ['incl. Unique Games, L = BPL'],
+  b1: { x: 96, y: 256, w: CW, d: DAY.oct6, date: 'OCT 6 · OPENAI', title: 'HUNDREDS OF RESULTS', detail: ['incl. Unique Games, L = BPL'],
     chips: [{ t: 'claimed', c: C.amber }, { t: 'some Lean-checked', c: C.green }] },
   // F0.9: Oct 5, 3SUM in O(n^1.9992) and all-pairs shortest paths in O(n^2.9995), key idea from an Anthropic model;
   // both broke half-century-old conjectures. The title comes in two parts (3SUM, then all-pairs shortest paths).
-  b2: { x: 60, y: 492, w: CW, d: DAY.oct5, date: 'OCT 5 · ANTHROPIC MODEL', title: ['3SUM', ' · ALL-PAIRS SHORTEST PATHS'], detail: ['n', { sup: '1.9992' }, '    ·    n', { sup: '2.9995' }], ds: 40,
-    chips: [{ t: 'claimed', c: C.amber }, { t: 'beat 50-year beliefs', c: C.fg }] },
+  b2: { x: 96, y: 492, w: CW, d: DAY.oct5, date: 'OCT 5 · ANTHROPIC MODEL', title: ['3SUM', ' · ALL-PAIRS SHORTEST PATHS'], detail: ['n', { sup: '1.9992' }, '    ·    n', { sup: '2.9995' }], ds: 40,
+    chips: [{ t: 'claimed', c: C.amber }, { t: 'past 50-yr limits', c: C.fg }] },
   // F0.7: late Oct, OpenAI and Anthropic each claim 3-SAT faster than ETH allows; still far from polynomial
   b3: { x: 1300, y: 256, w: CW, d: DAY.lateOct, date: 'LATE OCT · BOTH LABS', title: 'FASTER 3-SAT', detail: ['would refute ETH, if it holds'],
-    chips: [{ t: 'claimed', c: C.amber }, { t: 'still far from fast', c: C.fg }] },
+    chips: [{ t: 'claimed', c: C.amber }, { t: 'far from fast', c: C.fg }] },
   // F0.16: Nov 20, Levent Alpöge announces a Lean proof of the Generalized Riemann Hypothesis made with Anthropic
   // models, 17.4 million lines; the Lean community verified it independently. One row taller than the others.
   b4: { x: 1300, y: 492, w: CW, h: CH + 44, d: DAY.nov20, date: 'NOV 20 · ANTHROPIC MODELS', title: 'GENERALIZED RIEMANN HYPOTHESIS', detail: ['announced by Levent Alpöge'],

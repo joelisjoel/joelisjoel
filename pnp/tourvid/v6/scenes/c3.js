@@ -1,5 +1,5 @@
 // IN THE RECORD: OpenGoat's own signals, computed from the tour's data. The breakthrough flag (TD.breakthrough; empty in
-// all 13 saved snapshots, Nov 26 to Dec 25: RESEARCH C9), the two maps unchanged since TD.record_last_change while the
+// all 16 saved snapshots, Nov 26 to Dec 26: RESEARCH C9), the two maps unchanged since TD.record_last_change while the
 // counters grow, the tug of war read as effort and promise (its real swings, from the replay), and their
 // latest news (TD.latest_news[0]), labelled as their own report.
 import { W, H, C } from '../../src/tokens.js';
@@ -40,7 +40,7 @@ function three(g, s) {
 
 // ---- d2: the breakthrough field, empty in every saved record since Nov 26
 const BT = TD.breakthrough;                 // null in this record
-const SNAPS = 13;                           // saved records Nov 26 – Dec 25, all with breakthrough empty (RESEARCH C9)
+const SNAPS = 16;                           // saved records Nov 26 – Dec 26, all with breakthrough empty (RESEARCH C9)
 function flag(g, s) {
   ground(g, { grid: 0.3 });
   const t = s.lt, a = fade(t, 0.2, 0.6), bx = 460, by = 170, bw = 1000, bh = 270;
@@ -54,7 +54,7 @@ function flag(g, s) {
   g.text('…', bx + 60, by + 236, { size: 40, font: 'mono', color: C.muted, align: 'left', alpha: a });
   if (BT == null) chip(g, 'NOT RAISED', bx + bw - 40, by + 166, { color: C.amber, size: 32, align: 'right', alpha: fade(t, 3.0, 3.4) });
   // every saved record: one sheet each, its flag slot empty
-  const sw = 96, gap = 22, x0 = W / 2 - (SNAPS * sw + (SNAPS - 1) * gap) / 2, sy = 530;
+  const sw = 84, gap = 16, x0 = W / 2 - (SNAPS * sw + (SNAPS - 1) * gap) / 2, sy = 530;
   for (let k = 0; k < SNAPS; k++) {
     const x = x0 + k * (sw + gap), ak = fade(t, 3.3 + k * 0.1, 3.6 + k * 0.1);
     box(g, x, sy, sw, 130, { stroke: C.muted, alpha: ak, width: 2.5 });
@@ -133,7 +133,8 @@ function tug(g, s) {
 
 // ---- d4: their latest news, as they report it
 const NEWS = TD.latest_news[0];
-const GRID = (/(\d+)-by-(\d+)/.exec(NEWS.title) || []).slice(1).map(Number);   // the grid size, read from the title
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const GRID = (/(\w+)-by-(\w+)/.exec(NEWS.title) || []).slice(1).map((w) => +w || WORDS.indexOf(w)).filter((n) => n > 0);   // the grid size, read from the title ("4-by-4", "five-by-five")
 function news(g, s) {
   ground(g, { grid: 0.3 });
   const t = s.lt;
@@ -141,14 +142,14 @@ function news(g, s) {
   chip(g, "OPENGOAT'S OWN REPORT, NOT CHECKED BY US", 1720, 220, { color: C.amber, size: 28, align: 'right', alpha: fade(t, 0.5, 0.9) });
   const da = fade(t, 1.5, 1.9);
   g.text(`${pday(NEWS.published_at, true)} · the latest`, 200, 340, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: da });
-  const ta = fade(t, 3.1, 3.4);
+  const ta = fade(t, 3.6, 3.9);
   g.with(c => { c.globalAlpha = ta; c.fillStyle = C.amber; c.fillRect(170, 392, 6, 300); });
-  para(g, NEWS.title + '.', 200, 400, 1000, { size: 52, font: 'sans', weight: 700, color: C.fg, lh: 1.25, reveal: easeOut(seg(t, 3.2, 6.0)) });
+  para(g, NEWS.title + '.', 200, 400, 1000, { size: 52, font: 'sans', weight: 700, color: C.fg, lh: 1.25, reveal: easeOut(seg(t, 3.7, 6.4)) });
   // the grid the report is about, its size read from the title ("4-by-4")
   if (GRID.length !== 2) return;
-  const [nr, nc] = GRID, cell = Math.min(80, 320 / Math.max(nr, nc)), gx = 1400, gy = 380, ga = fade(t, 4.3, 4.7);
+  const [nr, nc] = GRID, cell = Math.min(80, 320 / Math.max(nr, nc)), gx = 1400, gy = 380, ga = fade(t, 6.3, 6.7);
   for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) {
-    const k = i * nc + j, a = ga * fade(t, 4.3 + k * 0.05, 4.5 + k * 0.05);
+    const k = i * nc + j, a = ga * fade(t, 6.3 + k * 0.04, 6.5 + k * 0.04);
     box(g, gx + j * cell, gy + i * cell, cell - 10, cell - 10, { stroke: C.fg, fill: '#111815', width: 2.5, alpha: a });
   }
   g.text(`${nr} × ${nc}`, gx + nc * cell / 2 - 5, gy + nr * cell + 50, { size: 34, font: 'mono', weight: 700, color: C.muted, alpha: ga });

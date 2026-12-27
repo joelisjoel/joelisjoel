@@ -9,7 +9,7 @@
  "speed": 1.0,
  "bpm": 120,
  "gapSeconds": 0.3,
- "endCardSeconds": 4.0,
+ "endCardSeconds": 6.0,
  "chapters": [
   {
    "id": "c0",
@@ -19,7 +19,7 @@
     {
      "id": "t0",
      "text": "",
-     "silent": 3.0
+     "silent": 5.0
     },
     {
      "id": "a1",
@@ -67,7 +67,8 @@
     },
     {
      "id": "b6",
-     "text": "They stand or fall together. One key would open every lock."
+     "text": "They stand or fall together. One key would open every lock.",
+     "hold": 2.0
     }
    ]
   },
@@ -84,7 +85,8 @@
     {
      "id": "c2",
      "text": "To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet.",
-     "say": "To prove P does not equal NP, you must rule out every possible method, including ones nobody has imagined yet."
+     "say": "To prove P does not equal NP, you must rule out every possible method, including ones nobody has imagined yet.",
+     "hold": 2.0
     },
     {
      "id": "c3",
@@ -122,8 +124,9 @@
     },
     {
      "id": "d3",
-     "text": "In OpenGoat's record, Not equal's biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open.",
-     "say": "In Open Goat's record, Not equal's biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open."
+     "text": "In OpenGoat's record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.",
+     "say": "In Open Goat's record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.",
+     "hold": 2.0
     },
     {
      "id": "d4",

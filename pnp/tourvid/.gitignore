@@ -1,4 +1,4 @@
-# renders, audio and derived data stay out of git; a cut is committed only after Joel has watched it
+# renders, audio and derived data stay out of git; finished cuts go to the website repo (README, "Where cuts go")
 */frames/
 */audio/
 */out/

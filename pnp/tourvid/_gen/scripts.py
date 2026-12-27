@@ -1,5 +1,5 @@
 # The seven narrations of the tour videos, one per tour chapter (pnp/pages/tour.html). Sources: pnp/tour/RESEARCH.md
-# (fact ids in the comments) and pnp/tour/data/tour.json (the record of Dec 25, 01:16 UTC). Writes v0..v6/narration.json.
+# (fact ids in the comments) and pnp/tour/data/tour.json (the record of Dec 26, 19:14 UTC). Writes v0..v6/narration.json.
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
@@ -14,7 +14,7 @@ def L(i, text, **k):
     d = {'id': i, 'text': text}; s = say(text)
     if s != text: d['say'] = s
     d.update(k); return d
-TITLE = lambda i: {'id': i, 'text': '', 'silent': 3.0}
+TITLE = lambda i: {'id': i, 'text': '', 'silent': 5.0}   # the house cold open: the P vs NP opening sting plays over it
 
 V = {}
 V['v0'] = ('Where it stands', [
@@ -24,7 +24,7 @@ V['v0'] = ('Where it stands', [
   L('a3', 'This autumn, that silence began to feel strange. AI systems started posting claimed proofs of problems that had stood for decades.')]),  # F0.9, F0.16
  ('c1', 'An autumn of claims', [
   L('b1', 'In early October, OpenAI released hundreds of results from one internal model, some checked by a proof checker called Lean.'),  # F0.6
-  L('b2', 'The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM and for shortest paths between every pair of points, past limits believed for half a century.'),  # F0.9
+  L('b2', 'The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM, and for shortest paths between every pair of points. Both went past limits believed for half a century.'),  # F0.9
   L('b3', 'In late October, both labs claimed a faster method for 3-SAT. If it holds, it refutes a famous guess, the Exponential Time Hypothesis.'),  # F0.7
   L('b4', 'In November, Levent Alpöge announced a Lean proof of the Generalized Riemann Hypothesis, made with Anthropic models, and the Lean community verified it independently.'),  # F0.16
   L('b5', 'Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP ≠ VNP, the algebraic cousin of our question. Human experts are still checking them.'),  # F0.10, F0.11
@@ -34,14 +34,14 @@ V['v0'] = ('Where it stands', [
   L('c1', 'One project attacks the question head on, in public. OpenGoat, a project by Ami & Lior, runs a fleet of AI agents, with Lean as the only judge.'),  # F0.18
   L('c2', 'Since early December, the fleet has worked in two programs. Equal tries to prove P = NP. Not equal tries to prove they differ.'),  # record: map.json, the Equal and Not equal programs (from Dec 7)
   L('c3', 'A third program, called Truth, collects facts that either side can use. It does not take a side.'),  # record: map.json, Truth's own program title
-  L('c4', 'Every attempt is broken into small claims called lemmas. As of Christmas Eve, the record holds 379,000 of them, and 286,000 have been checked.'),  # tour.json record
-  L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. Right now Not equal pulls 530 to Equal\'s 442.'),  # tug_v2.json pull
+  L('c4', 'Every attempt is broken into small claims called lemmas. On December 26th, the record held 397,000 of them, and 293,000 had been checked.'),  # tour.json record
+  L('c5', 'We draw it as a tug of war. Our pull score weighs each side\'s checked work and its promise. That day, Not equal pulled 525 to Equal\'s 437.'),  # tug_v2.json pull
   L('c6', 'But the rope measures effort, not truth. No number of lemmas proves either side. One checked proof would.'),
   L('c7', 'And the maps of both programs have not changed since Dec 13, even as the counters keep climbing.')]),  # record_last_change
  ('c3', 'The tour ahead', [
   L('d1', 'So, where does it stand? Open. No accepted proof either way.'),
   L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),
-  L('d3', 'Then the case for not equal, the case for equal, how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.')]),
+  L('d3', 'Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.')]),
 ])
 V['v1'] = ('Two kinds of proof', [
  ('c0', 'Two kinds of proof', [TITLE('t0'),
@@ -65,7 +65,7 @@ V['v1'] = ('Two kinds of proof', [
  ('c3', 'Smaller walls first', [
   L('d1', 'That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones.'),  # F2.19
   L('d2', 'Proving that NP has no small circuits would prove P ≠ NP. Experts cannot yet prove it even for far bigger classes.'),  # F2.19, F0.1
-  L('d3', 'In OpenGoat\'s record, Not equal\'s biggest line maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002 checked steps, and the milestone is still open.'),  # tour.json, F6.1
+  L('d3', 'In OpenGoat\'s record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.'),  # tour.json, F6.1
   L('d4', 'Equal, meanwhile, tries to build. Next: the case for not equal, and why most experts believe it.')]),
 ])
 V['v2'] = ('The case for not equal', [
@@ -182,7 +182,7 @@ V['v6'] = ('What to watch', [
   L('b5', 'Fifth: VP ≠ VNP. Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits.'),  # F6.5
   L('b6', 'And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright.')]),  # F6.6
  ('c2', 'Reading a claim', [
-  L('c1', 'When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says.'),  # F0.11
+  L('c1', 'When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says.', speed=0.93),  # F0.11
   L('c2', 'So far, Aaronson noted in November, not one of the AI results with Lean certificates has needed to be retracted.'),  # F0.20
   L('c3', 'In June, Fortnow doubted a proof of P vs NP would come through Lean at all, because complexity theory is messy to formalize.'),  # F0.19
   L('c4', 'And ask whether a result is about the question itself or a cousin. VP ≠ VNP is a cousin: it does not imply P ≠ NP, and no implication in that direction is known.')]),  # F0.13
@@ -191,15 +191,20 @@ V['v6'] = ('What to watch', [
   L('d2', 'Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.'),  # snapshots
   L('d3', 'Watch for new lines on either map. Both have been unchanged since Dec 13, while the counters keep growing.'),  # record_last_change
   L('d3b', 'And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.'),
-  L('d4', 'And watch their news. The latest, on Christmas Eve: they checked a fact about four-by-four grids that rules out one shortcut to a hard calculation.')]),  # latest_news A-442
+  L('d4', 'And watch their news. The latest, on December 26th: three easy sums on a grid can rebuild a hard one, for certain five-by-five grids.')]),  # latest_news A-447
  ('c4', 'Still open', [
   L('e0', 'So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.'),
   L('e1', 'In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.'),  # F6.7
   L('e2', 'Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.')]),
 ])
+# Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['b6', 'c2', 'd3'], 'v2': ['b5', 'c5', 'd5'], 'v3': ['c3', 'c5', 'd3'],
+        'v4': ['b5', 'c2', 'd4c'], 'v5': ['b8', 'd2', 'e1'], 'v6': ['c4', 'd2', 'e2']}
 for v, (title, chapters) in V.items():
+    byid = {l['id']: l for c in chapters for l in c[2]}
+    for i in HOLD.get(v, []): byid[i]['hold'] = 2.0
     cfg = {'series': 'P vs NP: a guided tour', 'video': int(v[1]), 'title': title,
-           'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 4.0,
+           'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0,
            'chapters': [{'id': cid, 'title': ct, 'n': k, 'lines': lines} for k, (cid, ct, lines) in enumerate(chapters)]}
     os.makedirs(os.path.join(ROOT, v, 'scenes'), exist_ok=True)
     json.dump(cfg, open(os.path.join(ROOT, v, 'narration.json'), 'w'), indent=1, ensure_ascii=False)

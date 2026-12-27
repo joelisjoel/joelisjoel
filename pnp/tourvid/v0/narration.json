@@ -9,7 +9,7 @@
  "speed": 1.0,
  "bpm": 120,
  "gapSeconds": 0.3,
- "endCardSeconds": 4.0,
+ "endCardSeconds": 6.0,
  "chapters": [
   {
    "id": "c0",
@@ -19,7 +19,7 @@
     {
      "id": "t0",
      "text": "",
-     "silent": 3.0
+     "silent": 5.0
     },
     {
      "id": "a1",
@@ -47,8 +47,8 @@
     },
     {
      "id": "b2",
-     "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM and for shortest paths between every pair of points, past limits believed for half a century.",
-     "say": "The same week, two researchers working with an Anthropic model claimed faster methods for three-sum and for shortest paths between every pair of points, past limits believed for half a century."
+     "text": "The same week, two researchers working with an Anthropic model claimed faster methods for 3SUM, and for shortest paths between every pair of points. Both went past limits believed for half a century.",
+     "say": "The same week, two researchers working with an Anthropic model claimed faster methods for three-sum, and for shortest paths between every pair of points. Both went past limits believed for half a century."
     },
     {
      "id": "b3",
@@ -63,7 +63,8 @@
     {
      "id": "b5",
      "text": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that VP ≠ VNP, the algebraic cousin of our question. Human experts are still checking them.",
-     "say": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that V P does not equal V N P, the algebraic cousin of our question. Human experts are still checking them."
+     "say": "Then on November 23rd, Anthropic, and OpenAI hours later, posted proofs that V P does not equal V N P, the algebraic cousin of our question. Human experts are still checking them.",
+     "hold": 2.0
     },
     {
      "id": "b6",
@@ -98,11 +99,12 @@
     },
     {
      "id": "c4",
-     "text": "Every attempt is broken into small claims called lemmas. As of Christmas Eve, the record holds 379,000 of them, and 286,000 have been checked."
+     "text": "Every attempt is broken into small claims called lemmas. On December 26th, the record held 397,000 of them, and 293,000 had been checked."
     },
     {
      "id": "c5",
-     "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. Right now Not equal pulls 530 to Equal's 442."
+     "text": "We draw it as a tug of war. Our pull score weighs each side's checked work and its promise. That day, Not equal pulled 525 to Equal's 437.",
+     "hold": 2.0
     },
     {
      "id": "c6",
@@ -122,7 +124,8 @@
    "lines": [
     {
      "id": "d1",
-     "text": "So, where does it stand? Open. No accepted proof either way."
+     "text": "So, where does it stand? Open. No accepted proof either way.",
+     "hold": 2.0
     },
     {
      "id": "d2",
@@ -130,7 +133,7 @@
     },
     {
      "id": "d3",
-     "text": "Then the case for not equal, the case for equal, how the two styles of argument differ, the champion lines experts watch, and what would really change the picture."
+     "text": "Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture."
     }
    ]
   }

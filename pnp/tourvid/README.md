@@ -28,12 +28,26 @@ and `tools/`, copied from `../explainer` (the tug-of-war explainer) and pointed 
 ```bash
 python3 _gen/scripts.py                       # narration.json for every video
 python3 _gen/sources.py                       # sources.md for every video (after voicing: it reads timing.json)
-VIDEOS="v0 v1" ./_gen/voice_all.sh            # Kokoro + the Medi voice + the voice track
+VIDEOS="v0 v1" ./_gen/voice_all.sh            # Kokoro + the Medi voice + the voice track (needs ~/models, see below)
 V=v2 node tools/preview.mjs --chapter c1 --n 12
 V=v2 node tools/render.mjs --workers 3
-V=v2 MUSIC=house SCORE=<path>/score_78.flac LUFS=-15 ABR=256k bash tools/encode_vo.sh out/pnp-tour-2.mp4
+V=v2 SCORE=<path>/score_78.flac STINGS=<dir> bash tools/encode_house.sh   # -> v2/out/pnp-tour-2.mp4
 ```
+
+- **Setup:** `pip install kokoro-onnx soundfile numpy imageio-ffmpeg`, and the Kokoro v1.0 model files
+  (`kokoro-v1.0.onnx`, `voices-v1.0.bin`, from the kokoro-onnx GitHub release `model-files-v1.0`) in `~/models`.
+- **Sound:** `tools/encode_house.sh` follows the house video kit 20261225d: −14 LUFS, true peak under −2.0 dBTP, and the
+  series' stings (`sting_pnp_open.flac`, `sting_pnp.flac`) over the 5 s title card and the 6 s end card. The score's
+  first 12 bars play twice, joined at the bar line, so it lasts the whole video. `tools/encode_vo.sh` is the older mix.
+- **Room to look:** `HOLD` in `_gen/scripts.py` adds two quiet seconds after three lines in each video. Only hold a line
+  drawn as one shot, and tie any closing fade to `s.dur`, or the shot goes dark early.
+- **When a line's words change,** its reveals in `scenes/` are keyed to the old speech: re-measure its pauses and move them.
 
 `data/` (not committed) holds `tour.json`, `tug_v2.json` and `tug_hist.json` from the pipeline. Every number on screen
 is computed from them. Voice: Medi 2026-12-02a (`tools/voice/`). Music: the series score, "Seven Eighths", faded over
-each end card. A cut is committed once Joel has watched it.
+each end card.
+
+**Where cuts go:** `projects/pnp/videos/pnp-tour-<n>.mp4` in the website repo, with a 1280x720 `-poster.jpg`, after
+Quality passes that exact file; `../pipeline/site_tour.py` then shows each one under its chapter's heading. They go up as
+drafts for Joel to watch there (Joel, Dec 26). Each re-render adds about 100 MB to the website's history, so re-render
+for a fix or a real change in the story, not for each day's record: every number spoken or shown is dated.

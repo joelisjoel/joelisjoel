@@ -4,7 +4,7 @@ set -euo pipefail
 : "${V:?V=vN}"; N=${V#v}; W=${WORKERS:-2}
 FF=$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
 node tools/render.mjs --workers "$W" > "$V/out/render.log" 2>&1
-MUSIC=house SCORE="${SCORE:?SCORE=score_78.flac}" LUFS=-15 ABR=256k bash tools/encode_vo.sh "out/pnp-tour-$N.mp4"
+SCORE="${SCORE:?SCORE=score_78.flac}" STINGS="${STINGS:?STINGS=dir with the P vs NP stings}" bash tools/encode_house.sh "out/pnp-tour-$N.mp4"
 OUT="$V/out/pnp-tour-$N.mp4"
 echo "== $V checks"
 "$FF" -hide_banner -nostats -i "$OUT" -vf blackdetect=d=0.2:pix_th=0.02 -an -f null - 2>&1 | grep -o 'black_start.*' || echo "no black stretches"

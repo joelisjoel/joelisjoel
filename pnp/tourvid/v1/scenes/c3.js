@@ -136,7 +136,7 @@ function routeMap(g, s) {
   const t = s.lt;
   g.text("OPENGOAT'S RECORD", 140, 140, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', spacing: 3, alpha: fade(t, 0.05, 0.3) });
   g.text(BIG.name, 140, 208, { size: 56, font: 'sans', weight: 700, color: C.neq, align: 'left', alpha: fade(t, 1.4, 0.35) });
-  g.text("Not equal's biggest line", 140, 262, { size: 32, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 2.0) });
+  g.text("Not equal's line with the most checked steps", 140, 262, { size: 32, font: 'sans', color: C.muted, align: 'left', alpha: fade(t, 2.0) });
   // routes: from the start, out along four lanes, each a chain of implications
   const rp = k => easeInOut(seg(t, 2.6 + k * 0.25, 4.0 + k * 0.25));
   g.dot(START[0], START[1], 16, { color: C.neq, glow: 0, alpha: fade(t, 2.4, 0.3) });
@@ -144,27 +144,27 @@ function routeMap(g, s) {
     const p = rp(k);
     g.path([START, [360, y], [LANE_END, y]], { color: C.neq, width: 4, glow: 0, alpha: 0.75, progress: p });
     LANE_NODES[k].forEach(x => { if (360 + (LANE_END - 360) * p > x) g.dot(x, y, 8, { color: C.neq, glow: 0 }); });
-    g.text(LANE_NAMES[k], 400, y - 38, { size: 28, font: 'mono', color: C.muted, align: 'left', alpha: fade(t, 3.2 + k * 0.25) * (1 - fade(t, 8.6, 0.3)) });
+    g.text(LANE_NAMES[k], 400, y - 38, { size: 28, font: 'mono', color: C.muted, align: 'left', alpha: fade(t, 3.2 + k * 0.25) * (1 - fade(t, 10.2, 0.3)) });
   });
   // the checked steps fill the routes as the count runs
-  const fill = easeOut(seg(t, 8.8, 9.9));
+  const fill = easeOut(seg(t, 10.4, 11.5));
   if (fill > 0) g.with(c => { c.beginPath(); c.rect(0, 0, 400 + (LANE_END - 400) * fill, H); c.clip(); c.drawImage(STEPS, 0, 0); });
-  const ca = fade(t, 8.7, 0.3);
+  const ca = fade(t, 10.3, 0.3);
   g.text(fmt(PROVED * fill), 1650, 210, { size: 120, font: 'title', weight: 700, color: C.fg, alpha: ca });
   g.text('checked steps', 1650, 282, { size: 34, font: 'sans', color: C.muted, alpha: ca });
   // the milestone, and the one unproved link on every route
-  const ma = fade(t, 4.0, 0.4);
+  const ma = fade(t, 4.9, 0.4);
   g.with(c => { c.setLineDash([12, 10]); g.circle(GOAL[0], GOAL[1], GOAL_R, { color: C.amber, width: 5, glow: 0, alpha: ma }); });
-  notSub(g, 'NEXP', 'P/poly', GOAL[0], GOAL[1] - 172, { size: 58, color: C.fg, opColor: C.amber, alpha: fade(t, 4.9, 0.35) });
+  notSub(g, 'NEXP', 'P/poly', GOAL[0], GOAL[1] - 172, { size: 58, color: C.fg, opColor: C.amber, alpha: fade(t, 6.2, 0.35) });
   g.text('milestone', GOAL[0], GOAL[1] + 112, { size: 32, font: 'sans', color: C.muted, alpha: ma });
-  const gap = fade(t, 10.3, 0.3), pulse = 0.55 + 0.45 * Math.sin(t * 5);
+  const gap = fade(t, 12.2, 0.3), pulse = 0.55 + 0.45 * Math.sin(t * 5);
   LANES.forEach((y, k) => {
     if (rp(k) < 1) return;
     const a = Math.atan2(GOAL[1] - y, GOAL[0] - LANE_END), ex = GOAL[0] - Math.cos(a) * (GOAL_R + 12), ey = GOAL[1] - Math.sin(a) * (GOAL_R + 12);
     ln(g, LANE_END, y, ex, ey, { color: C.amber, width: 4, dash: [6, 10], alpha: 0.5 + 0.5 * gap * pulse });
   });
   g.text('still open', GOAL[0], GOAL[1] + 168, { size: 56, font: 'title', weight: 700, color: C.amber, alpha: gap });
-  g.text('each route: one link still unproved', 940, 840, { size: 32, font: 'sans', color: C.muted, alpha: fade(t, 10.9) });
+  g.text('each route: one link still unproved', 940, 840, { size: 32, font: 'sans', color: C.muted, alpha: fade(t, 12.7) });
 }
 
 // ---------- d4: Equal, meanwhile, tries to build. Next: the case for not equal.

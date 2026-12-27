@@ -9,7 +9,7 @@
  "speed": 1.0,
  "bpm": 120,
  "gapSeconds": 0.3,
- "endCardSeconds": 4.0,
+ "endCardSeconds": 6.0,
  "chapters": [
   {
    "id": "c0",
@@ -19,7 +19,7 @@
     {
      "id": "t0",
      "text": "",
-     "silent": 3.0
+     "silent": 5.0
     },
     {
      "id": "a1",
@@ -69,7 +69,8 @@
     },
     {
      "id": "b8",
-     "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones."
+     "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones.",
+     "hold": 2.0
     }
    ]
   },
@@ -97,7 +98,8 @@
     },
     {
      "id": "d2",
-     "text": "Williams' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800."
+     "text": "Williams' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.",
+     "hold": 2.0
     },
     {
      "id": "d3",
@@ -116,7 +118,8 @@
    "lines": [
     {
      "id": "e1",
-     "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never."
+     "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.",
+     "hold": 2.0
     },
     {
      "id": "e2",

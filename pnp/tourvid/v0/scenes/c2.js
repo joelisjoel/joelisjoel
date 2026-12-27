@@ -161,37 +161,37 @@ function lemmas(g, s) {
   // the counters
   const da = on(s, 3.7);
   g.text(`OPENGOAT’S RECORD · ${REC_DAY}`, 960, 230, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: da });
-  const pl = easeOut(seg(t, 4.9, 7.0)), pc = easeOut(seg(t, 7.7, 9.4));
-  g.text(fmt(REC.lemmas * pl), 560, 450, { size: 190, font: 'title', weight: 700, color: C.fg, alpha: on(s, 4.9, 0.3) });
-  g.text('lemmas', 560, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 4.9, 0.3) });
-  g.text(fmt(REC.checked * pc), 1360, 450, { size: 190, font: 'title', weight: 700, color: C.green, alpha: on(s, 7.7, 0.3) });
-  g.text('checked by Lean', 1360, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 7.7, 0.3) });
+  const pl = easeOut(seg(t, 5.8, 7.6)), pc = easeOut(seg(t, 8.3, 9.9));
+  g.text(fmt(REC.lemmas * pl), 560, 450, { size: 190, font: 'title', weight: 700, color: C.fg, alpha: on(s, 5.8, 0.3) });
+  g.text('lemmas', 560, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 5.8, 0.3) });
+  g.text(fmt(REC.checked * pc), 1360, 450, { size: 190, font: 'title', weight: 700, color: C.green, alpha: on(s, 8.3, 0.3) });
+  g.text('checked by Lean', 1360, 575, { size: 40, font: 'sans', color: C.muted, alpha: on(s, 8.3, 0.3) });
   // the checked share as a bar
-  const ba = on(s, 5.2), bx = 360, bw = 1200, by = 690;
+  const ba = on(s, 5.9), bx = 360, bw = 1200, by = 690;
   if (ba > 0) {
     box(g, bx, by - 14, bw * pl, 28, { a: ba, fill: '#26332c' });
     box(g, bx, by - 14, bw * (REC.checked / REC.lemmas) * pc, 28, { a: ba, fill: C.green });
   }
 }
 
-// ---- c5: the tug of war: our pull score weighs checked work and promise; Not equal pulls 530 to Equal's 442 ---------
+// ---- c5: the tug of war: our pull score weighs checked work and promise; the day's pull, each side ------------------
 const ZX = (s, d) => F.X(F.along(s, d));
 function pull(g, s) {
   const t = s.lt, eA = on(s, 2.6) * off(s, 5.3), fA = on(s, 3.9) * off(s, 5.4);
-  fieldHome(g, { lean: easeInOut(seg(t, 5.9, 7.6)), rope: on(s, 0.3, 0.8), mix: [[B_END, eA], [B_FIELD, fA]] });
-  g.text('OUR PULL SCORE', 960, 70, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: on(s, 1.8) * off(s, 5.4) });
+  fieldHome(g, { lean: easeInOut(seg(t, 6.3, 8.0)), rope: on(s, 0.3, 0.8), mix: [[B_END, eA], [B_FIELD, fA]] });
+  g.text('OUR PULL SCORE', 960, 70, { size: 34, font: 'mono', weight: 700, color: C.amber, alpha: on(s, 1.8) });
   for (const sd of [-1, 1]) {
     const col = sd < 0 ? C.eq : C.neq;
     g.text('CHECKED WORK', ZX(sd, 0.675), 140, { size: 44, font: 'title', weight: 700, color: col, alpha: eA });
     g.text('PROMISE', ZX(sd, 0.27), 140, { size: 44, font: 'title', weight: 700, color: col, alpha: fA });
   }
   // the pull, rounded as the narration says it
-  const nA = on(s, 5.8), eAa = on(s, 7.1);
+  const nA = on(s, 6.3), eAa = on(s, 8.0);
   g.text(fmt(F.N.pull), 1470, 105, { size: 130, font: 'title', weight: 700, color: C.neq, align: 'right', alpha: nA });
   g.text('NOT EQUAL', 1490, 110, { size: 56, font: 'title', weight: 700, color: C.neq, align: 'left', alpha: nA });
   g.text(fmt(F.E.pull), 450, 105, { size: 130, font: 'title', weight: 700, color: C.eq, align: 'left', alpha: eAa });
   g.text('EQUAL', 430, 110, { size: 56, font: 'title', weight: 700, color: C.eq, align: 'right', alpha: eAa });
-  g.text('our score, not a probability', 960, 110, { size: 28, font: 'mono', color: C.muted, alpha: on(s, 8.2) });
+  g.text('points, not a probability', 960, 116, { size: 28, font: 'mono', color: C.muted, alpha: nA });
 }
 
 // ---- c6: effort, not truth. No number of lemmas proves either side; one checked proof would -----------------------

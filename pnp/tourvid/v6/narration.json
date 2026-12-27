@@ -9,7 +9,7 @@
  "speed": 1.0,
  "bpm": 120,
  "gapSeconds": 0.3,
- "endCardSeconds": 4.0,
+ "endCardSeconds": 6.0,
  "chapters": [
   {
    "id": "c0",
@@ -19,7 +19,7 @@
     {
      "id": "t0",
      "text": "",
-     "silent": 3.0
+     "silent": 5.0
     },
     {
      "id": "a0",
@@ -72,7 +72,8 @@
    "lines": [
     {
      "id": "c1",
-     "text": "When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says."
+     "text": "When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says.",
+     "speed": 0.93
     },
     {
      "id": "c2",
@@ -87,7 +88,8 @@
     {
      "id": "c4",
      "text": "And ask whether a result is about the question itself or a cousin. VP ≠ VNP is a cousin: it does not imply P ≠ NP, and no implication in that direction is known.",
-     "say": "And ask whether a result is about the question itself or a cousin. V P does not equal V N P is a cousin: it does not imply P does not equal NP, and no implication in that direction is known."
+     "say": "And ask whether a result is about the question itself or a cousin. V P does not equal V N P is a cousin: it does not imply P does not equal NP, and no implication in that direction is known.",
+     "hold": 2.0
     }
    ]
   },
@@ -103,7 +105,8 @@
     },
     {
      "id": "d2",
-     "text": "Its export carries a field named breakthrough. It has been empty in every saved record since November 26th."
+     "text": "Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.",
+     "hold": 2.0
     },
     {
      "id": "d3",
@@ -116,7 +119,7 @@
     },
     {
      "id": "d4",
-     "text": "And watch their news. The latest, on Christmas Eve: they checked a fact about four-by-four grids that rules out one shortcut to a hard calculation."
+     "text": "And watch their news. The latest, on December 26th: three easy sums on a grid can rebuild a hard one, for certain five-by-five grids."
     }
    ]
   },
@@ -136,7 +139,8 @@
     {
      "id": "e2",
      "text": "Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.",
-     "say": "Until a proof is checked, by machines and by people, P versus NP stays open. That is the tour. Thanks for watching."
+     "say": "Until a proof is checked, by machines and by people, P versus NP stays open. That is the tour. Thanks for watching.",
+     "hold": 2.0
     }
    ]
   }

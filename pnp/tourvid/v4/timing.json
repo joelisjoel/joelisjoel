@@ -13,176 +13,176 @@
      "text": "",
      "start": 0.0,
      "speech": 0.0,
-     "dur": 3.0
+     "dur": 5.0
     },
     {
      "id": "a1",
      "text": "Equal and Not equal are not just opposite answers. They are opposite kinds of work.",
-     "start": 3.0,
+     "start": 5.0,
      "speech": 5.269333333333333,
      "dur": 6.0
     },
     {
      "id": "a2",
      "text": "Equal builds a method. Not equal builds a wall that every method must hit.",
-     "start": 9.0,
+     "start": 11.0,
      "speech": 4.842666666666666,
      "dur": 5.5
     }
    ],
-   "dur": 14.5
+   "dur": 16.5
   },
   {
    "id": "c1",
    "title": "How attempts die",
-   "start": 14.5,
+   "start": 16.5,
    "lines": [
     {
      "id": "b1",
      "text": "An Equal attempt can die in a single stroke. One bad input, where the method fails or runs too slowly, and it is over.",
-     "start": 14.5,
+     "start": 16.5,
      "speech": 7.8933333333333335,
      "dur": 8.5
     },
     {
      "id": "b2",
      "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring.",
-     "start": 23.0,
+     "start": 25.0,
      "speech": 8.448,
      "dur": 9.0
     },
     {
      "id": "b3",
      "text": "A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough.",
-     "start": 32.0,
+     "start": 34.0,
      "speech": 8.042666666666667,
      "dur": 8.5
     },
     {
      "id": "b3b",
      "text": "The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style.",
-     "start": 40.5,
+     "start": 42.5,
      "speech": 8.298666666666668,
      "dur": 9.0
     },
     {
      "id": "b4",
      "text": "Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.",
-     "start": 49.5,
+     "start": 51.5,
      "speech": 9.792,
      "dur": 10.5
     },
     {
      "id": "b5",
      "text": "So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.",
-     "start": 60.0,
+     "start": 62.0,
      "speech": 8.938666666666666,
-     "dur": 9.5
+     "dur": 11.5
     },
     {
      "id": "b6",
      "text": "Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.",
-     "start": 69.5,
+     "start": 73.5,
      "speech": 6.741333333333333,
      "dur": 7.5
     }
    ],
-   "dur": 62.5
+   "dur": 64.5
   },
   {
    "id": "c2",
    "title": "Two kinds of hope",
-   "start": 77.0,
+   "start": 81.0,
    "lines": [
     {
      "id": "c1",
      "text": "That is why experts hold two views at once. Bill Gasarch found most believe P \u2260 NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.",
-     "start": 77.0,
+     "start": 81.0,
      "speech": 11.477333333333334,
      "dur": 12.0
     },
     {
      "id": "c2",
      "text": "An algorithm can appear overnight. A lower bound has to get past every barrier first.",
-     "start": 89.0,
+     "start": 93.0,
      "speech": 5.568,
-     "dur": 6.0
+     "dur": 8.0
     }
    ],
-   "dur": 18.0
+   "dur": 20.0
   },
   {
    "id": "c3",
    "title": "Where they meet",
-   "start": 95.0,
+   "start": 101.0,
    "lines": [
     {
      "id": "d1",
      "text": "But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them.",
-     "start": 95.0,
+     "start": 101.0,
      "speech": 6.293333333333333,
      "dur": 7.0
     },
     {
      "id": "d2",
      "text": "If you can check circuits for satisfiability even slightly faster than brute force, then certain huge problems cannot have small circuits of that kind. A faster algorithm becomes a lower bound.",
-     "start": 102.0,
+     "start": 108.0,
      "speech": 11.712,
      "dur": 12.5
     },
     {
      "id": "d3",
      "text": "Williams wrote that to separate those huge problems from a circuit class, you need only design faster satisfiability algorithms for those circuits.",
-     "start": 114.5,
+     "start": 120.5,
      "speech": 8.896,
      "dur": 9.5
     },
     {
      "id": "d4",
      "text": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.",
-     "start": 124.0,
+     "start": 130.0,
      "speech": 9.386666666666667,
      "dur": 10.0
     },
     {
      "id": "d4b",
      "text": "Why does it work? Suppose the huge problems did have small circuits of that kind. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.",
-     "start": 134.0,
+     "start": 140.0,
      "speech": 18.048,
      "dur": 18.5
     },
     {
      "id": "d4c",
      "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
-     "start": 152.5,
+     "start": 158.5,
      "speech": 9.685333333333332,
-     "dur": 10.5
+     "dur": 12.0
     },
     {
      "id": "d5",
      "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms.",
-     "start": 163.0,
+     "start": 170.5,
      "speech": 11.968,
      "dur": 12.5
     },
     {
      "id": "d6",
      "text": "This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP \u2260 VNP on the other. Neither settles P vs NP.",
-     "start": 175.5,
+     "start": 183.0,
      "speech": 11.328,
      "dur": 12.0
     },
     {
      "id": "d7",
      "text": "Next: the champion lines, and the ones experts think could one day succeed.",
-     "start": 187.5,
+     "start": 195.0,
      "speech": 4.736,
      "dur": 5.5
     }
    ],
-   "dur": 98.0
+   "dur": 99.5
   }
  ],
- "total": 193.0,
- "hold": 4.0
+ "total": 200.5,
+ "hold": 6.0
 }

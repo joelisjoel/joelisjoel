@@ -9,7 +9,7 @@
  "speed": 1.0,
  "bpm": 120,
  "gapSeconds": 0.3,
- "endCardSeconds": 4.0,
+ "endCardSeconds": 6.0,
  "chapters": [
   {
    "id": "c0",
@@ -19,7 +19,7 @@
     {
      "id": "t0",
      "text": "",
-     "silent": 3.0
+     "silent": 5.0
     },
     {
      "id": "a1",
@@ -63,7 +63,8 @@
     {
      "id": "b5",
      "text": "Third, the world it would make. If P = NP, Aaronson wrote, everyone who could appreciate a symphony would be Mozart.",
-     "say": "Third, the world it would make. If P equals NP, [Aaronson](/ˈɛɹənsən/) wrote, everyone who could appreciate a symphony would be Mozart."
+     "say": "Third, the world it would make. If P equals NP, [Aaronson](/ˈɛɹənsən/) wrote, everyone who could appreciate a symphony would be Mozart.",
+     "hold": 2.0
     }
    ]
   },
@@ -91,7 +92,8 @@
     },
     {
      "id": "c5",
-     "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP."
+     "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP.",
+     "hold": 2.0
     }
    ]
   },
@@ -119,7 +121,8 @@
     {
      "id": "d5",
      "text": "Here is the twist. November's claimed proofs of VP ≠ VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.",
-     "say": "Here is the twist. November's claimed proofs of V P does not equal V N P use a compression step and then diagonalization, which [Aaronson](/ˈɛɹənsən/) says should let them evade the natural proofs barrier."
+     "say": "Here is the twist. November's claimed proofs of V P does not equal V N P use a compression step and then diagonalization, which [Aaronson](/ˈɛɹənsən/) says should let them evade the natural proofs barrier.",
+     "hold": 2.0
     },
     {
      "id": "d6",

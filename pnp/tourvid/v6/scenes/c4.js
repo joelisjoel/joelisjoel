@@ -66,7 +66,7 @@ function gasarch(g, s) {
 // ---- e2: until a proof is checked, by machines and by people, it stays open; the rope at rest, knot in the middle
 function stillOpen(g, s) {
   ground(g, { grid: 0.3 });
-  const t = s.lt, out = 1 - fade(t, 7.55, 7.95), la = (1 - fade(t, 4.9, 5.5)) * out;
+  const t = s.lt, out = 1 - fade(t, s.dur - 0.45, s.dur - 0.05), la = (1 - fade(t, 4.9, 5.5)) * out;
   [['checked by machines', 660, 0.9], ['checked by people', 1260, 1.7]].forEach(([nm, x, t0]) => {
     const a = fade(t, t0, t0 + 0.4) * la;
     lamp(g, x, 230, 30, 'open', { alpha: a });

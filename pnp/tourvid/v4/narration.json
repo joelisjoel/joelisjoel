@@ -9,7 +9,7 @@
  "speed": 1.0,
  "bpm": 120,
  "gapSeconds": 0.3,
- "endCardSeconds": 4.0,
+ "endCardSeconds": 6.0,
  "chapters": [
   {
    "id": "c0",
@@ -19,7 +19,7 @@
     {
      "id": "t0",
      "text": "",
-     "silent": 3.0
+     "silent": 5.0
     },
     {
      "id": "a1",
@@ -59,7 +59,8 @@
     },
     {
      "id": "b5",
-     "text": "So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred."
+     "text": "So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.",
+     "hold": 2.0
     },
     {
      "id": "b6",
@@ -79,7 +80,8 @@
     },
     {
      "id": "c2",
-     "text": "An algorithm can appear overnight. A lower bound has to get past every barrier first."
+     "text": "An algorithm can appear overnight. A lower bound has to get past every barrier first.",
+     "hold": 2.0
     }
    ]
   },
@@ -112,7 +114,8 @@
     {
      "id": "d4c",
      "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
-     "say": "[Aaronson](/ˈɛɹənsən/) calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does."
+     "say": "[Aaronson](/ˈɛɹənsən/) calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
+     "hold": 2.0
     },
     {
      "id": "d5",

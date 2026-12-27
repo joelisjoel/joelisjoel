@@ -64,7 +64,7 @@ for ch in cfg["chapters"]:
             open(hf, "w").write(h)
             print("tts", ln["id"], file=sys.stderr)
         speech = sf.info(wav).duration
-        slot = math.ceil((speech + cfg["gapSeconds"]) / beat) * beat
+        slot = math.ceil((speech + cfg["gapSeconds"] + ln.get("hold", 0)) / beat) * beat   # hold: room to look, after the words
         if ln["id"] in pinned:
             if slot > pinned[ln["id"]] + 1e-6: over.append(f'{ln["id"]}: speech {speech:.2f} s needs {slot} s, pinned {pinned[ln["id"]]} s')
             slot = pinned[ln["id"]]
