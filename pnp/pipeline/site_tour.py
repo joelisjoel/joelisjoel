@@ -75,8 +75,8 @@ for n, (cid, title) in enumerate(CH):
                        f'<figcaption>This chapter as a video, {secs // 60}:{secs % 60:02d}. Captions are in the picture; the narration is a synthetic voice.</figcaption></figure>\n') + body[b:]
     shown.append(n)
 if shown:
-    style = once(style, '.lede{', '.cvid{margin:0 0 18px}\n.cvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#090c0b;border:1px solid var(--rule);border-radius:10px}\n'
-                 '.cvid figcaption{margin:6px 0 0;font-size:13px;color:var(--muted)}\n.lede{')
+    style = once(style, '\n.lede{font', '\n.cvid{margin:0 0 18px}\n.cvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#090c0b;border:1px solid var(--rule);border-radius:10px}\n'
+                 '.cvid figcaption{margin:6px 0 0;font-size:13px;color:var(--muted)}\n.lede{font')
 assert not re.search(r'\son[a-z]+\s*=\s*"', body), 'inline event handlers need unsafe-inline'
 assert body.count('<script') == 1
 tags = ('<script src="/assets/gtm.js"></script>\n<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>\n')

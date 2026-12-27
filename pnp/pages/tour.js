@@ -508,3 +508,6 @@ fetch('tour.json').then(r => r.json()).then(d => {
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#c-"]'); if (!a) return;
     const d = document.querySelector(a.getAttribute('href') + ' .cmore'); if (d) d.open = true; });
 }
+
+// chapter videos: starting one pauses the others
+document.addEventListener('play', (e) => { for (const v of document.querySelectorAll('video')) if (v !== e.target) v.pause(); }, true);
