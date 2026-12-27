@@ -74,11 +74,15 @@ for n, (cid, title) in enumerate(CH):
     q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
     body = body[:b] + (f'    <figure class="cvid"><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-{n}-poster.jpg?v={q(jpg)}" '
                        f'src="/projects/pnp/videos/pnp-tour-{n}.mp4?v={q(mp4)}" aria-label="Video: {title}"></video>'
-                       f'<figcaption>This chapter as a video, {secs // 60}:{secs % 60:02d}. Captions are in the picture; the narration is a synthetic voice.' + (f'<br><b>{FIX[q(mp4)]}</b>' if q(mp4) in FIX else '') + '</figcaption></figure>\n') + body[b:]
+                       f'<figcaption>This chapter as a video, {secs // 60}:{secs % 60:02d}. Captions are in the picture; the narration is a synthetic voice.' + (f'<br><b>{FIX[q(mp4)]}</b>' if q(mp4) in FIX else '')
+                       # the site's own line under every hosted video (_includes/download.html), so it can be saved on a phone
+                       + f'<p class="download"><a href="/projects/pnp/videos/pnp-tour-{n}.mp4?v={q(mp4)}" download="pnp-tour-{n}.mp4" aria-label="Download the video: {title}">Download the video</a> (MP4)</p>'
+                       + '</figcaption></figure>\n') + body[b:]
     shown.append(n)
 if shown:
     style = once(style, '\n.lede{font', '\n.cvid{margin:0 0 18px}\n.cvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#090c0b;border:1px solid var(--rule);border-radius:10px}\n'
-                 '.cvid figcaption{margin:6px 0 0;font-size:13px;color:var(--muted)}\n.cvid figcaption b{color:var(--fg);font-weight:500}\n.lede{font')
+                 '.cvid figcaption{margin:6px 0 0;font-size:13px;color:var(--muted)}\n.cvid figcaption b{color:var(--fg);font-weight:500}\n'
+                 '.cvid .download{margin:0;font-size:14px}\n.cvid .download a{display:inline-block;padding:10px 0;color:var(--fg);text-underline-offset:3px}\n.cvid .download a:hover{color:var(--amber)}\n.lede{font')
 assert not re.search(r'\son[a-z]+\s*=\s*"', body), 'inline event handlers need unsafe-inline'
 assert body.count('<script') == 1
 tags = ('<script src="/assets/gtm.js"></script>\n<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>\n')
