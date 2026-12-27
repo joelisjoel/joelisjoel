@@ -160,8 +160,8 @@ V['v5'] = ('The champion lines', [
  ('c2', 'For equal', [
   L('c1', 'For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found.')]),  # F3.7
  ('c3', 'Where the fleet works', [
-  L('d1', 'Now compare where OpenGoat\'s fleet puts its effort, by checked steps on each line.'),  # tour.json champions: checked steps per line
-  L('d2', 'Williams\' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.'),  # tour.json champions
+  L('d1', 'Now compare where OpenGoat\'s fleet puts its effort, by checked steps on each line.'),  # tour.json champions: checked steps per line, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); on screen, each line's proved and open steps on the tug of war field, and what is not shown: Equal 67 more lines with 12,212 proved steps, Not equal 41 with 6,613 (sides.*.beyond_champions)
+  L('d2', 'Williams\' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.'),  # tour.json champions: 3,474, 2,830 and 1,820 proved; on screen also 888, 825, 157 and 116
   L('d3', 'Geometric complexity theory, the line its co-founder expects to win, has no line of its own.'),  # champions.gct
   L('d4', 'Remember, these counts measure effort, not how close a line is to a proof.')]),
  ('c4', 'When?', [

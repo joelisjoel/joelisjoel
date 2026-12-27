@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Write the site copy of the guided tour: joelisjoel.org/projects/pnp/tour/.
 
-    site_tour.py <site repo>      (run from anywhere; reads pages/tour.html, pages/tour.js, pages/fonts/ and
-                                   tour/data/tour.json; writes <site repo>/projects/pnp/tour/)
+    site_tour.py <site repo>      (run from anywhere; reads pages/tour.html, pages/tour.js, pages/fonts/, tour/data/tour.json
+                                   and tourvid/v<n>/; writes <site repo>/projects/pnp/tour/)
 
-The page in pages/ is the source: edit it there and run this again. The site copy differs only in its head (title,
-description, link preview, Tag Manager and the Google hosts its Content-Security-Policy then needs, the same as the site's
-other full-screen views), a breadcrumb, a footer line back to the project page, ?v= content hashes on tour.js and
-tour.json, so a rebuild never runs a cached older script or an older record, and each chapter's video under its heading,
-once projects/pnp/videos/ holds pnp-tour-<n>.mp4 and its poster (tourvid/ makes them).
+pages/tour.html is a template. This fills in each chapter's video (projects/pnp/videos/pnp-tour-<n>.mp4 and its poster), its
+length, download link and list of sources, and every number from OpenGoat's record, so the page needs no script to be read.
+The head carries the title, link preview, Tag Manager and the Google hosts its Content-Security-Policy then needs, the same
+as the site's other full-screen views. A chapter over 300 words, or under 100, stops the build (Joel, Dec 26, item 9).
 """
-import hashlib, json, os, re, shutil, sys
+import hashlib, html, json, os, re, shutil, subprocess, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 site = sys.argv[1]
 out = os.path.join(site, 'projects', 'pnp', 'tour')
@@ -50,44 +51,66 @@ head = f'''<!doctype html>
 '''
 i = page.index('<style>'); j = page.index('</style>') + len('</style>\n')
 style, body = page[i:j], page[j:].strip()
-style = once(style, '.asof a{color:inherit}\n', '.asof a{color:inherit}\n.crumbs{margin:0 0 10px;font:13px/1.4 var(--mono);color:var(--muted)}\n'
-             '.crumbs a{color:inherit;text-decoration:none}\n.crumbs a:hover{color:var(--fg);text-decoration:underline}\n')
-body = once(body, '  <h1>', '  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">'
-            'P vs NP</a> / Guided tour</div>\n  <h1>')
-body = once(body, '  <p>Not made by or affiliated with OpenGoat.</p>', '  <p>Version 3 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel. '
-            'Version 2 is <a href="/projects/pnp/tug/">the tug of war</a>, on the record of Dec 12. '
-            'An independent visualization, not made by or affiliated with OpenGoat.</p>')
-js = once(js, "fetch('tour.json')", f"fetch('tour.json?v={ver(data)}')")
-body = once(body, '<script src="tour.js" defer></script>', f'<script src="tour.js?v={ver(js)}" defer></script>')
-# each chapter's video, where the site has one: under the heading, so it is the first thing after what the chapter says
-CH = [('where', 'Where it stands'), ('kinds', 'Two kinds of proof'), ('neq', 'The case for not equal'), ('eq', 'The case for equal'),
-      ('styles', 'How the styles differ'), ('champs', 'The champion lines'), ('watch', 'What to watch')]
-# a correction beside a video, tied to that exact file: it goes away by itself when the next cut replaces it
-FIX = {}   # first ten letters of the mp4's sha256 -> the correction
-vids = os.path.join(site, 'projects', 'pnp', 'videos'); shown = []
-for n, (cid, title) in enumerate(CH):
-    mp4, jpg = (os.path.join(vids, f'pnp-tour-{n}{x}') for x in ('.mp4', '-poster.jpg'))
-    if not (os.path.exists(mp4) and os.path.exists(jpg)): continue
-    a = body.index(f'<section class="band" id="{cid}">'); b = body.index('</p>\n  </div>\n', a) + len('</p>\n')
-    assert body[a:b].count('<div class="head">') == 1 and body[a:b].count('</div>') == 1, f'{cid}: the heading block changed'
-    timing = json.loads(rd('tourvid', f'v{n}', 'timing.json')); secs = round(timing['total'] + timing['hold'])
-    q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
-    body = body[:b] + (f'    <figure class="cvid"><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-{n}-poster.jpg?v={q(jpg)}" '
-                       f'src="/projects/pnp/videos/pnp-tour-{n}.mp4?v={q(mp4)}" aria-label="Video: {title}"></video>'
-                       f'<figcaption>This chapter as a video, {secs // 60}:{secs % 60:02d}. Captions are in the picture; the narration is a synthetic voice.' + (f'<br><b>{FIX[q(mp4)]}</b>' if q(mp4) in FIX else '')
-                       # the site's own line under every hosted video (_includes/download.html), so it can be saved on a phone
-                       + f'<p class="download"><a href="/projects/pnp/videos/pnp-tour-{n}.mp4?v={q(mp4)}" download="pnp-tour-{n}.mp4" aria-label="Download the video: {title}">Download the video</a> (MP4)</p>'
-                       + '</figcaption></figure>\n') + body[b:]
-    shown.append(n)
-if shown:
-    style = once(style, '\n.lede{font', '\n.cvid{margin:0 0 18px}\n.cvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#090c0b;border:1px solid var(--rule);border-radius:10px}\n'
-                 '.cvid figcaption{margin:6px 0 0;font-size:13px;color:var(--muted)}\n.cvid figcaption b{color:var(--fg);font-weight:500}\n'
-                 '.cvid .download{margin:0;font-size:14px}\n.cvid .download a{display:inline-block;padding:10px 0;color:var(--fg);text-underline-offset:3px}\n.cvid .download a:hover{color:var(--amber)}\n.lede{font')
-assert not re.search(r'\son[a-z]+\s*=\s*"', body), 'inline event handlers need unsafe-inline'
-assert body.count('<script') == 1
+
+# ---- the record's numbers -------------------------------------------------------------------------------------------
+T = json.loads(data); pt = lambda iso: datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(ZoneInfo('America/Los_Angeles'))
+day = lambda iso: f'{pt(iso):%b} {pt(iso).day}'
+n = lambda x: f'{x:,}'
+E, N, M, CHAMP = T['sides']['eq'], T['sides']['ne'], T['map'], T['champions']
+MAP_DAY = day(M['changed_at']); lead = ('Not equal', 'Equal', N['pull'] / E['pull']) if N['pull'] >= E['pull'] else ('Equal', 'Not equal', E['pull'] / N['pull'])
+own = 'by our own score of effort and promise. It isn\'t a probability.'
+if M['stale']:
+    map_say = (f"OpenGoat's public map of who is on which side stopped updating on {MAP_DAY}, while the work went on. At that point {lead[0]} "
+               f"pulled {lead[2]:.1f} times as hard as {lead[1]}, {own}")
+else:
+    map_say = f'{lead[0]} pulls {lead[2]:.1f} times as hard as {lead[1]}, {own}'
+pct = lambda S: f"{100 * S['counts']['refuted'] / S['units']:.1f}%"
+false_say = (f"By {MAP_DAY}, {n(E['counts']['refuted'])} of Equal's steps ({pct(E)}) had been shown false, against "
+             f"{n(N['counts']['refuted'])} of Not equal's ({pct(N)}).")
+NAME = {'williams': "Williams' method, which turns faster algorithms into proofs of hardness", 'direct': 'direct circuit bounds', 'fastalg': 'faster algorithms for Equal',
+        'alg': 'algebraic circuits', 'pcx': 'proof complexity', 'meta': 'meta-complexity', 'exist': 'proofs that a method exists', 'gct': 'geometric complexity theory'}
+top = sorted(CHAMP, key=lambda k: -CHAMP[k]['counts'].get('proved', 0))[:3]; pr = [n(CHAMP[k]['counts']['proved']) for k in top]
+assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: rewrite champ_say'
+champ_say = (f"OpenGoat's fleet has proved most on {NAME[top[0]]}: {pr[0]} steps by {MAP_DAY}. Next come {NAME[top[1]]} ({pr[1]}) and {NAME[top[2]]} ({pr[2]}). "
+             "Geometric complexity theory, its co-founder's pick in 2012, has no line of its own.")
+assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
+flag_say = f"In OpenGoat's record: anything checked in Lean about P vs NP itself. Its breakthrough flag was still empty on {day(T['generated_at'])}."
+
+# ---- the chapters: the video first, then the words beside it ----------------------------------------------------------
+vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
+git = lambda *a: subprocess.run(['git', '-C', here, *a], capture_output=True, text=True, check=True).stdout.strip()
+secs, nav = [], []
+def chapter(m):
+    k = len(secs); cid, title, text = m.group(1), m.group(2), m.group(3)
+    mp4, jpg = (os.path.join(vids, f'pnp-tour-{k}{x}') for x in ('.mp4', '-poster.jpg'))
+    tm = json.loads(rd('tourvid', f'v{k}', 'timing.json')); s = int(tm['total'] + tm['hold'] + 0.5); secs.append(s)
+    sha = git('log', '-1', '--format=%H', '--', f'tourvid/v{k}/sources.md')   # the commit that last wrote this chapter's sources
+    assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
+    nav.append(f'  <li><a href="#{cid}"><b>{k}</b>{title}</a></li>')
+    src = f'/projects/pnp/videos/pnp-tour-{k}.mp4?v={q(mp4)}'
+    return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">Chapter {k}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
+            f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/pnp-tour-{k}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n'
+            f'    <figcaption><p>{s // 60}:{s % 60:02d}, with captions and a synthetic voice</p>'
+            # the site's own line under every hosted video (_includes/download.html), so it can be saved on a phone
+            f'<p class="download"><a href="{src}" download="pnp-tour-{k}.mp4" aria-label="Download the video: {title}">Download the video</a> (MP4)</p>'
+            f'<p><a href="https://github.com/joelisjoel/joelisjoel/blob/{sha}/pnp/tourvid/v{k}/sources.md" aria-label="Sources, line by line: {title}">Sources, line by line</a></p></figcaption></figure>\n'
+            f'  <div class="txt">\n{text.strip(chr(10))}\n  </div>\n  </div>\n</div></section>')
+body = re.sub(r'<section class="band" id="(\w+)" data-t="([^"]+)">\n(.*?)</section>', chapter, body, flags=re.S)
+assert len(secs) == 7 and 'data-t=' not in body
+WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
+t0 = pt(T['generated_at'])
+for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'flag_say': flag_say}.items():
+    body = once(body, '{' + key + '}', val)
+assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'
+words = []
+for sec in re.findall(r'<section.*?</section>', body, flags=re.S):
+    words.append(len(html.unescape(re.sub(r'<[^>]+>', ' ', sec)).split()))
+assert all(100 <= w <= 300 for w in words), f'words per chapter out of 100 to 300: {words}'
+assert not re.search(r'\son[a-z]+\s*=\s*"', body) and '<script' not in body, 'inline handlers and scripts need unsafe-inline'
 tags = ('<script src="/assets/gtm.js"></script>\n<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>\n')
 os.makedirs(os.path.join(out, 'fonts'), exist_ok=True)
-w = lambda n, s: open(os.path.join(out, n), 'w', encoding='utf-8').write(s)
-w('index.html', head + style + tags + '</head>\n<body>\n' + body + '\n</body>\n</html>\n'); w('tour.js', js); w('tour.json', data)
+w = lambda f, s: open(os.path.join(out, f), 'w', encoding='utf-8').write(s)
+w('index.html', head + style + f'<script src="tour.js?v={ver(js)}" defer></script>\n' + tags + '</head>\n<body>\n' + body + '\n</body>\n</html>\n'); w('tour.js', js); w('tour.json', data)
 for f in ('BigShoulders-Bold.woff2', 'BigShoulders-OFL.txt'): shutil.copyfile(os.path.join(here, 'pages', 'fonts', f), os.path.join(out, 'fonts', f))
-print('site tour:', out, '·', ', '.join(f'{n} {os.path.getsize(os.path.join(out, n)):,}' for n in ('index.html', 'tour.js', 'tour.json')), '· chapter videos:', shown or 'none yet')
+print('site tour:', out, '·', ', '.join(f'{f} {os.path.getsize(os.path.join(out, f)):,}' for f in ('index.html', 'tour.js', 'tour.json')), '· words per chapter:', words, '·', sum(secs), 's of video')

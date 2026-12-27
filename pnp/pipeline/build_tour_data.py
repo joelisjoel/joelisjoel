@@ -191,6 +191,10 @@ for p in m['programs']:
               'top': [{'name': L['name'], 'units': L['units'], 'proved': L['counts'].get('proved', 0), 'open': L['counts'].get('open', 0)}
                       for L in sorted(g, key=lambda L: -L['units'])[:3]]}
         res.setdefault('champions', {})[key] = ch
+    # the side's work outside the champion lines, each step once (a step can sit under two lines)
+    allc = set().union(*KEEP[side].get('champ', {}).values())
+    res['sides'][side]['beyond_champions'] = {'lines': len(lines) - sum(1 for L in lines if any(cs == side and test(L) for _, cs, test in CHAMPS)),
+                                              'proved': cnt['proved'] - sum(1 for j in allc if st[j] in ST and ST[st[j]] == 'proved')}
     if side == 'eq':  # the permanent as a determinant: the Equal side's answer to the algebraic line, in the other direction
         g = [L for L in lines if re.search(r'[Pp]ermanent|PERMANENT', HEAD(L['title']))]
         res['permanent_eq'] = [{'name': L['name'], 'proved': L['counts'].get('proved', 0), 'refuted': L['counts'].get('refuted', 0)} for L in g]

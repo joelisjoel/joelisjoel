@@ -51,9 +51,9 @@ by hand.
 ## 1:55 Where the fleet works
 
 - **1:55** `d1` Now compare where OpenGoat's fleet puts its effort, by checked steps on each line.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json champions: checked steps per line)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json champions: checked steps per line, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); on screen, each line's proved and open steps on the tug of war field, and what is not shown: Equal 67 more lines with 12,212 proved steps, Not equal 41 with 6,613 (sides.*.beyond_champions))
 - **2:01** `d2` Williams' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.
-  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json champions)
+  - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json champions: 3,474, 2,830 and 1,820 proved; on screen also 888, 825, 157 and 116)
 - **2:14** `d3` Geometric complexity theory, the line its co-founder expects to win, has no line of its own.
   - champions.gct
 - **2:21** `d4` Remember, these counts measure effort, not how close a line is to a proof.
