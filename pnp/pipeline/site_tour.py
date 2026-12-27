@@ -62,7 +62,7 @@ own = 'by our own score of effort and promise. It isn\'t a probability.'
 if M['stale']:
     LV = json.load(open(os.path.join(here, 'tourvid', 'data', 'side_live.json')))   # OpenGoat's own live totals (side_live.py)
     map_say = (f"On {MAP_DAY}, the last day our field covers, {lead[0]} pulled {lead[2]:.1f} times as hard as {lead[1]}, {own} "
-               f"By {day(LV['generated_at'])}, OpenGoat's live site listed {n(LV['sides']['eq']['total'])} tasks for Equal and {n(LV['sides']['ne']['total'])} for Not equal: "
+               f"By {day(LV['generated_at'])}, OpenGoat's live site listed a different count, {n(LV['sides']['eq']['total'])} tasks for Equal and {n(LV['sides']['ne']['total'])} for Not equal: "
                "lemmas, and also questions, computations and papers to read.")
 else:
     map_say = f'{lead[0]} pulls {lead[2]:.1f} times as hard as {lead[1]}, {own}'

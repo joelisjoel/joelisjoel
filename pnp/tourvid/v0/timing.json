@@ -148,37 +148,37 @@
     },
     {
      "id": "c7",
-     "text": "That picture is two weeks old. By Dec 27, OpenGoat's live site listed about 84,000 tasks on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even.",
+     "text": "OpenGoat's own site counts something else: tasks. By Dec 27 it listed about 84,000 on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even.",
      "start": 166.5,
-     "speech": 13.162666666666667,
-     "dur": 13.5
+     "speech": 12.672,
+     "dur": 13.0
     }
    ],
-   "dur": 70.0
+   "dur": 69.5
   },
   {
    "id": "c3",
    "title": "The tour ahead",
-   "start": 180.0,
+   "start": 179.5,
    "lines": [
     {
      "id": "d1",
      "text": "So, where does it stand? Open. No accepted proof either way.",
-     "start": 180.0,
+     "start": 179.5,
      "speech": 4.032,
      "dur": 6.5
     },
     {
      "id": "d2",
      "text": "In this series we go deeper. Next: why the two answers need completely different kinds of proof.",
-     "start": 186.5,
+     "start": 186.0,
      "speech": 5.930666666666666,
      "dur": 6.5
     },
     {
      "id": "d3",
      "text": "Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.",
-     "start": 193.0,
+     "start": 192.5,
      "speech": 10.432,
      "dur": 11.0,
      "keyed": 9.941
@@ -187,6 +187,6 @@
    "dur": 24.0
   }
  ],
- "total": 204.0,
+ "total": 203.5,
  "hold": 6.0
 }

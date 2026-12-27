@@ -222,26 +222,29 @@ function verdict(g, s) {
   chip(g, 1360, 730, 'would settle it', { color: C.amber, size: 34, a: on(s, 5.3), align: 'center' });
 }
 
-// ---- c7: the field is two weeks old; OpenGoat's live totals of each side (data/side_live.json, from opengoat.com's own
-// public files) as two piles, a dot for each 100 tasks. Tasks are lemmas and also questions, readings and computations,
-// so this is never set beside the Dec 13 lemma counts. ---------------------------------------------------------------
+// ---- c7: a different count from the pull: OpenGoat's own live task totals for each side (data/side_live.json, from
+// opengoat.com's public files) as two piles, a dot for each 100 tasks. A task can be a question, a reading or a computation
+// as well as a lemma, so this opens on its own title and never on the field or the pull's date (Quality, Dec 27: seen after
+// the pull, "that picture is two weeks old" read as Equal catching up). -----------------------------------------------
 const LIVE = await (await fetch('../data/side_live.json', { cache: 'no-store' })).json(), LIVE_DAY = ptDay(LIVE.generated_at).toUpperCase();
 const PILE = { cols: 42, d: 17, base: 742, x: { eq: 133, ne: 1073 } }, PW = (PILE.cols - 1) * PILE.d;
 const topOf = (k) => PILE.base - (LIVE.sides[k].total / 100 / PILE.cols) * PILE.d;
+const W7 = { count: 0.45, tasks: 2.34, by: 3.1, n: 5.1, kinds: [6.88, 7.85, 8.92], even: 11.0 };   // when the voice says each (pauses in vo_medi/c7.wav)
 function piles(g, s) {
-  const t = s.lt, go = easeInOut(seg(t, 1.55, 2.1));
-  if (go < 1) {   // the field as we left it, dated; then the days run on
-    fieldHome(g, { rope: 0, dim: 0.62 * on(s, 0.05, 0.5) });
-    const day = 13 + Math.floor(14 * easeInOut(seg(t, 0.55, 1.5)) + 1e-6);
-    g.text(`DEC ${day}`, 960, 440, { size: 230, font: 'title', weight: 700, color: C.amber, alpha: on(s, 0.05), spacing: 4 });
+  const t = s.lt, go = easeInOut(seg(t, W7.by, W7.by + 0.5));
+  if (go < 1) {   // its own title: something else is being counted
+    ground(g, { grid: 0.3 });
+    g.text('OPENGOAT’S OWN SITE', 960, 300, { size: 36, font: 'mono', weight: 700, color: C.muted, alpha: 1 });
+    g.text('A DIFFERENT COUNT', 960, 410, { size: 110, font: 'title', weight: 700, color: C.fg, alpha: on(s, W7.count), spacing: 2 });
+    g.text('TASKS', 960, 620, { size: 230, font: 'title', weight: 700, color: C.amber, alpha: on(s, W7.tasks), spacing: 6 });
   }
   if (go <= 0) return;
   g.with((c) => { c.globalAlpha = go; c.fillStyle = C.bg; c.fillRect(0, 0, W, H); });
   g.text(`OPENGOAT’S LIVE COUNT · ${LIVE_DAY}`, 960, 110, { size: 36, font: 'mono', weight: 700, color: C.amber, alpha: go });
-  const up = easeOut(seg(t, 3.2, 5.6)), aN = on(s, 4.4), aL = on(s, 5.7);
+  const up = easeOut(seg(t, 3.7, 5.9)), aN = on(s, W7.n), aL = on(s, 6.0);
   for (const [k, nm, col] of [['eq', 'EQUAL', C.eq], ['ne', 'NOT EQUAL', C.neq]]) {
     const d = LIVE.sides[k], x0 = PILE.x[k], cx = x0 + PW / 2, n = Math.round(d.total / 100), nf = Math.round(d.finished / 100), no = Math.round((d.open + d.drafted) / 100);
-    g.text(nm, cx, 200, { size: 64, font: 'title', weight: 700, color: col, alpha: on(s, 2.6) });
+    g.text(nm, cx, 200, { size: 64, font: 'title', weight: 700, color: col, alpha: on(s, 3.5) });
     g.text(fmt(d.total), cx, 305, { size: 128, font: 'title', weight: 700, color: C.fg, alpha: aN });
     // finished at the bottom, then unfinished (open, in work or drafted), then dropped
     for (const [i0, i1, fill, al] of [[0, nf, col, 0.9], [nf, nf + no, '#ffffff', 0.95], [nf + no, n, C.muted, 0.5]]) g.with((c) => {
@@ -254,12 +257,12 @@ function piles(g, s) {
     row.forEach(([txt, cc], i) => g.text(txt, [xl, (xl + wd[0] + xr - wd[2]) / 2, xr][i], 786, { ...f, color: cc, align: ['left', 'center', 'right'][i], alpha: aL }));
   }
   g.text('1 dot', 960, 560, { size: 30, font: 'sans', color: C.muted, alpha: aL }); g.text('= 100', 960, 598, { size: 30, font: 'sans', color: C.muted, alpha: aL }); g.text('tasks', 960, 636, { size: 30, font: 'sans', color: C.muted, alpha: aL });
-  // what a task is, on the words
-  [['LEMMAS TO PROVE', 7.16, 480], ['QUESTIONS TO ANSWER', 8.16, 960], ['PAPERS TO READ', 9.2, 1440]].forEach(([txt, t0, x]) => chip(g, x, 850, txt, { color: C.fg, size: 32, a: on(s, t0), align: 'center' }));
+  // what a task is: the three kinds come up together, on both piles' behalf, and each lights as it is named
+  [['LEMMAS TO PROVE', 480], ['QUESTIONS TO ANSWER', 960], ['PAPERS TO READ', 1440]].forEach(([txt, x], i) => chip(g, x, 850, txt, { color: C.fg, size: 32, a: 0.45 * on(s, W7.kinds[0] - 0.3, 0.3) + 0.55 * on(s, W7.kinds[i], 0.3), align: 'center' }));
   // almost even: one level line across both tops
-  const lv = easeInOut(seg(t, 10.5, 11.3)), y = Math.min(topOf('eq'), topOf('ne')) - 15;
+  const lv = easeInOut(seg(t, W7.even - 0.7, W7.even + 0.1)), y = Math.min(topOf('eq'), topOf('ne')) - 15;
   if (lv > 0) { g.line(960 - 850 * lv, y, 960 + 850 * lv, y, { color: C.amber, width: 4, glow: 0 });
-    g.text('almost even', 960, y - 36, { size: 36, font: 'sans', weight: 700, color: C.amber, alpha: on(s, 11.0) }); }
+    g.text('almost even', 960, y - 36, { size: 36, font: 'sans', weight: 700, color: C.amber, alpha: on(s, W7.even) }); }
 }
 
 export default {

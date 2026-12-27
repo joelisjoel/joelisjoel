@@ -119,8 +119,8 @@
     },
     {
      "id": "c7",
-     "text": "That picture is two weeks old. By Dec 27, OpenGoat's live site listed about 84,000 tasks on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even.",
-     "say": "That picture is two weeks old. By December twenty-seventh, Open Goat's live site listed about 84,000 tasks on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even."
+     "text": "OpenGoat's own site counts something else: tasks. By Dec 27 it listed about 84,000 on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even.",
+     "say": "Open Goat's own site counts something else: tasks. By December twenty-seventh it listed about 84,000 on each side: lemmas to prove, questions to answer, papers to read. The two piles are almost even."
     }
    ]
   },

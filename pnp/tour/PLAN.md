@@ -144,6 +144,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   audio, new pictures) and went live in site PR 41 with chapter 5's field and the short page (Dec 27, 12:26am PT). First research for the review video
   is in `tour/REVIEW-NOTES.md`; it lists how fresh each of OpenGoat's public files is.
   Next: 19. Blocked: the photo host (commons.wikimedia.org, upload.wikimedia.org) isn't reachable from the workspace yet.
+- Sun Dec 27, 4:50am PT, iteration 21, second cut: Quality passed chapter 6 and the title cards and sent chapter 0 back. "That picture
+  is two weeks old", right after the Dec 13 pull, made the live task totals sound like an update of it, as if Equal had caught up.
+  The line and its picture now open on "a different count: tasks". Rule: never put two different counts in before-and-after order.
 - Sun Dec 27, 4:20am PT, iteration 21: **a correction.** We said no public file shows which side a step after Dec 13 is on. That
   was wrong: only the old file at data.pequalnp.com stopped. OpenGoat's own site serves live totals per side, every open task
   with its side, and a record for each step. Checked: all 170 open tasks also on the Dec 13 map have the same side in both;
