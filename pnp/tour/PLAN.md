@@ -11,9 +11,10 @@ the bottom of this file.
 - Page: `pages/tour.html`, one file in the house style (viz 20261213a, the Tron palette), like
   `pages/tug_v2.html`. Data: `pipeline/build_tour_data.py` writes `tour.json`. Research:
   `tour/RESEARCH.md`, every claim with a source link. Storyboard: `tour/STORYBOARD.md`.
-- Site: `/projects/pnp/tour/`, a new version of the P vs NP item, only after the P vs NP pages pull
-  request is merged and Joel says go. Until then the site branch stays as it is.
-- Preview for Joel: one private artifact, "P vs NP guided tour (preview)", republished as it improves.
+- Site: `/projects/pnp/tour/`, version 3 of the P vs NP item, written by `pipeline/site_tour.py <site repo>` from the
+  files above. It goes up as a draft and is rebuilt as the tour improves: a pull request in the site repo with P vs NP
+  files only, a Quality PASS on that exact version, a merge pinned to it, then a check of the live page.
+- The private preview artifact is retired as the place to review; the site is.
 
 ## The tour (first draft; `tour/STORYBOARD.md` supersedes it from Dec 23)
 
@@ -54,9 +55,8 @@ the bottom of this file.
 
 ## Goal for the week (Dec 26 to Jan 2)
 
-The tour is ready to go on the site in one step once Joel says yes: the page at its site address with its data,
-site menu entry and checks prepared here, and the chapter videos' known fixes (8c, the ones that need no notes) done.
-The record stays fresh along the way.
+The P vs NP guided tour is on the site as a draft that gets better every day, and its seven chapter videos are there with
+it: known fixes done (8c), each passed by Quality, each playing next to its chapter. The record stays fresh along the way.
 
 ## Backlog (in order; mark done in the log)
 
@@ -98,8 +98,17 @@ The record stays fresh along the way.
     Follow-ups done Dec 26: a watch-list row for each side's biggest line (chapter 6) and the finding in the recap.
 15. Chapter 5, today's pull: how much of each side's pull sits in its own champion lines, against its biggest line,
     and each champion card's pull. Done Dec 26 (note corrected the same day, see the log).
+16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Built Dec 26; next, Quality.
+17. The seven chapter videos on the site, each beside its chapter: re-render with 8c's known fixes, Quality, then up.
+18. Refresh the tug of war page's record (it shows Dec 12) and link it to the tour (the rest of 10).
 
 ## Log (newest first)
+- Sat Dec 26, 7:27pm PT, iteration 15: the P vs NP pages update is live (site pull request 12, merged at the version Quality passed;
+  checked live on desktop and phone; contributor names in the live files: 0 of 391). The tour's site copy is built
+  (`pipeline/site_tour.py`): breadcrumb, link preview, Tag Manager with the site's usual policy, `?v=` hashes on tour.js
+  and tour.json. The whole site builds with Jekyll; the project page and the tour checked on desktop, iPhone 13 and
+  reduced motion: policy errors 0, errors 0, dead links 0, no sideways scroll, names 0. Next: Quality's review of the
+  tour's pull request, merge, live check; then item 17. Blocked: nothing.
 - Sat Dec 26, 6:52pm PT, correction to iteration 14: chapter 5's new note said neither side's biggest line is one experts
   name. Wrong for Equal: "Write the permanent as a small determinant" is the other side of the question geometric
   complexity theory and algebraic circuits ask (their cards, C3, C6), and if November's VP ≠ VNP proofs hold no small
