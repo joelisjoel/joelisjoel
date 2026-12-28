@@ -101,8 +101,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Live Dec 26, 8:20pm PT
     (site pull request 29).
 17b. What's left before any of the videos goes to YouTube or X: a person's listen to "Mulmuley" (chapter 5) and the other names the
-    checker mishears (Khachiyan, Agrawal, Knuth, Vardi and Woeginger in chapter 3); a separate caption file; and for chapters 0 and 6,
-    at their next cut, the two-corner credits and the quieter music chapters 1 to 5 have. Chapters 1 to 5 had the rest in iteration 24.
+    checker mishears (Khachiyan, Agrawal, Knuth, Vardi and Woeginger in chapter 3); a separate caption file; and for chapter 0,
+    at its next cut, the two-corner credits and the quieter music chapters 1 to 6 have. Chapters 1 to 5 had the rest in iteration 24, 6 in 28.
     Each five-chapter re-render adds about 75 MB to the site's history, so cut again only for a real change.
 17c. Sharper titles, at each video's next cut (no re-render just for this). Joel, Dec 27: the opening frame needs "a compelling title"
     over "a money shot of the key visualization or idea". The studio reads that as a question or a claim, not a label, and checks it
@@ -113,7 +113,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - 3 "The case for equal" → "Why Knuth came to believe they're equal" (F3.7; keep his own limits on it in the first minute)
     - 4 "How the styles differ" → "Same question, opposite ways of thinking"
     - 5 "The champion lines" → "Each side's best shot"
-    - 6 "What to watch" → "What would answer it?" (not "settle": the tug of war page uses "settled" for OpenGoat's finished tasks)
+    - 6 "What to watch" → "What would answer it?": made Dec 28 (site PR 59). Chapter 5's end card still names the old title until its next cut. (Not "settle": the tug of war page uses "settled" for OpenGoat's finished tasks)
     - Chapter 0's next cut waits for the rope's first full week (Jan 3), so it can show a week instead of a day.
     - The review, "Is OpenGoat getting closer?", is already a question.
 16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
@@ -187,6 +187,15 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       layout only. Background dots that carry no data go.
 
 ## Log (newest first)
+- Mon Dec 28, 12:15pm PT, iteration 28: chapter 6 has a new cut, "What would answer it?" (3:01), waiting on Quality in site PR 59. One map carries it:
+  an arrow means "prove this, and that follows". Karp's 21 problems reach P = NP, three results reach P ≠ NP, and some famous results reach
+  neither. The surprise is Williams' next landmark, NEXP needs big circuits: it's already true if P = NP (RESEARCH.md F6.8, proof written out).
+  Every mark has a meaning, listed in `tourvid/v6/sources.md`. Caught in our own check: a row that said "every other proof system: open", which is
+  wrong because some others have proved bounds; and "Lean", heard as "lane" under the music in one line, so the voice says "a computer" there.
+  Record refreshed at 11:14am PT, no big news. Since 11:14pm Sunday: lemmas 407,953 → 411,783; checked 298,783 → 301,740; refuted 44,834 →
+  44,894. The breakthrough field is empty. Pulls are unchanged. Quality's rope check now asks about a jump once, like our builder.
+  Next: merge 59 on Quality's pass; Tuesday's rope update, the second of three passes. Then chapter 0's next cut, which waits for the
+  rope's first full week (Jan 3). Blocked: expert photos.
 - Mon Dec 28, 5:53am PT, iteration 27: the live rope and the tour's Share menu are on the site (site PR 56, Quality PASS at 443acaac1834). The live files
   match it, and the pages run clean on desktop and iPhone: joelisjoel.org/projects/pnp/tug/. By 5:08am PT Equal had settled 5,505 and Not equal
   5,163 since midnight on Dec 27. The series rules for daily updates are merged too. Quality's review recounted our list against OpenGoat's log
