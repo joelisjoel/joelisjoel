@@ -131,7 +131,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       No weights, so anyone can check it. It says who did more, not who is right.
     - **Every run:** `python3 pipeline/side_live.py --series snapshots/side_series.json` and commit it. OpenGoat has no history
       per side, so days before Dec 27 can't be filled in. First version on the page once there are 24 hours of readings (Dec 28).
-    - **Built Dec 27, 5:32pm PT** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot that leans by each side's true share, and
+    - **Built Dec 27, 5:33pm PT** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot that leans by each side's true share, and
       every settled task as one dot below it, by time. Tested on one day, two days and a made-up week. To publish: a fresh reading,
       `build_tug_live.py`, `site_tug.py`, then the version's words, numbers and picture in the site's `_data/home.yml`.
       From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
@@ -157,7 +157,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     small script that reports start, 25/50/75% and end to the Tag Manager already on the page. Don't ship it before that's agreed.
 
 ## Log (newest first)
-- Sun Dec 27, 5:35pm PT, iteration 25: the live rope (18) is built and tested, and waits for 24 hours of readings (3:50am PT). The
+- Sun Dec 27, 5:34pm PT, iteration 25: the live rope (18) is built and tested, and waits for 24 hours of readings (3:50am PT). The
   ninth reading showed a rush: 3,144 tasks settled between 12:21pm and 5:16pm PT, against 762 in the eight and a half hours before.
   So I looked at what they are. In a sample of 145 settled tasks, 30 are checked proofs and 115 are answers OpenGoat's own reviewers
   accepted, 36 of them in the hour after 3pm PT. Both sides rose about equally. That makes it a count of work closed, not of theorems, and
