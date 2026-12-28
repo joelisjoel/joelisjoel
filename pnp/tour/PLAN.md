@@ -123,7 +123,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, Quality, then
     up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
-18. The tug of war on OpenGoat's live files, and a link from it to the tour (the rest of 10). Sources, both named on the page:
+18. **Live Dec 28, 5:51am PT (site PR 56, Quality's first of three rope passes).** The tug of war on OpenGoat's live files, and a link from it to the tour (the rest of 10). Sources, both named on the page:
     `opengoat.com/c/pnp/home.json` (totals per side) and `opengoat.com/c/pnp/index.json` (open tasks). Decided Dec 27 (iteration 22):
     - **No new pull score from the live list.** It lacks half of what our score weighs (which lemma rests on which), and the
       winner changes with the weights: Equal leads 3.2 to 1 on lemmas to prove, 1.1 to 1 on open tasks, and trails 1 to 3.5
@@ -168,7 +168,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     page's path only (the studio's limit). It is off: build the tour page with `PLAYS=on` and send it to Quality once the rope is
     live (one site PR at a time), and don't merge it before Joel's yes.
 
-22. **Built Dec 27, 7:36pm PT, not on the site yet.** One Share menu under each chapter video (Joel, Dec 27: "Share, copy link, x download are all modes of sharing. Collapse into a single
+22. **Live Dec 28, 5:51am PT (site PR 56).** One Share menu under each chapter video (Joel, Dec 27: "Share, copy link, x download are all modes of sharing. Collapse into a single
     “share” menu ... Make this sharing menu a house standard"). It replaces the loose download line. It is the studio's component (web
     style 20261228a, `share/`), pinned in `pages/share/`; `pipeline/site_tour.py` writes its markup. No chapter has a written post, so there is
     no Post on X. The component has merged and `pages/share/` matches the merged version (checked Dec 27). The play counter (21) doesn't report downloads, so the menu's
@@ -184,6 +184,16 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       layout only. Background dots that carry no data go.
 
 ## Log (newest first)
+- Mon Dec 28, 5:53am PT, iteration 27: the live rope and the tour's Share menu are on the site (site PR 56, Quality PASS at 443acaac1834). The live files
+  match it, and the pages run clean on desktop and iPhone: joelisjoel.org/projects/pnp/tug/. By 5:08am PT Equal had settled 5,505 and Not equal
+  5,163 since midnight on Dec 27. The series rules for daily updates are merged too. Quality's review recounted our list against OpenGoat's log
+  and found one overstatement of ours: Truth's record holds 22,567 items, of which 20,231 are proved, and we had called them all
+  re-checked. It was in four places; all are fixed. Also from the review: 7 in 100 settled tasks, nearly all proofs, reach the log late (an hour at
+  the median, 9.7 at most), so past hours can grow a little. The page says so.
+  `daily_rope.sh` is tested end to end: under a minute with the cache kept.
+  Nothing new from Joel's desk. The record was refreshed at 11:14pm PT Sunday, so the next refresh is due at the 11:17am run.
+  Next: Tuesday's rope update (Quality's second pass); chapter 6's next cut, planned from here ("What would answer it?", no random dots, two-corner
+  credits). Blocked: expert photos.
 - Mon Dec 28, 1:28am PT, after iteration 26: the rope is counted from OpenGoat's public log now, not its totals. Quality asked where the word
   "settled" comes from, and checking it showed that the totals trail the log: over about 20 hours the whole total rose by 4,945 while the log
   shows 7,706 tasks settling. So the rush of 3,144 tasks we logged on Sunday afternoon was 1,881 by the log, and the rest was the total
