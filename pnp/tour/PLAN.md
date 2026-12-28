@@ -131,8 +131,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       No weights, so anyone can check it. It says who did more, not who is right.
     - **Every run:** `python3 pipeline/side_live.py --series snapshots/side_series.json` and commit it. OpenGoat has no history
       per side, so days before Dec 27 can't be filled in. First version on the page once there are 24 hours of readings (Dec 28).
-    - **Built Dec 27, 5:33pm PT** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot that leans by each side's true share, and
-      every settled task as one dot below it, by time. Tested on one day, two days and a made-up week. To publish: a fresh reading,
+    - **Built Dec 27, 5:33pm PT, redrawn 7:32pm** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot on a plain scale at each side's
+      true share, and every settled task as one dot below it, by time. Rule 23 holds on the whole page: nothing on it is random. Tested on one day, two days and a made-up week. To publish: a fresh reading,
       `build_tug_live.py`, `site_tug.py`, then the version's words, numbers and picture in the site's `_data/home.yml`.
       Later updates (the studio's rule, Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
       builder's output in the PR. Quality passes the first three; after that such a PR can merge on the builder's checks, and Quality
@@ -164,7 +164,24 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     page's path only (the studio's limit). It is off: build the tour page with `PLAYS=on` and send it to Quality once the rope is
     live (one site PR at a time), and don't merge it before Joel's yes.
 
+22. One Share menu under each chapter video (Joel, Dec 27: "Share, copy link, x download are all modes of sharing. Collapse into a single
+    “share” menu ... Make this sharing menu a house standard"). It replaces the loose download line. Use the studio's component (web
+    style 20261228a, `share/`) once it merges, in the next tour build. The play counter (21) doesn't report downloads, so the menu's
+    Download can't be counted twice by it.
+23. Faithful to the data (Joel, Dec 27: "Please keep the image faithful to the data. Make that a house rule"). Every mark shows an entity, a
+    number or a relationship, the key names what place, length, size, color and motion mean, and nothing is random or ornament.
+    - The tug of war page follows it. A lemma's height is now its place in OpenGoat's record, and the stands are rows whose length
+      is a count. That showed what the scatter hid: which proofs sit under which open lemma, and 516 refuted lemmas on Equal's side,
+      nearly all early in the record.
+    - The videos still place dots at random: chapters 0 to 6, the review, the covers and `src/field.js` (the field in chapter 5). At each
+      one's next cut, give every dot a real order or drop it. No re-render just for this.
+
 ## Log (newest first)
+- Sun Dec 27, 7:32pm PT, after iteration 25: two house rules from Joel's desk, both checked there. The rope and the Dec 12 field are redrawn
+  with nothing random (23). Two faults of ours came out on the way: the page's draft said the field places lemmas by strength, and it's by
+  how far they reach toward the question; and the first unjittered grid rounded block widths, so a slow block looked wider than a
+  faster one. Both are fixed. The Share menu (22) waits for the studio's component.
+  Next: 11:17pm, refresh the record; 5:17am Mon, the rope's site PR to Quality. Blocked: expert photos.
 - Sun Dec 27, 5:34pm PT, iteration 25: the live rope (18) is built and tested, and waits for 24 hours of readings (3:50am PT). The
   ninth reading showed a rush: 3,144 tasks settled between 12:21pm and 5:16pm PT, against 762 in the eight and a half hours before.
   So I looked at what they are. In a sample of 145 settled tasks, 30 are checked proofs and 115 are answers OpenGoat's own reviewers
