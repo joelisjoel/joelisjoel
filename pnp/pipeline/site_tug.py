@@ -3,12 +3,16 @@
 
     site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/projects/pnp/tug [<tug_hist.json>]
 
+The live rope's data is a file of its own, so new readings don't touch the page:
+
+    build_tug_live.py snapshots/side_series.json snapshots/settled_sample.json <site repo>/projects/pnp/tug/live.json
+
 Tag Manager (the site's container, see Analytics in the site's root CLAUDE.md): by default the new page keeps
 whatever the page it replaces has, so a rebuild neither drops nor adds it (Saga #47). GTM=on or GTM=off changes it.
 
 The page source runs as a Claude artifact, which wraps it in a document; the site copy gets its own
-document head with the same Content-Security-Policy as /pnp/ (only the site's own files load), no web
-fonts (system fonts show, as on /pnp/), and a footer link back to the live view. The page's one inline script
+document head with the same Content-Security-Policy as /pnp/ (only the site's own files load), the
+tour page's display face instead of a web font, and a footer link back to the live view. The page's one inline script
 is written to tug.js beside it, so script-src is 'self' (plus Tag Manager's host) with no 'unsafe-inline' (Saga #120).
 """
 import hashlib, os, re, shutil, sys
@@ -23,6 +27,7 @@ page = re.sub(r'<title>.*?</title>\s*', '', page, count=1)
 page = re.sub(r'<meta name="claude:[^>]*>\s*', '', page)
 page = re.sub(r'<link rel="(?:preconnect|stylesheet)"[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', page)
 assert 'googleapis' not in page and 'gstatic' not in page
+page = page.replace('url(fonts/', 'url(/projects/pnp/tour/fonts/')   # the tour's copy of the display face, not a second one
 foot = '<footer class="band foot"><p>'
 assert page.count(foot) == 1
 page = page.replace(foot, foot + 'Version 2 of <a href="/projects/pnp/">P vs NP</a> on Joel is Joel; version 1 is '

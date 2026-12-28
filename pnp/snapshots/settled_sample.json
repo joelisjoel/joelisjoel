@@ -1,0 +1,16 @@
+{
+ "source": "https://opengoat.com/c/pnp/index.json and /c/pnp/t/<task>.json",
+ "from": "2026-12-27T13:22:57Z",
+ "to": "2026-12-28T01:17:55Z",
+ "left_the_open_list": 2685,
+ "sampled": 240,
+ "settled": 145,
+ "checked_proofs": 30,
+ "accepted_answers": 115,
+ "not_settled": {
+  "answered": 6,
+  "open": 61,
+  "returned": 24,
+  "taken": 4
+ }
+}
