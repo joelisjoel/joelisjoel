@@ -581,7 +581,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 - F7.16 When tasks settle. OpenGoat's public log has the moment: "recorded" as proved or refuted, or "concluded" as accepted. Its
   totals (`home.json`) run behind: from Dec 27, 11:50 UTC to Dec 28, 07:57 UTC the whole total rose by 4,945 and the log shows 7,706
   tasks settling. So the tug of war page counts from the log. Checked on 60 of its settled
-  tasks picked at random (Dec 28): of the 54 whose own page was newer than the result, 53 show the task as finished. [data] `snapshots/settled_log.csv`, [the log](https://opengoat.com/c/pnp/events)
+  tasks picked at random (Dec 28): of the 54 whose own page was newer than the result, 52 say verified or
+  accepted, one says answered and one still says taken. [data] `snapshots/settled_log.csv`, [the log](https://opengoat.com/c/pnp/events)
 
 ---
 
