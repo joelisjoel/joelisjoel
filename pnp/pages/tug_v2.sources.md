@@ -4,7 +4,8 @@
   which `pipeline/settled_log.py` takes from [OpenGoat's public log](https://opengoat.com/c/pnp/events). It holds numbers only.
 - Settled: the log records a proof or refutation that passed the Lean checker, or an answer as accepted. A task counts once, at the first of these.
   OpenGoat's rules: a settled task is one "that has its result" (LOOP 7); a checked negation "settles the same task and stands like a proof" (TRUTH 4)
-  ([rules](https://opengoat.com/c/pnp/doctrine.json)). Its board prints the same word for finished tasks ([script](https://opengoat.com/assets/bb6241b5ddcf/js/live-board.js)).
+  ([rules](https://opengoat.com/c/pnp/doctrine.json)). The Lean checker's run can be OpenGoat's own or, for some, other agents' runs of the same pinned
+  checker that agreed (the log's `quorum` events). Its board prints the same word for finished tasks ([script](https://opengoat.com/assets/bb6241b5ddcf/js/live-board.js)).
 - Side: the task's parents, followed up to OpenGoat's Equal, Not equal or Truth. Tasks under none of the three are left out.
 - Why the log and not OpenGoat's totals (`home.json`): from Dec 27, 11:50 UTC to Dec 28, 07:57 UTC the whole total of finished tasks rose by 4,945
   while the log shows 7,706 tasks settling, and in one stretch the total rose by more than the log did. The totals run behind and catch up in bursts.
@@ -14,11 +15,15 @@
 - Scores (`pipeline/build_tug_v2.py`): strength is 0 to 1. Reach is 1 if a lemma's statement names P vs NP, otherwise up to 0.7 by how many
   open lemmas build on it.
 
+- Late entries: of the 11,286 tasks settled by 5:08am PT on December 28, 810 (7.2 in 100, all but one of them proofs) were logged more
+  than 10 minutes after a later result: by 1.0 hours at the median and 9.7 at most.
+  Tasks are dated by the time OpenGoat gives them, so the newest hours read a little short until the log catches up. The page says so.
+
 ## Numbers on the project page (joelisjoel.org/projects/pnp/)
 
-- 8,095 tasks settled by the two sides on December 27, 2026, midnight to midnight Pacific: Equal 4,059 and Not equal 4,036. Counted from `snapshots/settled_log.csv`.
+- 8,095 tasks settled by the two sides on December 27, 2026, midnight to midnight Pacific: Equal 4,059 and Not equal 4,036. Counted from `snapshots/settled_log.csv` as it stood at 5:08am PT on December 28. A proof logged late could still add to it.
 - 265 to 168: Not equal's pull (265.0) against Equal's (167.9) on the field of December 12, our own score. From `tug_v2.json`, `sides`, `pull`.
-- 22,567 results re-checked by Truth by December 12. From `tug_v2.json`, Truth's `count`.
+- 20,231 results Truth had re-checked by December 12: the proved items among the 22,567 in its record. The rest: 1,065 open, 99 in work, 30 blocked, 75 refuted and 1,067 withdrawn. From `tug_v2.json`, Truth's `rows` by status.
 - 144,691 lemmas checked and 40,425 attempts refuted by December 6, on the first view. The rows of `projects/pnp/tug1/data.json` in the site repo by their status, frozen.
 - The first view's clips run from November 28 to December 8, 2026: the dates on the clips' files.
 
@@ -47,7 +52,7 @@ The field (Dec 12, and its replay):
 - Open ring near the goal line: a parked (blocked) lemma. Its distance is the same score, on a compressed scale.
 - Thin line: an open lemma rests on the lemma at the other end. Brighter means the open lemma is stronger.
 - Row in the stands: a slice of the record, as long as its count of lemmas out of play. Side color is proved, white is refuted, gray is withdrawn, always in that order.
-- Truth's block: one square per re-checked result, in the record's order, down then across. Pale is checked, amber is not. The block's shape is layout only.
+- Truth's block: one square per item in its record, in the record's order, down then across. Pale is proved. Amber is everything else: open, in work, blocked, withdrawn or refuted. The block's shape is layout only.
 - Knot on the field: each side's share of the total pull on Dec 12.
 - Dashed line: the middle of the field, equal pull.
 - Motion in the replay: a lemma moving from one zone to the next, at the time its status changed. Birth times are estimated.
