@@ -72,8 +72,8 @@ if M['stale']:
 else:
     map_say = f'{lead[0]} pulls {lead[2]:.1f} times as hard as {lead[1]}, {own}'
 per100 = lambda S: f"{100 * S['counts']['refuted'] / (S['counts']['proved'] + S['counts']['refuted']):.1f} in 100"   # of settled steps, as in chapter 4's video
-false_say = (f"By {MAP_DAY}, {per100(E)} of Equal's settled steps had been shown false ({n(E['counts']['refuted'])}), against "
-             f"{per100(N)} of Not equal's ({n(N['counts']['refuted'])}). Settled means proved or shown false.")
+false_say = (f"By {MAP_DAY}, {n(E['counts']['refuted'])} of Equal's steps had been shown false and {n(E['counts']['proved'])} proved: {per100(E)} were false. "
+             f"For Not equal it was {n(N['counts']['refuted'])} and {n(N['counts']['proved'])}: {per100(N)}.")   # not "settled": the tug of war page uses that in OpenGoat's wider sense
 NAME = {'williams': "Williams' method, which turns faster algorithms into proofs of hardness", 'direct': 'direct circuit bounds', 'fastalg': 'faster algorithms for Equal',
         'alg': 'algebraic circuits', 'pcx': 'proof complexity', 'meta': 'meta-complexity', 'exist': 'proofs that a method exists', 'gct': 'geometric complexity theory'}
 top = sorted(CHAMP, key=lambda k: -CHAMP[k]['counts'].get('proved', 0))[:3]; pr = [n(CHAMP[k]['counts']['proved']) for k in top]

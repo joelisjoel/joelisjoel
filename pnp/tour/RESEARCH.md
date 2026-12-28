@@ -584,7 +584,7 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:
 
-- Equal: 14,152 proved and 1,131 refuted, so 1,131 / 15,283 = 7.4 in 100 of its settled steps were shown false.
+- Equal: 14,152 proved and 1,131 refuted, so 1,131 / 15,283 = 7.4 in 100 of those were shown false.
 - Not equal: 14,793 proved and 181 refuted, so 181 / 14,974 = 1.2 in 100.
 
 ## What each mark shows

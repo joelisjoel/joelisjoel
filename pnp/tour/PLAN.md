@@ -113,7 +113,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - 3 "The case for equal" → "Why Knuth came to believe they're equal" (F3.7; keep his own limits on it in the first minute)
     - 4 "How the styles differ" → "Same question, opposite ways of thinking"
     - 5 "The champion lines" → "Each side's best shot"
-    - 6 "What to watch" → "What would settle it?"
+    - 6 "What to watch" → "What would answer it?" (not "settle": the tug of war page uses "settled" for OpenGoat's finished tasks)
+    - Chapter 0's next cut waits for the rope's first full week (Jan 3), so it can show a week instead of a day.
     - The review, "Is OpenGoat getting closer?", is already a question.
 16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
@@ -134,7 +135,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - **Built Dec 27, 5:33pm PT, redrawn 7:32pm** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot on a plain scale at each side's
       true share, and every settled task as one dot below it, by time. Rule 23 holds on the whole page: nothing on it is random. Tested on one day, two days and a made-up week. To publish: a fresh reading,
       `build_tug_live.py`, `site_tug.py`, then the version's words, numbers and picture in the site's `_data/home.yml`.
-      Later updates (the studio's rule, Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
+      Later updates: `pipeline/daily_rope.sh <site repo>` does one and stops if anything else would change. The studio's rule (Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
       builder's output in the PR. Quality passes the first three; after that such a PR can merge on the builder's checks, and Quality
       looks at one a week. Write this into the series file with the page's review.
       From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
@@ -180,6 +181,15 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       layout only. Background dots that carry no data go.
 
 ## Log (newest first)
+- Sun Dec 27, 11:24pm PT, iteration 26: the record is refreshed (Dec 28, 07:14 UTC: 407,953 lemmas, 298,783 checked, 44,834 refuted). No big news:
+  nothing proved names P vs NP, and the side map is still the file of Dec 13. OpenGoat's latest headlines are a bound for
+  six-input circuits and a floor on writing the permanent with determinants. On the live rope the lead changed hands: since 3:50am
+  PT on Dec 27 Not equal has settled 2,408 tasks and Equal 2,359, almost level, and the page now says "almost level" within 2%.
+  Monday's site update is built and committed on the site branch, not yet a pull request: the rope, the tour with its Share menus,
+  the project page's entry and a dated picture (`pipeline/tug_cover.cjs`). Two wordings fixed on the way: Truth was called a team, and
+  the tour used "settled" in a narrower sense than the rope page. The rope's rules are written into the series file (in review).
+  Next, 5:17am Mon: `side_live.py`, `build_tug_live.py`, `tug_cover.cjs`, rebuild the tour, then the site PR to Quality. Its body also says
+  that the project page's own share row is replaced by the studio's site-wide PR, not ours. Blocked: expert photos.
 - Sun Dec 27, 7:36pm PT: the Share menu is built into the tour (22): 8 videos, 8 menus, nothing loose, tested on desktop, pane and iPhone and with
   scripts off. Quality now requires it for any tour build, so Monday's site PR carries the rope and the menu together. The tug page has
   a written map of what every mark shows (`pages/tug_v2.sources.md`). Writing it caught one more wrong line on the page: a lemma's
