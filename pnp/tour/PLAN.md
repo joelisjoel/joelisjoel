@@ -186,15 +186,20 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - At each next cut: where dots stand for real lemmas, keep the count real, and give their place a meaning or say plainly that it is
       layout only. Background dots that carry no data go.
 
+24. For chapter 6's next cut (Quality's notes of Dec 28, none blocking; no re-render just for these): "Human experts are still checking" becomes what
+    we know, "we've found no word that experts have finished checking"; and the music between lines a little lower. It peaks 1.3 LU over the voice
+    there (chapter 5: 0.3 under). If the studio adopts the 20261227a music bed, that has to be 2 under or lower.
+
 ## Log (newest first)
-- Mon Dec 28, 12:15pm PT, iteration 28: chapter 6 has a new cut, "What would answer it?" (3:01), waiting on Quality in site PR 59. One map carries it:
+- Mon Dec 28, 12:15pm PT, iteration 28: chapter 6 has a new cut, "What would answer it?" (3:01). Live 12:36pm PT (site PR 59, Quality PASS at e9c1b7e19c97; live files match, plays on desktop and
+  iPhone): joelisjoel.org/projects/pnp/tour/#watch. One map carries it:
   an arrow means "prove this, and that follows". Karp's 21 problems reach P = NP, three results reach P ≠ NP, and some famous results reach
   neither. The surprise is Williams' next landmark, NEXP needs big circuits: it's already true if P = NP (RESEARCH.md F6.8, proof written out).
   Every mark has a meaning, listed in `tourvid/v6/sources.md`. Caught in our own check: a row that said "every other proof system: open", which is
   wrong because some others have proved bounds; and "Lean", heard as "lane" under the music in one line, so the voice says "a computer" there.
   Record refreshed at 11:14am PT, no big news. Since 11:14pm Sunday: lemmas 407,953 → 411,783; checked 298,783 → 301,740; refuted 44,834 →
   44,894. The breakthrough field is empty. Pulls are unchanged. Quality's rope check now asks about a jump once, like our builder.
-  Next: merge 59 on Quality's pass; Tuesday's rope update, the second of three passes. Then chapter 0's next cut, which waits for the
+  Next: Tuesday's rope update, the second of three passes. Then chapter 0's next cut, which waits for the
   rope's first full week (Jan 3). Blocked: expert photos.
 - Mon Dec 28, 5:53am PT, iteration 27: the live rope and the tour's Share menu are on the site (site PR 56, Quality PASS at 443acaac1834). The live files
   match it, and the pages run clean on desktop and iPhone: joelisjoel.org/projects/pnp/tug/. By 5:08am PT Equal had settled 5,505 and Not equal
