@@ -580,6 +580,22 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 ---
 
+## Numbers the page computes
+
+From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:
+
+- Equal: 14,152 proved and 1,131 refuted, so 1,131 / 15,283 = 7.4 in 100 of its settled steps were shown false.
+- Not equal: 14,793 proved and 181 refuted, so 181 / 14,974 = 1.2 in 100.
+
+## What each mark shows
+
+For the tour page. It is words and video players, and it draws no data of its own.
+
+- Blue and red words: the two sides, Equal and Not equal.
+- Player pictures: the opening frame of each chapter's video.
+- The videos: cut before the rule of Dec 27, and not yet faithful to it. Every chapter and the review place some dots at random. Each is
+  fixed at its next cut (PLAN, item 23).
+
 ## Context for OpenGoat items (outside facts only)
 
 Background for the record items the coordinator listed. What OpenGoat proved is OpenGoat's own report

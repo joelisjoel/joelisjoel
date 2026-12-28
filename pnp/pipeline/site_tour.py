@@ -19,6 +19,7 @@ here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 rd = lambda *p: open(os.path.join(here, *p), encoding='utf-8').read()
 ver = lambda s: hashlib.sha256(s.encode('utf-8')).hexdigest()[:10]
 page, js, data = rd('pages', 'tour.html'), rd('pages', 'tour.js'), rd('tour', 'data', 'tour.json')
+sharejs = rd('pages', 'share', 'share.js')
 PLAYS = os.environ.get('PLAYS') == 'on'   # counting video plays (pages/plays.js) stays off until Joel says yes to it (tour/PLAN.md, 21)
 if PLAYS: js += rd('pages', 'plays.js')
 
@@ -53,6 +54,8 @@ head = f'''<!doctype html>
 '''
 i = page.index('<style>'); j = page.index('</style>') + len('</style>\n')
 style, body = page[i:j], page[j:].strip()
+# the Share menu's own styles, unchanged, with this page's colors given the names they expect
+style = style.replace('</style>', '.share,.share-menu{--line:var(--rule);--surface:var(--card);--ink:var(--fg);--accent:var(--amber);--radius:10px;--font:system-ui,-apple-system,"Segoe UI",sans-serif}\n' + rd('pages', 'share', 'share.css') + '</style>')
 
 # ---- the record's numbers -------------------------------------------------------------------------------------------
 T = json.loads(data); pt = lambda iso: datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(ZoneInfo('America/Los_Angeles'))
@@ -84,6 +87,21 @@ flag_say = f"In OpenGoat's record: anything checked in Lean about P vs NP itself
 vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
 git = lambda *a: subprocess.run(['git', '-C', here, *a], capture_output=True, text=True, check=True).stdout.strip()
 secs, nav = [], []
+ICON = {'share': '<path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+        'copy': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+        'down': '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/>'}
+def share_menu(cid, name, title, text, src):
+    """One Share menu per video, the house standard (Joel, Dec 27): the markup of the studio's web style 20261228a share/share.html, filled here
+    because this page isn't built by Jekyll. No chapter has a written post yet, so there is no Post on X entry."""
+    e = lambda s: html.escape(s, quote=True)
+    svg = lambda k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICON[k]}</svg>'
+    line = e(' '.join(html.unescape(re.sub(r'<[^>]+>', '', text)).split()))
+    return (f'<details class="share" data-share-menu data-share-url="https://joelisjoel.org/projects/pnp/tour/#{cid}" data-share-id="{name}" data-share-title="{e("P vs NP: " + html.unescape(title))}" data-share-text="{line}">\n'
+            f'    <summary class="share-btn share-toggle">{svg("share")}<span class="share-label">Share</span></summary>\n    <ul class="share-menu">\n'
+            f'      <li hidden><button type="button" class="share-item" data-method="share">{svg("share")}<span class="share-label">Share…</span></button></li>\n'
+            f'      <li hidden><button type="button" class="share-item" data-method="copy">{svg("copy")}<span class="share-label">Copy link</span></button></li>\n'
+            f'      <li><a class="share-item" data-method="download" href="{src}" download="{name}.mp4">{svg("down")}<span class="share-label">Download video (MP4)</span></a></li>\n'
+            '    </ul>\n    <span class="share-status" role="status" aria-live="polite"></span>\n  </details>\n')
 def chapter(m):
     cid, title, more, text = m.groups(); a = dict(re.findall(r'data-(\w+)="([^"]+)"', more))
     # a chapter is tourvid/v<k> and pnp-tour-<k>.mp4; a follow-on names its own (data-v, data-file, data-num) and isn't counted as a chapter
@@ -96,10 +114,8 @@ def chapter(m):
     nav.append(f'  <li><a href="#{cid}"><b>{'+' if a else k}</b>{a.get('nav') or title}</a></li>')
     src = f'/projects/pnp/videos/{name}.mp4?v={q(mp4)}'
     return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">{num}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
-            f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/{name}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n'
+            f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/{name}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n  {share_menu(cid, name, title, re.search(r'<p class="lede">(.*?)</p>', text, re.S).group(1), src)}'
             f'    <figcaption><p>{s // 60}:{s % 60:02d}, with captions and a synthetic voice</p>'
-            # the site's own line under every hosted video (_includes/download.html), so it can be saved on a phone
-            f'<p class="download"><a href="{src}" download="{name}.mp4" aria-label="Download the video: {title}">Download the video</a> (MP4)</p>'
             f'<p><a href="https://github.com/joelisjoel/joelisjoel/blob/{sha}/pnp/tourvid/v{k}/sources.md" aria-label="Sources, line by line: {title}">Sources, line by line</a></p></figcaption></figure>\n'
             f'  <div class="txt">\n{text.strip(chr(10))}\n  </div>\n  </div>\n</div></section>')
 body = re.sub(r'<section class="band" id="(\w+)" data-t="([^"]+)"([^>]*)>\n(.*?)</section>', chapter, body, flags=re.S)
@@ -112,12 +128,12 @@ for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 6
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'
 words = []
 for sec in re.findall(r'<section.*?</section>', body, flags=re.S):
-    words.append(len(html.unescape(re.sub(r'<[^>]+>', ' ', sec)).split()))
+    words.append(len(html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'<details.*?</details>', '', sec, flags=re.S))).split()))   # the menu's labels aren't reading
 assert all(100 <= w <= 300 for w in words), f'words per chapter out of 100 to 300: {words}'
 assert not re.search(r'\son[a-z]+\s*=\s*"', body) and '<script' not in body, 'inline handlers and scripts need unsafe-inline'
 tags = ('<script src="/assets/gtm.js"></script>\n<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NVN5TL52"></script>\n')
 os.makedirs(os.path.join(out, 'fonts'), exist_ok=True)
 w = lambda f, s: open(os.path.join(out, f), 'w', encoding='utf-8').write(s)
-w('index.html', head + style + f'<script src="tour.js?v={ver(js)}" defer></script>\n' + tags + '</head>\n<body>\n' + body + '\n</body>\n</html>\n'); w('tour.js', js); w('tour.json', data)
+w('index.html', head + style + f'<script src="tour.js?v={ver(js)}" defer></script>\n<script src="share.js?v={ver(sharejs)}" defer></script>\n' + tags + '</head>\n<body>\n' + body + '\n</body>\n</html>\n'); w('tour.js', js); w('tour.json', data); w('share.js', sharejs)
 for f in ('BigShoulders-Bold.woff2', 'BigShoulders-OFL.txt'): shutil.copyfile(os.path.join(here, 'pages', 'fonts', f), os.path.join(out, 'fonts', f))
 print('site tour:', out, '·', ', '.join(f'{f} {os.path.getsize(os.path.join(out, f)):,}' for f in ('index.html', 'tour.js', 'tour.json')), '· words per chapter:', words, '·', sum(secs), 's of video · counting plays:', 'on' if PLAYS else 'off')

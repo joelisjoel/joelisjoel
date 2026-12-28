@@ -164,9 +164,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     page's path only (the studio's limit). It is off: build the tour page with `PLAYS=on` and send it to Quality once the rope is
     live (one site PR at a time), and don't merge it before Joel's yes.
 
-22. One Share menu under each chapter video (Joel, Dec 27: "Share, copy link, x download are all modes of sharing. Collapse into a single
-    “share” menu ... Make this sharing menu a house standard"). It replaces the loose download line. Use the studio's component (web
-    style 20261228a, `share/`) once it merges, in the next tour build. The play counter (21) doesn't report downloads, so the menu's
+22. **Built Dec 27, 7:36pm PT, not on the site yet.** One Share menu under each chapter video (Joel, Dec 27: "Share, copy link, x download are all modes of sharing. Collapse into a single
+    “share” menu ... Make this sharing menu a house standard"). It replaces the loose download line. It is the studio's component (web
+    style 20261228a, `share/`), pinned in `pages/share/`; `pipeline/site_tour.py` writes its markup. No chapter has a written post, so there is
+    no Post on X. Before the site PR: the component must have merged, and `pages/share/` must still match it. The play counter (21) doesn't report downloads, so the menu's
     Download can't be counted twice by it.
 23. Faithful to the data (Joel, Dec 27: "Please keep the image faithful to the data. Make that a house rule"). Every mark shows an entity, a
     number or a relationship, the key names what place, length, size, color and motion mean, and nothing is random or ornament.
@@ -177,6 +178,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       one's next cut, give every dot a real order or drop it. No re-render just for this.
 
 ## Log (newest first)
+- Sun Dec 27, 7:36pm PT: the Share menu is built into the tour (22): 8 videos, 8 menus, nothing loose, tested on desktop, pane and iPhone and with
+  scripts off. Quality now requires it for any tour build, so Monday's site PR carries the rope and the menu together. The tug page has
+  a written map of what every mark shows (`pages/tug_v2.sources.md`). Writing it caught one more wrong line on the page: a lemma's
+  place on the field is half the proved work under it, not only its reach.
 - Sun Dec 27, 7:32pm PT, after iteration 25: two house rules from Joel's desk, both checked there. The rope and the Dec 12 field are redrawn
   with nothing random (23). Two faults of ours came out on the way: the page's draft said the field places lemmas by strength, and it's by
   how far they reach toward the question; and the first unjittered grid rounded block widths, so a slow block looked wider than a
