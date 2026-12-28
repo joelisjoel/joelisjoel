@@ -81,7 +81,7 @@ assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: 
 champ_say = (f"OpenGoat's fleet has proved most on {NAME[top[0]]}: {pr[0]} steps by {MAP_DAY}. Next come {NAME[top[1]]} ({pr[1]}) and {NAME[top[2]]} ({pr[2]}). "
              "Geometric complexity theory, its co-founder's pick in 2012, has no line of its own.")
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
-flag_say = f"In OpenGoat's record: anything checked in Lean about P vs NP itself. Its breakthrough flag was still empty on {day(T['generated_at'])}."
+flag_say = f"OpenGoat's record has a field named breakthrough. It was still empty on {day(T['generated_at'])}."
 
 # ---- the chapters: the video first, then the words beside it ----------------------------------------------------------
 vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
