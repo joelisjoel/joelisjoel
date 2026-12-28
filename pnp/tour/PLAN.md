@@ -104,6 +104,17 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     checker mishears (Khachiyan, Agrawal, Knuth, Vardi and Woeginger in chapter 3); a separate caption file; and for chapters 0 and 6,
     at their next cut, the two-corner credits and the quieter music chapters 1 to 5 have. Chapters 1 to 5 had the rest in iteration 24.
     Each five-chapter re-render adds about 75 MB to the site's history, so cut again only for a real change.
+17c. Sharper titles, at each video's next cut (no re-render just for this). Joel, Dec 27: the opening frame needs "a compelling title"
+    over "a money shot of the key visualization or idea". The studio reads that as a question or a claim, not a label, and checks it
+    on every new video. Our covers have the picture; most titles are labels. First ideas, each to be checked against its script:
+    - 0 "Where it stands" → "Is anyone winning?"
+    - 1 "Two kinds of proof" → "One side builds, the other forbids"
+    - 2 "The case for not equal" → "Why most experts say not equal" (RESEARCH.md 2a, the polls)
+    - 3 "The case for equal" → "Why Knuth came to believe they're equal" (F3.7; keep his own limits on it in the first minute)
+    - 4 "How the styles differ" → "Same question, opposite ways of thinking"
+    - 5 "The champion lines" → "Each side's best shot"
+    - 6 "What to watch" → "What would settle it?"
+    - The review, "Is OpenGoat getting closer?", is already a question.
 16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
     3's 14 lines (684 words: show the six that matter most, fold the rest) and its four news items (251: show two); chapter
@@ -120,6 +131,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       No weights, so anyone can check it. It says who did more, not who is right.
     - **Every run:** `python3 pipeline/side_live.py --series snapshots/side_series.json` and commit it. OpenGoat has no history
       per side, so days before Dec 27 can't be filled in. First version on the page once there are 24 hours of readings (Dec 28).
+    - **Built Dec 27, 5:32pm PT** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot that leans by each side's true share, and
+      every settled task as one dot below it, by time. Tested on one day, two days and a made-up week. To publish: a fresh reading,
+      `build_tug_live.py`, `site_tug.py`, then the version's words, numbers and picture in the site's `_data/home.yml`.
+      From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
+    - **What the counts are made of** (`pipeline/settled_sample.py`, `snapshots/settled_sample.json`): of 145 tasks settled on Dec 27 that
+      we sampled, 30 are proofs that passed the Lean checker and 115 are answers OpenGoat's own reviewers accepted. The sample
+      covers tasks that had been on the open list that morning, not ones opened and settled the same day. The page says it.
     - **On the page and in any narration (agreed with the studio, Dec 27):** use OpenGoat's own word, "settled": its board shows the
       `done` count as "settled", and a settled task is one "that has its result", a proof, a refutation or an answer (RESEARCH.md
       F7.15). Say that, and that a settled task isn't progress toward a
@@ -133,7 +151,18 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 20. The page rule from Dec 26: the videos are the product; each chapter has 100 to 300 words and no trivial interactions.
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
+21. Know who watches. Joel, Dec 27: leave requirements "so that you can close the growth loop". What this project needs to learn each
+    week: which chapters get played, how far, what gets downloaded, and whether people arrive from X, YouTube or the site. Page
+    visits and link tags are covered by the studio's plan; plays of the videos on our own pages aren't. Offered to the studio Dec 27: one
+    small script that reports start, 25/50/75% and end to the Tag Manager already on the page. Don't ship it before that's agreed.
+
 ## Log (newest first)
+- Sun Dec 27, 5:35pm PT, iteration 25: the live rope (18) is built and tested, and waits for 24 hours of readings (3:50am PT). The
+  ninth reading showed a rush: 3,144 tasks settled between 12:21pm and 5:16pm PT, against 762 in the eight and a half hours before.
+  So I looked at what they are. In a sample of 145 settled tasks, 30 are checked proofs and 115 are answers OpenGoat's own reviewers
+  accepted, 36 of them in the hour after 3pm PT. Both sides rose about equally. That makes it a count of work closed, not of theorems, and
+  the page now says so. New from Joel's desk: compelling titles (17c) and knowing who watches (21).
+  Next: 11:17pm, refresh the record; 5:17am Mon, the rope's site PR to Quality. Blocked: expert photos.
 - Sun Dec 27, 1:24pm PT: chapters 1 to 5 are live (site PR 51, Quality PASS at 1dd8d37; the live files match it, clean at desktop and iPhone sizes):
   joelisjoel.org/projects/pnp/tour/. From the pass, for chapters 0 and 6 at their next cut: the two-corner credits (17b has it).
   Next: a side reading each run; the live rope (18) on Mon Dec 28; the next record refresh from 11:16pm PT. Blocked: expert photos.
