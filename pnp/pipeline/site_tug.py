@@ -5,7 +5,7 @@
 
 The live rope's data is a file of its own, so new readings don't touch the page:
 
-    build_tug_live.py snapshots/side_series.json snapshots/settled_sample.json <site repo>/projects/pnp/tug/live.json
+    build_tug_live.py snapshots/settled_log.csv <site repo>/projects/pnp/tug/live.json
 
 Tag Manager (the site's container, see Analytics in the site's root CLAUDE.md): by default the new page keeps
 whatever the page it replaces has, so a rebuild neither drops nor adds it (Saga #47). GTM=on or GTM=off changes it.

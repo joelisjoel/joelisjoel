@@ -8,7 +8,7 @@ const s = http.createServer((q, r) => { let f = path.join(root, path.normalize(q
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }), bad = []; p.on('pageerror', (e) => bad.push(String(e)));
   await p.goto(`http://127.0.0.1:${s.address().port}/projects/pnp/tug/`); await p.waitForFunction(() => document.querySelector('#asof').textContent.includes('PT'));
   await p.evaluate(() => { const live = document.querySelector('#live'), asof = document.querySelector('#asof').textContent.replace(/^, /, ''), box = document.createElement('div'), h = document.createElement('div'), a = document.createElement('div');
-    h.textContent = 'P vs NP: who is settling more?'; a.textContent = `OpenGoat's live totals, ${asof}. One dot is one settled task, not a step toward a proof.`;
+    h.textContent = 'P vs NP: who is settling more?'; a.textContent = `OpenGoat's public log, ${asof}. One dot is one settled task, not a step toward a proof.`;
     h.style.cssText = 'font:800 54px/1 "Big Shoulders",system-ui,sans-serif;color:#eef1ef;margin:26px 28px 10px'; a.style.cssText = 'font:19px/1.3 system-ui,sans-serif;color:#b9c3bd;margin:0 28px 8px';
     box.append(h, a, live); box.style.cssText = 'position:fixed;inset:0;background:#090c0b;z-index:99'; live.style.cssText = 'height:586px;margin:0 8px;max-width:none;width:auto'; document.body.append(box); });
   await p.waitForTimeout(600); await p.screenshot({ path: out }); console.log(bad.length ? bad : 'cover drawn, no page errors'); await b.close(); s.close(); process.exit(bad.length ? 1 : 0); });

@@ -1,36 +1,49 @@
-# The live rope's data (the tug of war page, backlog 18): what each side has settled since our first reading.
-# Usage: build_tug_live.py snapshots/side_series.json snapshots/settled_sample.json <out live.json> [--looked "what a person found"]
-# It stops, writing nothing, if the totals don't add up, a count went down, or a side's day is more than 5 times its day before
-# (the studio's rule, Dec 27: someone looks first; --looked says what they found). Its output goes in the site PR.
-# A bar runs between two of our readings, at least an hour apart (closer ones are merged). A day is a Pacific day, and its count
-# runs from the last reading of the day before to its own last reading. Nothing is filled in between readings.
-import json, sys
-from datetime import datetime, timezone
+# The live rope's data (the tug of war page, backlog 18): what each side has settled since midnight, Dec 27 (Pacific).
+# Usage: build_tug_live.py snapshots/settled_log.csv <out live.json> [--looked "what a person found"]
+# It stops, writing nothing, if the sums don't add up, a task is listed twice, an hour in the middle is empty for both sides (a gap in
+# our copy of the log), or a side's day is more than 5 times its day before (the studio's rule, Dec 27: someone looks first; --looked
+# says what they found). Its output goes in the site PR.
+# A bar covers whole clock hours: one hour at first, then 2, 3, 6, 12 or 24 so there are never more than 48. A day is a Pacific day.
+# The file holds numbers only, under a fixed set of keys: every word and link the page shows lives in the page (Quality, Dec 27).
+import collections, csv, json, sys
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-series, sample, out = sys.argv[1:4]; looked = sys.argv[sys.argv.index('--looked') + 1] if '--looked' in sys.argv else ''
-R = json.load(open(series))['readings']; S = json.load(open(sample)); PT = ZoneInfo('America/Los_Angeles')
-ts = lambda r: int(datetime.strptime(r['at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc).timestamp())
-K = ('eq', 'ne', 'truth'); did = lambda a, b: {k: b[k]['finished'] - a[k]['finished'] for k in K}
-bars, a = [], R[0]
-for r in R[1:]:
-    if ts(r) - ts(a) >= 3600: bars.append({'from': ts(a), 'to': ts(r), **did(a, r)}); a = r
-if a is not R[-1]:   # a last reading too close to the one before joins the bar before it
-    if bars: b = bars.pop(); a = next(r for r in R if ts(r) == b['from'])
-    bars.append({'from': ts(a), 'to': ts(R[-1]), **did(a, R[-1])})
-days, prev = [], R[0]
-for d in sorted({datetime.fromtimestamp(ts(r), PT).date() for r in R}):
-    last = [r for r in R if datetime.fromtimestamp(ts(r), PT).date() == d][-1]
-    days.append({'day': d.isoformat(), 'to': ts(last), **did(prev, last)}); prev = last
-total = did(R[0], R[-1])
+log, out = sys.argv[1:3]; looked = sys.argv[sys.argv.index('--looked') + 1] if '--looked' in sys.argv else ''
+PT = ZoneInfo('America/Los_Angeles'); K = ('eq', 'ne', 'truth'); HOW = ('proof', 'refutation', 'answer')
+R = list(csv.DictReader(open(log))); M = json.load(open(log.replace('.csv', '.json'))); first, last = M['from'], M['to']
+if len({r['task'] for r in R}) != len(R): sys.exit('STOP: a task is listed twice')
+T = [(int(r['at']), r['side'], r['how']) for r in R if r['side'] in K]
+if any(not first <= t <= last for t, _, _ in T): sys.exit('STOP: a task settled outside the hours we read')
+def count(a, b, end=False): c = collections.Counter(s for t, s, _ in T if a <= t < b or end and t == b); return {k: c[k] for k in K}
+def cuts(step):   # clock times every `step` hours, Pacific, from the first moment to the last
+    d = datetime.fromtimestamp(first, PT); x = [first]
+    while True:
+        d = d + timedelta(hours=step) if step < 24 else (d + timedelta(days=1)).replace(hour=0)
+        if d.timestamp() >= last: break
+        x.append(int(d.timestamp()))
+    if len(x) > 1 and last - x[-1] < step * 1800: x.pop()   # a last bar shorter than half a step joins the one before it
+    return x + [last]
+def spans(x): return [{'from': a, 'to': b, **count(a, b, b == last)} for a, b in zip(x, x[1:])]
+hourly = spans(cuts(1)); empty = [b['from'] for b in hourly if not b['eq'] + b['ne']]
+if empty: sys.exit(f'STOP: {len(empty)} hours with nothing settled on either side, the first at {datetime.fromtimestamp(empty[0], PT)}: is our copy of the log complete?')
+step = next(s for s in (1, 2, 3, 6, 12, 24) if len(cuts(s)) <= 49 or s == 24); bars = spans(cuts(step))
+mid, d = [first], datetime.fromtimestamp(first, PT)
+while (d := (d + timedelta(days=1)).replace(hour=0)).timestamp() < last: mid.append(int(d.timestamp()))
+days = spans(mid + [last]); total = count(first, last, True)
 for k in K:
-    if any(did(p, q)[k] < 0 for p, q in zip(R, R[1:])): sys.exit(f'STOP: {k}: a settled count went down between two readings')
-    if not total[k] == sum(b[k] for b in bars) == sum(d[k] for d in days): sys.exit(f'STOP: {k}: the bars or the days do not add up to the total')
-jumps = [f"{q['day']} {k}: {q[k]:,} after {p[k]:,}" for p, q in zip(days, days[1:]) for k in ('eq', 'ne') if q[k] > 5 * max(p[k], 1)]
+    if not total[k] == sum(b[k] for b in bars) == sum(x[k] for x in days): sys.exit(f'STOP: {k}: the bars or the days do not add up to the total')
+name = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d')
+jumps = [f"{name(q['from'])} {k}: {q[k]:,} after {p[k]:,}" for p, q in zip(days, days[1:]) for k in ('eq', 'ne') if q[k] > 5 * max(p[k], 1)]
 if jumps and not looked: sys.exit('STOP: more than 5 times the day before: ' + '; '.join(jumps))
-top = max(({'from': b['from'], 'to': b['to'], 'n': b['eq'] + b['ne']} for b in bars), key=lambda x: x['n'])
-L = {'source': 'https://opengoat.com/c/pnp/home.json', 'first': ts(R[0]), 'last': ts(R[-1]), 'readings': len(R), 'settled': total, 'busiest': top, 'bars': bars, 'days': days, 'sample': S}
-json.dump(L, open(out, 'w'), separators=(',', ':'))
+h = collections.Counter(x for _, s, x in T if s != 'truth')
+L = {'first': first, 'last': last, 'step': step, 'settled': total, 'how': {x: h[x] for x in HOW}, 'bars': bars, 'days': days}
+def numbers(x, at='live'):
+    if isinstance(x, dict): [numbers(v, f'{at}.{k}') for k, v in x.items()]
+    elif isinstance(x, list): [numbers(v, f'{at}[]') for v in x]
+    elif isinstance(x, bool) or not isinstance(x, (int, float)): sys.exit(f'STOP: {at} is not a number: {x!r}')
+numbers(L); json.dump(L, open(out, 'w'), separators=(',', ':'))
 pt = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d, %-I:%M%p PT')
-print(f"readings: {len(R)}, {pt(L['first'])} to {pt(L['last'])}\nsettled: Equal {total['eq']:,}, Not equal {total['ne']:,}, Truth {total['truth']:,}")
-print('days: ' + '; '.join(f"{d['day']} {d['eq']:,} / {d['ne']:,}" for d in days))
-print('OK: bars and days add up to the totals; no count went down; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else 'no day over 5 times the day before' if len(days) > 1 else 'one day only, so no day before to compare'))
+print(f"log read: {pt(first)} to {pt(last)}; {len(bars)} bars of {step} hour{'s' if step > 1 else ''}\nsettled: Equal {total['eq']:,}, Not equal {total['ne']:,}, Truth {total['truth']:,}; {len(R) - len(T):,} on none of the three, left out")
+print('the two sides, how: ' + ', '.join(f"{L['how'][x]:,} {w}" for x, w in zip(HOW, ('proofs', 'refutations', 'accepted answers'))))
+print('days: ' + '; '.join(f"{name(x['from'])} {x['eq']:,} / {x['ne']:,}" for x in days))
+print('OK: bars and days add up to the totals; no task twice; no empty hour; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else 'no day over 5 times the day before' if len(days) > 1 else 'one day only, so no day before to compare'))

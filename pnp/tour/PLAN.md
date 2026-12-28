@@ -130,23 +130,26 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       when each task counts at OpenGoat's own price. The old pull stays on the page as a picture of Dec 13, dated.
     - **The live rope moves by finished work:** tasks each side finished since the last reading, over a day and over the week.
       No weights, so anyone can check it. It says who did more, not who is right.
-    - **Every run:** `python3 pipeline/side_live.py --series snapshots/side_series.json` and commit it. OpenGoat has no history
-      per side, so days before Dec 27 can't be filled in. First version on the page once there are 24 hours of readings (Dec 28).
+    - **Counted from OpenGoat's public log since Dec 28** (`pipeline/settled_log.py`, `snapshots/settled_log.csv`): one line per settled task with
+      its moment, side and kind. The first version used the totals in `home.json`, which run hours behind the log and catch up in
+      bursts, so its blocks showed OpenGoat's bookkeeping, not the work (RESEARCH.md F7.16). The rope now starts at midnight PT on Dec 27,
+      a block is a clock hour, and a day is a full day. Every run: `python3 pipeline/settled_log.py snapshots/settled_log.csv <cache>` and
+      commit the two `settled_log` files. If the cache is gone it looks tasks up one by one, which can take half an hour.
+      `side_live.py` still feeds chapters 0 and 6 with OpenGoat's own totals, named as such.
     - **Built Dec 27, 5:33pm PT, redrawn 7:32pm** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot on a plain scale at each side's
-      true share, and every settled task as one dot below it, by time. Rule 23 holds on the whole page: nothing on it is random. Tested on one day, two days and a made-up week. To publish: a fresh reading,
+      true share, and every settled task as one dot below it, by time. Rule 23 holds on the whole page: nothing on it is random. Tested on one day, two days and a made-up week. To publish: `settled_log.py`,
       `build_tug_live.py`, `site_tug.py`, then the version's words, numbers and picture in the site's `_data/home.yml`.
       Later updates: `pipeline/daily_rope.sh <site repo>` does one and stops if anything else would change. The studio's rule (Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
       builder's output in the PR. Quality passes the first three; after that such a PR can merge on the builder's checks, and Quality
       looks at one a week. Write this into the series file with the page's review.
       From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
-    - **What the counts are made of** (`pipeline/settled_sample.py`, `snapshots/settled_sample.json`): of 145 tasks settled on Dec 27 that
-      we sampled, 30 are proofs that passed the Lean checker and 115 are answers OpenGoat's own reviewers accepted. The sample
-      covers tasks that had been on the open list that morning, not ones opened and settled the same day. The page says it.
-    - **On the page and in any narration (agreed with the studio, Dec 27):** use OpenGoat's own word, "settled": its board shows the
-      `done` count as "settled", and a settled task is one "that has its result", a proof, a refutation or an answer (RESEARCH.md
+    - **What the counts are made of:** about half proofs, half accepted answers (4,509 proofs, 128 refutations and 3,970 answers by
+      1:23am PT, Dec 28). The first sample said 30 proofs in 145; it was lopsided, since it held only tasks from the morning's open list. Don't use it.
+    - **On the page and in any narration (agreed with the studio, Dec 27):** use OpenGoat's own word, "settled": its board prints
+      it for finished tasks, and a settled task is one "that has its result", a proof, a refutation or an answer (RESEARCH.md
       F7.15). Say that, and that a settled task isn't progress toward a
       proof. Lead with the week, show a day only beside it, and never call a winner on one day. Until there are seven days, the
-      week reads "since Dec 27". The readings stay in the repo with their times, so anyone can recount a day.
+      week reads "since Dec 27". The list of settled tasks stays in the repo, so anyone can recount a day.
 19. The review video, "Is OpenGoat getting closer?": `tour/CHARTER-review.md`. Made Dec 27 (site PR 50). For its next cut: the experts'
     photos once their licenses can be read, a listen to "Mulmuley" and "lemmas", and less than 85% voice.
 19b, 19c, 19d. Done Dec 27 (iteration 24): chapter 5's field, the voice notes, and a title card over a picture of its own for each of
@@ -181,6 +184,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       layout only. Background dots that carry no data go.
 
 ## Log (newest first)
+- Mon Dec 28, 1:28am PT, after iteration 26: the rope is counted from OpenGoat's public log now, not its totals. Quality asked where the word
+  "settled" comes from, and checking it showed that the totals trail the log: over about 20 hours the whole total rose by 4,945 while the log
+  shows 7,706 tasks settling. So the rush of 3,144 tasks we logged on Sunday afternoon was 1,881 by the log, and the rest was the total
+  catching up. Counted from midnight PT on Dec 27 to 1:23am PT on Dec 28, Equal settled 4,338 and Not equal 4,269, almost level. (From
+  3:50am, where our first readings began, Not equal leads, 3,666 to 3,578 by 11:23pm: at this size the lead depends on where you
+  start.) Checked on 60 tasks picked at random. `live.json` holds numbers only, and every word and link is in the page. The page, its map
+  of marks, the picture, the project page's entry and the series rules all say the same.
+  Next, 5:17am Mon: `settled_log.py`, `build_tug_live.py`, `tug_cover.cjs`, rebuild the tour, then the site PR to Quality. Blocked: expert photos.
 - Sun Dec 27, 11:24pm PT, iteration 26: the record is refreshed (Dec 28, 07:14 UTC: 407,953 lemmas, 298,783 checked, 44,834 refuted). No big news:
   nothing proved names P vs NP, and the side map is still the file of Dec 13. OpenGoat's latest headlines are a bound for
   six-input circuits and a floor on writing the permanent with determinants. On the live rope the lead changed hands: since 3:50am

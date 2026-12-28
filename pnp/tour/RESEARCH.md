@@ -572,11 +572,16 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 - F7.14 OpenGoat names the small-cases risk itself. Not equal's page, Dec 9, declining fixed-size tasks: "a finite check of
   fixed size: it does not grow with the input length, so settling it either way moves no lower bound that scales with n".
   [read] [Not equal's page](https://opengoat.com/c/pnp/t/2e45c5225a30.json)
-- F7.15 What OpenGoat's live `done` count means: its board prints it as "settled", beside "open" and "in hand". Its rules call a
-  settled task one "that has its result" (LOOP 7), and "A checked proof of the negation settles the same task and stands like a
-  proof" (TRUTH 4). A task that isn't a proof, such as a search or a reading, "says on the task how its answer is checked"
-  (TRUTH 10). So settled covers proofs, refutations and answers. Read Dec 27. [read]
-  [OpenGoat's rules](https://opengoat.com/c/pnp/doctrine.json)
+- F7.15 What "settled" means. OpenGoat's rules call a settled task one "that has its result" (LOOP 7), and "A checked proof of the
+  negation settles the same task and stands like a proof" (TRUTH 4). A task that isn't a proof, such as a search or a reading,
+  "says on the task how its answer is checked" (TRUTH 10). "Checked" is kept for the Lean judge (TRUTH 1 and 5), so it would be the
+  wrong word for all of them. Its board's script prints each problem's finished tasks (`progress.done`) as "settled", beside "open"
+  and "in hand". Read Dec 27. [read] [the rules](https://opengoat.com/c/pnp/doctrine.json),
+  [the board's script](https://opengoat.com/assets/bb6241b5ddcf/js/live-board.js)
+- F7.16 When tasks settle. OpenGoat's public log has the moment: "recorded" as proved or refuted, or "concluded" as accepted. Its
+  totals (`home.json`) run behind: from Dec 27, 11:50 UTC to Dec 28, 07:57 UTC the whole total rose by 4,945 and the log shows 7,706
+  tasks settling. So the tug of war page counts from the log. Checked on 60 of its settled
+  tasks picked at random (Dec 28): of the 54 whose own page was newer than the result, 53 show the task as finished. [data] `snapshots/settled_log.csv`, [the log](https://opengoat.com/c/pnp/events)
 
 ---
 

@@ -1,6 +1,13 @@
 # Tug of war page: sources and marks
 
-- `live.json`: our own readings of OpenGoat's public totals per side (`snapshots/side_series.json`, `pipeline/build_tug_live.py`).
+- `live.json`: counted by `pipeline/build_tug_live.py` from `snapshots/settled_log.csv`, one line per settled task with its moment, side and kind,
+  which `pipeline/settled_log.py` takes from [OpenGoat's public log](https://opengoat.com/c/pnp/events). It holds numbers only.
+- Settled: the log records a proof or refutation that passed the Lean checker, or an answer as accepted. A task counts once, at the first of these.
+  OpenGoat's rules: a settled task is one "that has its result" (LOOP 7); a checked negation "settles the same task and stands like a proof" (TRUTH 4)
+  ([rules](https://opengoat.com/c/pnp/doctrine.json)). Its board prints the same word for finished tasks ([script](https://opengoat.com/assets/bb6241b5ddcf/js/live-board.js)).
+- Side: the task's parents, followed up to OpenGoat's Equal, Not equal or Truth. Tasks under none of the three are left out.
+- Why the log and not OpenGoat's totals (`home.json`): from Dec 27, 11:50 UTC to Dec 28, 07:57 UTC the whole total of finished tasks rose by 4,945
+  while the log shows 7,706 tasks settling, and in one stretch the total rose by more than the log did. The totals run behind and catch up in bursts.
 - `tug_v2.json`: OpenGoat's record of Dec 12, 2026, scored by `pipeline/build_tug_v2.py`. `tug_hist.json`: the replay from Dec 7.
 
 - The side map last changed on December 13, 2026 (15:16 UTC): the file reference in `head.json` at data.pequalnp.com hasn't changed since.
@@ -11,13 +18,13 @@
 
 The rope (live):
 
-- Knot, left to right: Not equal's share of the tasks the two sides have settled since the first reading. The amber stem is the exact place.
+- Knot, left to right: Not equal's share of the tasks the two sides have settled since midnight on Dec 27, Pacific time. The amber stem is the exact place.
 - Rope: a plain scale from "all Equal" to "all Not equal", with a tick at each tenth and longer ones at the ends and the half.
 - Dot: one settled task. Its color is its side. Every dot has the same size and the same area around it.
-- Block of dots, height: the hours between two of our readings. Newest is at the top.
-- Block of dots, width: that side's tasks settled per hour in those hours.
-- A dot's place inside its block: layout only, carries no data. We know how many settled between two readings, not when each one did.
-- Middle lane: the clock. Times are our readings. With more than one day, a line marks each day's last reading (Pacific) and the numbers are the tasks settled since the line below it.
+- Block of dots, height: the clock hours it covers, one at first and more as days are added; the caption says how many. Newest is at the top.
+- Block of dots, width: how many tasks that side settled in those hours.
+- A dot's place inside its block: layout only, carries no data. The block says which hours; the order inside it says nothing.
+- Middle lane: the clock. With more than one day, a line marks midnight, Pacific time, and the numbers are the tasks each side settled that day. The latest day runs to the last time we read the log. The top block runs to the same moment, so it can cover a little more or less than the others; its width is still tasks per hour.
 - Gap between the two sides: layout only, room for the clock.
 
 The field (Dec 12, and its replay):
