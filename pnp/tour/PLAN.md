@@ -159,6 +159,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     visits and link tags are covered by the studio's plan; plays of the videos on our own pages aren't. Offered to the studio Dec 27: one
     small script that reports start, 25/50/75% and end to the Tag Manager already on the page. It only tells the page's
     own data layer, so nothing is sent unless Joel's tag is set to pick it up. It waits for Joel's yes, which the studio is asking for.
+    Written and tested Dec 27 (`pages/plays.js`): Google Analytics' own event names, once each per page view, and skipping ahead
+    doesn't count as watching. It is off: after his yes, build the tour page with `PLAYS=on` and send it to Quality.
 
 ## Log (newest first)
 - Sun Dec 27, 5:34pm PT, iteration 25: the live rope (18) is built and tested, and waits for 24 hours of readings (3:50am PT). The

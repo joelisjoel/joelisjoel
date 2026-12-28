@@ -19,6 +19,8 @@ here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 rd = lambda *p: open(os.path.join(here, *p), encoding='utf-8').read()
 ver = lambda s: hashlib.sha256(s.encode('utf-8')).hexdigest()[:10]
 page, js, data = rd('pages', 'tour.html'), rd('pages', 'tour.js'), rd('tour', 'data', 'tour.json')
+PLAYS = os.environ.get('PLAYS') == 'on'   # counting video plays (pages/plays.js) stays off until Joel says yes to it (tour/PLAN.md, 21)
+if PLAYS: js += rd('pages', 'plays.js')
 
 def once(s, old, new):
     assert s.count(old) == 1, f'tour source changed, expected exactly one: {old[:60]}'
@@ -118,4 +120,4 @@ os.makedirs(os.path.join(out, 'fonts'), exist_ok=True)
 w = lambda f, s: open(os.path.join(out, f), 'w', encoding='utf-8').write(s)
 w('index.html', head + style + f'<script src="tour.js?v={ver(js)}" defer></script>\n' + tags + '</head>\n<body>\n' + body + '\n</body>\n</html>\n'); w('tour.js', js); w('tour.json', data)
 for f in ('BigShoulders-Bold.woff2', 'BigShoulders-OFL.txt'): shutil.copyfile(os.path.join(here, 'pages', 'fonts', f), os.path.join(out, 'fonts', f))
-print('site tour:', out, '·', ', '.join(f'{f} {os.path.getsize(os.path.join(out, f)):,}' for f in ('index.html', 'tour.js', 'tour.json')), '· words per chapter:', words, '·', sum(secs), 's of video')
+print('site tour:', out, '·', ', '.join(f'{f} {os.path.getsize(os.path.join(out, f)):,}' for f in ('index.html', 'tour.js', 'tour.json')), '· words per chapter:', words, '·', sum(secs), 's of video · counting plays:', 'on' if PLAYS else 'off')
