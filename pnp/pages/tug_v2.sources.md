@@ -14,6 +14,14 @@
 - Scores (`pipeline/build_tug_v2.py`): strength is 0 to 1. Reach is 1 if a lemma's statement names P vs NP, otherwise up to 0.7 by how many
   open lemmas build on it.
 
+## Numbers on the project page (joelisjoel.org/projects/pnp/)
+
+- 8,095 tasks settled by the two sides on December 27, 2026, midnight to midnight Pacific: Equal 4,059 and Not equal 4,036. Counted from `snapshots/settled_log.csv`.
+- 265 to 168: Not equal's pull (265.0) against Equal's (167.9) on the field of December 12, our own score. From `tug_v2.json`, `sides`, `pull`.
+- 22,567 results re-checked by Truth by December 12. From `tug_v2.json`, Truth's `count`.
+- 144,691 lemmas checked and 40,425 attempts refuted by December 6, on the first view. The rows of `projects/pnp/tug1/data.json` in the site repo by their status, frozen.
+- The first view's clips run from November 28 to December 8, 2026: the dates on the clips' files.
+
 ## What each mark shows
 
 The rope (live):
