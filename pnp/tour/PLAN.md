@@ -176,6 +176,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       nearly all early in the record.
     - The videos still place dots at random: chapters 0 to 6, the review, the covers and `src/field.js` (the field in chapter 5). At each
       one's next cut, give every dot a real order or drop it. No re-render just for this.
+    - At each next cut: where dots stand for real lemmas, keep the count real, and give their place a meaning or say plainly that it is
+      layout only. Background dots that carry no data go.
 
 ## Log (newest first)
 - Sun Dec 27, 7:36pm PT: the Share menu is built into the tour (22): 8 videos, 8 menus, nothing loose, tested on desktop, pane and iPhone and with
