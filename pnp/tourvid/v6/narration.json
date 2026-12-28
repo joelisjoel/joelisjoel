@@ -112,12 +112,12 @@
     },
     {
      "id": "e2",
-     "text": "Try November's news: VP ≠ VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. Lean has checked the proofs. Human experts are still checking.",
-     "say": "Try November's news: V P does not equal V N P. It is a cousin of our question, and no arrow from it to P versus NP is known. Lean has checked the proofs. Human experts are still checking."
+     "text": "Try November's news: VP ≠ VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. A computer has checked the proofs. Human experts are still checking.",
+     "say": "Try November's news: V P does not equal V N P. It is a cousin of our question, and no arrow from it to P versus NP is known. A computer has checked the proofs. Human experts are still checking."
     },
     {
      "id": "e3",
-     "text": "And Lean checks that a proof proves its formal statement, not that the statement means what the headline says."
+     "text": "And Lean checks that the proof fits its formal statement, not that the statement means what the headline says."
     },
     {
      "id": "e4",

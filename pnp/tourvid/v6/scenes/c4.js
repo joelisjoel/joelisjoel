@@ -16,7 +16,7 @@ const e1 = (g, s) => {
   g.text('“SOLVED!”', W / 2, 240, { size: 120, font: 'title', weight: 700, color: C.fg, alpha: fade(t, 0.3, 0.7), spacing: 2 });
   list(g, 540, 430, 124, i => fade(t, [1.8, 3.0, 5.0][i], [2.2, 3.4, 5.4][i]), 54);
 };
-const ANS = [['Yes: a cousin of our question', C.fg, 3.6], ['None is known', C.amber, 5.4], ['Lean: yes. Human experts: still checking', C.amber, 7.9]];   // F0.13, F0.11, F6.12
+const ANS = [['Yes: a cousin of our question', C.fg, 3.6], ['None is known', C.amber, 5.4], ['Computer (Lean): yes. Experts: still checking', C.amber, 7.9]];   // F0.13, F0.11, F6.12
 const e2 = (g, s) => {
   const t = s.lt, e = easeInOut(seg(t, 0, 1.2)), k = 1 - fade(t, 0.15, 0.55); ground(g, { grid: 0.25 });   // back to the whole map, then in on the one box
   const cam = mixCam(FULL, NEAR, e); if (k > 0) g.with(c => { c.globalAlpha = k; map(g, cam, { ...all, vp: 0 }, s.T); });

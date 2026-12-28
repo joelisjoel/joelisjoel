@@ -23,6 +23,8 @@ MARKS = {'v6': [
     "The blue dots: Karp's 21 problems of 1972, one dot each, in the order of Karp's list (F6.10). A fast method for any one gives P = NP.",
     'The dashed dot and its arrow: they join only if "smallest circuit is NP-hard" is proved (F6.9).',
     'Position: laid out for reading. Distance, height and arrow length carry no data.',
+    'Multiplying (0:44): 7,919 × 6,841 = 54,173,879, multiplied by the scene, which also checks that both numbers are prime. An example, not a figure from the record.',
+    'At 1,000 inputs (1:34): 3,100 = 3.1 × 1,000 and 3,500 = 3.5 × 1,000 (F2.27, F6.11); 1,000,000 = n squared and 1,000,000,000 = n cubed. Arithmetic in v6/scenes/c3.js.',
     'Gates chart (1:34): both axes double at even steps (log-log). Red line = 3.1 gates for each input, the best published bound (F2.27). Pale lines = n squared, n cubed, n to the 4th, 5th and 7th.',
     '38 strips (1:09): every function of three inputs that one two-input gate can compute, as its eight answers; a red square is an answer that differs from parity. Computed in v6/scenes/c2.js.',
     '3-SAT line (1:50): in order only, not to scale, and marked so on screen.',

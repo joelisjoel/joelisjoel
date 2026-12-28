@@ -147,14 +147,14 @@
     },
     {
      "id": "e2",
-     "text": "Try November's news: VP \u2260 VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. Lean has checked the proofs. Human experts are still checking.",
+     "text": "Try November's news: VP \u2260 VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. A computer has checked the proofs. Human experts are still checking.",
      "start": 126.0,
-     "speech": 11.797333333333333,
+     "speech": 12.074666666666667,
      "dur": 12.5
     },
     {
      "id": "e3",
-     "text": "And Lean checks that a proof proves its formal statement, not that the statement means what the headline says.",
+     "text": "And Lean checks that the proof fits its formal statement, not that the statement means what the headline says.",
      "start": 138.5,
      "speech": 6.1226666666666665,
      "dur": 6.5

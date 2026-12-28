@@ -193,8 +193,8 @@ V['v6'] = ('What would answer it?', [   # second story (Dec 28): a map of what i
   L('d2', 'On the equal side, October\'s claimed method for 3-SAT grows more slowly than any before it. It is still nowhere near polynomial.')]),  # F0.7
  ('c4', 'Reading a headline', [
   L('e1', 'So when a headline says solved, ask three things. Is it on the map? Does its arrow reach an answer? And who checked it?'),
-  L('e2', 'Try November\'s news: VP ≠ VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. Lean has checked the proofs. Human experts are still checking.'),  # F0.10, F0.11, F0.13, F6.12
-  L('e3', 'And Lean checks that a proof proves its formal statement, not that the statement means what the headline says.'),  # F0.11
+  L('e2', 'Try November\'s news: VP ≠ VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. A computer has checked the proofs. Human experts are still checking.'),  # F0.10, F0.11, F0.13, F6.12
+  L('e3', 'And Lean checks that the proof fits its formal statement, not that the statement means what the headline says.'),  # F0.11
   L('e4', 'OpenGoat\'s record has a field named breakthrough. It has been empty in all twenty copies we saved since late November.'),  # data/answer.json: 20 copies, Nov 25 to Dec 28 PT
   L('e5', 'And our tug of war counts their finished tasks. That shows work, and no arrow runs from there to an answer.')]),  # data/answer.json: 6,360 and 5,835 tasks settled since midnight PT Dec 27, from the public log to Dec 28, 11:14am PT
  ('c5', 'Still open', [

@@ -141,21 +141,21 @@
    "text": "Try November's news: VP ≠ VNP."
   },
   {
-   "at": 3.49,
+   "at": 3.58,
    "text": "It is a cousin of our question, and no arrow from it to P vs NP is known."
   },
   {
-   "at": 7.71,
-   "text": "Lean has checked the proofs. Human experts are still checking."
+   "at": 7.76,
+   "text": "A computer has checked the proofs. Human experts are still checking."
   }
  ],
  "e3": [
   {
    "at": 0.0,
-   "text": "And Lean checks that a proof proves its formal statement,"
+   "text": "And Lean checks that the proof fits its formal statement,"
   },
   {
-   "at": 3.05,
+   "at": 3.07,
    "text": "not that the statement means what the headline says."
   }
  ],

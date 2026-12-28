@@ -50,12 +50,12 @@ by hand.
 ## 1:59 Reading a headline
 
 - **1:59** `e1` So when a headline says solved, ask three things. Is it on the map? Does its arrow reach an answer? And who checked it?
-- **2:06** `e2` Try November's news: VP ≠ VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. Lean has checked the proofs. Human experts are still checking.
+- **2:06** `e2` Try November's news: VP ≠ VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. A computer has checked the proofs. Human experts are still checking.
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
   - F0.11 (search): Anthropic's repository says no human mathematician has checked the proof, and that Lean does not check that the formal statement means what is claimed.; says the result was still being verified by human mathematicians [aiweekly.co](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified) [Harvard SEAS](https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai)
   - F0.13 (search): VP ≠ VNP does not imply P ≠ NP. The known link runs the other way: VP = VNP over a suitable field would give P/poly = NP/poly; "no implication in the other direction is known" (as the Anthropic paper reportedly says). [aiweekly.co summary of the paper](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified)
   - F6.12 (search): Checked again Dec 28: none of the results in F6.1 to F6.5 has been announced as proved since the last check, and we found no report that human experts have finished checking the VP ≠ VNP proofs (the latest coverage is from late November).
-- **2:18** `e3` And Lean checks that a proof proves its formal statement, not that the statement means what the headline says.
+- **2:18** `e3` And Lean checks that the proof fits its formal statement, not that the statement means what the headline says.
   - F0.11 (search): Anthropic's repository says no human mathematician has checked the proof, and that Lean does not check that the formal statement means what is claimed.; says the result was still being verified by human mathematicians [aiweekly.co](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified) [Harvard SEAS](https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai)
 - **2:25** `e4` OpenGoat's record has a field named breakthrough. It has been empty in all twenty copies we saved since late November.
   - data/answer.json: 20 copies, Nov 25 to Dec 28 PT
@@ -77,6 +77,8 @@ by hand.
 - The blue dots: Karp's 21 problems of 1972, one dot each, in the order of Karp's list (F6.10). A fast method for any one gives P = NP.
 - The dashed dot and its arrow: they join only if "smallest circuit is NP-hard" is proved (F6.9).
 - Position: laid out for reading. Distance, height and arrow length carry no data.
+- Multiplying (0:44): 7,919 × 6,841 = 54,173,879, multiplied by the scene, which also checks that both numbers are prime. An example, not a figure from the record.
+- At 1,000 inputs (1:34): 3,100 = 3.1 × 1,000 and 3,500 = 3.5 × 1,000 (F2.27, F6.11); 1,000,000 = n squared and 1,000,000,000 = n cubed. Arithmetic in v6/scenes/c3.js.
 - Gates chart (1:34): both axes double at even steps (log-log). Red line = 3.1 gates for each input, the best published bound (F2.27). Pale lines = n squared, n cubed, n to the 4th, 5th and 7th.
 - 38 strips (1:09): every function of three inputs that one two-input gate can compute, as its eight answers; a red square is an answer that differs from parity. Computed in v6/scenes/c2.js.
 - 3-SAT line (1:50): in order only, not to scale, and marked so on screen.
