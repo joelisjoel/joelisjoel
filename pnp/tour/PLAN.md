@@ -184,6 +184,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   scripts off. Quality now requires it for any tour build, so Monday's site PR carries the rope and the menu together. The tug page has
   a written map of what every mark shows (`pages/tug_v2.sources.md`). Writing it caught one more wrong line on the page: a lemma's
   place on the field is half the proved work under it, not only its reach.
+  Quality agreed to one site PR for both pages. Its body needs: the tour's check result with its warnings, and the paths to both maps
+  (`pnp/pages/tug_v2.sources.md`, and "What each mark shows" in `pnp/tour/RESEARCH.md`).
 - Sun Dec 27, 7:32pm PT, after iteration 25: two house rules from Joel's desk, both checked there. The rope and the Dec 12 field are redrawn
   with nothing random (23). Two faults of ours came out on the way: the page's draft said the field places lemmas by strength, and it's by
   how far they reach toward the question; and the first unjittered grid rounded block widths, so a slow block looked wider than a
