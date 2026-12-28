@@ -167,7 +167,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 22. **Built Dec 27, 7:36pm PT, not on the site yet.** One Share menu under each chapter video (Joel, Dec 27: "Share, copy link, x download are all modes of sharing. Collapse into a single
     “share” menu ... Make this sharing menu a house standard"). It replaces the loose download line. It is the studio's component (web
     style 20261228a, `share/`), pinned in `pages/share/`; `pipeline/site_tour.py` writes its markup. No chapter has a written post, so there is
-    no Post on X. Before the site PR: the component must have merged, and `pages/share/` must still match it. The play counter (21) doesn't report downloads, so the menu's
+    no Post on X. The component has merged and `pages/share/` matches the merged version (checked Dec 27). The play counter (21) doesn't report downloads, so the menu's
     Download can't be counted twice by it.
 23. Faithful to the data (Joel, Dec 27: "Please keep the image faithful to the data. Make that a house rule"). Every mark shows an entity, a
     number or a relationship, the key names what place, length, size, color and motion mean, and nothing is random or ornament.
