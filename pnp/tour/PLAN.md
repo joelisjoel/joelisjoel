@@ -142,6 +142,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       Later updates: `pipeline/daily_rope.sh <site repo>` does one and stops if anything else would change. The studio's rule (Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
       builder's output in the PR. Quality passes the first three; after that such a PR can merge on the builder's checks, and Quality
       looks at one a week. Write this into the series file with the page's review.
+      Before opening a daily PR, run Quality's rope check from the studio repo's `qa/` folder: `python -m sagan_qa rope --site <site checkout>
+      --base <main sha> --head <PR sha> --output <the builder's whole output, saved>`. A trial update passed it on Dec 28. The builder
+      questions a jump of more than 5 times once, on the first run that has the whole day, not again at every later run.
       From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
     - **What the counts are made of:** about half proofs, half accepted answers (4,509 proofs, 128 refutations and 3,970 answers by
       1:23am PT, Dec 28). The first sample said 30 proofs in 145; it was lopsided, since it held only tasks from the morning's open list. Don't use it.

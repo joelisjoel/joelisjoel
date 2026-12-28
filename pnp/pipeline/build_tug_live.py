@@ -2,10 +2,11 @@
 # Usage: build_tug_live.py snapshots/settled_log.csv <out live.json> [--looked "what a person found"]
 # It stops, writing nothing, if the sums don't add up, a task is listed twice, an hour in the middle is empty for both sides (a gap in
 # our copy of the log), or a side's day is more than 5 times its day before (the studio's rule, Dec 27: someone looks first; --looked
-# says what they found). Its output goes in the site PR.
+# says what they found). It looks only at days that weren't complete in the <out live.json> it replaces, so a jump is looked at once, not
+# at every later run. Its output goes in the site PR.
 # A bar covers whole clock hours: one hour at first, then 2, 3, 6, 12 or 24 so there are never more than 48. A day is a Pacific day.
 # The file holds numbers only, under a fixed set of keys: every word and link the page shows lives in the page (Quality, Dec 27).
-import collections, csv, json, sys
+import collections, csv, json, os, sys
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 log, out = sys.argv[1:3]; looked = sys.argv[sys.argv.index('--looked') + 1] if '--looked' in sys.argv else ''
@@ -33,7 +34,8 @@ days = spans(mid + [last]); total = count(first, last, True)
 for k in K:
     if not total[k] == sum(b[k] for b in bars) == sum(x[k] for x in days): sys.exit(f'STOP: {k}: the bars or the days do not add up to the total')
 name = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d')
-jumps = [f"{name(q['from'])} {k}: {q[k]:,} after {p[k]:,}" for p, q in zip(days, days[1:]) for k in ('eq', 'ne') if q[k] > 5 * max(p[k], 1)]
+shown = json.load(open(out))['last'] if os.path.exists(out) else 0   # how far the published rope already went
+jumps = [f"{name(q['from'])} {k}: {q[k]:,} after {p[k]:,}" for p, q in zip(days, days[1:]) for k in ('eq', 'ne') if q['to'] > shown and q[k] > 5 * max(p[k], 1)]
 if jumps and not looked: sys.exit('STOP: more than 5 times the day before: ' + '; '.join(jumps))
 h = collections.Counter(x for _, s, x in T if s != 'truth')
 L = {'first': first, 'last': last, 'step': step, 'settled': total, 'how': {x: h[x] for x in HOW}, 'bars': bars, 'days': days}
@@ -46,4 +48,4 @@ pt = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d, %-I:%M%p PT')
 print(f"log read: {pt(first)} to {pt(last)}; {len(bars)} bars of {step} hour{'s' if step > 1 else ''}\nsettled: Equal {total['eq']:,}, Not equal {total['ne']:,}, Truth {total['truth']:,}; {len(R) - len(T):,} on none of the three, left out")
 print('the two sides, how: ' + ', '.join(f"{L['how'][x]:,} {w}" for x, w in zip(HOW, ('proofs', 'refutations', 'accepted answers'))))
 print('days: ' + '; '.join(f"{name(x['from'])} {x['eq']:,} / {x['ne']:,}" for x in days))
-print('OK: bars and days add up to the totals; no task twice; no empty hour; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else 'no day over 5 times the day before' if len(days) > 1 else 'one day only, so no day before to compare'))
+print('OK: bars and days add up to the totals; no task twice; no empty hour; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else "no new day over 5 times the day before" if len(days) > 1 else 'one day only, so no day before to compare'))
