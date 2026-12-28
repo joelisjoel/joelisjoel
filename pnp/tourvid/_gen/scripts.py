@@ -1,5 +1,5 @@
 # The seven narrations of the tour videos, one per tour chapter (pnp/pages/tour.html). Sources: pnp/tour/RESEARCH.md
-# (fact ids in the comments) and pnp/tour/data/tour.json (v0, v6 and v8: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v1 to v5: Dec 27, 19:16 UTC). Writes v0..v6/narration.json.
+# (fact ids in the comments) and pnp/tour/data/tour.json (v0 and v8: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v1 to v5: Dec 27, 19:16 UTC; v6: Dec 28, 19:14 UTC). Writes v0..v6/narration.json.
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
@@ -173,32 +173,33 @@ V['v5'] = ('The champion lines', [
   L('e3', 'In June, before the autumn\'s results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow\'s lifetime, by people or machines.'),  # F5.3
   L('e4', 'Peter Shor said it best: I think nobody can see more than 30 years in the future.')]),  # F5.14
 ])
-V['v6'] = ('What to watch', [
- ('c0', 'What to watch', [TITLE('t0'),
-  L('a0', 'Every chapter of this tour has ended in the same place: open. So what would change that?'),
-  L('a1', 'No count of steps will settle P vs NP. A few specific results would truly move it. Here is what to watch.')]),
- ('c1', 'Milestones', [
-  L('b1', 'First: problems checkable in exponential time, shown to need big circuits. It is the next great step on Williams\' road, and as of October, still open.'),  # F6.1, F0.1
-  L('b2', 'Second: the next rungs of the ladder. NP itself against counting circuits, or problems checkable in exponential time against threshold circuits.'),  # F6.2
-  L('b3', 'Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs. None is known.', speed=0.9, keyed=8.171),  # F6.3
-  L('b4', 'Fourth: is finding the smallest circuit for a function NP-hard? Nobody knows, and the answer sits at the heart of meta-complexity.'),  # F6.4, F2.32
-  L('b5', 'Fifth: VP ≠ VNP. Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits.'),  # F6.5
-  L('b6', 'And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright.')]),  # F6.6
- ('c2', 'Reading a claim', [
-  L('c1', 'When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says.', speed=0.93),  # F0.11
-  L('c2', 'So far, Aaronson noted in November, not one of the AI results with Lean certificates has needed to be retracted.'),  # F0.20
-  L('c3', 'In June, Fortnow doubted a proof of P vs NP would come through Lean at all, because complexity theory is messy to formalize.'),  # F0.19
-  L('c4', 'And ask whether a result is about the question itself or a cousin. VP ≠ VNP is a cousin: it does not imply P ≠ NP, and no implication in that direction is known.')]),  # F0.13
- ('c3', 'In the record', [
-  L('d1', 'In OpenGoat\'s record, watch three signals.'),
-  L('d2', 'Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.'),  # snapshots
-  L('d3', 'Watch for new lines on either side. OpenGoat\'s live site lists every open task and the side it serves, so a new line can be seen as it opens.'),  # data/side_live.json, open_list (opengoat.com/c/pnp/index.json, Dec 27): 19,083 open tasks: Equal 9,927, Not equal 8,860, Truth 292, and 4 filed under neither
-  L('d3b', 'And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.'),
-  L('d4', 'And watch their news. The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces.')]),  # latest_news A-448
- ('c4', 'Still open', [
-  L('e0', 'So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.'),
-  L('e1', 'In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.'),  # F6.7
-  L('e2', 'Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.')]),
+V['v6'] = ('What would answer it?', [   # second story (Dec 28): a map of what implies what. An arrow is a theorem: prove this, and that follows
+ ('c0', 'What would answer it?', [TITLE('t0'),
+  L('a0', 'Every chapter of this tour has ended in the same place: open. So what would answer it?'),
+  L('a1', 'Here is a map. An arrow means: prove this, and that follows. Watch how few arrows reach an answer.')]),
+ ('c1', 'The arrows in', [
+  L('b1', 'For equal, one result is enough: a fast method for a problem like SAT. In 1972, Richard Karp listed twenty-one such problems. Crack any one, and you crack them all.'),  # F1.3, F1.5, F6.10
+  L('b2', 'For not equal, here are three ways in. One: show that some problem in NP needs circuits that outgrow every polynomial.'),  # F2.19
+  L('b3', 'Two: show that in every proof system, some truths have only enormous proofs.'),  # F2.36
+  L('b4', 'Three: prove that a one-way function exists, easy to run and hard to undo. Modern cryptography assumes one does. Nobody has proved it.')]),  # F2.11
+ ('c2', 'The surprise', [
+  L('c1', 'Now the surprise. The next landmark on Ryan Williams\' road is to show that a problem checkable in exponential time needs big circuits. It would be historic.'),  # F6.1, F2.28
+  L('c2', 'But it would not answer the question. If P = NP, that landmark is already true.'),  # F6.8
+  L('c3', 'Here is why. If finding were as easy as checking, an exponential-time machine could search out a function that no small circuit computes.'),  # F6.8; on screen: every function of three inputs that one gate computes, against parity, computed in the scene
+  L('c4', 'So both answers can live with it. It is a great step, with no arrow to an answer.'),  # F6.8
+  L('c5', 'Another famous question: is finding the smallest circuit NP-hard? A yes would add one more dot on the left. It would not answer the question either.')]),  # F6.4, F6.9
+ ('c3', 'How far', [
+  L('d1', 'So how close is anyone to the boxes that count? For circuits, the best published proof shows that one problem needs about three gates for each input. The goal is to beat n squared, n cubed, and every power after that.'),  # F2.27, F6.11
+  L('d2', 'On the equal side, October\'s claimed method for 3-SAT grows more slowly than any before it. It is still nowhere near polynomial.')]),  # F0.7
+ ('c4', 'Reading a headline', [
+  L('e1', 'So when a headline says solved, ask three things. Is it on the map? Does its arrow reach an answer? And who checked it?'),
+  L('e2', 'Try November\'s news: VP ≠ VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. Lean has checked the proofs. Human experts are still checking.'),  # F0.10, F0.11, F0.13, F6.12
+  L('e3', 'And Lean checks that a proof proves its formal statement, not that the statement means what the headline says.'),  # F0.11
+  L('e4', 'OpenGoat\'s record has a field named breakthrough. It has been empty in all twenty copies we saved since late November.'),  # data/answer.json: 20 copies, Nov 25 to Dec 28 PT
+  L('e5', 'And our tug of war counts their finished tasks. That shows work, and no arrow runs from there to an answer.')]),  # data/answer.json: 6,360 and 5,835 tasks settled since midnight PT Dec 27, from the public log to Dec 28, 11:14am PT
+ ('c5', 'Still open', [
+  L('f0', 'So the map is short. Its arrows are proved. The boxes they start from are not, on either side.'),  # F0.1, F6.12
+  L('f1', 'Until one is proved, and checked by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.')]),
 ])
 V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 11): a follow-on to the tour, published by date. The record of Dec 27, 06:51 UTC
  ('c0', 'Is OpenGoat getting closer?', [TITLE('t0'),
@@ -230,7 +231,7 @@ V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 1
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': ['a2', 'b5', 'c2', 'c5', 'd5'], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
-        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['c4', 'd2', 'e2'], 'v8': ['b1', 'b4', 'e3', 'g1']}
+        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['b1', 'c3', 'd1'], 'v8': ['b1', 'b4', 'e3', 'g1']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): byid[i]['hold'] = 2.0

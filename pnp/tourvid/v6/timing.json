@@ -5,7 +5,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "What to watch",
+   "title": "What would answer it?",
    "start": 0.0,
    "lines": [
     {
@@ -17,181 +17,188 @@
     },
     {
      "id": "a0",
-     "text": "Every chapter of this tour has ended in the same place: open. So what would change that?",
+     "text": "Every chapter of this tour has ended in the same place: open. So what would answer it?",
      "start": 5.0,
-     "speech": 5.397333333333333,
+     "speech": 5.226666666666667,
      "dur": 6.0
     },
     {
      "id": "a1",
-     "text": "No count of steps will settle P vs NP. A few specific results would truly move it. Here is what to watch.",
+     "text": "Here is a map. An arrow means: prove this, and that follows. Watch how few arrows reach an answer.",
      "start": 11.0,
-     "speech": 7.189333333333333,
-     "dur": 7.5
+     "speech": 5.994666666666666,
+     "dur": 6.5
     }
    ],
-   "dur": 18.5
+   "dur": 17.5
   },
   {
    "id": "c1",
-   "title": "Milestones",
-   "start": 18.5,
+   "title": "The arrows in",
+   "start": 17.5,
    "lines": [
     {
      "id": "b1",
-     "text": "First: problems checkable in exponential time, shown to need big circuits. It is the next great step on Williams' road, and as of October, still open.",
-     "start": 18.5,
-     "speech": 9.237333333333334,
-     "dur": 10.0
+     "text": "For equal, one result is enough: a fast method for a problem like SAT. In 1972, Richard Karp listed twenty-one such problems. Crack any one, and you crack them all.",
+     "start": 17.5,
+     "speech": 10.965333333333334,
+     "dur": 13.5
     },
     {
      "id": "b2",
-     "text": "Second: the next rungs of the ladder. NP itself against counting circuits, or problems checkable in exponential time against threshold circuits.",
-     "start": 28.5,
-     "speech": 8.554666666666666,
-     "dur": 9.0
-    },
-    {
-     "id": "b3",
-     "text": "Third: proofs that must be long. Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs. None is known.",
-     "start": 37.5,
-     "speech": 8.682666666666666,
-     "dur": 9.0,
-     "keyed": 8.171
-    },
-    {
-     "id": "b4",
-     "text": "Fourth: is finding the smallest circuit for a function NP-hard? Nobody knows, and the answer sits at the heart of meta-complexity.",
-     "start": 46.5,
-     "speech": 7.978666666666666,
-     "dur": 8.5
-    },
-    {
-     "id": "b5",
-     "text": "Fifth: VP \u2260 VNP. Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits.",
-     "start": 55.0,
-     "speech": 9.152,
-     "dur": 9.5
-    },
-    {
-     "id": "b6",
-     "text": "And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright.",
-     "start": 64.5,
-     "speech": 8.64,
-     "dur": 9.0
-    }
-   ],
-   "dur": 55.0
-  },
-  {
-   "id": "c2",
-   "title": "Reading a claim",
-   "start": 73.5,
-   "lines": [
-    {
-     "id": "c1",
-     "text": "When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement. It does not check that the statement means what the headline says.",
-     "start": 73.5,
-     "speech": 9.045333333333334,
-     "dur": 9.5
-    },
-    {
-     "id": "c2",
-     "text": "So far, Aaronson noted in November, not one of the AI results with Lean certificates has needed to be retracted.",
-     "start": 83.0,
-     "speech": 7.296,
+     "text": "For not equal, here are three ways in. One: show that some problem in NP needs circuits that outgrow every polynomial.",
+     "start": 31.0,
+     "speech": 7.36,
      "dur": 8.0
     },
     {
+     "id": "b3",
+     "text": "Two: show that in every proof system, some truths have only enormous proofs.",
+     "start": 39.0,
+     "speech": 4.586666666666667,
+     "dur": 5.0
+    },
+    {
+     "id": "b4",
+     "text": "Three: prove that a one-way function exists, easy to run and hard to undo. Modern cryptography assumes one does. Nobody has proved it.",
+     "start": 44.0,
+     "speech": 8.533333333333333,
+     "dur": 9.0
+    }
+   ],
+   "dur": 35.5
+  },
+  {
+   "id": "c2",
+   "title": "The surprise",
+   "start": 53.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Now the surprise. The next landmark on Ryan Williams' road is to show that a problem checkable in exponential time needs big circuits. It would be historic.",
+     "start": 53.0,
+     "speech": 9.536,
+     "dur": 10.0
+    },
+    {
+     "id": "c2",
+     "text": "But it would not answer the question. If P = NP, that landmark is already true.",
+     "start": 63.0,
+     "speech": 5.546666666666667,
+     "dur": 6.0
+    },
+    {
      "id": "c3",
-     "text": "In June, Fortnow doubted a proof of P vs NP would come through Lean at all, because complexity theory is messy to formalize.",
-     "start": 91.0,
-     "speech": 7.978666666666666,
-     "dur": 8.5
+     "text": "Here is why. If finding were as easy as checking, an exponential-time machine could search out a function that no small circuit computes.",
+     "start": 69.0,
+     "speech": 8.384,
+     "dur": 11.0
     },
     {
      "id": "c4",
-     "text": "And ask whether a result is about the question itself or a cousin. VP \u2260 VNP is a cousin: it does not imply P \u2260 NP, and no implication in that direction is known.",
-     "start": 99.5,
-     "speech": 12.309333333333333,
-     "dur": 15.0
+     "text": "So both answers can live with it. It is a great step, with no arrow to an answer.",
+     "start": 80.0,
+     "speech": 5.056,
+     "dur": 5.5
+    },
+    {
+     "id": "c5",
+     "text": "Another famous question: is finding the smallest circuit NP-hard? A yes would add one more dot on the left. It would not answer the question either.",
+     "start": 85.5,
+     "speech": 8.618666666666666,
+     "dur": 9.0
+    }
+   ],
+   "dur": 41.5
+  },
+  {
+   "id": "c3",
+   "title": "How far",
+   "start": 94.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So how close is anyone to the boxes that count? For circuits, the best published proof shows that one problem needs about three gates for each input. The goal is to beat n squared, n cubed, and every power after that.",
+     "start": 94.5,
+     "speech": 12.757333333333333,
+     "dur": 15.5
+    },
+    {
+     "id": "d2",
+     "text": "On the equal side, October's claimed method for 3-SAT grows more slowly than any before it. It is still nowhere near polynomial.",
+     "start": 110.0,
+     "speech": 8.448,
+     "dur": 9.0
+    }
+   ],
+   "dur": 24.5
+  },
+  {
+   "id": "c4",
+   "title": "Reading a headline",
+   "start": 119.0,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So when a headline says solved, ask three things. Is it on the map? Does its arrow reach an answer? And who checked it?",
+     "start": 119.0,
+     "speech": 6.549333333333333,
+     "dur": 7.0
+    },
+    {
+     "id": "e2",
+     "text": "Try November's news: VP \u2260 VNP. It is a cousin of our question, and no arrow from it to P vs NP is known. Lean has checked the proofs. Human experts are still checking.",
+     "start": 126.0,
+     "speech": 11.797333333333333,
+     "dur": 12.5
+    },
+    {
+     "id": "e3",
+     "text": "And Lean checks that a proof proves its formal statement, not that the statement means what the headline says.",
+     "start": 138.5,
+     "speech": 6.1226666666666665,
+     "dur": 6.5
+    },
+    {
+     "id": "e4",
+     "text": "OpenGoat's record has a field named breakthrough. It has been empty in all twenty copies we saved since late November.",
+     "start": 145.0,
+     "speech": 7.274666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "e5",
+     "text": "And our tug of war counts their finished tasks. That shows work, and no arrow runs from there to an answer.",
+     "start": 153.0,
+     "speech": 6.293333333333333,
+     "dur": 7.0
     }
    ],
    "dur": 41.0
   },
   {
-   "id": "c3",
-   "title": "In the record",
-   "start": 114.5,
+   "id": "c5",
+   "title": "Still open",
+   "start": 160.0,
    "lines": [
     {
-     "id": "d1",
-     "text": "In OpenGoat's record, watch three signals.",
-     "start": 114.5,
-     "speech": 3.136,
-     "dur": 3.5
+     "id": "f0",
+     "text": "So the map is short. Its arrows are proved. The boxes they start from are not, on either side.",
+     "start": 160.0,
+     "speech": 5.824,
+     "dur": 6.5
     },
     {
-     "id": "d2",
-     "text": "Its export carries a field named breakthrough. It has been empty in every saved record since November 26th.",
-     "start": 118.0,
-     "speech": 6.976,
-     "dur": 9.5
-    },
-    {
-     "id": "d3",
-     "text": "Watch for new lines on either side. OpenGoat's live site lists every open task and the side it serves, so a new line can be seen as it opens.",
-     "start": 127.5,
-     "speech": 9.045333333333334,
-     "dur": 9.5
-    },
-    {
-     "id": "d3b",
-     "text": "And read our tug of war for what it is. The pull is effort and promise. A swing in it is news about the fleet, not about the answer.",
-     "start": 137.0,
-     "speech": 7.488,
-     "dur": 8.0
-    },
-    {
-     "id": "d4",
-     "text": "And watch their news. The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces.",
-     "start": 145.0,
-     "speech": 7.8293333333333335,
+     "id": "f1",
+     "text": "Until one is proved, and checked by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.",
+     "start": 166.5,
+     "speech": 7.808,
      "dur": 8.5
     }
    ],
-   "dur": 39.0
-  },
-  {
-   "id": "c4",
-   "title": "Still open",
-   "start": 153.5,
-   "lines": [
-    {
-     "id": "e0",
-     "text": "So the case for not equal is strong but unproved, and the case for equal is a warning against certainty.",
-     "start": 153.5,
-     "speech": 6.378666666666667,
-     "dur": 7.0
-    },
-    {
-     "id": "e1",
-     "text": "In 2019, Bill Gasarch planned to poll again if the question was still open ten years on.",
-     "start": 160.5,
-     "speech": 6.4,
-     "dur": 7.0
-    },
-    {
-     "id": "e2",
-     "text": "Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.",
-     "start": 167.5,
-     "speech": 7.381333333333333,
-     "dur": 10.0
-    }
-   ],
-   "dur": 24.0
+   "dur": 15.0
   }
  ],
- "total": 177.5,
+ "total": 175.0,
  "hold": 6.0
 }

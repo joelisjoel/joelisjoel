@@ -4,14 +4,14 @@ import { W, H, C } from './tokens.js';
 import { clamp, seg, easeOut, easeInOut } from './ease.js';
 
 export const TITLES = ['Where it stands', 'Two kinds of proof', 'The case for not equal', 'The case for equal',
-  'How the styles differ', 'The champion lines', 'What to watch'];
+  'How the styles differ', 'The champion lines', 'What would answer it?'];
 
 // The tour's data (pnp/tour/data/tour.json, built by pnp/pipeline/build_tour_data.py from OpenGoat's record):
 // every number on screen comes from here, or from tug_v2.json through field.js, never typed into a scene.
 export const TD = await (await fetch('../data/tour.json', { cache: 'no-store' })).json();
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const SIDE = { eq: { name: 'Equal', sym: 'P = NP', color: C.eq }, ne: { name: 'Not equal', sym: 'P ≠ NP', color: C.neq } };
-const day = iso => new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' });
+export const day = iso => new Date(iso).toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', year: 'numeric' });
 export const RECORD_DAY = day(TD.generated_at);
 // Everything counted per side, per line or for Truth comes from OpenGoat's map file, which stopped before the record did:
 // date it with MAP_DAY ("Dec 13"), never with RECORD_DAY.
@@ -67,10 +67,11 @@ export function rope(g, { y = 540, x0 = 160, x1 = 1760, lean = 0, p = 1, width =
   g.dot(kx, y, 14 * e, { color: C.amber, alpha });
 }
 
-// Title cards: hero.js (chapters 0 and 6) and covers.js (chapters 1 to 5).
+// Title cards: hero.js (chapter 0) and covers.js (chapters 1 to 6).
 
-// End card, held after the last line: what this was, what's next, and the credits.
-export function endCard(n) {
+// End card, held after the last line: what this was, what's next, and the credits. `record`: the day of the record this
+// video's numbers come from, where that isn't tour.json's; `pull: false` for a video that never shows our pull score.
+export function endCard(n, { record = RECORD_DAY, pull = true } = {}) {
   return { draw(g, s) {
     ground(g, { grid: 0.3 });
     const a = easeOut(seg(s.t, 0, 0.5));
@@ -80,8 +81,8 @@ export function endCard(n) {
     else g.text('The question is open.', W / 2, 470, { size: 52, font: 'sans', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.3, 0.9)) });
     rope(g, { y: 560, x0: 660, x1: 1260, lean: 0.4, width: 4, alpha: a });
     const rows = [
-      `Record: OpenGoat's public data (opengoat.com/pnp), a project by Ami & Lior, as of ${RECORD_DAY}.`,
-      'Pull is our own score of effort and promise, not a probability. Outside facts are dated and sourced in the tour notes.',
+      `Record: OpenGoat's public data (opengoat.com/pnp), a project by Ami & Lior, as of ${record}.`,
+      (pull ? 'Pull is our own score of effort and promise, not a probability. ' : '') + 'Outside facts are dated and sourced in the tour notes.',
       'An independent explainer, not made by OpenGoat. Narration: synthetic voice.',
       'Music: "Seven Eighths", written in code by Claude. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
       'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',

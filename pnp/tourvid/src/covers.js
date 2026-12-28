@@ -1,8 +1,9 @@
-// Title cards for chapters 1 to 5. House rule (Joel, Dec 27): frame one is a finished title card over a hero shot of the
-// chapter's own picture, so it also serves as the thumbnail. Chapters 0 and 6 have theirs in hero.js (the whole field).
+// Title cards for chapters 1 to 6. House rule (Joel, Dec 27): frame one is a finished title card over a hero shot of the
+// chapter's own picture, so it also serves as the thumbnail. Chapter 0 has its own in hero.js (the whole field).
 // The covers share one idea: a blue key is a fast method (Equal), a red wall is a proof that none exists (Not equal).
 //   1 the key meets the wall · 2 the wall half built, the ladder up it · 3 a key that exists but can't be seen, in the space
-//   of algorithms · 4 the bridge between a method and the wall · 5 the eight champion lines on the field (v5/scenes/c3.js).
+//   of algorithms · 4 the bridge between a method and the wall · 5 the eight champion lines on the field (v5/scenes/c3.js)
+//   · 6 the map of what would answer it (v6/scenes/map.js).
 // Nothing fades in; the camera eases closer and one thing in each picture moves a little.
 import { W, H, C } from './tokens.js';
 import { seg, easeInOut, clamp, lerp, rng } from './ease.js';

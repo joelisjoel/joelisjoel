@@ -37,7 +37,7 @@ leaving 28 s for the title, holds and end card; 122 words a minute of runtime.
 | 4 | The case for equal | 1:27–1:51 | 52 | v3 c1 (the map of problems, ending on "none crossed the wall"); v3 c2 (exists, but unknown) |
 | 5 | How the styles differ | 1:51–2:15 | 55 | v4 c1 (the bolt, and the heap of steps shown false); v4 c0 (the staircase stopping below a barrier) |
 | 6 | The champion lines | 2:15–2:39 | 51 | v5 c0 (the eight lanes, each stopping at a wall); v5 c3 (where the fleet works, reordered) |
-| 7 | What to watch, and the way in | 2:39–3:00 | 43 | v6 c1 (the watch list's lamps); then a **new** end card: the seven chapters as stops, each with its title |
+| 7 | What would answer it, and the way in | 2:39–3:00 | 43 | v6 map.js (the map of what would answer it); then a **new** end card: the seven chapters as stops, each with its title |
 
 ## Narration (draft)
 

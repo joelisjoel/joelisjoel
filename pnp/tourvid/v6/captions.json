@@ -2,177 +2,197 @@
  "a0": [
   {
    "at": 0.0,
-   "text": "Every chapter of this tour has ended in the same place: open. So what would change that?"
+   "text": "Every chapter of this tour has ended in the same place: open. So what would answer it?"
   }
  ],
  "a1": [
   {
    "at": 0.0,
-   "text": "No count of steps will settle P vs NP. A few specific results would truly move it."
+   "text": "Here is a map. An arrow means: prove this, and that follows."
   },
   {
-   "at": 5.46,
-   "text": "Here is what to watch."
+   "at": 3.5,
+   "text": "Watch how few arrows reach an answer."
   }
  ],
  "b1": [
   {
    "at": 0.0,
-   "text": "First: problems checkable in exponential time, shown to need big circuits."
+   "text": "For equal, one result is enough: a fast method for a problem like SAT."
   },
   {
-   "at": 4.52,
-   "text": "It is the next great step on Williams' road, and as of October, still open."
+   "at": 4.61,
+   "text": "In 1972, Richard Karp listed twenty-one such problems."
+  },
+  {
+   "at": 8.5,
+   "text": "Crack any one, and you crack them all."
   }
  ],
  "b2": [
   {
    "at": 0.0,
-   "text": "Second: the next rungs of the ladder."
+   "text": "For not equal, here are three ways in."
   },
   {
-   "at": 2.22,
-   "text": "NP itself against counting circuits, or problems checkable in exponential time against threshold circuits."
+   "at": 2.18,
+   "text": "One: show that some problem in NP needs circuits that outgrow every polynomial."
   }
  ],
  "b3": [
   {
    "at": 0.0,
-   "text": "Third: proofs that must be long."
-  },
-  {
-   "at": 2.15,
-   "text": "Any super-polynomial lower bound for ordinary step-by-step proofs, called Frege proofs."
-  },
-  {
-   "at": 7.02,
-   "text": "None is known."
+   "text": "Two: show that in every proof system, some truths have only enormous proofs."
   }
  ],
  "b4": [
   {
    "at": 0.0,
-   "text": "Fourth: is finding the smallest circuit for a function NP-hard?"
+   "text": "Three: prove that a one-way function exists, easy to run and hard to undo."
   },
   {
-   "at": 3.79,
-   "text": "Nobody knows, and the answer sits at the heart of meta-complexity."
-  }
- ],
- "b5": [
-  {
-   "at": 0.0,
-   "text": "Fifth: VP ≠ VNP."
-  },
-  {
-   "at": 2.96,
-   "text": "Watch whether human experts confirm the November proofs, and whether their method works for ordinary circuits."
-  }
- ],
- "b6": [
-  {
-   "at": 0.0,
-   "text": "And on the equal side: SAT methods faster still, or any NP-complete problem in polynomial time, which would end the question outright."
+   "at": 4.54,
+   "text": "Modern cryptography assumes one does. Nobody has proved it."
   }
  ],
  "c1": [
   {
    "at": 0.0,
-   "text": "When a claim arrives, ask who checked it. Lean checks that a proof proves its formal statement."
+   "text": "Now the surprise."
   },
   {
-   "at": 5.22,
-   "text": "It does not check that the statement means what the headline says."
+   "at": 1.46,
+   "text": "The next landmark on Ryan Williams' road is to show that a problem checkable in exponential time needs big circuits."
+  },
+  {
+   "at": 7.77,
+   "text": "It would be historic."
   }
  ],
  "c2": [
   {
    "at": 0.0,
-   "text": "So far, Aaronson noted in November, not one of the AI results with Lean certificates has needed to be retracted."
+   "text": "But it would not answer the question. If P = NP, that landmark is already true."
   }
  ],
  "c3": [
   {
    "at": 0.0,
-   "text": "In June, Fortnow doubted a proof of P vs NP would come through Lean at all, because complexity theory is messy to formalize."
+   "text": "Here is why. If finding were as easy as checking,"
+  },
+  {
+   "at": 3.15,
+   "text": "an exponential-time machine could search out a function that no small circuit computes."
   }
  ],
  "c4": [
   {
    "at": 0.0,
-   "text": "And ask whether a result is about the question itself or a cousin."
+   "text": "So both answers can live with it. It is a great step, with no arrow to an answer."
+  }
+ ],
+ "c5": [
+  {
+   "at": 0.0,
+   "text": "Another famous question: is finding the smallest circuit NP-hard?"
   },
   {
-   "at": 3.72,
-   "text": "VP ≠ VNP is a cousin: it does not imply P ≠ NP, and no implication in that direction is known."
+   "at": 3.98,
+   "text": "A yes would add one more dot on the left. It would not answer the question either."
   }
  ],
  "d1": [
   {
    "at": 0.0,
-   "text": "In OpenGoat's record, watch three signals."
+   "text": "So how close is anyone to the boxes that count?"
+  },
+  {
+   "at": 2.8,
+   "text": "For circuits, the best published proof shows that one problem needs about three gates for each input."
+  },
+  {
+   "at": 8.08,
+   "text": "The goal is to beat n squared, n cubed, and every power after that."
   }
  ],
  "d2": [
   {
    "at": 0.0,
-   "text": "Its export carries a field named breakthrough."
+   "text": "On the equal side, October's claimed method for 3-SAT grows more slowly than any before it."
   },
   {
-   "at": 2.84,
-   "text": "It has been empty in every saved record since November 26th."
-  }
- ],
- "d3": [
-  {
-   "at": 0.0,
-   "text": "Watch for new lines on either side."
-  },
-  {
-   "at": 2.34,
-   "text": "OpenGoat's live site lists every open task and the side it serves, so a new line can be seen as it opens."
-  }
- ],
- "d3b": [
-  {
-   "at": 0.0,
-   "text": "And read our tug of war for what it is. The pull is effort and promise."
-  },
-  {
-   "at": 4.0,
-   "text": "A swing in it is news about the fleet, not about the answer."
-  }
- ],
- "d4": [
-  {
-   "at": 0.0,
-   "text": "And watch their news."
-  },
-  {
-   "at": 1.43,
-   "text": "The latest, on December 26th: a four-by-four determinant takes at least seven simple product pieces."
-  }
- ],
- "e0": [
-  {
-   "at": 0.0,
-   "text": "So the case for not equal is strong but unproved, and the case for equal is a warning against certainty."
+   "at": 5.87,
+   "text": "It is still nowhere near polynomial."
   }
  ],
  "e1": [
   {
    "at": 0.0,
-   "text": "In 2019, Bill Gasarch planned to poll again if the question was still open ten years on."
+   "text": "So when a headline says solved, ask three things. Is it on the map?"
+  },
+  {
+   "at": 2.91,
+   "text": "Does its arrow reach an answer? And who checked it?"
   }
  ],
  "e2": [
   {
    "at": 0.0,
-   "text": "Until a proof is checked, by machines and by people, P vs NP stays open. That is the tour."
+   "text": "Try November's news: VP ≠ VNP."
   },
   {
-   "at": 5.77,
-   "text": "Thanks for watching."
+   "at": 3.49,
+   "text": "It is a cousin of our question, and no arrow from it to P vs NP is known."
+  },
+  {
+   "at": 7.71,
+   "text": "Lean has checked the proofs. Human experts are still checking."
+  }
+ ],
+ "e3": [
+  {
+   "at": 0.0,
+   "text": "And Lean checks that a proof proves its formal statement,"
+  },
+  {
+   "at": 3.05,
+   "text": "not that the statement means what the headline says."
+  }
+ ],
+ "e4": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat's record has a field named breakthrough."
+  },
+  {
+   "at": 3.05,
+   "text": "It has been empty in all twenty copies we saved since late November."
+  }
+ ],
+ "e5": [
+  {
+   "at": 0.0,
+   "text": "And our tug of war counts their finished tasks."
+  },
+  {
+   "at": 2.68,
+   "text": "That shows work, and no arrow runs from there to an answer."
+  }
+ ],
+ "f0": [
+  {
+   "at": 0.0,
+   "text": "So the map is short. Its arrows are proved. The boxes they start from are not, on either side."
+  }
+ ],
+ "f1": [
+  {
+   "at": 0.0,
+   "text": "Until one is proved, and checked by machines and by people, P vs NP stays open."
+  },
+  {
+   "at": 5.23,
+   "text": "That is the tour. Thanks for watching."
   }
  ]
 }

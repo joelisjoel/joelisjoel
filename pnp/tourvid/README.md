@@ -12,7 +12,7 @@ Joel on Dec 24, 2026: "put each chapter into a 3-minute video explainer and go d
 | v3 | The case for equal | `v3/narration.json` |
 | v4 | How the styles differ | `v4/narration.json` |
 | v5 | The champion lines | `v5/narration.json` |
-| v6 | What to watch | `v6/narration.json` |
+| v6 | What would answer it? | `v6/narration.json` |
 | v7 | The tour in three minutes (explainer v4: the series' front door) | storyboard only: `v7/STORYBOARD.md` |
 | v8 | Is OpenGoat getting closer? (a review, published by date: `pnp-2026-12-27.mp4`) | `v8/narration.json`; its numbers `_gen/review_data.py` |
 
@@ -55,8 +55,10 @@ V=v2 SCORE=<path>/score_78.flac STINGS=<dir> bash tools/encode_house.sh   # -> v
 - **When a line's words change,** its reveals in `scenes/` are keyed to the old speech: re-measure its pauses
   in `audio/vo_medi/` (Medi speaks about 5% faster than the raw line) and move them.
 
-`data/` (not committed, except `record_series.json` and `side_live.json`) holds `tour.json`, `tug_v2.json` and `tug_hist.json` from the pipeline, plus `record_series.json` (the record's
-totals since Dec 9, from `../snapshots/`; for a growth chart), and `side_live.json` (OpenGoat's live totals per side, from `../pipeline/side_live.py`; chapters 0 and 6). Every number on screen
+`data/` (not committed, except `record_series.json`, `side_live.json` and `answer.json`) holds `tour.json`, `tug_v2.json` and `tug_hist.json` from the pipeline, plus `record_series.json` (the record's
+totals since Dec 9, from `../snapshots/`; for a growth chart), and `side_live.json` (OpenGoat's live totals per side, from `../pipeline/side_live.py`; chapter 0) and `answer.json` (chapter 6: the record's
+breakthrough field in our 20 saved copies, and tasks settled per side, from `_gen/answer_data.py`; the voice says
+"twenty", so don't rebuild it without voicing that line again). Every number on screen
 is computed from them. Voice: Medi 2026-12-02a (`tools/voice/`). Music: the series score, "Seven Eighths", faded over
 each end card.
 

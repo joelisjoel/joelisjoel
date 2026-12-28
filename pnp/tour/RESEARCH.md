@@ -272,8 +272,8 @@ ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs
 - F2.27 **General circuits (open).** The best lower bound for an explicit function in P is 3.1n − o(n)
   gates (Li and Yang, STOC 2022, pp. 1180–1193), up from 3n (Blum, 1984). Linear, not superpolynomial.
   [search] [Li–Yang, ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/).
-  Unconfirmed: a 2026 ECCC report (TR26-260, Mishra and Santhanam) is cited as claiming 4n − O(log n);
-  I found only a citation to it. [search] [arXiv 2611.30887, which cites it](https://arxiv.org/pdf/2611.30887)
+  An October 2026 preprint claims 3.5n − o(n), and later pages cite a 4n revision (F6.11). [search]
+  [arXiv 2611.30887, which cites it](https://arxiv.org/pdf/2611.30887)
 
 ### 2e. The other champion programs (details for chapter 5)
 
@@ -499,6 +499,30 @@ Milestones the sources name as open (as of the dates given), each a real step on
   whether any of the 2026 algorithm surprises reaches an NP-complete problem. [search]
 - F6.7 Gasarch planned another poll "If P=?NP is not resolved within the next 10 years." [read]
   [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
+- F6.8 **If P = NP, then EXP ⊄ P/poly, so NEXP ⊄ P/poly too.** The proof in full: if P = NP, the polynomial hierarchy
+  collapses to P, so Σ2 = P. If EXP had polynomial-size circuits, then EXP = Σ2 (Meyer's theorem, in Karp and Lipton 1980), so
+  EXP = P, which the time hierarchy theorem rules out. Every EXP problem is in NEXP. The direct version: "some truth table of length
+  2^n that no circuit of size s computes" is a two-quantifier question about 2^n bits, so if P = NP a machine finds the first such
+  table in time polynomial in 2^n, which is exponential in n. So NEXP ⊄ P/poly, the next landmark on Williams' road (F6.1), holds if
+  P = NP, and proving it can't answer P vs NP by itself. Two sources say the same: Regan's post "P=NP: Perhaps I Change My Mind" (a proof
+  of P = NP "would immediately imply" EXP ⊄ P/poly) and a course note on Williams' MIT page (if P = NP and EXP has polynomial-size
+  circuits, then P = EXP, against the time hierarchy theorem). [search, Dec 28; the pages can't be opened from here; the proof above is ours to check]
+  [Lipton and Regan, Dec 8, 2017](https://rjlipton.com/2017/12/08/pnp-perhaps-i-change-my-mind/);
+  [Williams' course note](https://people.csail.mit.edu/rrw/cs294-2018/sat-implies-lbs.txt)
+- F6.9 **If MCSP is NP-hard, it joins the NP-complete problems**: it is in NP (guess the circuit, check it on every row of the
+  table), so a fast method for it would then give P = NP, like any other. That is not an answer. It would have another big
+  consequence, EXP ≠ ZPP (Murray and Williams, "On the (Non) NP-Hardness of Computing Circuit Complexity", CCC 2015). [search]
+  [ECCC TR14-164](https://eccc.weizmann.ac.il/report/2014/164)
+- F6.10 **Karp's 21 problems** (F1.5): satisfiability, 0-1 integer programming, clique, set packing, node cover, set covering, feedback node
+  set, feedback arc set, directed Hamilton circuit, undirected Hamilton circuit, 3-SAT, chromatic number, clique cover, exact
+  cover, hitting set, Steiner tree, 3-dimensional matching, knapsack, job sequencing, partition, max cut. [search]
+  [Karp's 21 NP-complete problems (Wikipedia)](https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems)
+- F6.11 **A newer circuit bound, claimed**: Mishra and Santhanam, "An Explicit 3.5n − o(n) Size Lower Bound against General Boolean
+  Circuits" (ECCC TR26-260, Oct 19, 2026), a preprint that improves Li and Yang's published 3.1n − o(n) (F2.27). Some later pages cite a
+  revision with 4n; we couldn't confirm it. Either way it is a few gates per input. [search]
+  [ECCC TR26-260](https://eccc.weizmann.ac.il/report/2026/260/)
+- F6.12 Checked again Dec 28: none of the results in F6.1 to F6.5 has been announced as proved since the last check, and we found
+  no report that human experts have finished checking the VP ≠ VNP proofs (the latest coverage is from late November). [search]
 
 ---
 
