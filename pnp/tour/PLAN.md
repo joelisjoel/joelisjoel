@@ -134,6 +134,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - **Built Dec 27, 5:33pm PT** (`pages/tug_v2.html`, `pipeline/build_tug_live.py`): a knot that leans by each side's true share, and
       every settled task as one dot below it, by time. Tested on one day, two days and a made-up week. To publish: a fresh reading,
       `build_tug_live.py`, `site_tug.py`, then the version's words, numbers and picture in the site's `_data/home.yml`.
+      Later updates (the studio's rule, Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
+      builder's output in the PR. Quality passes the first three; after that such a PR can merge on the builder's checks, and Quality
+      looks at one a week. Write this into the series file with the page's review.
       From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
     - **What the counts are made of** (`pipeline/settled_sample.py`, `snapshots/settled_sample.json`): of 145 tasks settled on Dec 27 that
       we sampled, 30 are proofs that passed the Lean checker and 115 are answers OpenGoat's own reviewers accepted. The sample
@@ -154,7 +157,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 21. Know who watches. Joel, Dec 27: leave requirements "so that you can close the growth loop". What this project needs to learn each
     week: which chapters get played, how far, what gets downloaded, and whether people arrive from X, YouTube or the site. Page
     visits and link tags are covered by the studio's plan; plays of the videos on our own pages aren't. Offered to the studio Dec 27: one
-    small script that reports start, 25/50/75% and end to the Tag Manager already on the page. Don't ship it before that's agreed.
+    small script that reports start, 25/50/75% and end to the Tag Manager already on the page. It only tells the page's
+    own data layer, so nothing is sent unless Joel's tag is set to pick it up. It waits for Joel's yes, which the studio is asking for.
 
 ## Log (newest first)
 - Sun Dec 27, 5:34pm PT, iteration 25: the live rope (18) is built and tested, and waits for 24 hours of readings (3:50am PT). The
