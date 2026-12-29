@@ -42,8 +42,8 @@ export const end = (rows = []) => ({ draw(g, s) {
   g.text(N.title, W / 2, 296, { size: 120, font: 'title', weight: 700, color: C.fg, alpha: a });
   g.text('New here? Start at joelisjoel.org/pnp', W / 2, 420, { size: 54, font: 'sans', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.3, 0.9)) });
   [...rows, 'Data: OpenGoat\'s public log (opengoat.com/pnp), a project by Ami & Lior.',
-    'An independent explainer, not made by OpenGoat. Sources are beside the video. Narration: synthetic voice.',
-    'Music: "Seven Eighths", written in code by Claude. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
+    'An independent explainer, not made by OpenGoat. Sources are beside the video.',
+    'Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
     'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',
   ].forEach((r, i) => g.text(r, W / 2, 560 + i * 50, { size: 28, font: 'sans', color: C.muted, alpha: easeOut(seg(s.t, 0.5 + i * 0.1, 1.2 + i * 0.1)) }));
 } });

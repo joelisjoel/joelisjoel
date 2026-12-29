@@ -7,8 +7,8 @@ export default { draw(g, s) {
   g.text('The tour: joelisjoel.org/pnp', W / 2, 420, { size: 56, font: 'sans', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.3, 0.9)) });
   ['Map shapes: US Census Bureau, 2017, from us-atlas. Colorings: our own code, checked by a second solver.',
     `Record: OpenGoat's public data (opengoat.com/pnp), a project by Ami & Lior, as of ${day(TWO.at)}.`,
-    'An independent explainer, not made by OpenGoat. Sources are in the tour notes. Narration: synthetic voice.',
-    'Music: "Seven Eighths", written in code by Claude. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
+    'An independent explainer, not made by OpenGoat. Sources are in the tour notes.',
+    'Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
     'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',
   ].forEach((r, i) => g.text(r, W / 2, 560 + i * 50, { size: 28, font: 'sans', color: C.muted, alpha: easeOut(seg(s.t, 0.5 + i * 0.1, 1.2 + i * 0.1)) }));
 } };

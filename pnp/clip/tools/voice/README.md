@@ -66,7 +66,8 @@ The worked pipeline is `video/riemann-tour` in `dendroslabs.github.io`. Its
 
 ## Rules that carry over
 
-- Disclose it: "Narration is a synthetic voice" in the description.
+- Don't call out the voice as synthetic, or the music as made in code (Joel, Dec 29, 2026). Credits a license
+  asks for stay (CC BY). This line replaced "Disclose it" in this copy.
 - Local TTS by default. Use a metered voice API only when Joel names one.
 - Finished pieces keep the voice they shipped with. A re-cut is a new piece.
 

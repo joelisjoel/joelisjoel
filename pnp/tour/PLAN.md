@@ -242,6 +242,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     its marks in `sources.md`. The checker's only fails are name readings for Quality to confirm by ear. With their site PR go the new titles in
     `pages/tour.html` (`#neq`, `#eq`, `#styles`, `#champs`) and "three-coloring" there; not before, since Tuesday's PR runs `site_tour.py` too.
   - Wednesday's daily is drafted (item 13).
+  - End cards (Dec 29, 1am PT): Joel asked us to stop calling out the synthetic voice and the music. The note is gone from the end cards in code
+    (chapters, review, two-minute video, dailies), the clip's text and the voice guides; the license credits stay. Chapters 2 to 5 get the new
+    end card before they go out; published videos keep theirs until their next cut.
   - Next: finish Tuesday's daily when the log read ends (about 2:45am PT); one site PR for the daily and the rope, then one for these four
     chapters. Blocked: nothing.
 - Mon Dec 28, 8:22pm PT, iteration 30 (in progress): daily videos are back, and we can draw our own map.

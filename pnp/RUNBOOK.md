@@ -81,7 +81,7 @@ shape, for whoever builds it:
   `n1` the new hours, replayed; `s1` one spotlight (a unit's story from its record: when it was proposed, its attempts,
   how it was settled); `m1` the markets (optional); `e1` where it stands: each side's pull, the end zones, and that
   nothing has settled the question. Then the end card, 3 s, no voice: title, credit to OpenGoat (Ami & Lior; their
-  footer's wording) and its contributors, "Narration: synthetic voice".
+  footer's wording) and its contributors.
 - **When neither side changed since the last post, skip the clip** and send Joel a one-line status instead.
 - Voice: Medi 2026-12-02a (`explainer/tools/voice/`), `"voice": {"af_alloy": 0.75, "af_heart": 0.25}`; the series
   score, Seven Eighths; mixed by the current house video kit's `encode.sh` (20261225d on Dec 26: two-pass loudness

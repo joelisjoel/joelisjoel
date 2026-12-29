@@ -83,8 +83,8 @@ export function endCard(n, { record = RECORD_DAY, pull = true } = {}) {
     const rows = [
       `Record: OpenGoat's public data (opengoat.com/pnp), a project by Ami & Lior, as of ${record}.`,
       (pull ? 'Pull is our own score of effort and promise, not a probability. ' : '') + 'Outside facts are dated and sourced in the tour notes.',
-      'An independent explainer, not made by OpenGoat. Narration: synthetic voice.',
-      'Music: "Seven Eighths", written in code by Claude. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
+      'An independent explainer, not made by OpenGoat.',
+      'Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
       'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',
     ];
     rows.forEach((r, i) => g.text(r, W / 2, 680 + i * 46, { size: 28, font: 'sans', color: C.muted, alpha: easeOut(seg(s.t, 0.5 + i * 0.1, 1.2 + i * 0.1)) }));

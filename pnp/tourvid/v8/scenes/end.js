@@ -8,8 +8,8 @@ export default { draw(g, s) {
   g.text('The question is open.', W / 2, 420, { size: 52, font: 'sans', weight: 700, color: C.fg, alpha: easeOut(seg(s.t, 0.3, 0.9)) });
   [`Record: OpenGoat's public data (opengoat.com/pnp), a project by Ami & Lior, as of ${RECORD_DAY}; steps per line, Dec 13.`,
     'Quotes and outside facts are dated and sourced in the notes. Counts of steps measure effort, not odds.',
-    'An independent review, not made by OpenGoat. Narration: synthetic voice.',
-    'Music: "Seven Eighths", written in code by Claude. Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
+    'An independent review, not made by OpenGoat.',
+    'Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
     'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',
   ].forEach((r, i) => g.text(r, W / 2, 560 + i * 50, { size: 28, font: 'sans', color: C.muted, alpha: easeOut(seg(s.t, 0.5 + i * 0.1, 1.2 + i * 0.1)) }));
 } };

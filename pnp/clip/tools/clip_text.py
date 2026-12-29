@@ -16,7 +16,7 @@ Each voiceover line (timing.json, from tools/tts.py) gets a stretch of record ti
       the camera zooms into the lemma, a tap opens its story card, the record replays to just after its key event
       (proved, refuted or retired; a refuted attempt flips), then the card closes and the camera zooms back out
   e1  the last line, over the field at the snapshot; then the end card (timing.json "hold", 3 s): the title, where the question
-      stands (render_clip.mjs takes it from the page), one line that invites a reply, and the source with "Narration: synthetic voice"
+      stands (render_clip.mjs takes it from the page), one line that invites a reply, and the source
 Captions are the voiceover lines, word for word. A tag above the captions names the date or the stretch shown.
 
 Shots keep scenes to 2-5 s (style/video/20261128a): each line that isn't a spotlight is cut into shots of about 3.5 s that move
@@ -196,7 +196,7 @@ out = {
     "endInvite": f"Which lemma should we zoom into {'next' if catchup else 'tomorrow'}? Reply.",
     # the credit, above the source line (the names as pequalnp.com's own footer gives them)
     "credit": "Data and news: OpenGoat (opengoat.com/pnp), a project by Ami & Lior. Proofs by its fleet of agents and outside contributors. Thank you.",
-    "source": f"Data: OpenGoat public record (data.pequalnp.com), {rng} · independent visualization · Narration: synthetic voice",
+    "source": f"Data: OpenGoat public record (data.pequalnp.com), {rng} · independent visualization",
     "tags": tags, "panels": panels, "spots": spots, "shots": shots, "markets": market_rows, "since": f"{clock(pp)} PT", "posts": posts,
     "news": headlines,
 }
