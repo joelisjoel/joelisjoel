@@ -4,6 +4,7 @@
 import json, os, re, shutil, subprocess, sys
 SITE, v = sys.argv[1:3]; ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); T = os.path.join(ROOT, 'tourvid', v)
 N = json.load(open(f'{T}/narration.json')); day = json.load(open(f'{T}/overlays.json'))['date']; D = json.load(open(f'{ROOT}/tourvid/data/{v}.json'))
+assert '--dry' in sys.argv or not D.get('draft'), f'data/{v}.json is a draft: the day is not closed'
 sys.path.insert(0, f'{ROOT}/tourvid/_gen'); os.chdir(f'{ROOT}/tourvid'); import daily; note = daily.NOTES[v](D)
 dry = '--dry' in sys.argv   # to look at the page before the video is final: no source check
 sha = '0' * 40 if dry else subprocess.check_output(['git', '-C', ROOT, 'log', '-1', '--format=%H', '--', f'tourvid/{v}/sources.md'], text=True).strip(); assert sha, 'commit sources.md first'
