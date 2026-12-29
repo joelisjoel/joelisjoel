@@ -67,7 +67,8 @@ by hand.
 - **2:40** `f0` So the map is short. Its arrows are proved. The boxes they start from are not, on either side.
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
   - F6.12 (search): Checked again Dec 28: none of the results in F6.1 to F6.5 has been announced as proved since the last check, and we found no report that human experts have finished checking the VP ≠ VNP proofs (the latest coverage is from late November).
-- **2:46** `f1` Until one is proved, and checked by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.
+- **2:46** `f1` Until one is proved, and checked by machines and by people, P vs NP stays open.
+- **2:53** `f2` Explore every claim yourself at joelisjoel.org/pnp, and watch the rest of the series.
 
 ## What each mark means
 
@@ -84,10 +85,11 @@ by hand.
 - 3-SAT line (1:50): in order only, not to scale, and marked so on screen.
 - Twenty rings (2:25): the saved copies of the record, each at its own time from Nov 25 to Dec 28. Hollow = the breakthrough field was empty.
 - Squares (2:33): one square = one task settled since midnight PT on Dec 27, counted from OpenGoat's public log up to Dec 28, 11:14am PT.
+- The field (2:53, and behind the end card): the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal; the knot = each side's share of the pull. Its marks are explained in v9/sources.md.
 
 ## Lines with no source note
 
-Framing or a link between facts, with no outside claim of their own: `a0`, `a1`, `e1`, `f1`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.
+Framing or a link between facts, with no outside claim of their own: `a0`, `a1`, `e1`, `f1`, `f2`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.
 
 ## Every outside source in this video
 

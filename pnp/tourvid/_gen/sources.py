@@ -74,6 +74,7 @@ MARKS = {'v2': [
     '3-SAT line (1:50): in order only, not to scale, and marked so on screen.',
     'Twenty rings (2:25): the saved copies of the record, each at its own time from Nov 25 to Dec 28. Hollow = the breakthrough field was empty.',
     'Squares (2:33): one square = one task settled since midnight PT on Dec 27, counted from OpenGoat\'s public log up to Dec 28, 11:14am PT.',
+    'The field (2:53, and behind the end card): the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal; the knot = each side\'s share of the pull. Its marks are explained in v9/sources.md.',
 ]}
 
 facts, cur = {}, None

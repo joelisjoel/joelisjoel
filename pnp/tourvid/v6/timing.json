@@ -190,15 +190,22 @@
     },
     {
      "id": "f1",
-     "text": "Until one is proved, and checked by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.",
+     "text": "Until one is proved, and checked by machines and by people, P vs NP stays open.",
      "start": 166.5,
-     "speech": 7.808,
-     "dur": 8.5
+     "speech": 5.738666666666667,
+     "dur": 6.5
+    },
+    {
+     "id": "f2",
+     "text": "Explore every claim yourself at joelisjoel.org/pnp, and watch the rest of the series.",
+     "start": 173.0,
+     "speech": 6.762666666666667,
+     "dur": 7.5
     }
    ],
-   "dur": 15.0
+   "dur": 20.5
   }
  ],
- "total": 175.0,
+ "total": 180.5,
  "hold": 6.0
 }

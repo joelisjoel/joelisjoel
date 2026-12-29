@@ -199,7 +199,8 @@ V['v6'] = ('What would answer it?', [   # second story (Dec 28): a map of what i
   L('e5', 'And our tug of war counts their finished tasks. That shows work, and no arrow runs from there to an answer.')]),  # data/answer.json: 6,360 and 5,835 tasks settled since midnight PT Dec 27, from the public log to Dec 28, 11:14am PT
  ('c5', 'Still open', [
   L('f0', 'So the map is short. Its arrows are proved. The boxes they start from are not, on either side.'),  # F0.1, F6.12
-  L('f1', 'Until one is proved, and checked by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.')]),
+  L('f1', 'Until one is proved, and checked by machines and by people, P vs NP stays open.'),
+  L('f2', 'Explore every claim yourself at joelisjoel.org/pnp, and watch the rest of the series.', say='Explore every claim yourself, at joel is joel dot org, slash P N P, and watch the rest of the series.')]),
 ])
 V['v7'] = ('Three colors, a million dollars', [   # the front door (Dec 28): P vs NP in about two minutes, on one real puzzle. Under 2:20, so it fits a post on X
  ('c0', 'Three colors, a million dollars', [TITLE('t0'),

@@ -141,8 +141,13 @@
     },
     {
      "id": "f1",
-     "text": "Until one is proved, and checked by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.",
-     "say": "Until one is proved, and checked by machines and by people, P versus NP stays open. That is the tour. Thanks for watching."
+     "text": "Until one is proved, and checked by machines and by people, P vs NP stays open.",
+     "say": "Until one is proved, and checked by machines and by people, P versus NP stays open."
+    },
+    {
+     "id": "f2",
+     "text": "Explore every claim yourself at joelisjoel.org/pnp, and watch the rest of the series.",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P, and watch the rest of the series."
     }
    ]
   }
