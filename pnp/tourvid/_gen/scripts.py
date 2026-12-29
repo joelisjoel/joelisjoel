@@ -93,29 +93,26 @@ V['v2'] = ('Why most experts say not equal', [   # the Dec 29 re-cut: the tug of
   L('e1', 'So there is strong evidence, no proof, and a map of where the climb is stuck.'),  # F0.1
   L('f1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: why take equal seriously?', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why take equal seriously?')]),
 ])
-V['v3'] = ('Why take equal seriously?', [
+V['v3'] = ('Why take equal seriously?', [   # the Dec 29 re-cut: the tug of war field on screen throughout; Equal's claims lit by what they are about; Levin's program as the centerpiece
  ('c0', 'Why take equal seriously?', [TITLE('t0'),
-  L('a1', 'If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before.'),  # F3.1
-  L('a2', 'Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise. Their intuitions had been wrong.'),  # F3.1
-  L('a3', 'One computer scientist passes on this advice: even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal.')]),  # F3.2
- ('c1', 'Surprises', [
-  L('b1', 'Algorithms have surprised us too. In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time.'),  # F3.3
-  L('b2', 'In 2002, Kayal, Saxena and Agrawal showed that testing whether a number is prime is in P.', say='In 2002, Kayal, Saxena, and Agrawal showed that testing whether a number is prime is in P.'),  # F3.4
-  L('b3', 'In 2015, a mathematician found a far faster way to tell whether two networks are the same network in disguise. In 2017, another found an error, then confirmed the fix made within days.'),  # F3.5
-  L('b3b', 'Leslie Valiant\'s holographic algorithms found fast methods, almost by accident, for problems that looked hard. Whether they can ever reach an NP-complete problem is still open.'),  # F3.14
-  L('b4', 'And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths. None runs in polynomial time on an NP-complete problem.')]),  # F3.15
- ('c2', 'Exists, but unknown', [
-  L('c1', 'The deepest case for equal is stranger. Graph minor theory proves that certain fast tests exist, without giving any way to write most of them down.'),  # F3.6
-  L('c2', 'Donald Knuth said in 2014 that this tipped the balance. Knuth believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive.'),  # F3.7
-  L('c3', 'About its exponent, Knuth wrote: I also think human beings will never know such a value.'),  # F3.7
-  L('c4', 'Leonid Levin showed something like it. If P = NP, a program you could write today would already find satisfying settings fast whenever they exist. We just could not prove how fast, and it would be useless in practice.'),  # F3.13
-  L('c5', 'So P = NP might be true and change nothing. As one computer scientist put it in 2012: the space of algorithms is very large, and we are only at the beginning of its exploration.')]),  # F3.9
- ('c3', 'The graveyard', [
-  L('d0', 'Equal has its graveyard too. One mathematician kept a list of claimed proofs until 2016. It held 116, in both directions.'),  # F2.14
-  L('d1', 'Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.'),  # F3.16
-  L('d2', 'In OpenGoat\'s record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.'),  # tour.json reach all (labelled for the 14 largest lines only, as on the tour page), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
-  L('d3', 'Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.'),  # tour.json, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
-  L('d4', 'And Equal\'s steps were shown false six times as often as Not equal\'s. Most are small checks, and that says nothing about who is right. It says something about style. That is next.')]),  # tour.json 6.2 = 1,131 / 181 steps shown false (6.1 as a share of settled steps), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
+  L('a1', 'P vs NP is unsolved, and most experts say not equal. So why take equal seriously? Here are three reasons, and one catch.')]),  # F0.1, F2.1
+ ('c1', 'One puzzle', [
+  L('b1', 'First, one puzzle is enough. Color a map with three colors, so that no neighbors match. Find a way that is fast on every map, and P = NP.'),  # F8.2
+  L('b2', 'Equal\'s side leans on that puzzle. Nearly two thousand of its claims mention coloring. For not equal, we found 71.', say='Equal\'s side leans on that puzzle. Nearly two thousand of its claims mention coloring. For not equal, we found seventy-one.')]),  # F10.4
+ ('c2', 'Surprises', [
+  L('c1', 'Second, fast methods do turn up. Linear programming got its first in 1979. Testing for primes got a guaranteed one in 2002. Then, this October, two AI labs claimed a faster one for 3-SAT.', say='Second, fast methods do turn up. Linear programming got its first in nineteen seventy-nine. Testing for primes got a guaranteed one in two thousand two. Then, this October, two AI labs claimed a faster one for three-SAT.')]),  # F3.3, F3.4, F0.7, F10.7
+ ('c3', 'A program already written', [
+  L('d1', 'The third reason is the strangest. In 1973, Leonid Levin described one program that runs every possible program. Half its time goes to the first, a quarter to the next, and so on.', say='The third reason is the strangest. In nineteen seventy-three, Leonid Levin described one program that runs every possible program. Half its time goes to the first, a quarter to the next, and so on.'),  # F1.4, F3.13, F10.6
+  L('d2', 'If any of them is fast, so is Levin\'s. So if P = NP, the program is already written. We just can\'t prove that it\'s fast.'),  # F3.13, F10.6
+  L('d2b', 'It would be slower, but not hopelessly. If the fifth program is the fast one, Levin\'s runs under 128 times as many steps, however big the map.', say='It would be slower, but not hopelessly. If the fifth program is the fast one, Levin\'s runs under a hundred and twenty-eight times as many steps, however big the map.'),  # F10.6
+  L('d3', 'OpenGoat\'s agents built it for three-coloring. By December 9, every part was checked by machine. What\'s missing is a proof that it\'s fast.', say='Open Goat\'s agents built it for three-coloring. By December ninth, every part was checked by machine. What\'s missing is a proof that it\'s fast.'),  # F10.5
+  L('d4', 'Donald Knuth believes P = NP in just that sense. A fast method exists, whether or not anyone ever knows it.')]),  # F3.7, F3.8
+ ('c4', 'The catch', [
+  L('e1', 'Now the catch. Equal\'s claims get shown false far more often: 516 of them, against 74 for not equal.', say='Now the catch. Equal\'s claims get shown false far more often: five hundred and sixteen of them, against seventy-four for not equal.'),  # F10.8
+  L('e2', 'And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In 2012, that was proved impossible.', say='And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In twenty twelve, that was proved impossible.')]),  # F3.3, F3.16
+ ('c5', 'Where that leaves it', [
+  L('f1', 'So equal has serious reasons, and no proof.'),  # F0.1
+  L('g1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: overnight, or the long haul?', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: overnight, or the long haul?')]),
 ])
 V['v4'] = ('Overnight, or the long haul?', [
  ('c0', 'Overnight, or the long haul?', [TITLE('t0'),
@@ -265,7 +262,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
   L('e1', 'Explore every claim yourself, and watch the series to see how each side could win.')]),
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
-HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
         'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': [('b2', 1.5), ('b4', 1.0), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}

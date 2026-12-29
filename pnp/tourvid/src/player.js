@@ -166,7 +166,7 @@ function splitCaption(text, g) {
 
 // Fewest rows that fit, evened out, with the bottom row clear of the credit in the corner.
 function wrap(g, text) {
-  const words = text.replace(/\b(Oct|Nov|Dec|October|November|December) (\d)/g, '$1\u00a0$2').split(' '), wd = t => g.measure(t, { size: CAPTION.size, font: 'sans' });
+  const words = text.replace(/\b(Oct|Nov|Dec|October|November|December) (\d)/g, '$1\u00a0$2').replace(/\bP (=|≠|vs) NP\b/g, 'P\u00a0$1\u00a0NP').split(' '), wd = t => g.measure(t, { size: CAPTION.size, font: 'sans' });
   const fill = max => { const rows = []; let row = '';
     for (const w of words) { const t = row ? row + ' ' + w : w; if (row && wd(t) > max) { rows.push(row); row = w; } else row = t; }
     if (row) rows.push(row); return rows; };

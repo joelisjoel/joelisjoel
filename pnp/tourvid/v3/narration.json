@@ -23,112 +23,106 @@
     },
     {
      "id": "a1",
-     "text": "If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before."
-    },
-    {
-     "id": "a2",
-     "text": "Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise. Their intuitions had been wrong.",
-     "hold": 2.0
-    },
-    {
-     "id": "a3",
-     "text": "One computer scientist passes on this advice: even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal.",
-     "say": "One computer scientist passes on this advice: even if you spend the week proving P does not equal NP, keep Friday afternoon for trying to prove it equal."
+     "text": "P vs NP is unsolved, and most experts say not equal. So why take equal seriously? Here are three reasons, and one catch.",
+     "say": "P versus NP is unsolved, and most experts say not equal. So why take equal seriously? Here are three reasons, and one catch."
     }
    ]
   },
   {
    "id": "c1",
-   "title": "Surprises",
+   "title": "One puzzle",
    "n": 1,
    "lines": [
     {
      "id": "b1",
-     "text": "Algorithms have surprised us too. In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time.",
-     "say": "Algorithms have surprised us too. In 1979, Leonid [Khachiyan](/kˌɑːtʃiˈjɑːn/) showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time."
+     "text": "First, one puzzle is enough. Color a map with three colors, so that no neighbors match. Find a way that is fast on every map, and P = NP.",
+     "say": "First, one puzzle is enough. Color a map with three colors, so that no neighbors match. Find a way that is fast on every map, and P equals NP."
     },
     {
      "id": "b2",
-     "text": "In 2002, Kayal, Saxena and Agrawal showed that testing whether a number is prime is in P.",
-     "say": "In 2002, [Kayal](/kəjˈɑːl/), [Saxena](/sˈæksɪnə/), and [Agrawal](/ɐɡɹˈæwəl/) showed that testing whether a number is prime is in P."
-    },
-    {
-     "id": "b3",
-     "text": "In 2015, a mathematician found a far faster way to tell whether two networks are the same network in disguise. In 2017, another found an error, then confirmed the fix made within days."
-    },
-    {
-     "id": "b3b",
-     "text": "Leslie Valiant's holographic algorithms found fast methods, almost by accident, for problems that looked hard. Whether they can ever reach an NP-complete problem is still open."
-    },
-    {
-     "id": "b4",
-     "text": "And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths. None runs in polynomial time on an NP-complete problem.",
-     "say": "And this autumn, AI labs and researchers working with them claimed faster methods for three-SAT, three-sum and shortest paths. None runs in polynomial time on an NP-complete problem.",
-     "hold": 2.0
+     "text": "Equal's side leans on that puzzle. Nearly two thousand of its claims mention coloring. For not equal, we found 71.",
+     "say": "Equal's side leans on that puzzle. Nearly two thousand of its claims mention coloring. For not equal, we found seventy-one."
     }
    ]
   },
   {
    "id": "c2",
-   "title": "Exists, but unknown",
+   "title": "Surprises",
    "n": 2,
    "lines": [
     {
      "id": "c1",
-     "text": "The deepest case for equal is stranger. Graph minor theory proves that certain fast tests exist, without giving any way to write most of them down."
-    },
-    {
-     "id": "c2",
-     "text": "Donald Knuth said in 2014 that this tipped the balance. Knuth believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive.",
-     "say": "Donald [Knuth](/kənˈuːθ/) said in 2014 that this tipped the balance. [Knuth](/kənˈuːθ/) believes P equals NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive."
-    },
-    {
-     "id": "c3",
-     "text": "About its exponent, Knuth wrote: I also think human beings will never know such a value.",
-     "say": "About its exponent, [Knuth](/kənˈuːθ/) wrote: I also think human beings will never know such a value.",
-     "hold": 2.0
-    },
-    {
-     "id": "c4",
-     "text": "Leonid Levin showed something like it. If P = NP, a program you could write today would already find satisfying settings fast whenever they exist. We just could not prove how fast, and it would be useless in practice.",
-     "say": "Leonid Levin showed something like it. If P equals NP, a program you could write today would already find satisfying settings fast whenever they exist. We just could not prove how fast, and it would be useless in practice.",
-     "hold": 2.0
-    },
-    {
-     "id": "c5",
-     "text": "So P = NP might be true and change nothing. As one computer scientist put it in 2012: the space of algorithms is very large, and we are only at the beginning of its exploration.",
-     "say": "So P equals NP might be true and change nothing. As one computer scientist put it in 2012: the space of algorithms is very large, and we are only at the beginning of its exploration.",
-     "hold": 2.0
+     "text": "Second, fast methods do turn up. Linear programming got its first in 1979. Testing for primes got a guaranteed one in 2002. Then, this October, two AI labs claimed a faster one for 3-SAT.",
+     "say": "Second, fast methods do turn up. Linear programming got its first in nineteen seventy-nine. Testing for primes got a guaranteed one in two thousand two. Then, this October, two AI labs claimed a faster one for three-SAT."
     }
    ]
   },
   {
    "id": "c3",
-   "title": "The graveyard",
+   "title": "A program already written",
    "n": 3,
    "lines": [
     {
-     "id": "d0",
-     "text": "Equal has its graveyard too. One mathematician kept a list of claimed proofs until 2016. It held 116, in both directions."
-    },
-    {
      "id": "d1",
-     "text": "Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible."
+     "text": "The third reason is the strangest. In 1973, Leonid Levin described one program that runs every possible program. Half its time goes to the first, a quarter to the next, and so on.",
+     "say": "The third reason is the strangest. In nineteen seventy-three, Leonid Levin described one program that runs every possible program. Half its time goes to the first, a quarter to the next, and so on."
     },
     {
      "id": "d2",
-     "text": "In OpenGoat's record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.",
-     "say": "In Open Goat's record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps."
+     "text": "If any of them is fast, so is Levin's. So if P = NP, the program is already written. We just can't prove that it's fast.",
+     "say": "If any of them is fast, so is Levin's. So if P equals NP, the program is already written. We just can't prove that it's fast.",
+     "hold": 1.0
+    },
+    {
+     "id": "d2b",
+     "text": "It would be slower, but not hopelessly. If the fifth program is the fast one, Levin's runs under 128 times as many steps, however big the map.",
+     "say": "It would be slower, but not hopelessly. If the fifth program is the fast one, Levin's runs under a hundred and twenty-eight times as many steps, however big the map.",
+     "hold": 1.0
     },
     {
      "id": "d3",
-     "text": "Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.",
-     "say": "Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P equals NP.",
-     "hold": 2.0
+     "text": "OpenGoat's agents built it for three-coloring. By December 9, every part was checked by machine. What's missing is a proof that it's fast.",
+     "say": "Open Goat's agents built it for three-coloring. By December ninth, every part was checked by machine. What's missing is a proof that it's fast."
     },
     {
      "id": "d4",
-     "text": "And Equal's steps were shown false six times as often as Not equal's. Most are small checks, and that says nothing about who is right. It says something about style. That is next."
+     "text": "Donald Knuth believes P = NP in just that sense. A fast method exists, whether or not anyone ever knows it.",
+     "say": "Donald [Knuth](/kənˈuːθ/) believes P equals NP in just that sense. A fast method exists, whether or not anyone ever knows it.",
+     "hold": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "The catch",
+   "n": 4,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the catch. Equal's claims get shown false far more often: 516 of them, against 74 for not equal.",
+     "say": "Now the catch. Equal's claims get shown false far more often: five hundred and sixteen of them, against seventy-four for not equal.",
+     "hold": 0.5
+    },
+    {
+     "id": "e2",
+     "text": "And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In 2012, that was proved impossible.",
+     "say": "And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In twenty twelve, that was proved impossible."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Where that leaves it",
+   "n": 5,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So equal has serious reasons, and no proof."
+    },
+    {
+     "id": "g1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: overnight, or the long haul?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Next: overnight, or the long haul?"
     }
    ]
   }

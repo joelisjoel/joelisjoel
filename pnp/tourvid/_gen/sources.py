@@ -24,11 +24,15 @@ MARKS = {'v2': [
     'Barcodes (2:34): one box = one function of four yes-or-no inputs, its 16 answers in counting order, a bar = yes. 21 are arbitrary (a fixed seed). The three locked ones come from circuits of three or four gates: ab+cd, ac+bd+a and ad+bc+b, where + is exclusive or. The test shown is real: 5 to 11 bars. 60,502 of all 65,536 such functions pass it (92%).',
     'Red squares near the end: one square = 1% of settled steps on Not equal; the crossed one = shown false.'],
  'v3': [
-    'Title: behind the key, one dot = one of the 4,096 strings of 12 bits, in counting order (across = the last seven bits, down = the first five). Brighter and larger = more 1s. The key is a drawing: a method nobody has.',
-    'Rows of programs (2:21): row n = every string of n bits, so 2, 4, 8 ... 1,024, 2,048 of them; every row has the same width. Two shades = the last bit, 0 or 1. From 8 bits on a string is too thin to see. 100 bits: 2 to the 100th power = 1,267,650,600,228,229,401,496,703,205,376. Worked out in code.',
-    'Stones: one stone = one claimed proof on the list, 116 in all.',
-    'The map (2:43): 12 US cities; every thin line = a road between two of them; blue = the shortest loop through all 12, 7,858 miles in straight lines, found exactly (_gen/cities.py) among 19,958,400 possible loops.',
-    'Crosses at the end: one cross = 10 steps shown false, by Dec 13.'],
+    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
+    'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.',
+    'The small map (0:14): Nevada\'s 17 counties, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.',
+    'Coloring (0:14 to 0:31): claims whose own statement mentions coloring, at least: 1,991 for Equal (8,121 of 13,224 statements read) and 71 for Not equal (10,174 of 12,332 read), each cut at 180 characters (F10.4).',
+    'Two rings (0:38): two steps behind the 2002 test for primes, proved again in OpenGoat\'s record on Dec 10 (F10.7). Then the 66 claims, at least, that mention SAT or satisfiability.',
+    'Levin\'s schedule (0:46 to 1:19): worked out in the scene from the rule in OpenGoat\'s record (F10.6). One row = one round, eight shown; width = steps, on one scale (1, 3, 7 ... 255 steps); one block = one program\'s turn: half the round, a quarter, an eighth and so on. Amber = the fifth program. The boxed turn is its first of 8 steps; the eight rounds add up to 502 steps. 128 = the most that number can be over any need (F10.6).',
+    'Bright marks behind it: 147 claims under Levin\'s search and existence without construction (F9.7). Rings 1 and 2 (1:21): the two proofs of F10.5.',
+    'White marks (1:37): every claim the record shows false, 516 for Equal and 74 for Not equal (F10.8), drawn larger than on the page.',
+    'Linear programs (1:46): 25 claims, at least, on that line; the ring = the question they start from (F10.8).'],
  'v4': [
     'Cards (0:17): inputs of five bits in counting order; the red one, 10110, is the example that fails. A method that fails on one input is refuted.',
     'Two grids (1:10): one square = 1 in 100 settled steps; amber = shown false, rounded to whole squares and counted from the first square. The exact rates stand beside them.',
@@ -120,7 +124,7 @@ for line in src:
 
 def mmss(s): return f'{int(s // 60)}:{int(s % 60):02d}'
 
-ON_FIELD = {'v2', 'v5'}   # chapters re-cut on the tug of war page's field: their record is the field's
+ON_FIELD = {'v2', 'v3', 'v5'}   # chapters re-cut on the tug of war page's field: their record is the field's
 missing_ids = set()
 for vid in sorted(cites):
     T = json.load(open(os.path.join(ROOT, vid, 'timing.json')))

@@ -86,6 +86,10 @@ champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' met
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.8
 # chapter 2: Not equal's claims by the rung and the barrier they name (pipeline/tug_rungs.py, RESEARCH.md F10.1 to F10.3)
 RG = json.loads(rd('tourvid', 'data', 'rungs_1212.json')); assert RG['of'] == sum(FD['sides']['1']['count'].values())
+EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
+_c, _r = EQ3['groups']['coloring'], EQ3['groups']['refuted']; assert _r['-1']['n'] > 5 * _r['1']['n'], 'equal_say: "far more often" may no longer hold'
+equal_say = (f"Equal's side leans on one puzzle. On our field of Dec 12, at least {n(_c['-1']['n'])} of its claims mention coloring, against at least {_c['1']['n']} for Not equal. "
+             f"Its claims also get shown false far more often: {_r['-1']['n']} against {_r['1']['n']}. That is no sign of who is right.")
 rung_say = (f"The climb shows on OpenGoat's map. Of the {n(RG['read'])} Not equal claims we could read (it had {n(RG['of'])} on Dec 12), at least {RG['rungs']['ordinary']['n']} name ordinary circuits, the top rung, "
             f"and {sum(v['n'] for v in RG['barriers'].values())} name a barrier.")
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
@@ -140,7 +144,7 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'rung_say': rung_say, 'flag_say': flag_say,
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'

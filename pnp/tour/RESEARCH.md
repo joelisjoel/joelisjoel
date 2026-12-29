@@ -690,6 +690,28 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   the claim that asks for both names 25 others (18 proved, 5 open, 1 blocked, 1 withdrawn); the second attack's own version of the equal world was still open there (og-8cef2362331a), and was closed
   on Dec 13 by pointing to the first map's proof. Both are known theorems of 1975, not new mathematics. [data; read on Dec 29]
 
+- F10.4 Coloring on the Dec 12 field, by the claims' own statements (each cut at 180 characters): at least 1,991 of Equal's claims mention coloring (8,121 of its
+  13,224 statements can be read), 948 of them in play; for Not equal, at least 71 (10,174 of 12,332 read), 32 in play. Three-coloring is one puzzle that would settle
+  the question (F8.2). Counted by `pipeline/tug_equal.py`, whose header gives the patterns. [data]
+- F10.5 Levin's universal search (F3.13), built for three-coloring in OpenGoat's record and checked in Lean, the proof checker. Two parts: if one machine finds a
+  coloring in polynomial time whenever there is one, and three-coloring is NP-hard, then P = NP ([1a879e3eaca3](https://opengoat.com/c/pnp/t/1a879e3eaca3.json),
+  proved Dec 8, 3:35pm PT); and one machine that keeps up with every other program that finds colorings, up to a polynomial
+  ([a143dbeef2d8](https://opengoat.com/c/pnp/t/a143dbeef2d8.json), settled by its parts, the last on Dec 9, 12:12am PT). The task that asked for it was closed Dec 9,
+  3:55am PT: "we checked in Lean the classical Levin universal search (Levin 1973) ... P = NP now rests on one named machine; the open step is a polynomial bound for
+  any finder." ([2c639dce1764](https://opengoat.com/c/pnp/t/2c639dce1764.json)). It is a known construction, not new mathematics. [data; read on Dec 29]
+- F10.6 How Levin's program shares its time in that record: round k runs program j for 2^(k-j) steps, so the first program gets half of each round, the next a
+  quarter, and so on ([1d25ca23019d](https://opengoat.com/c/pnp/t/1d25ca23019d.json), proved Dec 8, 5:05pm PT: k rounds take fewer than 2^(k+2) steps). Worked out
+  from that rule: if the fifth program needs T steps, Levin's program reaches it within 128 x T steps, whatever T is (the largest multiple for T up to 4,999 is
+  under 128). This counts only the steps of the programs it runs; switching between them and checking the answers adds more, but no more than a polynomial. [data]
+- F10.7 Two steps behind the 2002 test for primes (F3.4), proved again in OpenGoat's record on Dec 10, checked in Lean: the identity the test uses
+  ([6df1af7b1465](https://opengoat.com/c/pnp/t/6df1af7b1465.json), 4:36am PT) and the harder direction of the binomial test behind it
+  ([a615f40caad2](https://opengoat.com/c/pnp/t/a615f40caad2.json), 4:46am PT). Not the whole theorem. At least 66 of Equal's claims on the Dec 12 field mention SAT or
+  satisfiability. [data; read on Dec 29]
+- F10.8 Claims shown false on the Dec 12 field: 516 of Equal's 13,224 (3.9%) and 74 of Not equal's 12,332 (0.6%), about seven times as many. Being shown false says
+  nothing about which side is right: a claim that a method works can fail on one example. OpenGoat's Equal line on linear programs (`LINE-E05`) names the 2012 result
+  (F3.16) as its barrier and asks whether a linear program could decide such a problem without describing it. It was open on Dec 12 and closed on Dec 15 by an
+  informal reading ([7265dca6afb5](https://opengoat.com/c/pnp/t/7265dca6afb5.json)). At least 25 claims follow that line. [data; read on Dec 29]
+
 ## Numbers the page computes
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:

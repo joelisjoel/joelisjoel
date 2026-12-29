@@ -8,8 +8,8 @@ Joel's request, Dec 24, 2026. The tour's chapters, research
 |---|---|---|
 | v0 | Where it stands | `v0/narration.json` |
 | v1 | Two kinds of proof | `v1/narration.json` |
-| v2 | The case for not equal | `v2/narration.json` |
-| v3 | The case for equal | `v3/narration.json` |
+| v2 | Why most experts say not equal | `v2/narration.json` |
+| v3 | Why take equal seriously? | `v3/narration.json` |
 | v4 | How the styles differ | `v4/narration.json` |
 | v5 | The champion lines | `v5/narration.json` |
 | v6 | What would answer it? | `v6/narration.json` |

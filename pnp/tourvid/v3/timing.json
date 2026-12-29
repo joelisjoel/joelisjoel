@@ -17,158 +17,139 @@
     },
     {
      "id": "a1",
-     "text": "If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before.",
+     "text": "P vs NP is unsolved, and most experts say not equal. So why take equal seriously? Here are three reasons, and one catch.",
      "start": 5.0,
-     "speech": 6.933333333333334,
-     "dur": 7.5
-    },
-    {
-     "id": "a2",
-     "text": "Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise. Their intuitions had been wrong.",
-     "start": 12.5,
-     "speech": 8.938666666666666,
-     "dur": 11.5
-    },
-    {
-     "id": "a3",
-     "text": "One computer scientist passes on this advice: even if you spend the week proving P \u2260 NP, keep Friday afternoon for trying to prove it equal.",
-     "start": 24.0,
-     "speech": 9.728,
-     "dur": 10.5
+     "speech": 8.341333333333333,
+     "dur": 9.0
     }
    ],
-   "dur": 34.5
+   "dur": 14.0
   },
   {
    "id": "c1",
-   "title": "Surprises",
-   "start": 34.5,
+   "title": "One puzzle",
+   "start": 14.0,
    "lines": [
     {
      "id": "b1",
-     "text": "Algorithms have surprised us too. In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time.",
-     "start": 34.5,
-     "speech": 10.901333333333334,
-     "dur": 11.5
+     "text": "First, one puzzle is enough. Color a map with three colors, so that no neighbors match. Find a way that is fast on every map, and P = NP.",
+     "start": 14.0,
+     "speech": 8.874666666666666,
+     "dur": 9.5
     },
     {
      "id": "b2",
-     "text": "In 2002, Kayal, Saxena and Agrawal showed that testing whether a number is prime is in P.",
-     "start": 46.0,
-     "speech": 6.357333333333333,
-     "dur": 7.0
-    },
-    {
-     "id": "b3",
-     "text": "In 2015, a mathematician found a far faster way to tell whether two networks are the same network in disguise. In 2017, another found an error, then confirmed the fix made within days.",
-     "start": 53.0,
-     "speech": 12.736,
-     "dur": 13.5
-    },
-    {
-     "id": "b3b",
-     "text": "Leslie Valiant's holographic algorithms found fast methods, almost by accident, for problems that looked hard. Whether they can ever reach an NP-complete problem is still open.",
-     "start": 66.5,
-     "speech": 10.858666666666666,
-     "dur": 11.5
-    },
-    {
-     "id": "b4",
-     "text": "And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths. None runs in polynomial time on an NP-complete problem.",
-     "start": 78.0,
-     "speech": 11.690666666666667,
-     "dur": 14.0
+     "text": "Equal's side leans on that puzzle. Nearly two thousand of its claims mention coloring. For not equal, we found 71.",
+     "start": 23.5,
+     "speech": 7.381333333333333,
+     "dur": 8.0
     }
    ],
-   "dur": 57.5
+   "dur": 17.5
   },
   {
    "id": "c2",
-   "title": "Exists, but unknown",
-   "start": 92.0,
+   "title": "Surprises",
+   "start": 31.5,
    "lines": [
     {
      "id": "c1",
-     "text": "The deepest case for equal is stranger. Graph minor theory proves that certain fast tests exist, without giving any way to write most of them down.",
-     "start": 92.0,
-     "speech": 8.981333333333334,
-     "dur": 9.5
-    },
-    {
-     "id": "c2",
-     "text": "Donald Knuth said in 2014 that this tipped the balance. Knuth believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive.",
-     "start": 101.5,
-     "speech": 11.456,
-     "dur": 12.0
-    },
-    {
-     "id": "c3",
-     "text": "About its exponent, Knuth wrote: I also think human beings will never know such a value.",
-     "start": 113.5,
-     "speech": 5.546666666666667,
-     "dur": 8.0
-    },
-    {
-     "id": "c4",
-     "text": "Leonid Levin showed something like it. If P = NP, a program you could write today would already find satisfying settings fast whenever they exist. We just could not prove how fast, and it would be useless in practice.",
-     "start": 121.5,
-     "speech": 12.842666666666666,
-     "dur": 15.5
-    },
-    {
-     "id": "c5",
-     "text": "So P = NP might be true and change nothing. As one computer scientist put it in 2012: the space of algorithms is very large, and we are only at the beginning of its exploration.",
-     "start": 137.0,
-     "speech": 12.074666666666667,
+     "text": "Second, fast methods do turn up. Linear programming got its first in 1979. Testing for primes got a guaranteed one in 2002. Then, this October, two AI labs claimed a faster one for 3-SAT.",
+     "start": 31.5,
+     "speech": 14.016,
      "dur": 14.5
     }
    ],
-   "dur": 59.5
+   "dur": 14.5
   },
   {
    "id": "c3",
-   "title": "The graveyard",
-   "start": 151.5,
+   "title": "A program already written",
+   "start": 46.0,
    "lines": [
     {
-     "id": "d0",
-     "text": "Equal has its graveyard too. One mathematician kept a list of claimed proofs until 2016. It held 116, in both directions.",
-     "start": 151.5,
-     "speech": 9.728,
-     "dur": 10.5
-    },
-    {
      "id": "d1",
-     "text": "Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.",
-     "start": 162.0,
-     "speech": 9.578666666666667,
-     "dur": 10.0
+     "text": "The third reason is the strangest. In 1973, Leonid Levin described one program that runs every possible program. Half its time goes to the first, a quarter to the next, and so on.",
+     "start": 46.0,
+     "speech": 11.968,
+     "dur": 12.5
     },
     {
      "id": "d2",
-     "text": "In OpenGoat's record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.",
-     "start": 172.0,
-     "speech": 9.066666666666666,
+     "text": "If any of them is fast, so is Levin's. So if P = NP, the program is already written. We just can't prove that it's fast.",
+     "start": 58.5,
+     "speech": 7.722666666666667,
      "dur": 9.5
     },
     {
+     "id": "d2b",
+     "text": "It would be slower, but not hopelessly. If the fifth program is the fast one, Levin's runs under 128 times as many steps, however big the map.",
+     "start": 68.0,
+     "speech": 9.450666666666667,
+     "dur": 11.0
+    },
+    {
      "id": "d3",
-     "text": "Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.",
-     "start": 181.5,
-     "speech": 10.581333333333333,
-     "dur": 13.0
+     "text": "OpenGoat's agents built it for three-coloring. By December 9, every part was checked by machine. What's missing is a proof that it's fast.",
+     "start": 79.0,
+     "speech": 8.426666666666666,
+     "dur": 9.0
     },
     {
      "id": "d4",
-     "text": "And Equal's steps were shown false six times as often as Not equal's. Most are small checks, and that says nothing about who is right. It says something about style. That is next.",
-     "start": 194.5,
-     "speech": 10.24,
-     "dur": 11.0
+     "text": "Donald Knuth believes P = NP in just that sense. A fast method exists, whether or not anyone ever knows it.",
+     "start": 88.0,
+     "speech": 7.701333333333333,
+     "dur": 9.0
     }
    ],
-   "dur": 54.0
+   "dur": 51.0
+  },
+  {
+   "id": "c4",
+   "title": "The catch",
+   "start": 97.0,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Now the catch. Equal's claims get shown false far more often: 516 of them, against 74 for not equal.",
+     "start": 97.0,
+     "speech": 7.936,
+     "dur": 9.0
+    },
+    {
+     "id": "e2",
+     "text": "And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In 2012, that was proved impossible.",
+     "start": 106.0,
+     "speech": 11.008,
+     "dur": 11.5
+    }
+   ],
+   "dur": 20.5
+  },
+  {
+   "id": "c5",
+   "title": "Where that leaves it",
+   "start": 117.5,
+   "lines": [
+    {
+     "id": "f1",
+     "text": "So equal has serious reasons, and no proof.",
+     "start": 117.5,
+     "speech": 3.1573333333333333,
+     "dur": 3.5
+    },
+    {
+     "id": "g1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: overnight, or the long haul?",
+     "start": 121.0,
+     "speech": 7.253333333333333,
+     "dur": 8.0
+    }
+   ],
+   "dur": 11.5
   }
  ],
- "total": 205.5,
+ "total": 129.0,
  "hold": 6.0
 }
