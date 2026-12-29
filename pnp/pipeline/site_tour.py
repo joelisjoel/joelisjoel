@@ -86,7 +86,7 @@ champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' met
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.8
 # chapter 2: Not equal's claims by the rung and the barrier they name (pipeline/tug_rungs.py, RESEARCH.md F10.1 to F10.3)
 RG = json.loads(rd('tourvid', 'data', 'rungs_1212.json')); assert RG['of'] == sum(FD['sides']['1']['count'].values())
-rung_say = (f"The climb shows on OpenGoat's map. Of the {n(RG['read'])} Not equal claims we could read (it had {n(RG['of'])} on Dec 12), {RG['rungs']['ordinary']['n']} name ordinary circuits, the top rung, "
+rung_say = (f"The climb shows on OpenGoat's map. Of the {n(RG['read'])} Not equal claims we could read (it had {n(RG['of'])} on Dec 12), at least {RG['rungs']['ordinary']['n']} name ordinary circuits, the top rung, "
             f"and {sum(v['n'] for v in RG['barriers'].values())} name a barrier.")
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
 flag_say = f"OpenGoat's record has a field named breakthrough. It was still empty on {day(T['generated_at'])}."

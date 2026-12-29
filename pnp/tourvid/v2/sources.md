@@ -42,7 +42,7 @@ by hand.
 ## 1:26 The barriers
 
 - **1:26** `d1` Why so stuck? Because there are barriers: theorems about proofs themselves. And they are on this map, too.
-  - F10.2 (data): Not equal's claims that name a barrier, on Dec 12: relativization 33, natural proofs 23, algebrization 3 (same script). Each barrier has a claim of its own that asks for it "as theorems of ours": og-a7f3a6d600e5, og-ce1556c2c5a8 and og-b323cfa9acab.
+  - F10.2 (data): Not equal's claims that name a barrier, on Dec 12: relativization 33, natural proofs 23, algebrization 3 (same script): 59 claims in all, none of them on two barriers. Each barrier has a claim of its own that asks for it "as theorems of ours": og-a7f3a6d600e5,…
   - 2c
 - **1:32** `d2` The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.
   - F2.16 (search): **Relativization** (Baker, Gill, Solovay, "Relativizations of the P =? NP question," SIAM J. Comput. 4(4):431–442, 1975): there are imagined worlds with a free "oracle" where P = NP, and others where P ≠ NP. So no argument that works the same in every such wor… [SIAM listing](https://www.scilit.net/publications/465bd6e25769de9154ce750a4b3bb6ba) [MIT lecture notes](https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf)

@@ -233,7 +233,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 - Tue Dec 29, 6:13am PT: Quality's three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
   25,556; the VP ≠ VNP card says the proofs are claimed and mathematicians are still checking; "settled" is explained beside the rope. Only those three
   stretches changed. Chapter 6 (site PR 91) has its pass; chapter 5 is up as site PR 95, on top of it.
-  Chapter 2 is re-cut on the field, "Why most experts say not equal" (`tourvid/v2`, 2:17, was 3:28): 124 poll answers as dots, the ladder of circuits
+  Chapter 2 is re-cut on the field, "Why most experts say not equal" (`tourvid/v2`, 2:17, was 3:27): 124 poll answers as dots, the ladder of circuits
   with Not equal's claims lit rung by rung, the barriers on the map, and one claim that asks for both of the 1975 worlds (RESEARCH.md F10.1 to F10.3).
   The rung counts are "at least", on screen too: 10,174 of 12,332 statements could be read. Comments here and on the site no longer quote anyone's notes.
   Next: chapter 2's site draft; the reviews of 88, 95 and chapter 2; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
