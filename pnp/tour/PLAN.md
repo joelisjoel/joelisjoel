@@ -56,6 +56,8 @@ the bottom of this file.
   anything done.
 
 - **Voice and music are named only in a video's own credits** (house rule, Dec 28): never on a page, in a note, a caption or a post.
+- **Every pull request opens as a draft** (from Dec 29) and stays one until Quality has passed its current head; then mark it ready for review and
+  merge that head. A push after the pass turns it back into a draft until the next pass.
 - **What's new** (asked for Dec 28; the list comes with site PR 63, so start once that is live): when something new to watch or open goes up,
   add one line at the top of `whats_new` in the site's `_data/home.yml` (`date`, `series: pnp`, `title`, `url` with its `#anchor`) in the same
   pull request as the `updated:` line. The rope's daily refresh is not a new thing, so it gets no line unless Ops says otherwise.
