@@ -11,7 +11,7 @@ changes the next voicing, so make these edits when that video is cut again, then
 | Riemann | 0 b4 | Stays, /ɹˈiːmɑːn/ (Merriam-Webster). Read back and passed Dec 28 |
 | Levent Alpöge | 0 b4 | Levent stays (Turkish, stress on the last syllable). Alpöge is a house reading, not sourced: use the shared list's /ˈælpəɡˌeɪ/ |
 | Knuth, Khachiyan, László, Moshe, Aaronson, Fortnow, Frege | 0 to 5 | Stay: each has a source on the shared list |
-| Agrawal | 3 b2 | Becomes /ɐɡɹˈæwəl/ uh-GRAH-wul (CMU dictionary) |
+| Agrawal | 3 b2 | Becomes /ɐɡɹˈæwəl/ uh-GRAH-wul (CMU dictionary). It opens on a weak vowel that runs into a vowel before it ("by Agrawal" was heard as "Baya Grawal"), and our line has "two, Agrawal": start the list with his full name, or with another name, and listen |
 | Saxena | 3 b2 | Becomes /sˈæksɪnə/ SAK-sih-nuh (CMU dictionary) |
 | Kayal | 3 b2 | Stays, /kəjˈɑːl/: a house reading |
 | Babai | 3 b3 | **Not said.** "In 2015, a far faster way was found to tell..."; the name on screen |
