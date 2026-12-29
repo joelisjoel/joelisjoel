@@ -238,8 +238,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Done: the new video, "The tug of war" (`tourvid/v9`, 2:15), has its script, voice, scenes and sources. The tug of war page's own field is in every shot.
   New data: who the claims cite (2,289 of them cite dated work, 1819 to 2026) and on which side (`tourvid/data/field_1212.json`). Music by
   the new house mix (`tools/encode_bed.sh`). Site PR 79 (Tuesday's daily, the rope) is live.
-  Next: watch the first full cut, fix what shows, then a site pull request that puts it first on the tour. On hold: site PR 83, chapters 2 to
-  5, until each is measured against the same check. Blocked: nothing.
+  4:52am: the final cut is 2:19 and up for review (site PR 88). It is first on the tour, and joelisjoel.org/pnp opens the project page.
+  Measured against the same check: the field is on screen 0 of 207 seconds in chapter 2, 0 of 211 in chapter 3, 0 of 210 in chapter 4, and about
+  40 of 195 in chapter 5. So site PR 83 stays on hold, and chapters 1 to 5 get re-cut with the field as the stage, chapter 5 first.
+  Chapter 6 needs only its ending: a spoken line and the address.
+  Next: the review's notes on PR 88; chapter 5's re-cut; after midnight, Wednesday's daily and rope. Blocked: nothing.
 - Tue Dec 29, 4:11am PT: Tuesday's daily and the rope's second daily update are live (site PR 79, passed and merged 3:46am; the live video is the
   file that was passed). The new cuts of chapters 2 to 5 are up for review (site PR 83).
   - They replace the published files, so the site gets 1.9 MB smaller. Earlier notes said they add 56 MB: that was their whole size.
