@@ -22,11 +22,11 @@ export const title = picture => ({ draw(g, s) {
 } });
 
 // The rope: what each side has settled since midnight, Dec 27 (Pacific). One dot = `per` tasks, stacked from the middle out.
-export function rope(g, s, { per = 10, rows = 22, end = 'midnight' } = {}) {
+export function rope(g, s, { per = 10, rows = 22, days = 'December 27 and 28' } = {}) {
   const t = s.lt, R = D.rope, mid = 960, P = 17, y0 = 330, p = easeInOut(seg(t, 0.1, 3.4)), share = R.eq / (R.eq + R.ne);
   ground(g, { grid: 0.25 });
   head(g, 'SETTLED SINCE SUNDAY', 960, 160, 84, { align: 'center' });
-  say(g, `One dot = ${per} tasks. December 27 and 28, Pacific time`, 960, 236, { size: 34, align: 'center' });
+  say(g, `One dot = ${per} tasks. ${days}, Pacific time`, 960, 236, { size: 34, align: 'center' });
   g.with(c => { for (const [n, d, col] of [[R.eq, -1, C.eq], [R.ne, 1, C.neq]]) { const k = Math.round(n / per); c.fillStyle = col; c.beginPath(); for (let i = 0; i < k * p; i++) { const x = mid + d * (22 + Math.floor(i / rows) * P), y = y0 + (i % rows) * P; c.moveTo(x + 6, y); c.arc(x, y, 6, 0, 7); } c.fill(); } });
   const yr = 760, x0 = 160, x1 = 1760, kx = lerp(x0, x1, lerp(0.5, share, p));
   g.line(x0, yr, kx, yr, { color: C.eq, width: 12, glow: 0 }); g.line(kx, yr, x1, yr, { color: C.neq, width: 12, glow: 0 });

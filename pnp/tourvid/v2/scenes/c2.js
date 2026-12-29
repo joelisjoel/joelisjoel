@@ -150,7 +150,7 @@ function y1987(g, s) {
   token(g, 'NP', rungY('ac0') - (rungY('ac0') - rungY('ac0p')) * climb);
   panelTitle(g, 'MAJORITY', 'are most of the inputs 1?', fade(t, 0.1, 0.5));
   circuit(g, MAJ, t, { hot: t > 3.9 && t < 5.8 ? [0, 2] : null });
-  g.text('counts mod a prime', 1460, 632, { size: 28, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 4.0, 4.4) * (1 - fade(t, 5.6, 5.9)) });
+  g.text('MOD p counts modulo a prime', 1460, 784, { size: 28, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 4.0, 4.4) * (1 - fade(t, 5.6, 5.9)) });
   verdict(g, ['even shallow circuits with MOD p gates', 'need exponential size for majority'], '1987 · Razborov, Smolensky', fade(t, 5.6, 6.1));   // F2.23
 }
 

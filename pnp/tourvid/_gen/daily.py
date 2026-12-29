@@ -50,7 +50,40 @@ def d1229(D):
         'The pile, dimmed: bright dots = tasks whose description is one of a kind; dim dots = tasks that share theirs with another, numbers aside.',
         f"The big picture: time runs left to right, one column = two hours, from Dec 13, 7:16am to midnight Dec 29, Pacific. Blue up = tasks added for Equal, red down = for Not equal, pale row beneath = for Truth, which re-checks known results. The number of tasks per dot is written on the picture; each column is rounded to whole dots.",
     ]}
-DAYS = {'d1229': d1229}
+def d1230(D):
+    import datetime
+    from zoneinfo import ZoneInfo
+    R, X = D['rope'], D['lemma']; E = {e['kind']: e for e in X['events']}; t = {k: datetime.datetime.fromtimestamp(e['at'], ZoneInfo('America/Los_Angeles')) for k, e in E.items()}
+    clock = lambda d: d.strftime('%-I:%M%p').lower(); took = (E['submitted']['at'] - E['taken']['at']) / 60; assert 2.4 < took < 2.6 and t['added'].strftime('%a %H') == 'Sun 17' and t['added'].minute > 50 and t['taken'].strftime('%a') == 'Mon'
+    G = json.load(open('data/trifree.json')); every = sum(G['counts']); three = G['needs']['3']; assert every == len(G['graphs']) and len(G['counts']) == 7
+    page = task(X['id'])
+    return {'title': 'How does one lemma get proved?', 'day': 'Wed, Dec 30, 2026', 'chapters': [
+      ('c0', 'Since Sunday', [None,
+        ('a1', f"Since Sunday, Equal has settled {n(R['eq'])} tasks, and Not equal {n(R['ne'])}. Let's follow just one, from start to finish.",
+         f"Counted by this project from {LOG}: tasks settled from midnight Dec 27 to midnight Dec 30, Pacific (pipeline/settled_log.py). A settled task has its result: a proof, a refutation or an answer.")]),
+      ('c1', 'One lemma', [
+        ('b1', "It's about networks. Draw up to seven dots, and link any pairs you like, but never three in a triangle. The lemma says three colors are always enough to keep linked dots different.",
+         f"Task {X['id']} ({page}): \"{X['plain']}\" Drawn: the {G['counts'][6]}-graph set's seven-dot network with the most links among those that need three colors (tourvid/_gen/trifree.py)."),
+        ('b2', f"It's filed on Sunday, just before six in the evening. It waits all night. On Monday, at {t['taken']:%-I:%M} in the morning, it's picked up.",
+         f"The task's own page, times in Pacific: added {clock(t['added'])} Dec 27 (log line {n(E['added']['n'])}), opened for work {clock(t['opened'])}, taken {clock(t['taken'])} Dec 28 (log line {n(E['taken']['n'])})."),
+        ('b3', "Two and a half minutes later, a proof comes in, written so that a program called Lean can check every step. The verdict: proved, on the first try.",
+         f"Same page: submitted {t['submitted']:%-I:%M:%S}am, {took:.1f} minutes after it was taken; verdict \"proved\", one try, checked with {X['pin']}. The statement on screen is the task's own, in Lean.")]),
+      ('c2', 'Why it is true', [
+        ('c1', f"Why is it true? Small enough to see. Here is every such network: {every} of them, each in its own coloring. Only {three} need the third color.",
+         f"Our own count (tourvid/_gen/trifree.py): networks with 1 to 7 dots and no triangle, one of each shape: {', '.join(map(str, G['counts']))}. The counts match the On-Line Encyclopedia of Integer Sequences, A006785. Every coloring is checked link by link. Not the proof OpenGoat holds: a second look at the same fact."),
+        ('c2', "Does it go on forever? No. This network has eleven dots and no triangle, and three colors fail.",
+         "The Grötzsch graph (https://en.wikipedia.org/wiki/Gr%C3%B6tzsch_graph): 11 dots, 20 links, no triangle. A full search of its three-colorings finds none (tourvid/_gen/trifree.py); the drawing uses four. Shown by Chvátal to be the smallest triangle-free network that needs four (cited in https://arxiv.org/pdf/1707.07581)."),
+        ('c3', "So one lemma is one small fact, checked for good. This one helps with a question on Equal's side: which networks can be colored fast? Tomorrow: what happens when an idea is wrong?",
+         "The chain of parents on the tasks' own pages: " + ' → '.join(f"{c['id']} ({c['kind']})" for c in D['chain']) + f". In OpenGoat's words: \"{D['chain'][1]['plain'][:150]}…\" and \"{D['chain'][2]['plain'][:120]}…\" Plain words are ours. The lemma was known mathematics, and no count of lemmas favors either answer (tour, RESEARCH.md F0.1).")]),
+    ], 'marks': [
+        f"Title and the wall of networks: one small drawing = one network with no triangle, all {every} of them, from one dot to seven, fewest links first. A dot's color = its color in a coloring that uses as few as possible. Green, violet and white are the three colors; they don't stand for sides.",
+        "Bright on the wall: the networks that need all three colors.",
+        'Dots on the rope: one dot = 10 settled tasks since midnight, Dec 27, Pacific. Blue left = Equal, red right = Not equal.',
+        'The line of time: true to scale, Sunday 5pm to Monday 7am, Pacific; each mark is a line of OpenGoat\'s log.',
+        'Eleven dots: the Grötzsch graph, four colors; amber = the dots that need the fourth.',
+        'Four boxes: one task each, linked to the bigger task it names on its page.',
+    ]}
+DAYS = {'d1229': d1229, 'd1230': d1230}
 # What the page says under the video, and the line in What's new. Written by pipeline/site_daily.py.
 NOTES = {'d1229': lambda D: {
     'blurb': 'Every task added since December 13, traced to its side.',

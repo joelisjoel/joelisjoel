@@ -100,7 +100,7 @@ function mover(g, T, label, row, tIn, tGo, { tag = '', dashed = false, back = nu
   const col = err > 0.5 ? C.neq : f > 0.98 ? C.eq : C.fg;
   token(g, label, x, y, { color: col, stroke: err > 0.5 ? C.neq : f > 0.5 ? C.eq : C.muted, fill: C.bg, alpha: a, dash: dashed ? [10, 8] : null, width: 3 });
   if (err > 0) cross(g, x + w + 26, y, 14, { color: C.neq, width: 5, alpha: err });
-  if (tag) g.text(tag, to + w + 20, y + 2, { size: 28, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: seg(f, 0.95, 1) });
+  if (tag) g.text(tag, to + w + 20, y + 2, { size: 28, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: seg(f, 0.95, 1) * (1 - Math.min(1, err * 6)) });   // the tag clears for the cross
   return { x, y, w, f };
 }
 

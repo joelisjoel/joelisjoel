@@ -3,7 +3,7 @@
 // complexity theory", and autumn 2026, when both styles moved at once.
 import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, backOut, clamp, lerp } from '../../src/ease.js';
-import { ground, TD } from '../../src/series.js';
+import { ground, TD, TITLES } from '../../src/series.js';
 import { machine, wall, hatch, stairs, climber, arrow, check, cross, box, rich, fade, out, mix } from './lib.js';
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -318,7 +318,7 @@ function next(g, s) {
   ground(g);
   const lt = s.lt;
   g.text('NEXT', 960, 160, { size: 40, font: 'mono', weight: 700, color: C.amber, alpha: fade(lt, 0.0) });
-  g.text('The champion lines', 960, 260, { size: 120, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 0.3) });
+  g.text(TITLES[5], 960, 260, { size: 120, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 0.3) });
   const n = CHAMP.length, sp = 150, x0 = 960 - (n - 1) * sp / 2, yb = 760, yt = 480;
   g.with(c => { c.globalAlpha = fade(lt, 1.8) * 0.7; c.setLineDash([12, 12]); c.strokeStyle = C.muted; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 - 120, yt - 70); c.lineTo(x0 + (n - 1) * sp + 120, yt - 70); c.stroke(); });
   g.text('a proof', x0 + (n - 1) * sp + 130, yt - 70, { size: 32, font: 'mono', color: C.muted, align: 'left', alpha: fade(lt, 1.8) * 0.9 });

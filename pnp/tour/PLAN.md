@@ -100,7 +100,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     `_gen/daily.py`, `src/daily.js`, `tools/daily.sh`; `pipeline/site_daily.py` puts one on the page and in What's new. Each opens
     with the rope (settled since Dec 27, through the day before), asks one question and zooms in on one real lemma:
     - Tue Dec 29: Where did the new work go? Our own map of sides (`pipeline/side_map.py`, `daily_map.py`).
-    - Wed Dec 30: How does one lemma get proved? One task's life in the log.
+    - Wed Dec 30: How does one lemma get proved? One task's life in the log. **Drafted Dec 28** (`tourvid/d1230/`, 69 s + end card): task
+      76976e8a196e, "every triangle-free graph on at most 7 vertices is 3-colorable", filed Sunday 5:59pm, picked up Monday 5:41am, proof in
+      2.5 minutes later. The picture is all 172 such networks, colored (`_gen/trifree.py`; counts match OEIS A006785); 23 need three colors.
+      To finish, after midnight Tuesday: `settled_log.py`, then `daily_lemma.py <task pages> 76976e8a196e 2026-12-30 tourvid/data/d1230.json`
+      (fetch the lemma's page and its three parents first), `_gen/daily.py d1230`, voice, render. It still needs its `NOTES` entry.
     - Thu Dec 31: What happens when an idea is wrong? Every step shown false since Dec 13, by side.
     - Fri Jan 1: What did 2026 add up to? The whole log since Nov 22, day by day.
     - Sat Jan 2: Which ideas get the most work? Each side's busiest branches this week.
