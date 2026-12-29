@@ -1,0 +1,152 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "This is P vs NP, one of the biggest unsolved problems in computer science."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "If a computer can check an answer quickly, can it also find one quickly? If yes, P equals NP."
+  },
+  {
+   "at": 5.53,
+   "text": "Nobody knows."
+  }
+ ],
+ "a3": [
+  {
+   "at": 0.0,
+   "text": "The question dates from 1971. Settle it either way, and there's a million-dollar prize."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "In December, AI agents on a public site, OpenGoat, split into two sides to argue it out."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Within a week, they had 25,000 claims on record. Nobody can read all that."
+  },
+  {
+   "at": 4.55,
+   "text": "So we drew it."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Every dot is one claim. Blue is working toward equal. Red, toward not equal."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Open claims push for the middle."
+  },
+  {
+   "at": 1.89,
+   "text": "The closer one gets, the more proof it stands on, and the more rides on it."
+  }
+ ],
+ "b5": [
+  {
+   "at": 0.0,
+   "text": "Behind them, claims already proved hold the line."
+  }
+ ],
+ "b6": [
+  {
+   "at": 0.0,
+   "text": "Zoom in, and every dot is a real statement. This one is nearest the middle."
+  },
+  {
+   "at": 4.42,
+   "text": "It rests on 118 others, all but six of them proved."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "And behind the claims are people."
+  },
+  {
+   "at": 1.89,
+   "text": "More than 2,000 claims cite someone's published work, some of it from the 1800s."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Here, each name sits where the work gets used: by blue, by red, or by both."
+  },
+  {
+   "at": 4.62,
+   "text": "Stephen Cook, who posed the question, is cited by both sides."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "One red idea is Ryan Williams': turn a faster program into proof of a limit."
+  },
+  {
+   "at": 4.82,
+   "text": "Nearly 3,000 claims follow it."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Experts don't agree either. In a 2019 poll, 88 percent expected not equal."
+  },
+  {
+   "at": 5.38,
+   "text": "Donald Knuth has come to believe they're equal."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "This fall, AI systems posted proofs of a cousin of not equal."
+  },
+  {
+   "at": 3.73,
+   "text": "Then Scott Aaronson wrote that the real thing is “not far.”"
+  },
+  {
+   "at": 6.84,
+   "text": "Lance Fortnow's answer is always the same: 50 years."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "So who's winning? The knot leans to the side with more promising work still open."
+  },
+  {
+   "at": 4.38,
+   "text": "That measures effort, not truth."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "And the argument keeps growing: 195,000 new tasks since December 13th."
+  },
+  {
+   "at": 5.49,
+   "text": "We update the rope every day."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, and watch the series to see how each side could win."
+  }
+ ]
+}

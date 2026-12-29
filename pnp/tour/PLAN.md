@@ -231,6 +231,15 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 4:28am PT: a change of plan from Joel's note on the two-minute video, "Three colors, a million dollars": a solid intro to
+  P vs NP, but it doesn't show the tug of war or the recent moves, and its opening shot should name P vs NP. Redo with the visualization as
+  the focal point: a huge unsolved problem; unsettled arguments on both sides; data arts shows the argument and the people behind
+  the claims; look at the visualization and watch the series. The same check now applies to every video in the series.
+  Done: the new video, "The tug of war" (`tourvid/v9`, 2:15), has its script, voice, scenes and sources. The tug of war page's own field is in every shot.
+  New data: who the claims cite (2,289 of them cite dated work, 1819 to 2026) and on which side (`tourvid/data/field_1212.json`). Music by
+  the new house mix (`tools/encode_bed.sh`). Site PR 79 (Tuesday's daily, the rope) is live.
+  Next: watch the first full cut, fix what shows, then a site pull request that puts it first on the tour. On hold: site PR 83, chapters 2 to
+  5, until each is measured against the same check. Blocked: nothing.
 - Tue Dec 29, 4:11am PT: Tuesday's daily and the rope's second daily update are live (site PR 79, passed and merged 3:46am; the live video is the
   file that was passed). The new cuts of chapters 2 to 5 are up for review (site PR 83).
   - They replace the published files, so the site gets 1.9 MB smaller. Earlier notes said they add 56 MB: that was their whole size.

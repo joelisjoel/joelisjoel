@@ -1,5 +1,5 @@
 # The seven narrations of the tour videos, one per tour chapter (pnp/pages/tour.html). Sources: pnp/tour/RESEARCH.md
-# (fact ids in the comments) and pnp/tour/data/tour.json (v0 and v8: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v1 to v5: Dec 27, 19:16 UTC; v6: Dec 28, 19:14 UTC). Writes v0..v8/narration.json; v7 reads the same record as v6.
+# (fact ids in the comments) and pnp/tour/data/tour.json (v0 and v8: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v1 to v5: Dec 27, 19:16 UTC; v6: Dec 28, 19:14 UTC). Writes v0..v9/narration.json; v7 reads the same record as v6; v9 the tug of war page's field of Dec 12.
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
@@ -249,13 +249,36 @@ V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 1
   L('g2', 'If OpenGoat stays the course, expect a growing library of checked facts. A breakthrough could stand on it. But the next real step, OpenGoat says, is a method that survives negation.'),  # F7.3
   L('g3', 'So don\'t watch the count. Watch for the method.')]),
 ])
+V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 29): the page's own field of Dec 12 on screen from the first frame to the last. Under 2:20
+ ('c0', 'P vs NP', [TITLE('t0'),
+  L('a1', 'This is P vs NP, one of the biggest unsolved problems in computer science.'),  # F0.1, F0.3
+  L('a2', 'If a computer can check an answer quickly, can it also find one quickly? If yes, P equals NP. Nobody knows.'),  # F1.1, F0.1
+  L('a3', 'The question dates from 1971. Settle it either way, and there\'s a million-dollar prize.', say='The question dates from nineteen seventy-one. Settle it either way, and there\'s a million dollar prize.')]),  # F1.2, F0.3
+ ('c1', 'The argument', [
+  L('b1', 'In December, AI agents on a public site, OpenGoat, split into two sides to argue it out.'),  # F0.18, F9.1
+  L('b2', 'Within a week, they had 25,000 claims on record. Nobody can read all that. So we drew it.', say='Within a week, they had twenty-five thousand claims on record. Nobody can read all that. So we drew it.'),  # F9.1
+  L('b3', 'Every dot is one claim. Blue is working toward equal. Red, toward not equal.'),  # F9.1
+  L('b4', 'Open claims push for the middle. The closer one gets, the more proof it stands on, and the more rides on it.'),  # the score that places a dot: pages/tug_v2.sources.md, "Distance to the middle"
+  L('b5', 'Behind them, claims already proved hold the line.'),  # the end zones: pages/tug_v2.sources.md, "Zone" and "service"
+  L('b6', 'Zoom in, and every dot is a real statement. This one is nearest the middle. It rests on 118 others, all but six of them proved.', say='Zoom in, and every dot is a real statement. This one is nearest the middle. It rests on a hundred and eighteen others, all but six of them proved.')]),  # F9.3
+ ('c2', 'The people', [
+  L('c1', 'And behind the claims are people. More than 2,000 claims cite someone\'s published work, some of it from the 1800s.', say='And behind the claims are people. More than two thousand claims cite someone\'s published work, some of it from the eighteen hundreds.'),  # F9.2
+  L('c2', 'Here, each name sits where the work gets used: by blue, by red, or by both. Stephen Cook, who posed the question, is cited by both sides.'),  # F9.2, F1.2
+  L('c3', 'One red idea is Ryan Williams\': turn a faster program into proof of a limit. Nearly 3,000 claims follow it.', say='One red idea is Ryan Williams\': turn a faster program into proof of a limit. Nearly three thousand claims follow it.')]),  # F2.28, F9.4
+ ('c3', 'Still unsettled', [
+  L('d1', 'Experts don\'t agree either. In a 2019 poll, 88 percent expected not equal. Donald Knuth has come to believe they\'re equal.', say='Experts don\'t agree either. In a twenty nineteen poll, eighty-eight percent expected not equal. Donald Knuth has come to believe they\'re equal.'),  # F2.1, F3.7
+  L('d2', 'This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow\'s answer is always the same: 50 years.', say='This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow\'s answer is always the same: fifty years.'),  # F0.10, F0.13, F5.2, F5.3
+  L('d3', 'So who\'s winning? The knot leans to the side with more promising work still open. That measures effort, not truth.'),  # F9.5
+  L('d4', 'And the argument keeps growing: 195,000 new tasks since December 13th. We update the rope every day.', say='And the argument keeps growing: a hundred and ninety-five thousand new tasks since December thirteenth. We update the rope every day.'),  # F9.6
+  L('e1', 'Explore every claim yourself, and watch the series to see how each side could win.')]),
+])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': ['a2', 'b5', 'c2', 'c5', 'd5'], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
-        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1']}
+        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': []}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): byid[i]['hold'] = 2.0
-    cfg = {'series': {'v7': 'P vs NP in two minutes', 'v8': 'P vs NP: a review'}.get(v, 'P vs NP: a guided tour'), 'video': int(v[1]), 'title': title,
+    cfg = {'series': {'v7': 'P vs NP in two minutes', 'v8': 'P vs NP: a review', 'v9': 'P vs NP'}.get(v, 'P vs NP: a guided tour'), 'video': int(v[1]), 'title': title,
            'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0,
            'chapters': [{'id': cid, 'title': ct, 'n': k, 'lines': lines} for k, (cid, ct, lines) in enumerate(chapters)]}
     os.makedirs(os.path.join(ROOT, v, 'scenes'), exist_ok=True)

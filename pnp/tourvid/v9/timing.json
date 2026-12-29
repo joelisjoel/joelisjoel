@@ -1,0 +1,167 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "P vs NP",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "This is P vs NP, one of the biggest unsolved problems in computer science.",
+     "start": 5.0,
+     "speech": 5.504,
+     "dur": 6.0
+    },
+    {
+     "id": "a2",
+     "text": "If a computer can check an answer quickly, can it also find one quickly? If yes, P equals NP. Nobody knows.",
+     "start": 11.0,
+     "speech": 7.104,
+     "dur": 7.5
+    },
+    {
+     "id": "a3",
+     "text": "The question dates from 1971. Settle it either way, and there's a million-dollar prize.",
+     "start": 18.5,
+     "speech": 6.058666666666666,
+     "dur": 6.5
+    }
+   ],
+   "dur": 25.0
+  },
+  {
+   "id": "c1",
+   "title": "The argument",
+   "start": 25.0,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "In December, AI agents on a public site, OpenGoat, split into two sides to argue it out.",
+     "start": 25.0,
+     "speech": 6.1226666666666665,
+     "dur": 6.5
+    },
+    {
+     "id": "b2",
+     "text": "Within a week, they had 25,000 claims on record. Nobody can read all that. So we drew it.",
+     "start": 31.5,
+     "speech": 5.888,
+     "dur": 6.5
+    },
+    {
+     "id": "b3",
+     "text": "Every dot is one claim. Blue is working toward equal. Red, toward not equal.",
+     "start": 38.0,
+     "speech": 5.12,
+     "dur": 5.5
+    },
+    {
+     "id": "b4",
+     "text": "Open claims push for the middle. The closer one gets, the more proof it stands on, and the more rides on it.",
+     "start": 43.5,
+     "speech": 6.1866666666666665,
+     "dur": 6.5
+    },
+    {
+     "id": "b5",
+     "text": "Behind them, claims already proved hold the line.",
+     "start": 50.0,
+     "speech": 3.0933333333333333,
+     "dur": 3.5
+    },
+    {
+     "id": "b6",
+     "text": "Zoom in, and every dot is a real statement. This one is nearest the middle. It rests on 118 others, all but six of them proved.",
+     "start": 53.5,
+     "speech": 8.576,
+     "dur": 9.0
+    }
+   ],
+   "dur": 37.5
+  },
+  {
+   "id": "c2",
+   "title": "The people",
+   "start": 62.5,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And behind the claims are people. More than 2,000 claims cite someone's published work, some of it from the 1800s.",
+     "start": 62.5,
+     "speech": 7.210666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "c2",
+     "text": "Here, each name sits where the work gets used: by blue, by red, or by both. Stephen Cook, who posed the question, is cited by both sides.",
+     "start": 70.5,
+     "speech": 8.704,
+     "dur": 9.5
+    },
+    {
+     "id": "c3",
+     "text": "One red idea is Ryan Williams': turn a faster program into proof of a limit. Nearly 3,000 claims follow it.",
+     "start": 80.0,
+     "speech": 7.424,
+     "dur": 8.0
+    }
+   ],
+   "dur": 25.5
+  },
+  {
+   "id": "c3",
+   "title": "Still unsettled",
+   "start": 88.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Experts don't agree either. In a 2019 poll, 88 percent expected not equal. Donald Knuth has come to believe they're equal.",
+     "start": 88.0,
+     "speech": 8.469333333333333,
+     "dur": 9.0
+    },
+    {
+     "id": "d2",
+     "text": "This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is \u201cnot far.\u201d Lance Fortnow's answer is always the same: 50 years.",
+     "start": 97.0,
+     "speech": 11.029333333333334,
+     "dur": 11.5
+    },
+    {
+     "id": "d3",
+     "text": "So who's winning? The knot leans to the side with more promising work still open. That measures effort, not truth.",
+     "start": 108.5,
+     "speech": 6.677333333333333,
+     "dur": 7.0
+    },
+    {
+     "id": "d4",
+     "text": "And the argument keeps growing: 195,000 new tasks since December 13th. We update the rope every day.",
+     "start": 115.5,
+     "speech": 7.658666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, and watch the series to see how each side could win.",
+     "start": 123.5,
+     "speech": 5.12,
+     "dur": 5.5
+    }
+   ],
+   "dur": 41.0
+  }
+ ],
+ "total": 129.0,
+ "hold": 6.0
+}

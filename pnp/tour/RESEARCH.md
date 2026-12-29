@@ -643,6 +643,26 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   color, and back (F1.3, F8.2). [search]
   [Karp's 21 NP-complete problems (Wikipedia)](https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems)
 
+## 9. The tug of war video (two minutes, Dec 29)
+
+- F9.1 The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 19:36 UTC (11:36am PT), with 13,224
+  claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991 of them came over from the older record at the split on
+  Dec 7; the other 24,565 were added in the 5.5 days after it. Birth times are estimated from the record's numbering. [data]
+- F9.2 Who the claims cite. A claim cites a person when the surname stands in a run of names right before a year in its
+  statement. The page holds statements for 18,295 of the 25,556 claims, each cut at 180 characters, so every count is "at least".
+  2,289 claims cite dated work (893 Equal, 1,396 Not equal), from 1819 (Sarrus) to 2026; 20 cite work from the 1800s. 24 researchers are cited by 35
+  or more. Stephen Cook: 20 Equal, 33 Not equal, leaving out papers by William Cook (1987, 1989) and James Cook (2024), who share the surname. Counted by
+  `pipeline/build_tug_people.py`. A name's place says who uses the work, not what that person believes. [data]
+- F9.3 The claim nearest the middle on Dec 12 is [og-609ff1b7cd31](https://opengoat.com/c/pnp/t/609ff1b7cd31.json): "can we state and check that polynomial size circuits for
+  every NEXP language force P != NP", by way of Impagliazzo, Kabanets and Wigderson (2002). It rests directly on 118 claims: 112 proved, 6 open. The
+  claim itself is open. [data]
+- F9.4 2,813 of the 25,556 claims sit under lines that follow Williams' algorithmic method (F2.28), by our reading of each line's own title
+  (`CHAMPS` in `pipeline/build_tour_data.py`). [data]
+- F9.5 Pull on Dec 12: Equal 168, Not equal 265 (167.9 and 265.0), the sum of our strength score over each side's open claims. Effort and promise, not
+  evidence for either answer. [data]
+- F9.6 From Dec 13, 7:16am PT to midnight PT on Dec 29, OpenGoat's log added 194,996 tasks. Settled on Dec 27 and 28, Pacific: Equal 7,092, Not equal
+  6,595. Counted from the log for the daily video of Dec 29 (`tourvid/data/d1229.json`). [data]
+
 ## Numbers the page computes
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:

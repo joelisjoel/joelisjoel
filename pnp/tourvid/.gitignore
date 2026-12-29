@@ -9,6 +9,7 @@ data/*
 !data/answer.json
 !data/maps.json
 !data/two.json
+!data/field_1212.json
 !data/cities.json
 !data/trifree.json
 !data/us-counties-albers-10m.json

@@ -13,7 +13,8 @@ Joel on Dec 24, 2026: "put each chapter into a 3-minute video explainer and go d
 | v4 | How the styles differ | `v4/narration.json` |
 | v5 | The champion lines | `v5/narration.json` |
 | v6 | What would answer it? | `v6/narration.json` |
-| v7 | Three colors, a million dollars (the tour's front door: P vs NP in two minutes, published by date: `pnp-2026-12-28.mp4`) | `v7/narration.json`; its maps `_gen/map_data.mjs`, checked by `_gen/map_check.py`; its record `_gen/two_data.py` |
+| v7 | Three colors, a million dollars (the tour's front door until v9: P vs NP in two minutes, published by date: `pnp-2026-12-28.mp4`) | `v7/narration.json`; its maps `_gen/map_data.mjs`, checked by `_gen/map_check.py`; its record `_gen/two_data.py` |
+| v9 | The tug of war (the tour's front door from Dec 29: P vs NP in two minutes, with the tug of war page's own field in every shot, published by date) | `v9/narration.json`; the field `src/tugfield.js`, which needs `data/field_1212.json` (in git; rebuilt by `pipeline/tug_ideas.py`, then `pipeline/build_tug_people.py`) and `data/tug_hist_1212.json` (not in git: a copy of `projects/pnp/tug/tug_hist.json` in the site repo); mixed with `tools/encode_bed.sh` |
 | v8 | Is OpenGoat getting closer? (a review, published by date: `pnp-2026-12-27.mp4`) | `v8/narration.json`; its numbers `_gen/review_data.py` |
 
 The scripts are written in `_gen/scripts.py`, with the research fact behind each line in a comment; it writes the

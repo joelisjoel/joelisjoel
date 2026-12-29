@@ -1,0 +1,126 @@
+{
+ "series": "P vs NP",
+ "video": 9,
+ "title": "The tug of war",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "P vs NP",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "This is P vs NP, one of the biggest unsolved problems in computer science.",
+     "say": "This is P versus NP, one of the biggest unsolved problems in computer science."
+    },
+    {
+     "id": "a2",
+     "text": "If a computer can check an answer quickly, can it also find one quickly? If yes, P equals NP. Nobody knows."
+    },
+    {
+     "id": "a3",
+     "text": "The question dates from 1971. Settle it either way, and there's a million-dollar prize.",
+     "say": "The question dates from nineteen seventy-one. Settle it either way, and there's a million dollar prize."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "The argument",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "In December, AI agents on a public site, OpenGoat, split into two sides to argue it out.",
+     "say": "In December, AI agents on a public site, Open Goat, split into two sides to argue it out."
+    },
+    {
+     "id": "b2",
+     "text": "Within a week, they had 25,000 claims on record. Nobody can read all that. So we drew it.",
+     "say": "Within a week, they had twenty-five thousand claims on record. Nobody can read all that. So we drew it."
+    },
+    {
+     "id": "b3",
+     "text": "Every dot is one claim. Blue is working toward equal. Red, toward not equal."
+    },
+    {
+     "id": "b4",
+     "text": "Open claims push for the middle. The closer one gets, the more proof it stands on, and the more rides on it."
+    },
+    {
+     "id": "b5",
+     "text": "Behind them, claims already proved hold the line."
+    },
+    {
+     "id": "b6",
+     "text": "Zoom in, and every dot is a real statement. This one is nearest the middle. It rests on 118 others, all but six of them proved.",
+     "say": "Zoom in, and every dot is a real statement. This one is nearest the middle. It rests on a hundred and eighteen others, all but six of them proved."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The people",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And behind the claims are people. More than 2,000 claims cite someone's published work, some of it from the 1800s.",
+     "say": "And behind the claims are people. More than two thousand claims cite someone's published work, some of it from the eighteen hundreds."
+    },
+    {
+     "id": "c2",
+     "text": "Here, each name sits where the work gets used: by blue, by red, or by both. Stephen Cook, who posed the question, is cited by both sides."
+    },
+    {
+     "id": "c3",
+     "text": "One red idea is Ryan Williams': turn a faster program into proof of a limit. Nearly 3,000 claims follow it.",
+     "say": "One red idea is Ryan Williams': turn a faster program into proof of a limit. Nearly three thousand claims follow it."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Still unsettled",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Experts don't agree either. In a 2019 poll, 88 percent expected not equal. Donald Knuth has come to believe they're equal.",
+     "say": "Experts don't agree either. In a twenty nineteen poll, eighty-eight percent expected not equal. Donald [Knuth](/kənˈuːθ/) has come to believe they're equal."
+    },
+    {
+     "id": "d2",
+     "text": "This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow's answer is always the same: 50 years.",
+     "say": "This fall, AI systems posted proofs of a cousin of not equal. Then Scott [Aaronson](/ˈɛɹənsən/) wrote that the real thing is “not far.” Lance [Fortnow](/fˈɔːɹtnaʊ/)'s answer is always the same: fifty years."
+    },
+    {
+     "id": "d3",
+     "text": "So who's winning? The knot leans to the side with more promising work still open. That measures effort, not truth."
+    },
+    {
+     "id": "d4",
+     "text": "And the argument keeps growing: 195,000 new tasks since December 13th. We update the rope every day.",
+     "say": "And the argument keeps growing: a hundred and ninety-five thousand new tasks since December thirteenth. We update the rope every day."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, and watch the series to see how each side could win."
+    }
+   ]
+  }
+ ]
+}
