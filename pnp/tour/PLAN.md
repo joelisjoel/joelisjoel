@@ -85,7 +85,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
 11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch). Storyboard done Dec 25:
-    `tourvid/v7/STORYBOARD.md` (the tour in three minutes; built only after Joel's notes on v0–v6).
+    `tourvid/v7/STORYBOARD.md` (the tour in three minutes; built only after Joel's notes on v0–v6). **Made Dec 28 as a different, shorter video**,
+    "Three colors, a million dollars" (2:03, under X's 2:20): one real puzzle instead of a recap. It opens the tour (`#start`). Joel's notes on
+    the chapters came on Dec 26 and 27, with "publish the drafts autonomously for now".
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked). Done Dec 26
     (6e101fe): steps 1–3, 6 and 7 run; new `fetch_roots.sh`, `news_v2.py`, `preview_tour.py`.
 13. Build the daily tug-of-war clip (RUNBOOK steps 4–5) from the explainer kit's field and the tug_hist replay; skip
@@ -191,6 +193,17 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     there (chapter 5: 0.3 under). If the studio adopts the 20261227a music bed, that has to be 2 under or lower.
 
 ## Log (newest first)
+
+- Mon Dec 28, 5:50pm PT, iteration 29: the tour has a front door, "Three colors, a million dollars": P vs NP in two minutes (2:03), told with one
+  real puzzle, coloring the US map with three colors. Site PR 62 is with Quality.
+  Done: every coloring worked out from Census shapes and checked by a second solver (`_gen/map_data.mjs`, `_gen/map_check.py`). Four colors do the
+  48 states, three stop at 46, and Nevada's ring of five neighbors is why. Of the 48 county maps, three colors do 7. Telling which maps they
+  can do is NP-complete, so the puzzle is the question itself (RESEARCH.md section 8). Script, voice, scenes, mix, `sagan_qa` with 0 fails, a "Start
+  here" section on the tour page, first place in the project page's entry. The checking script missed one border at first (Lexington, Virginia, whose
+  outline shrinks to a point); explained in the script, and the answer for Virginia is the same either way.
+  No refresh: the record of 11:14am PT is under 12 hours old. Joel's desk: nothing new since 11am.
+  Next: merge PR 62 on Quality's pass and check it live; the record refresh at 11:17pm; Tuesday morning the second daily rope update (Quality's
+  pass 2 of 3) and Ops' daily status. Blocked: nothing. Waiting on Joel: "track plays: yes", the gentler mix.
 - Mon Dec 28, 12:15pm PT, iteration 28: chapter 6 has a new cut, "What would answer it?" (3:01). Live 12:36pm PT (site PR 59, Quality PASS at e9c1b7e19c97; live files match, plays on desktop and
   iPhone): joelisjoel.org/projects/pnp/tour/#watch. One map carries it:
   an arrow means "prove this, and that follows". Karp's 21 problems reach P = NP, three results reach P ≠ NP, and some famous results reach
