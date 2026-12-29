@@ -202,8 +202,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     one piece" (Michigan is in two; RESEARCH.md F8.1); "Integer programming" is "0-1 integer programming" on Karp's list; the music between lines
     2 LU under the voice (now 0.9 under, loudest at the section change at 0:36). The page's own wording is fixed in `pages/tour.html`.
 
-18b. With the rope update of Tue Dec 29 (it gets a Quality pass anyway): in the site's `_data/home.yml`, the tug of war's date line "live since Dec 27"
-    becomes "counting since Dec 27". The count starts that day; the rope itself went up on Dec 28 (Quality's note).
+18b. With the rope update of Tue Dec 29 (it gets a Quality pass anyway): the rope is refreshed once a day, so "live" says too much (Quality's note, Dec 28).
+    In the site's `_data/home.yml`, after `daily_rope.sh` has run (it stops if more than one line changes): the tug of war's `dates` becomes
+    "Dec 12, 2026 · rope updated daily", and its `blurb` "Which side is settling more? A rope updated daily from OpenGoat's public log, counting since
+    Dec 27, above the field where every lemma stood on December 12." Run `site_tug.py` too: the page's error message no longer says "live".
 
 ## Log (newest first)
 
