@@ -238,7 +238,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   - Next, once the log is read (early Tuesday): `settled_log.py` to midnight, `daily_map.py` (it stops if any task has no side), voice,
     render, Quality; then the rope update with its new wording, one pull request, live check. Blocked: nothing.
   - The tour's Share menu now tags links the house way (web style 20261228c: `utm_source`, `utm_medium=share`, `utm_campaign` = the video's
-    file name). Goes out with the same pull request, through `site_tour.py`.
+    file name). Goes out with the same pull request, through `site_tour.py`. If 20261228e is out by then, pin to that (same code).
   - The pull request changes a template other projects share (`_includes/versions.html`), so it needs Ops' OK as well as Quality's pass.
     Its description names the setting (`versions_index: after`, off unless an item sets it) and the pages compared before and after:
     Riemann, Riemann for High School, Thought Balloons and Left to Solve are the same but for white space; every other page is identical.
