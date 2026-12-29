@@ -1,0 +1,100 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "Since Sunday, Equal has settled 7,092 tasks, and Not equal 6,595."
+  },
+  {
+   "at": 6.7,
+   "text": "But whose side is the new work on?"
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat used to publish a map of that. It stopped changing on December 13th."
+  },
+  {
+   "at": 4.61,
+   "text": "So we built our own."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Take one lemma from yesterday. Add two, four, six, eight."
+  },
+  {
+   "at": 3.42,
+   "text": "That makes twenty, which is four times five. It works however far you go, and it's proved."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat's log says what it's for: a question about how tangled some graphs can get."
+  },
+  {
+   "at": 4.85,
+   "text": "That one is for another: can they be colored fast with three colors?"
+  },
+  {
+   "at": 8.0,
+   "text": "And that one is for Equal."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "We traced every task added since December 13th like that."
+  },
+  {
+   "at": 3.59,
+   "text": "195,000 of them: 76,000 for Equal, 74,000 for Not equal,"
+  },
+  {
+   "at": 9.43,
+   "text": "and 45,000 for re-checking what is already known."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "But look inside the pile."
+  },
+  {
+   "at": 1.55,
+   "text": "Our even numbers came with five near copies, from other starting numbers."
+  },
+  {
+   "at": 5.4,
+   "text": "All six were proved within three minutes."
+  }
+ ],
+ "c2b": [
+  {
+   "at": 0.0,
+   "text": "Or take this question, from Not equal."
+  },
+  {
+   "at": 2.56,
+   "text": "It was cut into 847 numbered cases, and 668 of them became tasks."
+  }
+ ],
+ "c2c": [
+  {
+   "at": 0.0,
+   "text": "In all, about three in ten new tasks read just like another one, except for the numbers."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "Checking cases is real mathematics. But it means a bigger pile isn't a better chance."
+  },
+  {
+   "at": 5.1,
+   "text": "Tomorrow: how does one lemma get proved?"
+  }
+ ]
+}

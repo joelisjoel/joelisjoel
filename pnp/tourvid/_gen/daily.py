@@ -19,7 +19,7 @@ def d1229(D):
     T, R, X, P = D['total'], D['rope'], D['example']['lemmas'], D['repeats']; every = sum(T.values()); C = D['example']['climb']
     mins = -(-(max(e['at'] for e in X) - min(e['at'] for e in X)) // 60)
     G = D['cases']['cells']; tasks, done = len(G) - G.count('.'), G.count('p'); share = P['tasks'] / every; assert D['cases']['side'] == 'ne' and len(G) == 847
-    part = part_of(share)
+    part = part_of(share); G2 = [sum(c[i] for c in D['again']) for i in range(3)]
     return {'title': 'Where did the new work go?', 'day': 'Tue, Dec 29, 2026', 'chapters': [
       ('c0', 'Since Sunday', [None,
         ('a1', f"Since Sunday, Equal has settled {n(R['eq'])} tasks, and Not equal {n(R['ne'])}. But whose side is the new work on?",
@@ -27,7 +27,7 @@ def d1229(D):
       ('c1', 'Our own map', [
         ('b1', "OpenGoat used to publish a map of that. It stopped changing on December 13th. So we built our own.",
          "The map file (data.pequalnp.com) last changed on Dec 13, 2026, 15:16 UTC, as this project's saved copies show."),
-        ('b2', "Take one lemma from yesterday. Add two, four, six, eight. You get twenty: four times five. It works however far you go, and it's proved.",
+        ('b2', "Take one lemma from yesterday. Add two, four, six, eight. That makes twenty, which is four times five. It works however far you go, and it's proved.",
          f"Task {X[0]['id']} ({task(X[0]['id'])}), marked proved on Dec 28: \"{C[0]['plain']}\" The arithmetic is checked by pipeline/daily_map.py for the first 200 cases."),
         ('b3', "OpenGoat's log says what it's for: a question about how tangled some graphs can get. That one is for another: can they be colored fast with three colors? And that one is for Equal.",
          "The chain of parents on the tasks' own pages: " + ' → '.join(f"{c['id']} ({c['kind']})" for c in C) + f". In OpenGoat's words: \"{C[1]['plain']}…\" and \"{C[2]['plain']}…\" Plain words are ours: \"tangled\" stands for treewidth, and the coloring question asks whether that family of graphs can be three-colored in polynomial time.")]),
@@ -39,11 +39,11 @@ def d1229(D):
         ('c2b', f"Or take this question, from Not equal. It was cut into {n(len(G))} numbered cases, and {tasks} of them became tasks.",
          f"Task {D['cases']['question']} ({task(D['cases']['question'])}): pairs 10 to 20, double scores 3 to 9, thresholds 10 to 20, so 11 × 7 × 11 = 847 cases. Each task's own words give its case (\"piece 283 of 847 … pairs=13, double=7, threshold=17\"). {done} of the {tasks} are proved, {G.count('r')} shown false, {G.count('o')} not settled."),
         ('c2c', f"In all, about {part} new tasks read just like another one, except for the numbers.",
-         f"{n(P['tasks'])} of {n(every)} tasks ({100 * share:.1f}%) share their one-line description with at least one other task added since Dec 13, once every number and task id is taken out; {n(P['wordings'])} descriptions between them. Their formal statements differ. Counted by pipeline/daily_map.py."),
+         f"{n(P['tasks'])} of {n(every)} tasks ({100 * share:.1f}%) share their one-line description with at least one other task added since Dec 13, once every number and task id is taken out; {n(P['wordings'])} descriptions between them. By side: Equal {100 * G2[0] / T['eq']:.0f}%, Not equal {100 * G2[1] / T['ne']:.0f}%, Truth {100 * G2[2] / T['truth']:.0f}%. Their formal statements differ. Counted by pipeline/daily_map.py."),
         ('c3', "Checking cases is real mathematics. But it means a bigger pile isn't a better chance. Tomorrow: how does one lemma get proved?",
          "Framing. No count of lemmas favors either answer (tour, RESEARCH.md F0.1). A proof by cases checks each case; the four color theorem was proved that way (F8.1).")]),
     ], 'marks': [
-        'Dots on the rope (0:05): one dot = 10 settled tasks since midnight, Dec 27, Pacific. Blue left = Equal, red right = Not equal. The knot sits at the two sides\' shares.',
+        'Dots on the rope (0:05): one dot = the number of settled tasks written above them, since midnight, Dec 27, Pacific. Blue left = Equal, red right = Not equal. The knot sits at the two sides\' shares.',
         'Dots in the rectangle: one dot = one unit of the sum 2 + 4 + 6 + 8. Each step adds one row and one column.',
         'Four boxes: one task each, linked to the bigger task it names in OpenGoat\'s log.',
         'The 847 squares: one square = one case of the question. Seven blocks = double scores 3 to 9; across = thresholds 10 to 20; down = 10 to 20 pairs. Filled = a task of its own, proved. Hollow = no task with this wording. Amber = a task not settled yet.',
@@ -78,7 +78,7 @@ def d1230(D):
     ], 'marks': [
         f"Title and the wall of networks: one small drawing = one network with no triangle, all {every} of them, from one dot to seven, fewest links first. A dot's color = its color in a coloring that uses as few as possible. Green, violet and white are the three colors; they don't stand for sides.",
         "Bright on the wall: the networks that need all three colors.",
-        'Dots on the rope: one dot = 10 settled tasks since midnight, Dec 27, Pacific. Blue left = Equal, red right = Not equal.',
+        'Dots on the rope: one dot = the number of settled tasks written above them, since midnight, Dec 27, Pacific. Blue left = Equal, red right = Not equal.',
         'The line of time: true to scale, Sunday 5pm to Monday 7am, Pacific; each mark is a line of OpenGoat\'s log.',
         'Eleven dots: the Grötzsch graph, four colors; amber = the dots that need the fourth.',
         'Four boxes: one task each, linked to the bigger task it names on its page.',

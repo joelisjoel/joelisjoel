@@ -88,6 +88,7 @@ MP = json.loads(rd('tourvid', 'data', 'maps.json')); MY = [m['name'] for m in MP
 assert len(MY) == MP['counties']['yes']
 
 # ---- the chapters: the video first, then the words beside it ----------------------------------------------------------
+before = open(os.path.join(out, 'index.html'), encoding='utf-8').read() if os.path.exists(os.path.join(out, 'index.html')) else ''   # the page this one replaces
 vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
 git = lambda *a: subprocess.run(['git', '-C', here, *a], capture_output=True, text=True, check=True).stdout.strip()
 secs, nav = [], []
@@ -95,7 +96,7 @@ ICON = {'share': '<path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2
         'copy': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
         'down': '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/>'}
 def share_menu(cid, name, title, text, src):
-    """One Share menu per video, the house standard (Joel, Dec 27): the markup of the studio's web style 20261228c share/share.html, filled here
+    """One Share menu per video, the house standard (Joel, Dec 27): the markup of the studio's web style 20261229d share/share.html, filled here
     because this page isn't built by Jekyll. No chapter has a written post yet, so there is no Post on X entry."""
     e = lambda s: html.escape(s, quote=True)
     svg = lambda k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICON[k]}</svg>'
@@ -112,9 +113,14 @@ def chapter(m):
     k = a.get('v') or str(len(secs)); name = a.get('file') or f'pnp-tour-{k}'; num = a.get('num') or f'Chapter {k}'
     mp4, jpg = (os.path.join(vids, name + x) for x in ('.mp4', '-poster.jpg'))
     tm = json.loads(rd('tourvid', f'v{k}', 'timing.json')); s = int(tm['total'] + tm['hold'])   # whole seconds, cut like the player's own clock
-    if not a: secs.append(s)
     sha = git('log', '-1', '--format=%H', '--', f'tourvid/v{k}/sources.md')   # the commit that last wrote this chapter's sources
     assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
+    # A new cut can be finished here before it is on the site. While the site still has the file its page was written for, keep that page's length and notes.
+    was = re.search(rf'/{re.escape(name)}\.mp4\?v={q(mp4)}".*?<p>(\d+):(\d\d), with captions</p><p><a href="[^"]*/blob/([0-9a-f]{{40}})/pnp/tourvid/v{k}/sources\.md"', before, re.S)
+    if was:
+        if was[3] != sha: print(f'v{k}: the video on the site is unchanged, so its page keeps the notes of {was[3][:7]}')
+        s, sha = int(was[1]) * 60 + int(was[2]), was[3]
+    if not a: secs.append(s)
     nav.append(f'  <li><a href="#{cid}"><b>{a.get('mark') or ('+' if a else k)}</b>{a.get('nav') or title}</a></li>')
     src = f'/projects/pnp/videos/{name}.mp4?v={q(mp4)}'
     return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">{num}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'

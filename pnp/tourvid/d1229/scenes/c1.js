@@ -20,19 +20,19 @@ export function rect(g, x, y, P, r, n, { a = 1 } = {}) {
   for (let k = 1; k <= Math.ceil(n); k++) { const q = clamp(n - k + 1), col = k % 2 ? C.eq : '#a9d3ff'; for (let i = 0; i < k; i++) { g.dot(x + k * P, y + i * P, r, { color: col, glow: 0, alpha: a * q }); g.dot(x + i * P, y + (k - 1) * P, r, { color: col, glow: 0, alpha: a * q }); } }
 }
 function sum(g, s) {
-  const t = s.lt, terms = [2, 4, 6, 8], on = [2.6, 3.15, 3.6, 4.05], n = on.reduce((m, o) => m + easeOut(seg(t, o, o + 0.3)), 0);
+  const t = s.lt, terms = [2, 4, 6, 8], on = [1.8, 2.3, 2.75, 3.3], n = on.reduce((m, o) => m + easeOut(seg(t, o, o + 0.3)), 0);
   ground(g, { grid: 0.25 });
   head(g, 'ONE LEMMA FROM YESTERDAY', 160, 200, 96);
   rect(g, 250, 372, 112, 42, n);
   let x = 960; terms.forEach((v, i) => { const a = fade(t, on[i], on[i] + 0.25); if (i) x += g.text('+', x, 400, { size: 96, font: 'title', weight: 700, color: C.muted, align: 'left', alpha: a }) + 26; x += g.text(String(v), x, 400, { size: 130, font: 'title', weight: 700, color: i % 2 ? '#a9d3ff' : C.eq, align: 'left', alpha: a }) + 26; });
-  head(g, '= 20', 960, 540, 130, { alpha: fade(t, 4.9, 5.2) }); head(g, '= 4 × 5', 1240, 540, 130, { alpha: fade(t, 6.0, 6.3) });
-  const b = fade(t, s.dur - 3.6, s.dur - 3.1); say(g, 'n even numbers always add up to n × (n + 1)', 960, 668, { size: 38, color: C.fg, weight: 700, alpha: b });
+  head(g, '= 20', 960, 540, 130, { alpha: fade(t, 4.15, 4.45) }); head(g, '= 4 × 5', 1240, 540, 130, { alpha: fade(t, 5.1, 5.4) });
+  const b = fade(t, 6.2, 6.7); say(g, 'n even numbers always add up to n × (n + 1)', 960, 668, { size: 38, color: C.fg, weight: 700, alpha: b });
   say(g, `Marked proved ${pt(X.at, { month: 'short', day: 'numeric' })}, ${pt(X.at, { hour: 'numeric', minute: '2-digit' })} PT`, 960, 728, { size: 34, alpha: b });
 }
 // b3: what it is for, and what that is for, up to a side. Four real tasks, each naming the next
 const STEPS = [['One lemma', 'Even numbers add up to n × (n + 1)'], ['is for a question', 'How tangled can some graphs get?'], ['which is for a question', 'Can they be colored fast with three colors?'], ['which is for', 'EQUAL: P = NP']];
 function climb(g, s) {
-  const t = s.lt, on = [0, 1.7, 5.2, s.dur - 2.0], h = 132, gapY = 54, y0 = 756;
+  const t = s.lt, on = [0, 1.7, 5.0, 8.7], h = 132, gapY = 54, y0 = 756;
   ground(g, { grid: 0.25 });
   STEPS.forEach(([k, str], i) => {
     const a = i ? fade(t, on[i], on[i] + 0.35) : 1, y = y0 - i * (h + gapY), last = i === 3, x = 330, w = 1260;

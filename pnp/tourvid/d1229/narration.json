@@ -1,0 +1,80 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 1229,
+ "title": "Where did the new work go?",
+ "day": "Tue, Dec 29, 2026",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Since Sunday",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "Since Sunday, Equal has settled 7,092 tasks, and Not equal 6,595. But whose side is the new work on?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Our own map",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "OpenGoat used to publish a map of that. It stopped changing on December 13th. So we built our own.",
+     "say": "Open Goat used to publish a map of that. It stopped changing on December 13th. So we built our own."
+    },
+    {
+     "id": "b2",
+     "text": "Take one lemma from yesterday. Add two, four, six, eight. That makes twenty, which is four times five. It works however far you go, and it's proved."
+    },
+    {
+     "id": "b3",
+     "text": "OpenGoat's log says what it's for: a question about how tangled some graphs can get. That one is for another: can they be colored fast with three colors? And that one is for Equal.",
+     "say": "Open Goat's log says what it's for: a question about how tangled some graphs can get. That one is for another: can they be colored fast with three colors? And that one is for Equal."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Where it went",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "We traced every task added since December 13th like that. 195,000 of them: 76,000 for Equal, 74,000 for Not equal, and 45,000 for re-checking what is already known."
+    },
+    {
+     "id": "c2",
+     "text": "But look inside the pile. Our even numbers came with five near copies, from other starting numbers. All six were proved within three minutes."
+    },
+    {
+     "id": "c2b",
+     "text": "Or take this question, from Not equal. It was cut into 847 numbered cases, and 668 of them became tasks."
+    },
+    {
+     "id": "c2c",
+     "text": "In all, about three in ten new tasks read just like another one, except for the numbers."
+    },
+    {
+     "id": "c3",
+     "text": "Checking cases is real mathematics. But it means a bigger pile isn't a better chance. Tomorrow: how does one lemma get proved?"
+    }
+   ]
+  }
+ ]
+}

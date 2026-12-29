@@ -39,8 +39,8 @@ function cases(g, s) {
   g.text(String(n), tx, ty + 70, { size: 150, font: 'title', weight: 700, color: C.neq, align: 'left' });
   say(g, 'became tasks', tx, ty + 170, { size: 40, color: C.fg, weight: 700 });
   say(g, `${DONE} are proved`, tx, ty + 222, { size: 34 });
-  const kx = x0 + 4 * (B + gx) - 6; say(g, 'One square = one case', kx, y0 + 30, { size: 32, color: C.fg }); say(g, 'Hollow = no task', kx, y0 + 80, { size: 32 });
-  say(g, 'Seven blocks:', kx, y0 + 156, { size: 32 }); say(g, 'one per score, 3 to 9', kx, y0 + 200, { size: 32 });
+  const kx = x0 + 4 * (B + gx) - 6; say(g, 'One square = one case', kx, y0 + 30, { size: 32, color: C.fg }); say(g, 'Hollow = no task', kx, y0 + 76, { size: 32 }); say(g, 'Amber = not settled yet', kx, y0 + 122, { size: 32, color: C.amber });
+  say(g, 'Seven blocks:', kx, y0 + 196, { size: 32 }); say(g, 'one per score, 3 to 9', kx, y0 + 240, { size: 32 });
 }
 // c2c: the same pile; what shares its wording fades
 function alike(g, s) {

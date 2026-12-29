@@ -1,4 +1,4 @@
-// copy of style/web/20261228c/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
+// copy of style/web/20261229d/share/share.js in joelisjoel/Saga, pinned to that version. Unchanged below this line.
 // The Share menu under a video (web style 20261228c, share/). Joel's house
 // standard, Dec 27: one Share menu for every way to share. Each .share box is
 // a <details> carrying its video's address in data-share-url (absolute, with

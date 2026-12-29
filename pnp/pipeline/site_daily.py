@@ -11,6 +11,7 @@ if not dry: subprocess.check_call(['git', '-C', ROOT, 'fetch', '-q', 'origin', '
 for a in ('.mp4', '-poster.jpg'): shutil.copyfile(f'{T}/out/pnp-{day}{a}', f'{SITE}/projects/pnp/videos/pnp-{day}{a}')
 import datetime; nice = datetime.date.fromisoformat(day).strftime('%b %-d, %Y'); short = datetime.date.fromisoformat(day).strftime('%b %-d')
 q = lambda s: json.dumps(s, ensure_ascii=False)
+L = json.load(open(f'{T}/timing.json')); sec = round(L['total'] + L['hold']); mins = f'{sec // 60}:{sec % 60:02d}'   # a video's note is its title and length (house web style, Dec 29)
 f = f'{SITE}/_data/home.yml'; t = open(f, encoding='utf-8').read()
 i = t.index('\n      - id: pnp\n'); j = t.index('\n      - id: ', i + 5); item = t[i:j]
 assert f'pnp-{day}.mp4' not in item, 'already on the page'
@@ -35,7 +36,7 @@ if '\n          - id: daily\n' not in item:
 a = item.index('\n          - id: daily\n'); b = item.index('\n          - id: ', a + 5); blk = item[a:b]
 blk = re.sub(r'\n            dates: .*', f'\n            dates: {nice}', blk, count=1)
 blk = re.sub(r'\n            blurb: .*', lambda m: f'\n            blurb: {q(N["title"] + " " + note["blurb"])}', blk, count=1)
-blk = blk.replace('\n            videos:\n', f'\n            videos:\n              - file: /projects/pnp/videos/pnp-{day}.mp4\n                date: {nice}\n                note: {q(N["title"] + " " + note["blurb"])}\n                share: false\n', 1)
+blk = blk.replace('\n            videos:\n', f'\n            videos:\n              - file: /projects/pnp/videos/pnp-{day}.mp4\n                date: {nice}\n                note: {q(f"{N['title']} {mins}.")}\n                share: false\n', 1)
 blk = re.sub(r'\n            more: .*', lambda m: f'\n            more: {q(note["more"])}', blk, count=1)
 blk = re.sub(r'\n                commit: .*\n                path: .*', f'\n                commit: {sha}\n                path: pnp/tourvid/{v}/sources.md', blk, count=1)
 item = item[:a] + blk + item[b:]
