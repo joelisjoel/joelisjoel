@@ -54,7 +54,7 @@
     },
     {
      "id": "b4",
-     "text": "It has almost as many claims, and more than four in five are still in play. But over half of those sit further back, holding up weaker claims.",
+     "text": "It has almost as many claims, and about seven in ten are still in play. But most of those sit further back, holding up weaker claims.",
      "hold": 0.5
     },
     {
@@ -81,12 +81,12 @@
    "lines": [
     {
      "id": "c1",
-     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. At least six in ten of its claims are still in play."
+     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. Over a third of its claims are still in play."
     },
     {
      "id": "c2",
-     "text": "Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play.",
-     "say": "Donald [Knuth](/kənˈuːθ/) expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play."
+     "text": "Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and none are still in play.",
+     "say": "Donald [Knuth](/kənˈuːθ/) expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and none are still in play."
     }
    ]
   },

@@ -48,11 +48,11 @@
  "b4": [
   {
    "at": 0.0,
-   "text": "It has almost as many claims, and more than four in five are still in play."
+   "text": "It has almost as many claims, and about seven in ten are still in play."
   },
   {
-   "at": 4.36,
-   "text": "But over half of those sit further back, holding up weaker claims."
+   "at": 4.17,
+   "text": "But most of those sit further back, holding up weaker claims."
   }
  ],
  "b5": [
@@ -99,12 +99,12 @@
    "text": "For equal, the main line is a faster algorithm."
   },
   {
-   "at": 2.89,
+   "at": 2.95,
    "text": "Solve one problem like SAT fast enough, and every problem in NP falls with it."
   },
   {
-   "at": 7.79,
-   "text": "At least six in ten of its claims are still in play."
+   "at": 7.9,
+   "text": "Over a third of its claims are still in play."
   }
  ],
  "c2": [
@@ -113,12 +113,12 @@
    "text": "Donald Knuth expects something stranger:"
   },
   {
-   "at": 2.36,
+   "at": 2.38,
    "text": "a fast method that exists, but that nobody will ever find."
   },
   {
-   "at": 5.88,
-   "text": "Few claims go that way, and almost none are still in play."
+   "at": 5.9,
+   "text": "Few claims go that way, and none are still in play."
   }
  ],
  "d1": [

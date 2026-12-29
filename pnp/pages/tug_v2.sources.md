@@ -22,7 +22,7 @@
 ## Numbers on the project page (joelisjoel.org/projects/pnp/)
 
 - 8,095 tasks settled by the two sides on December 27, 2026, midnight to midnight Pacific: Equal 4,059 and Not equal 4,036. Counted from `snapshots/settled_log.csv` as it stood at 5:08am PT on December 28. A proof logged late could still add to it.
-- 265 to 168: Not equal's pull (265.0) against Equal's (167.9) on the field of December 12, our own score. From `tug_v2.json`, `sides`, `pull`.
+- 170 to 38: Not equal's pull (170.2) against Equal's (37.7) on the field of December 12, our own score, with each claim's status from its own page at 12:56 UTC (`pipeline/fix_tug_status.py`, `tour/status_1212.csv`). Corrected Dec 29 from 265 to 168, which trusted OpenGoat's map. If the 198 open claims with no closing date had all closed by then: 115 to 32.
 - 20,231 results Truth had re-checked by December 12: the proved items among the 22,567 in its record. The rest: 1,065 open, 99 in work, 30 blocked, 75 refuted and 1,067 withdrawn. From `tug_v2.json`, Truth's `rows` by status.
 - 144,691 lemmas checked and 40,425 attempts refuted by December 6, on the first view. The rows of `projects/pnp/tug1/data.json` in the site repo by their status, frozen.
 - The first view's clips run from November 28 to December 8, 2026: the dates on the clips' files.

@@ -114,7 +114,7 @@ V['v4'] = ('Overnight, or the long haul?', [   # the Dec 29 re-cut: one list of 
   L('b3', 'It can fail overnight, too. One map where the method goes wrong, and it\'s finished.')]),  # F4.2
  ('c2', 'Not equal needs them all', [
   L('c1', 'Not equal is the opposite. It has to rule out the whole list, even the programs that nobody has written. And the list never ends.'),  # F1.7, F4.6
-  L('c2', 'So that side builds in layers. On our map, over 7,000 of its proofs sit right under a claim that\'s still open. For equal, it\'s about 3,700.', say='So that side builds in layers. On our map, over seven thousand of its proofs sit right under a claim that\'s still open. For equal, it\'s about thirty-seven hundred.')]),  # F9.9
+  L('c2', 'So that side builds in layers. On our map, nearly 7,000 of its results sit right under a claim that\'s still open. For equal, it\'s about 3,300.', say='So that side builds in layers. On our map, nearly seven thousand of its results sit right under a claim that\'s still open. For equal, it\'s about thirty-three hundred.')]),  # F9.9
  ('c3', 'What experts expect', [
   L('d1', 'Experts feel the difference. Bill Gasarch runs a poll of them, and says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn\'t, we\'re in for the long haul.'),  # F4.1
   L('d2', 'This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.')]),  # F0.7, F0.10, F0.12, F4.5
@@ -131,13 +131,13 @@ V['v5'] = ('Each side\'s best shot', [   # the Dec 29 re-cut: the tug of war fie
   L('b1', 'First, Ryan Williams\' method. Find a faster program for one problem, and it proves a limit on another. Richard Lipton called it the best chance.'),  # F2.28, F5.4
   L('b2', 'Close to 3,000 claims follow it. And look where they are. Nearly all of them are still in play.', say='Close to three thousand claims follow it. And look where they are. Nearly all of them are still in play.'),  # F9.7
   L('b3', 'Second, a direct attack. Show that simple circuits fail, then stronger ones, rung by rung. Timothy Gowers called that still the best way to go.'),  # F2.19, F5.6
-  L('b4', 'It has almost as many claims, and more than four in five are still in play. But over half of those sit further back, holding up weaker claims.'),  # F9.7
+  L('b4', 'It has almost as many claims, and about seven in ten are still in play. But most of those sit further back, holding up weaker claims.'),  # F9.7
   L('b5', 'Third, win the algebra version first. In November, AI systems posted proofs of exactly that, VP ≠ VNP. People are still checking them. Whether it helps with P vs NP is open.'),  # F0.10, F0.11, F0.12
   L('b6', 'Fourth, show that some true statements have no short proof. That\'s known for weak proof systems, and open for ordinary ones.'),  # F2.36 to F2.38
   L('b7', 'And one is missing. In 2012, a founder of geometric complexity theory said that would be the technique. OpenGoat\'s first map had 354 claims on it. This one has no line.', say='And one is missing. In twenty twelve, a founder of geometric complexity theory said that would be the technique. Open Goat\'s first map had three hundred and fifty-four claims on it. This one has no line.')]),  # F2.33, F5.5, F9.7, F9.8
  ('c2', 'For equal', [
-  L('c1', 'For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. At least six in ten of its claims are still in play.'),  # F1.3, F9.7
-  L('c2', 'Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play.')]),  # F3.7, F9.7
+  L('c1', 'For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. Over a third of its claims are still in play.'),  # F1.3, F9.7
+  L('c2', 'Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and none are still in play.')]),  # F3.7, F9.7
  ('c3', 'Side by side', [
   L('d1', 'So here they are, side by side. Bright is still in play. It shows where the work is, not which line will win.')]),  # F9.7, F0.1
  ('c4', 'When?', [

@@ -42,8 +42,8 @@ def births(nodes):
 for p in m['programs']:
     name = p['title'].split(':')[0].strip()
     if name not in SIDE: continue
-    s = SIDE[name]; nodes = J('prog', p['id'] + '.json')['nodes']; ids = p['ids']; N = len(nodes)
-    born = births(nodes)
+    s = SIDE[name]; P = J('prog', p['id'] + '.json'); nodes = P['nodes']; ids = p['ids']; N = len(nodes)
+    born = P.get('born') or births(nodes)                    # fix_tug_history.py keeps the published births
     if not s:
         res['sides']['0'] = {'ids': ids, 'born': [round((x - START) / 60) for x in born]}
         continue

@@ -62,46 +62,50 @@ T = json.loads(data); pt = lambda iso: datetime.fromisoformat(iso.replace('Z', '
 day = lambda iso: f'{pt(iso):%b} {pt(iso).day}'
 n = lambda x: f'{x:,}'
 E, N, M, CHAMP = T['sides']['eq'], T['sides']['ne'], T['map'], T['champions']
-MAP_DAY = day(M['changed_at']); lead = ('Not equal', 'Equal', N['pull'] / E['pull']) if N['pull'] >= E['pull'] else ('Equal', 'Not equal', E['pull'] / N['pull'])
 own = 'by our own score of effort and promise. It isn\'t a probability.'
-if M['stale']:
-    LV = json.load(open(os.path.join(here, 'tourvid', 'data', 'side_live.json')))   # OpenGoat's own live totals (side_live.py)
-    map_say = (f"On {MAP_DAY}, the last day our field covers, {lead[0]} pulled {lead[2]:.1f} times as hard as {lead[1]}, {own} "
-               f"By {day(LV['generated_at'])}, OpenGoat's live site listed a different count, {n(LV['sides']['eq']['total'])} tasks for Equal and {n(LV['sides']['ne']['total'])} for Not equal: "
-               "lemmas, and also questions, computations and papers to read.")
-else:
-    map_say = f'{lead[0]} pulls {lead[2]:.1f} times as hard as {lead[1]}, {own}'
+# The correction of Dec 29 (tour/AUDIT.md, pipeline/fix_tug_status.py): statuses on the Dec 12 field come from each claim's own page. RECUT = the re-cut videos are on the site.
+RECUT = False
+LAG = "OpenGoat's map called many claims open that had already closed on their own pages"
+HOW = '<a href="/projects/pnp/tug/#field">How sure is that?</a>'   # the tug of war page's notice has the range
+SOON = 'A corrected video is on the way.'
+FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
+_ce, _cn = FD['sides']['-1']['count'], FD['sides']['1']['count']; assert FD['generated_at'].startswith('2026-12-12T12:56'), 'the field is not the corrected one'
+pe, pn = round(FD['sides']['-1']['pull']), round(FD['sides']['1']['pull'])
+LV = json.load(open(os.path.join(here, 'tourvid', 'data', 'side_live.json')))   # OpenGoat's own live totals (side_live.py)
+map_say = (f"On our field of Dec 12, the pull was {pn} for Not equal and {pe} for Equal, {own} {HOW} "
+           f"By {day(LV['generated_at'])}, OpenGoat's live site listed a different count, {n(LV['sides']['eq']['total'])} tasks for Equal and {n(LV['sides']['ne']['total'])} for Not equal: "
+           "lemmas, and also questions, computations and papers to read.")
+pull_say = (f"<b>Correction, Dec 29.</b> At 2:26 the video says Not equal pulled 757 to Equal's 636 on Dec 13. Both are probably too high: {LAG}. We haven't recounted that day.")
 RF = json.loads(rd('tourvid', 'data', 'refuted_1212.json'))['sides']; _e, _n = RF['-1'], RF['1']   # pipeline/tug_refuted.py, RESEARCH.md F10.8
 assert _e['sweep'] > 0.8 * _e['claims'] and _n['sweep'] == 0 and 0.5 < _e['other'] / _n['other'] < 1.2, 'fix_say: read the split again'
 fix_say = ("Correction, Dec 29: until then, this page and this video said Equal's steps are shown false far more often: 7.4 in 100 of its settled steps by Dec 13, against 1.2 in 100 for Not equal. That was misleading. "
            f"On our field of Dec 12, {n(_e['sweep'])} of the {n(_e['claims'])} Equal claims shown false are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
 assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: rewrite champ_say'
 # chapter 5: each line of attack on the tug of war page's field (Dec 12), as its video counts them: in play = open, blocked, or proved and under an open claim
-FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
-_ce, _cn = FD['sides']['-1']['count'], FD['sides']['1']['count']
-def under(side):   # proved claims directly under a claim that was still open: the ends of the field's lines (RESEARCH.md F9.9)
+def under(side):   # results (proofs, and a few answered questions) directly under a claim that was still open: the ends of the field's lines (RESEARCH.md F9.9)
     R, C = FD['sides'][side]['rows'], FD['cats']; on = {d for r in R if C[r[0]] == 'field' for d in r[4] or []}
     return sum(C[R[k][0]] in ('endzone', 'stands') for k in on)
-_un, _ue = under('1'), under('-1'); assert (_un, _ue) == (7011, 3732), 'the chapter 4 video says 7,011 and 3,732'
-layer_say = (f"On our field of Dec 12, {n(_un)} of Not equal's {n(sum(_cn.values()))} claims are proofs directly under a claim that was still open. For Equal it's {n(_ue)} of {n(sum(_ce.values()))}. "
+_un, _ue = under('1'), under('-1'); assert (_un, _ue) == (6900, 3285), 'the chapter 4 video says 6,900 and 3,285'
+LOW = (6299, 3065)   # the same counts if every claim with no closing date had closed by then (tour/RESEARCH.md F9.11)
+layer_say = (f"On our field of Dec 12, {n(_un)} of Not equal's {n(sum(_cn.values()))} claims are results directly under a claim that was still open. For Equal it's {n(_ue)} of {n(sum(_ce.values()))}. "
              "That shows how the work is arranged, not who is right.")
-def line(key, side):
-    z = [FD['cats'][FD['sides'][side]['rows'][j][0]] for j in FD['ideas'][key]]
-    return len(z), round(100 * sum(c in ('field', 'endzone', 'parked') for c in z) / len(z))
-(wn, wp), (dn, dp), (fn, fp) = line('williams', '1'), line('direct', '1'), line('fastalg', '-1')
-def plain(key, side):   # still in play, counted plainly: open, blocked, or proved with any open or blocked claim above it (at least: the rows are rounded)
+open_say = (f"<b>Correction, Dec 29.</b> This page and the video (0:42) said 7,011 and 3,732. {LAG}. "
+            f"If every open claim with no closing date had closed by then, those counts would be {n(LOW[0])} and {n(LOW[1])}. {'The video here now is the corrected one.' if RECUT else SOON}")
+wn, dn, fn = (len(FD['ideas'][k]) for k in ('williams', 'direct', 'fastalg'))
+def plain(key, side):   # still in play, counted plainly: open, or a result with any open claim above it
     R, C = FD['sides'][side]['rows'], FD['cats']; z = [R[k] for k in FD['ideas'][key]]
-    return round(100 * sum(C[r[0]] in ('field', 'parked') or C[r[0]] in ('endzone', 'stands') and r[2] > 0 for r in z) / len(z))
-wq, dq, fq = plain('williams', '1'), plain('direct', '1'), plain('fastalg', '-1')
-champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, at least {wq}% of them still in play. "
-             f"The direct attack on circuits has {n(dn)}, at least {dq}% in play; faster algorithms for Equal, {n(fn)}, at least {fq}%. "
+    return round(100 * sum(C[r[0]] == 'field' or C[r[0]] in ('endzone', 'stands') and r[2] > 0 for r in z) / len(z))
+wq, dq, fq = plain('williams', '1'), plain('direct', '1'), plain('fastalg', '-1'); assert not _cn['parked'] and not _ce['parked'], 'a claim is still parked: read its page'
+champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, about {wq}% of them still in play. "
+             f"The direct attack on circuits has {n(dn)}, about {dq}% in play; faster algorithms for Equal, {n(fn)}, about {fq}%. "
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.7, F9.8
-play_say = (f"Corrected Dec 29: until then, this page and the video (0:31, 0:46 and the chart at 1:48) put {wp}%, {dp}% and {fp}% of those claims in play, and the video said nothing open rests on the others. "
-            "That was wrong. It left out proofs that hold up a weaker open claim. The video here now is the corrected one.")
-def above(side):   # proved claims with any open or blocked claim above them (at least: the rows are rounded)
+play_say = (f"<b>Correction, Dec 29.</b> The video {'used to put' if RECUT else 'puts'} 88%, 35% and 37% in play (0:31, 0:46, 1:48), and {'said' if RECUT else 'says'} nothing open rests on the rest. That left out results that hold up a weaker open claim. "
+            f"For part of Dec 29 this page said 97%, 83% and 60%. Also wrong: {LAG}. {'The video here now is the corrected one.' if RECUT else SOON + ' At 1:36 the video says a third of the claims on Equal\'s main line are withdrawn. That doesn\'t mean they failed: on 554 of those 832, the record shows no try.'}")
+def above(side):   # results with any open claim above them, near or far
     return sum(FD['cats'][r[0]] in ('endzone', 'stands') and r[2] > 0 for r in FD['sides'][side]['rows'])
-start_say = (f"Corrected Dec 29: at 0:53 the video used to label {n(_ce['endzone'])} proofs for Equal and {n(_cn['endzone'])} for Not equal “holding up open claims”, on the field of Dec 12. Those are only the ones near a strong open claim, and the label now says so. "
-             f"Counting every proof with an open or blocked claim above it, it's at least {n(above('-1'))} and {n(above('1'))}.")
+OLD = {'-1': (619, 3617), '1': (1092, 6267)}   # what the two-minute video's cut of Dec 29 drew: open claims, end zone
+start_say = (f"<b>Correction, Dec 29.</b> The video {'used to say' if RECUT else 'says'} 1,711 claims were open (0:46) and the pull was 265 to 168 (1:52). It was {n(_ce['field'] + _cn['field'])}, and {pn} to {pe}. {HOW} "
+             f"The 3,617 and 6,267 proofs “holding up open claims” (0:53) {'were' if RECUT else 'are'} only those near a strong one. Counting every result with an open claim above it, it's {n(above('-1'))} and {n(above('1'))}. {'The video here now is the corrected one.' if RECUT else SOON}")
 # chapter 3: Equal's claims about coloring (pipeline/tug_equal.py, RESEARCH.md F10.4)
 EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
 _c = EQ3['groups']['coloring']
@@ -121,6 +125,7 @@ assert len(FD['people']) == 24 and all(len(p['eq']) + len(p['ne']) >= FD['min'] 
 before = open(os.path.join(out, 'index.html'), encoding='utf-8').read() if os.path.exists(os.path.join(out, 'index.html')) else ''   # the page this one replaces
 vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
 git = lambda *a: subprocess.run(['git', '-C', here, *a], capture_output=True, text=True, check=True).stdout.strip()
+status_sha = git('log', '-1', '--format=%H', '--', 'tour/status_1212.csv'); assert status_sha and not git('status', '--porcelain', '--', 'tour/status_1212.csv'), 'commit and push tour/status_1212.csv first'
 secs, nav = [], []
 ICON = {'share': '<path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
         'copy': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
@@ -165,7 +170,7 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'fix_say': fix_say, 'layer_say': layer_say, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'pull_say': pull_say, 'fix_say': fix_say, 'layer_say': layer_say, 'open_say': open_say, 'status_sha': status_sha, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'

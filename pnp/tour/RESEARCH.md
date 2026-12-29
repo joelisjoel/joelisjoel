@@ -655,7 +655,7 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 ## 9. The tug of war video (two minutes, Dec 29)
 
-- F9.1 The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 19:36 UTC (11:36am PT), with 13,224
+- F9.1 The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 12:56 UTC (4:56am PT; the file is stamped 19:36 UTC, F9.11), with 13,224
   claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991 of them came over from the older record at the split on
   Dec 7; the other 24,565 were added in the 5.5 days after it. Birth times are estimated from the record's numbering. [data]
 - F9.2 Who the claims cite. A claim cites a person when the surname stands in a run of names right before a year in its
@@ -668,24 +668,30 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   claim itself is open. [data]
 - F9.4 2,813 of the 25,556 claims sit under lines that follow Williams' algorithmic method (F2.28), by our reading of each line's own title
   (`CHAMPS` in `pipeline/build_tour_data.py`). [data]
-- F9.5 Pull on Dec 12: Equal 168, Not equal 265 (167.9 and 265.0), the sum of our strength score over each side's open claims. Effort and promise, not
-  evidence for either answer. [data]
+- F9.5 Pull on Dec 12: Equal 38, Not equal 170 (37.7 and 170.2), the sum of our strength score over each side's open claims. Effort and promise, not
+  evidence for either answer. **Corrected Dec 29** from 168 and 265 (F9.11). [data]
 - F9.6 From Dec 13, 7:16am PT to midnight PT on Dec 29, OpenGoat's log added 194,996 tasks. Settled on Dec 27 and 28, Pacific: Equal 7,092, Not equal
   6,595. Counted from the log for the daily video of Dec 29 (`tourvid/data/d1229.json`). [data]
-- F9.7 Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the
-  stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands are not "nothing open resting on them". Counted plainly (open, blocked, or
-  proved with any open or blocked claim above), at least 2,740 of Williams' 2,813 are in play (97%), 2,267 of the direct attack's 2,746 (83%) and 1,449 of faster algorithms' 2,398 (60%).
-  By the page's zones: Williams' method: 2,813 claims, 2,484 in play (88%). Direct
-  circuit and formula bounds: 2,746, 960 in play (35%). Algebraic circuits: 789, 340 in play. Proof complexity: 716, 411 in play. Meta-complexity: 95, 43
-  in play. Geometric complexity theory: no line, and no Not equal claim whose statement on the page names it (each is cut at 180 characters). For Equal:
-  faster algorithms 2,398, 884 in play (37%), 832 withdrawn (35%); existence without construction 147, 6 in play (4%), all six blocked. Together these lines hold 7,159 of
+- F9.7 Where each line of attack stands on Dec 12. In play, counted plainly = open, or a result with any open claim above it, near or far. **Corrected Dec 29,
+  twice** (tour/AUDIT.md): first the page's zones were read as "nothing open rests on the rest", then claims were counted as open that had already closed (F9.11). Williams' method: 2,813 claims,
+  2,736 in play (97%). Direct circuit and formula bounds: 2,746, 1,937 in play (71%), 621 of them on the field or in the end zone and 1,316 in the stands. Algebraic circuits: 789, 736 in play.
+  Proof complexity: 716, 647 in play. Meta-complexity: 95, 84 in play. Geometric complexity theory: no line, and no Not equal claim whose statement on the page names it (each is cut at 180
+  characters). For Equal: faster algorithms 2,398, 898 in play (37%); existence without construction 147, none in play. Together these lines hold 7,159 of
   Not equal's 12,332 claims and 2,545 of Equal's 13,224; the rest belong to lines no expert names in our sources. A claim belongs to a line by our reading of the line's own title
   (`CHAMPS` in `pipeline/build_tour_data.py`). [data]
-- F9.9 How much proved work sits under open claims, on Dec 12. **Directly under a claim still open** (the ends of the field's lines): Not equal 7,011 of 12,332 claims (57%), Equal
-  3,732 of 13,224 (28%; about 33% if the 1,774 rows of the automatic sweep are left out, F10.8). Counted other ways the gap stays: with any open or blocked claim above, at least 9,149 (74%)
-  and 5,362 (41%); in the page's end zones, where our score puts proofs that hold up a strong enough open claim (service 0.12 or more), 6,267 (51%) and 3,617 (27%). An end zone is a
-  score, not a plain count: never call it "proofs under an open claim". It shows how the two sides' work is arranged, not which answer is right. Tall towers stand on both sides: the
-  claims with the most others directly under them are Equal's (416 and 415). [data; the plain counts first made by the studio's checker]
+- F9.9 How many results sit under open claims, on Dec 12 (a result = proved, or for a few claims a question answered: the map marks both the same way; by their wording about 1 in 20 are answers).
+  **Directly under a claim still open** (the ends of the field's lines): Not equal 6,900 of 12,332 claims (56%), Equal 3,285 of 13,224 (25%). Counted other ways the gap stays: with any open claim
+  above, 9,180 (74%) and 4,934 (37%); in the page's end zones, where our score puts results that hold up a strong enough open claim (service 0.12 or more), 6,242 (51%) and 3,467 (26%).
+  An end zone is a score, not a plain count: never call it "proofs under an open claim". It shows how the two sides' work is arranged, not which answer is right. Tall towers stand on both sides:
+  the open claims with the most results directly under them are Equal's (405 and 393; Not equal's largest is 112). **Corrected Dec 29** from 7,011 and 3,732 (F9.11). [data]
+- F9.11 What the Dec 12 map got wrong, found Dec 29. OpenGoat's map file of that day is stamped 19:36 UTC, but no claim on it was filed after 12:47 UTC and none was settled after 12:56, on either
+  side: it shows the record at 12:56 UTC (4:56am PT). And it ran behind the task pages. All 2,831 claims it calls open or blocked were looked up one by one (`pipeline/fix_tug_status.py`,
+  `tour/status_1212.csv`). A claim counts as closed when its page has a dated verdict (proved or refuted) or a dated conclusion by 12:56 UTC. Of the 619 it calls open for Equal, 451 had closed
+  (235 proved, 211 answered, 5 refuted); of Not equal's 1,092, 355 had (233, 113, 9). All 1,120 it calls blocked (976 and 144) had been closed without a result: dead, not needed or superseded.
+  Another 23 and 175 open claims are moot or split up now, with no date; they are counted as open. If all of them had closed by then, the pull would be about 32 and 115 instead of 38 and 170, and the results directly under an open claim 3,065 and 6,299;
+  the shares in play (F9.7) and the results with any open claim above them would move by less than one point. The
+  closings have 117 and 105 different parents, and come in two waves: answers late on Dec 11, proofs in the last three hours. At least 14 and 28 claims filed by then weren't on the map (7 of the 14 were filed in its last ten seconds). That is a floor: a claim filed and closed again
+  quickly may be on no map we have. [data]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC
   (projects/pnp/tug1/data.json on the site, program `gct`). The two attacks that replaced the old programs have no line for it, and none of the 354 titles
   appears on the Dec 12 map word for word. So "no line of its own" is true only of the new map: say what the first one held. Work on the permanent and

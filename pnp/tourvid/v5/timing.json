@@ -60,9 +60,9 @@
     },
     {
      "id": "b4",
-     "text": "It has almost as many claims, and more than four in five are still in play. But over half of those sit further back, holding up weaker claims.",
+     "text": "It has almost as many claims, and about seven in ten are still in play. But most of those sit further back, holding up weaker claims.",
      "start": 43.0,
-     "speech": 8.192,
+     "speech": 7.808,
      "dur": 9.0
     },
     {
@@ -96,30 +96,30 @@
    "lines": [
     {
      "id": "c1",
-     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. At least six in ten of its claims are still in play.",
+     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. Over a third of its claims are still in play.",
      "start": 86.0,
-     "speech": 11.221333333333334,
-     "dur": 12.0
+     "speech": 10.730666666666666,
+     "dur": 11.5
     },
     {
      "id": "c2",
-     "text": "Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play.",
-     "start": 98.0,
-     "speech": 9.472,
-     "dur": 10.0
+     "text": "Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and none are still in play.",
+     "start": 97.5,
+     "speech": 9.088,
+     "dur": 9.5
     }
    ],
-   "dur": 22.0
+   "dur": 21.0
   },
   {
    "id": "c3",
    "title": "Side by side",
-   "start": 108.0,
+   "start": 107.0,
    "lines": [
     {
      "id": "d1",
      "text": "So here they are, side by side. Bright is still in play. It shows where the work is, not which line will win.",
-     "start": 108.0,
+     "start": 107.0,
      "speech": 6.570666666666667,
      "dur": 8.0
     }
@@ -129,19 +129,19 @@
   {
    "id": "c4",
    "title": "When?",
-   "start": 116.0,
+   "start": 115.0,
    "lines": [
     {
      "id": "e1",
      "text": "And when? In a 2019 poll, 84 of 124 people guessed before 2100. Peter Shor said nobody can see more than 30 years ahead.",
-     "start": 116.0,
+     "start": 115.0,
      "speech": 10.005333333333333,
      "dur": 10.5
     },
     {
      "id": "f1",
      "text": "Explore every line yourself, at joelisjoel.org/pnp. Next: what would answer it?",
-     "start": 126.5,
+     "start": 125.5,
      "speech": 6.613333333333333,
      "dur": 7.0
     }
@@ -149,6 +149,6 @@
    "dur": 17.5
   }
  ],
- "total": 133.5,
+ "total": 132.5,
  "hold": 6.0
 }

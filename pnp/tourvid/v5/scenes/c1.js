@@ -2,7 +2,7 @@
 import { F, C, seg, easeInOut, easeOut, lerp, fade, fmt, head, say, NOTRUTH, BAND, SUB, WIL, DIR, ALG, PCX, GCT, RED } from './lib.js';
 import { field, panel, zones, box, total, split, three } from './show.js';
 const AT = { quote: 5.1, first: 8.0, none: 10.9 };   // b7, from the words' own times
-const T_BACK = 4.7;   // b4: "over half of those"
+const T_BACK = 4.7;   // b4: "most of those"
 const grow = (t, a, b) => easeInOut(seg(t, a, b));
 const wil = [WIL, '1 · FOR NOT EQUAL', 'WILLIAMS’ METHOD'], dir = [DIR, '2 · FOR NOT EQUAL', 'HEAD ON'];
 // b1 (voice: "find a faster program" 2.1, "proves a limit" 4.8, "Lipton" 6.7)
@@ -14,7 +14,7 @@ function wilPlay(g, s) { const t = s.lt, k = fade(t, 3.8, 4.2); field(g, WIL, 1,
 // b3 (voice: "simple circuits" 2.3, "stronger" 3.9, "Gowers" 6.3)
 function direct(g, s) { const t = s.lt; field(g, DIR, grow(t, 0.6, 5.0));
   panel(g, ...dir, [['Show that simple circuits fail,', 1.9], ['then stronger ones, rung by rung.', 3.7]], ['“still the best way to go”', 'Timothy Gowers, 2012, on a direct attack', 6.9], t, [0.1]); total(g, DIR, grow(t, 0.6, 5.0), fade(t, 0.6, 1.0)); }
-// b4 (voice: "almost as many" 0.4, "four in five" 2.6, "over half" 4.7, "further back" 5.8, "weaker claims" 7.2)
+// b4 (voice: "almost as many" 0.4, "seven in ten" 2.6, "most of those" 4.7, "further back" 5.8, "weaker claims" 7.2)
 function dirPlay(g, s) { const t = s.lt, k = fade(t, 2.3, 2.7), m = fade(t, T_BACK, T_BACK + 0.4); field(g, DIR, 1, k > 0.5 ? { spot: new Set(DIR.play) } : {}); zones(g, DIR, k); box(g, DIR, 0.805, 0.99, m);
   panel(g, ...dir, [['Show that simple circuits fail,', -1], ['then stronger ones, rung by rung.', -1]], ['“still the best way to go”', 'Timothy Gowers, 2012, on a direct attack', -1], t, [-1]); total(g, DIR, 1, 1 - fade(t, 1.9, 2.3)); split(g, DIR, k * (1 - fade(t, T_BACK - 0.5, T_BACK - 0.1))); three(g, DIR, m, m); }
 // b5 (voice: "algebra version" 1.0, "in November" 2.5, "VP ≠ VNP" 6.5, "still checking" 8.7)

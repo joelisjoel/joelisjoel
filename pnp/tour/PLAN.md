@@ -259,7 +259,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   3,732. The same mix-up was live in chapter 5 ("nothing open resting on them", 88% against 35%) and in the two-minute video's label at 0:53. All three get dated corrections on
   the page today, and the audit of every number is in `tour/AUDIT.md`. New rule: a label names its basis.
   8:50am: chapter 5 and the two-minute video cut again with plain counts (v5: 2:19.5, v9: only the 58 frames under its label changed). Chapter 1's notes list every mark.
-  Next: chapter 4 goes live, then the two videos corrected in place, then chapter 1 (scenes drafted: "Is finding harder than checking?", told through prime numbers); chapter 1; Wednesday's daily and the rope's third update. Blocked: nothing.
+  9:12am: chapter 4 is live (site PR 102). Then a random sample of 60 claims showed that OpenGoat's map of Dec 12 ran behind its own task pages, so many claims our field draws as open had
+  already closed. All 2,831 it calls open or blocked were read, one page at a time. Corrected (tour/AUDIT.md, F9.11): pull 170 to 38, was 265 to 168; open 737 and 168, was 1,092 and 619.
+  Two wrong turns were caught in review first: counting to the file's stamp (19:36) on a map that stops at 12:56 UTC, and taking the later map's "last changed" as a closing time.
+  Lesson, now a rule: check a status from the map against the claims' own pages before it is said or drawn, at the moment the map shows.
+  Done: dated notes for the tug of war page, the tour and the project page; the field and its replay rebuilt (`pipeline/fix_tug_status.py`, `fix_tug_history.py`); chapters 4 and 5 and the
+  two-minute video re-voiced where a number moved, and rendering.
+  Next: the notes go live, then the redrawn field with the three videos in one pull request; chapter 1 on Wednesday; Wednesday's daily and the rope's third update. Blocked: nothing.
 
 - Tue Dec 29, 6:13am PT: Quality's three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
   25,556; the VP ≠ VNP card says the proofs are claimed and mathematicians are still checking; "settled" is explained beside the rope. Only those three

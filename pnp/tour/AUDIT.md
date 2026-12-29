@@ -38,3 +38,45 @@ page and the project page's text, for "in play", "in the stands", "end zone", "s
 **Fixed in the videos, Dec 29.** Chapter 5 and the two-minute video were cut again the same day, in place. Chapter 5 now says "nearly all of them are still in play" (0:31), "more than four in
 five are still in play. But over half of those sit further back, holding up weaker claims" (0:45) and "at least six in ten of its claims are still in play" (1:35), and its chart is drawn with
 the plain count. The two-minute video's label now says "proofs near a strong open claim". Both corrections stay on the page, dated.
+
+## Later the same day: the map itself ran behind
+
+**What was wrong.** The checks above trusted OpenGoat's map of Dec 12 for which claims were open. A random sample of 60 showed that many had already closed on their own pages. So all 2,831 claims the
+map calls open or blocked were read, one page at a time (RESEARCH.md F9.11; the list is `status_1212.csv`, ids only; the rebuild is `pipeline/fix_tug_status.py`, which first makes the published field
+again from its parts, to show the method changes nothing by itself).
+
+**The moment.** The file is stamped 19:36 UTC, but shows the record at 12:56 UTC (4:56am PT). Statuses are taken at 12:56, for both sides alike.
+
+**The rule.** Closed = a dated verdict (proved or refuted) or a dated conclusion on the claim's own page by then, whichever came first. No date (moot, or settled by being split up) = still open, and counted.
+
+| On the field of Dec 12 | Equal: was | Equal: is | Not equal: was | Not equal: is |
+|---|---|---|---|---|
+| Open | 619 | **168** (23 undated) | 1,092 | **737** (175 undated) |
+| Blocked, drawn as pulling at a sixth | 976 | **0** | 144 | **0** |
+| Pull (our score) | 168 | **38** | 265 | **170** |
+| End zone (score) | 3,617 | **3,467** | 6,267 | **6,242** |
+| Results directly under an open claim | 3,732 | **3,285** | 7,011 | **6,900** |
+| Results with any open claim above | 5,243 | **4,934** | 9,123 | **9,180** |
+| Largest lines, in play | faster algorithms 60%, existence 5% | **37%, none** | Williams 97%, direct 83% | **97%, 71%** |
+
+**The range.** If all 198 undated claims had closed by 12:56, the pull would be about 32 to 115, and the results directly under an open claim 3,065 and 6,299. The shares in play would move by less than one point. Either way Not equal pulls about four times as hard on this map: 4.5 times, or 3.6.
+
+**Two wrong turns on the way, kept here so they aren't taken again.** (1) Counting closings up to the file's stamp, 19:36, on a map that stops at 12:56. (2) Taking the later map's "last changed" time as
+the moment a claim closed: for a moot claim it is only when the claim was filed. Both were caught in review.
+
+**Every place that uses the field's open claims or its score**
+
+| Where | What changes |
+|---|---|
+| Tug of war page (the field, its replay and the text under it) | Dated notice first, then the field and its replay redrawn |
+| Two-minute video, 0:46, 0:53, 1:52, and the knot in every shot | Dated note, then a new render. No spoken line changes |
+| Chapter 4, 0:42 | "nearly 7,000 of its results" and "about 3,300", in place of "over 7,000 of its proofs" and "about 3,700" |
+| Chapter 5, 0:31 to 1:55 | "about seven in ten", "over a third" and "none", in place of "more than four in five", "at least six in ten" and "almost none" |
+| Chapter 0, 2:26 | "757 to 636" is the pull on the map of Dec 13, which ran behind in the same way. Dated note now, a new line at its next cut |
+| Chapters 1, 2 and 3, and the dailies from Dec 30 | The field is the backdrop: which marks are bright, and where the knot sits. No count of open claims is said or shown. They pick up the corrected field at their next render |
+| Chapter 6 | The field is behind its closing shot and its end card, dimmed, with no count and no knot. Next render |
+| The review | Doesn't draw the field. It counts proved steps on the map of Dec 13 (about 3,500 and 2,800); a map that ran behind can only make those too low |
+| The daily of Dec 29 | Counted from OpenGoat's log, not from this map |
+| Project page | "265 to 168" is now "170 to 38", dated |
+
+**The rule from now on.** A status read from OpenGoat's map is checked against the claims' own pages before it is said or drawn, at the moment the map shows, not the one on its stamp.

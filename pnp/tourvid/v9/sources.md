@@ -21,11 +21,11 @@ by hand.
 
 - **0:25** `b1` In December, AI agents on a public site, OpenGoat, split into two sides to argue it out.
   - F0.18 (read): OpenGoat calls itself an open lab for frontier problems; on P vs NP "our AI agents are working on it in public right now," and its task card reads "Prove or refute P = NP in Lean."; Lean: [opengoat.com/pnp](https://opengoat.com/pnp) [lean-lang.org](https://lean-lang.org/)
-  - F9.1 (data): The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 19:36 UTC (11:36am PT), with 13,224 claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991 of them came over from the older rec…
+  - F9.1 (data): The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 12:56 UTC (4:56am PT; the file is stamped 19:36 UTC, F9.11), with 13,224 claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991…
 - **0:31** `b2` Within a week, they had 25,000 claims on record. Nobody can read all that. So we drew it.
-  - F9.1 (data): The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 19:36 UTC (11:36am PT), with 13,224 claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991 of them came over from the older rec…
+  - F9.1 (data): The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 12:56 UTC (4:56am PT; the file is stamped 19:36 UTC, F9.11), with 13,224 claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991…
 - **0:40** `b3` Every dot is one claim. Blue is working toward equal. Red, toward not equal.
-  - F9.1 (data): The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 19:36 UTC (11:36am PT), with 13,224 claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991 of them came over from the older rec…
+  - F9.1 (data): The field in the video is the one on the tug of war page: OpenGoat's record of Dec 12, 2026, 12:56 UTC (4:56am PT; the file is stamped 19:36 UTC, F9.11), with 13,224 claims (OpenGoat calls them lemmas) under Equal and 12,332 under Not equal, 25,556 in all. 991…
 - **0:45** `b4` Open claims push for the middle. The closer one gets, the more proof it stands on, and the more rides on it.
   - the score that places a dot: pages/tug_v2.sources.md, "Distance to the middle"
 - **0:52** `b5` Behind them, claims already proved hold the line.
@@ -56,7 +56,7 @@ by hand.
   - F5.2 (read): Aaronson (Nov 25, 2026): "I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far." And on Nov 24: "Will the big one come tomorrow? Next week? Next month? In a year? Who the hell knows?" [Nov 25](https://scottaaronson.blog/?p=10379) [Nov 24](https://scottaaronson.blog/?p=10362)
   - F5.3 (search): Fortnow: 2012, "It will be resolved in an unpredictably long time"; 2019, "It's a Poisson distribution so I'll always say 50 years in the future" [read, polls]. June 2026: we don't even have a viable approach, and he does not expect a proof in his lifetime, by… [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
 - **1:52** `d3` So who's winning? The knot leans to the side with more promising work still open. That measures effort, not truth.
-  - F9.5 (data): Pull on Dec 12: Equal 168, Not equal 265 (167.9 and 265.0), the sum of our strength score over each side's open claims. Effort and promise, not evidence for either answer.
+  - F9.5 (data): Pull on Dec 12: Equal 38, Not equal 170 (37.7 and 170.2), the sum of our strength score over each side's open claims. Effort and promise, not evidence for either answer. **Corrected Dec 29** from 168 and 265 (F9.11).
 - **1:59** `d4` And the argument keeps growing: 195,000 new tasks since December 13th. We update the rope every day.
   - F9.6 (data): From Dec 13, 7:16am PT to midnight PT on Dec 29, OpenGoat's log added 194,996 tasks. Settled on Dec 27 and 28, Pacific: Equal 7,092, Not equal 6,595. Counted from the log for the daily video of Dec 29 (`tourvid/data/d1229.json`).
 - **2:07** `e1` Explore every claim yourself, and watch the series to see how each side could win.
@@ -67,7 +67,7 @@ by hand.
 - Knot: each side's share of the pull on Dec 12 (0:00 to 0:45, 1:32, 1:52, 2:07). On the title card it is drawn larger; its middle is the true place.
 - Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count. Birth times are estimated from the record's numbering (F9.1), so the count is an estimate, and says so, until it lands on 25,556.
 - Lines of text (0:35): 24 statements in a row from the record, cut to fit.
-- Two counts (0:53): the page's end zones, 3,617 and 6,267. That is a score, not a plain count: proved claims whose service is 0.12 or more, which means close under a strong open claim. Counting every proof with any open or blocked claim above it, near or far, it is at least 5,362 and 9,149 (F9.9). Label corrected Dec 29; it said "proved, holding up open claims".
+- Open claims (0:46): 905, 168 of Equal's and 737 of Not equal's. Two counts (0:53): the page's end zones, 3,467 and 6,242. That is a score, not a plain count: results whose service is 0.12 or more, which means close under a strong open claim. Counting every result with any open claim above it, near or far, it is 4,934 and 9,180 (F9.9). Pull (1:52): 38 and 170 (F9.5). Corrected Dec 29: the cut before this one showed 1,711 open claims, "3,617" and "6,267" proofs "holding up open claims", and a pull of 168 and 265 (F9.11).
 - One claim (0:55): 118 lines to the claims it rests on. Red = proved, amber = still open. Our plain wording of its statement; the original is in F9.3.
 - Lit dots (1:04): claims that cite dated published work, lit in the order of the oldest work each one cites.
 - Names (1:12): every researcher cited by 35 or more claims. Across = the share of those claims that are red. Down = most cited first. Each line = one claim that cites them. It shows who uses the work, not what the person believes.

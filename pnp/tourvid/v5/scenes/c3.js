@@ -8,6 +8,6 @@ function chart(g, s) {
     g.with(c => { c.fillStyle = l.col; c.globalAlpha = 1; c.fillRect(d > 0 ? x0 : x0 - p, y + 20, p, 20); c.globalAlpha = 0.32; c.fillRect(d > 0 ? x0 + p : x0 - w, y + 20, w - p, 20); });
     say(g, l.n ? fmt(l.n) : '0', x0 + d * (w + 14), y + 31, { align: al, size: 28, color: C.fg, alpha: a }); });
   const b = fade(t, 2.1, 2.5); head(g, 'WHERE THE WORK IS, NOT WHO WILL WIN', 960, BAND, 92, { color: C.amber, alpha: fade(t, 3.8, 4.2) });
-  say(g, 'claims on each line, Dec 12. Bright = still in play: open, blocked, or proved under one that is', 960, SUB, { color: C.muted, alpha: b });
+  say(g, 'claims on each line, Dec 12. Bright = still in play: open, or a result under a claim that is', 960, SUB, { color: C.muted, alpha: b });
 }
 export default { id: 'c3', shots: { d1: [chart] } };
