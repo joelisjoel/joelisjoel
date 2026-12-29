@@ -97,8 +97,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     the chapters came on Dec 26 and 27; drafts go on the site without waiting for a yes.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked). Done Dec 26
     (6e101fe): steps 1–3, 6 and 7 run; new `fetch_roots.sh`, `news_v2.py`, `preview_tour.py`.
-13. **Daily videos, Dec 29 to Jan 4** (asked for on the desk, Dec 28: "Make a new daily update and charter a week of updates.
-    Make the daily update the lead video in the page."). About a minute each, one folder a day in `tourvid/` (`d1229` …), built with
+13. **Daily videos, Dec 29 to Jan 4** (Joel, Dec 28). The daily leads the project page. About a minute each, one folder a day in `tourvid/` (`d1229` …), built with
     `_gen/daily.py`, `src/daily.js`, `tools/daily.sh`; `pipeline/site_daily.py` puts one on the page and in What's new. Each opens
     with the rope (settled since Dec 27, through the day before), asks one question and zooms in on one real lemma:
     - Tue Dec 29: Where did the new work go? Our own map of sides (`pipeline/side_map.py`, `daily_map.py`).
@@ -236,7 +235,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Chapter 2 is re-cut on the field, "Why most experts say not equal" (`tourvid/v2`, 2:17, was 3:27): 124 poll answers as dots, the ladder of circuits
   with Not equal's claims lit rung by rung, the barriers on the map, and one claim that asks for both of the 1975 worlds (RESEARCH.md F10.1 to F10.3).
   The rung counts are "at least", on screen too: 10,174 of 12,332 statements could be read. Comments here and on the site no longer quote anyone's notes.
-  Next: chapter 2's site draft; the reviews of 88, 95 and chapter 2; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
+  6:20am: chapter 5 has its pass; chapter 2 is up as site PR 97. Merge order: 88 (its recheck is pending), 91, 95, 97.
+  Next: the reviews of 88 and 97, then the merges; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
   after midnight. Blocked: nothing.
 - Tue Dec 29, 5:31am PT, iteration 32: chapter 5 is re-cut on the field, with its new title, "Each side's best shot" (`tourvid/v5`, 2:19, was 3:15).
   Each line of attack lights up where its claims stand on the tug of war page's own field. What that shows, and the old charts didn't: nearly nine in
