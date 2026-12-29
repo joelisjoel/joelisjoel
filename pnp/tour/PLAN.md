@@ -211,6 +211,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     guh-SARSH), and that is a real person's name, so this is a real fix. In the same cut, everything else in `tourvid/_gen/NAMES.md` for those chapters,
     the wording that takes unsourced names out of the voice, the gentler mix if it has been OKed by then, chapter 5's end card (it still names
     chapter 6's old title) and 17c's titles where they fit. One cut for all of it, not one per fix. Chapter 0 waits for the rope's first week (Jan 3).
+    Agreed with the studio Dec 28: one Quality pass for the four; the gentler mix only with an explicit OK by render time; replace the site's files, add no
+    copies, and report the size added. The new wording and voicing can start tonight; the site change goes up after the rope's.
 
 ## Log (newest first)
 
