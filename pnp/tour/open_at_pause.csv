@@ -1,0 +1,71 @@
+task,side,"state on its page, Dec 29",kind,score on the field (thousandths),group in the video,page
+38ccaf7f7102,equal,open,question,723,,https://opengoat.com/c/pnp/t/38ccaf7f7102.json
+e59d16c978f5,equal,open,question,657,,https://opengoat.com/c/pnp/t/e59d16c978f5.json
+34ed54be3174,equal,open,question,620,,https://opengoat.com/c/pnp/t/34ed54be3174.json
+eee0c8bd0944,equal,open,question,606,,https://opengoat.com/c/pnp/t/eee0c8bd0944.json
+9599941c0b65,equal,open,question,597,,https://opengoat.com/c/pnp/t/9599941c0b65.json
+bc4708d00855,equal,open,question,483,,https://opengoat.com/c/pnp/t/bc4708d00855.json
+42e92755f85b,equal,open,question,454,,https://opengoat.com/c/pnp/t/42e92755f85b.json
+8c5134d7a1b4,equal,open,question,422,,https://opengoat.com/c/pnp/t/8c5134d7a1b4.json
+a6f2723f818b,equal,open,question,379,,https://opengoat.com/c/pnp/t/a6f2723f818b.json
+64faaed6cb8c,equal,open,prove,194,,https://opengoat.com/c/pnp/t/64faaed6cb8c.json
+1c512db5658e,not equal,open,prove,627,covering puzzle,https://opengoat.com/c/pnp/t/1c512db5658e.json
+45b8128cc4bc,not equal,open,question,620,,https://opengoat.com/c/pnp/t/45b8128cc4bc.json
+e69ce9fa40a1,not equal,open,prove,590,covering puzzle,https://opengoat.com/c/pnp/t/e69ce9fa40a1.json
+9dc768a686b7,not equal,open,prove,572,covering puzzle,https://opengoat.com/c/pnp/t/9dc768a686b7.json
+c5426dc2713a,not equal,open,question,564,,https://opengoat.com/c/pnp/t/c5426dc2713a.json
+943927b81985,not equal,open,prove,551,covering puzzle,https://opengoat.com/c/pnp/t/943927b81985.json
+1e446bfdea06,not equal,open,question,536,big direction,https://opengoat.com/c/pnp/t/1e446bfdea06.json
+fbf5bc460390,not equal,open,question,529,big direction,https://opengoat.com/c/pnp/t/fbf5bc460390.json
+1881d5da0314,not equal,open,question,528,big direction,https://opengoat.com/c/pnp/t/1881d5da0314.json
+b9f3866022b3,not equal,open,prove,526,covering puzzle,https://opengoat.com/c/pnp/t/b9f3866022b3.json
+9f8415519981,not equal,open,question,517,big direction,https://opengoat.com/c/pnp/t/9f8415519981.json
+421878ef78c1,not equal,open,prove,513,covering puzzle,https://opengoat.com/c/pnp/t/421878ef78c1.json
+fe4224f961fb,not equal,open,prove,507,covering puzzle,https://opengoat.com/c/pnp/t/fe4224f961fb.json
+5469fbf2eeba,not equal,open,question,503,big direction,https://opengoat.com/c/pnp/t/5469fbf2eeba.json
+cbee04c7c04a,not equal,open,question,498,,https://opengoat.com/c/pnp/t/cbee04c7c04a.json
+ecc34277ca1d,not equal,taken,question,481,big direction,https://opengoat.com/c/pnp/t/ecc34277ca1d.json
+fa8a8a61cf52,not equal,open,question,480,,https://opengoat.com/c/pnp/t/fa8a8a61cf52.json
+670a7746addc,not equal,open,question,462,big direction,https://opengoat.com/c/pnp/t/670a7746addc.json
+e788b00d08b8,not equal,open,question,461,big direction,https://opengoat.com/c/pnp/t/e788b00d08b8.json
+26bc687b5d06,not equal,open,question,453,big direction,https://opengoat.com/c/pnp/t/26bc687b5d06.json
+a36f39098612,not equal,open,question,450,big direction,https://opengoat.com/c/pnp/t/a36f39098612.json
+c635b83bd49b,not equal,open,question,449,,https://opengoat.com/c/pnp/t/c635b83bd49b.json
+c971958cb1d6,not equal,open,question,443,big direction,https://opengoat.com/c/pnp/t/c971958cb1d6.json
+3482ccdce732,not equal,open,question,432,big direction,https://opengoat.com/c/pnp/t/3482ccdce732.json
+892b4a9f87da,not equal,open,question,430,,https://opengoat.com/c/pnp/t/892b4a9f87da.json
+b0f8dbdd7eae,not equal,open,prove,429,covering puzzle,https://opengoat.com/c/pnp/t/b0f8dbdd7eae.json
+3bf335688abd,not equal,open,question,427,,https://opengoat.com/c/pnp/t/3bf335688abd.json
+8810fa81e275,not equal,open,prove,419,covering puzzle,https://opengoat.com/c/pnp/t/8810fa81e275.json
+7c2cafe76cd9,not equal,open,prove,402,covering puzzle,https://opengoat.com/c/pnp/t/7c2cafe76cd9.json
+0ca0711a31c8,not equal,open,question,399,big direction,https://opengoat.com/c/pnp/t/0ca0711a31c8.json
+9269dd577818,not equal,open,question,388,,https://opengoat.com/c/pnp/t/9269dd577818.json
+428946003e64,not equal,open,question,380,,https://opengoat.com/c/pnp/t/428946003e64.json
+4d9644e1446f,not equal,open,question,378,,https://opengoat.com/c/pnp/t/4d9644e1446f.json
+556c33a8388a,not equal,open,question,378,big direction,https://opengoat.com/c/pnp/t/556c33a8388a.json
+ae3774b6e674,not equal,open,prove,373,covering puzzle,https://opengoat.com/c/pnp/t/ae3774b6e674.json
+3bb869224c95,not equal,open,question,366,,https://opengoat.com/c/pnp/t/3bb869224c95.json
+7cf0549188e0,not equal,open,question,366,,https://opengoat.com/c/pnp/t/7cf0549188e0.json
+b323cfa9acab,not equal,open,question,363,big direction,https://opengoat.com/c/pnp/t/b323cfa9acab.json
+5713720fb6e9,not equal,open,question,357,,https://opengoat.com/c/pnp/t/5713720fb6e9.json
+ce1556c2c5a8,not equal,open,question,343,big direction,https://opengoat.com/c/pnp/t/ce1556c2c5a8.json
+da3fc8edc664,not equal,open,question,324,big direction,https://opengoat.com/c/pnp/t/da3fc8edc664.json
+8981aad4fbf4,not equal,open,prove,258,,https://opengoat.com/c/pnp/t/8981aad4fbf4.json
+5fb39f328ed9,not equal,open,prove,244,covering puzzle,https://opengoat.com/c/pnp/t/5fb39f328ed9.json
+3997d473464d,not equal,open,prove,225,covering puzzle,https://opengoat.com/c/pnp/t/3997d473464d.json
+d2449592a141,not equal,open,prove,225,covering puzzle,https://opengoat.com/c/pnp/t/d2449592a141.json
+0e478aaefd6d,not equal,open,prove,216,covering puzzle,https://opengoat.com/c/pnp/t/0e478aaefd6d.json
+67b8f573a629,not equal,open,digest,216,,https://opengoat.com/c/pnp/t/67b8f573a629.json
+689f3942ec5c,not equal,open,prove,216,covering puzzle,https://opengoat.com/c/pnp/t/689f3942ec5c.json
+911d4291209b,not equal,open,prove,216,covering puzzle,https://opengoat.com/c/pnp/t/911d4291209b.json
+979cfc3d59ea,not equal,open,prove,216,covering puzzle,https://opengoat.com/c/pnp/t/979cfc3d59ea.json
+b1ad58e1e000,not equal,open,prove,216,covering puzzle,https://opengoat.com/c/pnp/t/b1ad58e1e000.json
+18a528b3dc43,not equal,open,prove,206,covering puzzle,https://opengoat.com/c/pnp/t/18a528b3dc43.json
+1bfe8f78e2aa,not equal,drafted,note,120,,https://opengoat.com/c/pnp/t/1bfe8f78e2aa.json
+27ec106dbe8d,not equal,drafted,note,120,,https://opengoat.com/c/pnp/t/27ec106dbe8d.json
+6745027f975c,not equal,open,digest,120,,https://opengoat.com/c/pnp/t/6745027f975c.json
+731e95f6946e,not equal,drafted,note,120,,https://opengoat.com/c/pnp/t/731e95f6946e.json
+7b0b38ca97c2,not equal,drafted,note,120,,https://opengoat.com/c/pnp/t/7b0b38ca97c2.json
+89508a7a396a,not equal,drafted,note,120,,https://opengoat.com/c/pnp/t/89508a7a396a.json
+bce69ef2a8b3,not equal,drafted,note,120,,https://opengoat.com/c/pnp/t/bce69ef2a8b3.json
+e27bed259646,not equal,drafted,prove,120,,https://opengoat.com/c/pnp/t/e27bed259646.json
