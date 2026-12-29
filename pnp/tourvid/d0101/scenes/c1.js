@@ -15,6 +15,6 @@ function oct(g, s) { const t = s.lt, a = fade(t, 1.9, 2.3); back(g); year(g, { k
 function sat(g, s) { const t = s.lt, a = fade(t, 1.0, 1.4); back(g); year(g, { shown: t > 0.4 ? 2 : 1, on: t > 0.4 ? 1 : 0 }); card(g, 1, 'LATE OCTOBER', 'CLAIMED: A FASTER WAY TO SOLVE SAT', ['OpenAI and Anthropic, each in a preprint'], a);
   head(g, 'NOWHERE NEAR FAST ENOUGH', 960, BAND, 104, { color: C.amber, alpha: fade(t, 9.4, 9.8) }); say(g, 'to settle P vs NP it would have to be fast on every input', 960, SUB, { color: C.muted, alpha: fade(t, 9.4, 9.8) }); }
 // b3 (voice: "November" 0.4, "claimed" 2.1, "a cousin" 3.3, "even if it holds" 6.2, "stays open" 8.3)
-function vp(g, s) { const t = s.lt, a = fade(t, 1.3, 1.7); back(g); year(g, { shown: t > 0.5 ? 4 : 2, on: t > 0.5 ? 3 : 1 }); card(g, 3, 'NOVEMBER 23', 'CLAIMED: VP IS NOT VNP', ['P vs NP’s cousin, about formulas', 'mathematicians are still checking'], a);
+function vp(g, s) { const t = s.lt, a = fade(t, 1.3, 1.7); back(g); year(g, { shown: t > 0.5 ? 4 : 2, on: t > 0.5 ? 3 : 1 }); card(g, 3, 'NOVEMBER 23', 'CLAIMED: VP IS NOT VNP', ['P vs NP’s cousin, about formulas', 'no word yet that experts have finished checking'], a);
   head(g, 'P VS NP STAYS OPEN', 960, BAND, 112, { color: C.amber, alpha: fade(t, 7.6, 8.0) }); }
 export default { id: 'c1', shots: { b1: [oct], b2: [sat], b3: [vp] } };

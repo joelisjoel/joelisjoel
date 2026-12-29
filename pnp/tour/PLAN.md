@@ -232,6 +232,18 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 9:30am PT: chapter 4's new cut and both dated corrections are live (site PR 102; the live file is the passed one, played on desktop
+  and iPhone 13).
+  - **Found: "open" on the field runs behind.** The field takes every status from OpenGoat's map file of Dec 12, 19:36 UTC. On the task pages, 25 of
+    60 of its open claims (picked at random) had already been closed, 3 to 23 hours earlier. So every "still open" and "in play" is a count of the map, not of
+    that day. Being fixed: `pipeline/recount_open.py` reads the page of each open or blocked claim (2,831, one at a time) and counts again. It
+    reproduces every number of `tour/AUDIT.md` exactly before the new statuses go in.
+  - **Next, in order:** the exact recount; then chapter 5 and the two-minute video in place, with a dated note on "open" everywhere the field's status is
+    used (chapter 4's 0:42 too, the tug of war page too), one site PR. Chapter 1's re-cut is checked (0 fails) and waits for tomorrow.
+  - **Drafted:** the dailies of Dec 31 (`d1231`, one missing pair of brackets) and Jan 1 (`d0101`, the year). Both are closed after midnight with fresh
+    data. Before Jan 1 is published, look again for news on VP vs VNP and for the four milestones in the record's articles.
+  - **For Jan 2, "Which ideas get the most work?":** since Sunday, half of Equal's settled work hangs from five questions; Not equal's top five hold 5 in 100 of
+    its own. Counted by climbing each task's parents to the question under the root. Read the big questions' pages first.
 - Tue Dec 29, 8:03am PT: the new endings, chapter 5 and chapter 2 are live on the field (site PRs 88, 91, 95 and 97, each passed, merged and played live on
   desktop and phone). Chapter 3, "Why take equal seriously?" (`tourvid/v3`, 2:14, was 3:31), is in its second review (site PR 99).
   **A mistake of ours, found while planning chapter 4:** the page and chapter 4's video say Equal's steps are shown false far more often than Not equal's.
