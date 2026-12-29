@@ -40,7 +40,7 @@ function built(g, s) {
   [[MARK.clock, '1', 1.6], [MARK.machine, '2', 4.0]].forEach(([u, n, w]) => { const a = fade(t, w), [x, y] = ring(g, u, cam, { r: 20, a }); plate(g, x + 26, y - 21, 40, 42, { a: 0.95 * a }); head(g, n, x + 46, y + 2, 48, { color: C.amber, alpha: a }); });
   card(g, 'FOR THREE-COLORING', 'BUILT AND CHECKED', fade(t, 0.3)); const item = (n, s1, s2, y, a, col) => { head(g, n, X0, y, 64, { align: 'left', color: col, alpha: a }); say(g, s1, X0 + 56, y - 18, { align: 'left', size: 38, weight: 700, alpha: a }); say(g, s2, X0 + 56, y + 28, { align: 'left', size: 32, color: col, alpha: a }); };
   item('1', 'If it’s fast, then P = NP', 'proved December 8', 386, fade(t, 1.6), C.eq); item('2', 'It keeps up with every program', 'proved in parts, by December 9', 490, fade(t, 4.0), C.eq); item('3', 'It’s fast', 'open: nobody has proved it', 594, fade(t, 6.2), C.amber);
-  head(g, 'P = NP, RESTING ON ONE MACHINE', 960, BAND, 104, { alpha: fade(t, 4.6, 5.0) * (1 - fade(t, 6.2, 6.5)) }); head(g, 'MISSING: PROOF THAT IT’S FAST', 960, BAND, 104, { color: C.amber, alpha: fade(t, 6.5, 6.9) }); say(g, 'ringed: OpenGoat’s two proofs, checked in Lean; a known construction, not new math', 960, SUB, { size: 30, color: C.muted, alpha: fade(t, 1.8) });
+  head(g, 'IF IT’S FAST, THEN P = NP', 960, BAND, 104, { alpha: fade(t, 4.6, 5.0) * (1 - fade(t, 6.2, 6.5)) }); head(g, 'MISSING: PROOF THAT IT’S FAST', 960, BAND, 104, { color: C.amber, alpha: fade(t, 6.5, 6.9) }); say(g, 'ringed: OpenGoat’s two proofs, checked in Lean; a known construction, not new math', 960, SUB, { size: 30, color: C.muted, alpha: fade(t, 1.8) });
 }
 // d4 (voice: "Knuth believes" 0.9, "a fast method exists" 3.9, "whether or not" 5.5)
 function knuth(g, s) {

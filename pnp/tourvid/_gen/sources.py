@@ -26,13 +26,13 @@ MARKS = {'v2': [
  'v3': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
     'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.',
-    'The small map (0:14): Nevada\'s 17 counties, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.',
+    'The small map (0:14): Nevada\'s 16 counties and Carson City, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.',
     'Coloring (0:14 to 0:31): claims whose own statement mentions coloring, at least: 1,991 for Equal (8,121 of 13,224 statements read) and 71 for Not equal (10,174 of 12,332 read), each cut at 180 characters (F10.4).',
     'Two rings (0:38): two steps behind the 2002 test for primes, proved again in OpenGoat\'s record on Dec 10 (F10.7). Then the 66 claims, at least, that mention SAT or satisfiability.',
     'Levin\'s schedule (0:46 to 1:19): worked out in the scene from the rule in OpenGoat\'s record (F10.6). One row = one round, eight shown; width = steps, on one scale (1, 3, 7 ... 255 steps); one block = one program\'s turn: half the round, a quarter, an eighth and so on. Amber = the fifth program. The boxed turn is its first of 8 steps; the eight rounds add up to 502 steps. 128 = the most that number can be over any need (F10.6).',
     'Bright marks behind it: 147 claims under Levin\'s search and existence without construction (F9.7). Rings 1 and 2 (1:21): the two proofs of F10.5.',
-    'White marks (1:37): every claim the record shows false, 516 for Equal and 74 for Not equal (F10.8), drawn larger than on the page.',
-    'Linear programs (1:46): 25 claims, at least, on that line; the ring = the question they start from (F10.8).'],
+    'All of Equal lit (1:37): every claim on its side, 13,224. None gives a fast method for three-coloring: one that is proved would settle P vs NP, which is open (F0.1).',
+    'Linear programs (1:45): 25 claims, at least, on that line; the ring = the question they start from (F10.8).'],
  'v4': [
     'Cards (0:17): inputs of five bits in counting order; the red one, 10110, is the example that fails. A method that fails on one input is refuted.',
     'Two grids (1:10): one square = 1 in 100 settled steps; amber = shown false, rounded to whole squares and counted from the first square. The exact rates stand beside them.',

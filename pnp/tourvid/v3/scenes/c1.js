@@ -8,8 +8,8 @@ function nevada(g, x, y, w, h, k, a) { if (a <= 0) return; const [x0, y0, x1, y1
 function puzzle(g, s) {
   const t = s.lt, k = easeInOut(seg(t, 0.4, 6)), on = CEQ.u.slice(0, Math.ceil(CEQ.n * k)); F.draw(g, { cam: BLUE, lit: new Set(on), dim: lerp(0.5, 0.12, fade(t, 0, 1)), a: { ...NOTRUTH, links: 1.6 }, side: { '1': 0.45 }, boost: 1.4 }); glow(g, on, BLUE, { r: 2.2 }); floor(g);
   card(g, 'REASON 1', 'ONE PUZZLE', fade(t, 0.3)); nevada(g, 1540, 262, 250, 378, seg(t, 2.2, 5.0), fade(t, 1.4));
-  ['Color a map with', 'three colors, so that', 'no neighbors match.'].forEach((r, i) => say(g, r, 1112, 392 + i * 56, { align: 'left', size: 38, alpha: fade(t, [1.9, 2.7, 4.0][i]) })); say(g, 'Nevada’s 17 counties', 1112, 612, { align: 'left', size: 30, color: C.muted, alpha: fade(t, 1.6) });
-  head(g, 'FAST ON EVERY MAP?', 960, BAND, 104, { alpha: fade(t, 5.9, 6.3) * (1 - fade(t, 7.5, 7.7)) }); head(g, 'THEN P = NP', 960, BAND, 118, { color: C.eq, alpha: fade(t, 7.7, 8.0) });
+  ['Color a map with', 'three colors, so that', 'no neighbors match.'].forEach((r, i) => say(g, r, 1112, 392 + i * 56, { align: 'left', size: 38, alpha: fade(t, [1.9, 2.7, 4.0][i]) })); say(g, 'Nevada, by county', 1112, 612, { align: 'left', size: 30, color: C.muted, alpha: fade(t, 1.6) });
+  head(g, 'FAST ON EVERY MAP?', 960, BAND, 104, { alpha: fade(t, 5.9, 6.3) * (1 - fade(t, 7.4, 7.6)) }); head(g, 'IF IT’S FAST ON EVERY MAP, P = NP', 960, BAND, 104, { color: C.eq, alpha: fade(t, 7.6, 7.9) });
 }
 // b2 (voice: "nearly two thousand" 2.0, "for not equal" 4.9, "71" 6.5): both sides at once
 function both(g, s) {

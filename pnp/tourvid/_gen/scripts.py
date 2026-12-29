@@ -108,7 +108,7 @@ V['v3'] = ('Why take equal seriously?', [   # the Dec 29 re-cut: the tug of war 
   L('d3', 'OpenGoat\'s agents built it for three-coloring. By December 9, every part was checked by machine. What\'s missing is a proof that it\'s fast.', say='Open Goat\'s agents built it for three-coloring. By December ninth, every part was checked by machine. What\'s missing is a proof that it\'s fast.'),  # F10.5
   L('d4', 'Donald Knuth believes P = NP in just that sense. A fast method exists, whether or not anyone ever knows it.')]),  # F3.7, F3.8
  ('c4', 'The catch', [
-  L('e1', 'Now the catch. Equal\'s claims get shown false far more often: 516 of them, against 74 for not equal.', say='Now the catch. Equal\'s claims get shown false far more often: five hundred and sixteen of them, against seventy-four for not equal.'),  # F10.8
+  L('e1', 'Now the catch. Equal\'s side has over 13,000 claims, and none of them gives a fast method for that puzzle.', say='Now the catch. Equal\'s side has over thirteen thousand claims, and none of them gives a fast method for that puzzle.'),  # F0.1, F10.4
   L('e2', 'And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In 2012, that was proved impossible.', say='And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In twenty twelve, that was proved impossible.')]),  # F3.3, F3.16
  ('c5', 'Where that leaves it', [
   L('f1', 'So equal has serious reasons, and no proof.'),  # F0.1

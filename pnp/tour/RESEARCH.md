@@ -707,8 +707,11 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   ([6df1af7b1465](https://opengoat.com/c/pnp/t/6df1af7b1465.json), 4:36am PT) and the harder direction of the binomial test behind it
   ([a615f40caad2](https://opengoat.com/c/pnp/t/a615f40caad2.json), 4:46am PT). Not the whole theorem. At least 66 of Equal's claims on the Dec 12 field mention SAT or
   satisfiability. [data; read on Dec 29]
-- F10.8 Claims shown false on the Dec 12 field: 516 of Equal's 13,224 (3.9%) and 74 of Not equal's 12,332 (0.6%), about seven times as many. Being shown false says
-  nothing about which side is right: a claim that a method works can fail on one example. OpenGoat's Equal line on linear programs (`LINE-E05`) names the 2012 result
+- F10.8 Claims shown false on the Dec 12 field: 516 of Equal's 13,224 and 74 of Not equal's 12,332. **The gap is not about ideas.** Read one by one on Dec 29
+  (`pipeline/tug_refuted.py`), 460 of Equal's 516 are one automatic sweep: "Relation N on k classes equals (or differs from) the set of 0/1 points of its hull modulo m", a small
+  yes-or-no check asked for many tables in turn. Without it there are 56, against 74 for Not equal, which has no such sweep. "Shown false" can also be good news: some of the
+  statements begin "It is false that", so refuting one proves the claim inside it. Don't compare these totals as a sign of how either side is doing. [data, read]
+  OpenGoat's Equal line on linear programs (`LINE-E05`) names the 2012 result
   (F3.16) as its barrier and asks whether a linear program could decide such a problem without describing it. It was open on Dec 12 and closed on Dec 15 by an
   informal reading ([7265dca6afb5](https://opengoat.com/c/pnp/t/7265dca6afb5.json)). At least 25 claims follow that line. [data; read on Dec 29]
 
@@ -716,8 +719,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:
 
-- Equal: 14,152 proved and 1,131 refuted, so 1,131 / 15,283 = 7.4 in 100 of those were shown false.
-- Not equal: 14,793 proved and 181 refuted, so 181 / 14,974 = 1.2 in 100.
+- Not used any more (Dec 29): the rates of steps shown false (Equal 1,131 of 15,283, Not equal 181 of 14,974). Most of Equal's are one automatic sweep of small
+  checks, so the gap says nothing about the two styles (F10.8). The page now carries a correction, and chapter 4's next cut drops the line.
 
 ## What each mark shows
 
@@ -772,10 +775,8 @@ and is not in this file.
   counting problems, with limits (F3.14); relativization and algebrization (F2.16, F2.18); circuits without NOT
   (F2.22); Levin's search (F3.13). Barrier notes quoted from a line (Grigoriev 2001; Kabanets and Impagliazzo
   2003; Immerman 1986, Vardi 1982) are the fleet's own, and the page says so.
-- C7 Chapter 4's rate of steps shown false (refuted ÷ (proved + refuted), per side) is computed in the page from
-  `tour.json`. The record can't say how a step died: only 22 of the 1,312 refuted steps on the two sides carry a
-  title. So the page doesn't claim the Equal steps died by counterexample. It says the rates fit the two styles, with
-  the caveat that most steps are small checks inside larger lines. The two examples of the styles are OpenGoat's own
+- C7 Corrected Dec 29. Chapter 4 compared the rates of steps shown false, per side, and said they fit the two styles. The map file has no text for those steps, and
+  reading them one by one shows most of Equal's are a single sweep of small checks (F10.8). The two examples of the styles are OpenGoat's own
   news: A-404 (Dec 17, a graph of at most sixteen dots beats a candidate three-colouring test) and A-423 (Dec 21, a
   ceiling on a classic formula-size method, likely Khrapchenko's, C2). Narration facts: F4.1–F4.5, F1.8, F2.16–F2.18,
   F2.28, F3.16, F0.7, F0.10.

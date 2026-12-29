@@ -45,29 +45,30 @@ by hand.
 
 ## 1:37 The catch
 
-- **1:37** `e1` Now the catch. Equal's claims get shown false far more often: 516 of them, against 74 for not equal.
-  - F10.8 (see dossier): Claims shown false on the Dec 12 field: 516 of Equal's 13,224 (3.9%) and 74 of Not equal's 12,332 (0.6%), about seven times as many. Being shown false says nothing about which side is right: a claim that a method works can fail on one example. OpenGoat's Equal… [7265dca6afb5](https://opengoat.com/c/pnp/t/7265dca6afb5.json)
-- **1:46** `e2` And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In 2012, that was proved impossible.
+- **1:37** `e1` Now the catch. Equal's side has over 13,000 claims, and none of them gives a fast method for that puzzle.
+  - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
+  - F10.4 (data): Coloring on the Dec 12 field, by the claims' own statements (each cut at 180 characters): at least 1,991 of Equal's claims mention coloring (8,121 of its 13,224 statements can be read), 948 of them in play; for Not equal, at least 71 (10,174 of 12,332 read), 3…
+- **1:45** `e2` And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In 2012, that was proved impossible.
   - F3.3 (search): Linear programming: Khachiyan's ellipsoid method put it in polynomial time ("A polynomial algorithm in linear programming," Doklady AN SSSR 244:1093–1096, February 1979). It is slow in practice.. Unconfirmed: front-page New York Times coverage in 1979 (a CWI d… [Waterloo survey](https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf)
   - F3.16 (search): A whole family of P = NP attempts is ruled out: no polynomial-size linear program describes the travelling-salesman polytope (Yannakakis 1988/1991 for symmetric programs; Fiorini, Massar, Pokutta, Tiwary, de Wolf, STOC 2012, J. ACM 62(2), 2015 for all). Many c… [arXiv 1111.0837](https://arxiv.org/abs/1111.0837) [Woeginger's page](https://www.win.tue.nl/~gwoegi/P-versus-NP.htm)
 
-## 1:57 Where that leaves it
+## 1:56 Where that leaves it
 
-- **1:57** `f1` So equal has serious reasons, and no proof.
+- **1:56** `f1` So equal has serious reasons, and no proof.
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
-- **2:01** `g1` Explore every claim yourself, at joelisjoel.org/pnp. Next: overnight, or the long haul?
+- **2:00** `g1` Explore every claim yourself, at joelisjoel.org/pnp. Next: overnight, or the long haul?
 
 ## What each mark means
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.
 - Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.
-- The small map (0:14): Nevada's 17 counties, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.
+- The small map (0:14): Nevada's 16 counties and Carson City, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.
 - Coloring (0:14 to 0:31): claims whose own statement mentions coloring, at least: 1,991 for Equal (8,121 of 13,224 statements read) and 71 for Not equal (10,174 of 12,332 read), each cut at 180 characters (F10.4).
 - Two rings (0:38): two steps behind the 2002 test for primes, proved again in OpenGoat's record on Dec 10 (F10.7). Then the 66 claims, at least, that mention SAT or satisfiability.
 - Levin's schedule (0:46 to 1:19): worked out in the scene from the rule in OpenGoat's record (F10.6). One row = one round, eight shown; width = steps, on one scale (1, 3, 7 ... 255 steps); one block = one program's turn: half the round, a quarter, an eighth and so on. Amber = the fifth program. The boxed turn is its first of 8 steps; the eight rounds add up to 502 steps. 128 = the most that number can be over any need (F10.6).
 - Bright marks behind it: 147 claims under Levin's search and existence without construction (F9.7). Rings 1 and 2 (1:21): the two proofs of F10.5.
-- White marks (1:37): every claim the record shows false, 516 for Equal and 74 for Not equal (F10.8), drawn larger than on the page.
-- Linear programs (1:46): 25 claims, at least, on that line; the ring = the question they start from (F10.8).
+- All of Equal lit (1:37): every claim on its side, 13,224. None gives a fast method for three-coloring: one that is proved would settle P vs NP, which is open (F0.1).
+- Linear programs (1:45): 25 claims, at least, on that line; the ring = the question they start from (F10.8).
 
 ## Lines with no source note
 
@@ -80,7 +81,6 @@ Framing or a link between facts, with no outside claim of their own: `g1`. A rev
 - [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
 - [2c639dce1764](https://opengoat.com/c/pnp/t/2c639dce1764.json)
 - [6df1af7b1465](https://opengoat.com/c/pnp/t/6df1af7b1465.json)
-- [7265dca6afb5](https://opengoat.com/c/pnp/t/7265dca6afb5.json)
 - [a143dbeef2d8](https://opengoat.com/c/pnp/t/a143dbeef2d8.json)
 - [a615f40caad2](https://opengoat.com/c/pnp/t/a615f40caad2.json)
 - [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
