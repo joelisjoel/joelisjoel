@@ -2,7 +2,7 @@
 import { F, C, NEAR, BLUE, SIX, COLORING, boxes, near, frame, glow, fmt, under, seg, easeInOut, lerp, fade, head, BAND } from './lib.js';
 // c1 (voice: "NP and P" 1.4, "In NP" 2.3, "quick to check" 3.9, "In P" 4.9, "quick to find" 5.7, "primes" 7.5, "in P" 8.7)
 function two(g, s) {
-  const t = s.lt; near(g, SIX); boxes(g, { a: fade(t, 1.2), b: fade(t, 4.8), prime: t < 2.9 ? -1 : seg(t, 7.4, 8.8) });
+  const t = s.lt; near(g, SIX); boxes(g, { a: fade(t, 0, 0.25), b: fade(t, 4.8), prime: t < 2.9 ? -1 : seg(t, 7.4, 8.8) });
   head(g, 'NP: QUICK TO CHECK', 960, BAND, 104, { alpha: fade(t, 2.3, 2.7) * (1 - fade(t, 4.6, 4.9)) }); head(g, 'P: QUICK TO FIND, TOO', 960, BAND, 104, { color: C.amber, alpha: fade(t, 5.0, 5.4) });
   under(g, 'quick: the work grows like n² or n³, not like 2ⁿ', fade(t, 3.6));
 }
