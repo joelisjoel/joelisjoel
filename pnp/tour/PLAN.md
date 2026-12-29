@@ -238,7 +238,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   6:20am: chapter 5 has its pass; chapter 2 is up as site PR 97. Merge order: 88 (its recheck is pending), 91, 95, 97.
   6:33am: "The tug of war" is live (site PR 88), and joelisjoel.org/pnp opens the project page. Checked on desktop and iPhone 13. The other three are
   restacked on it and wait for their passes at the new versions.
-  Next: the re-passes of 91, 95 and 97, then the merges, one at a time; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
+  6:49am: chapter 6's new ending is live (site PR 91), checked on desktop and iPhone 13. Chapter 2's ladder was recounted more strictly before
+  going live: shallow 91 to 78, formulas 256 to 261, ordinary 161 to 130. 95 and 97 have their passes.
+  Next: merge 95, then 97, one at a time; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
   after midnight. Blocked: nothing.
 - Tue Dec 29, 5:31am PT, iteration 32: chapter 5 is re-cut on the field, with its new title, "Each side's best shot" (`tourvid/v5`, 2:19, was 3:15).
   Each line of attack lights up where its claims stand on the tug of war page's own field. What that shows, and the old charts didn't: nearly nine in
