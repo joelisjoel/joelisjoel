@@ -234,6 +234,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 11:59am PT: the redrawn field, its replay, chapters 4 and 5 and the two-minute video are live (site PR 104, passed and merged 11:55am). Every live
+  file is the passed one; checked on desktop and iPhone 13.
+  - Small thing for the next replay build: its last Not equal key is 8 claims off the field (6,234 and 4,245 against 6,242 and 4,237). Nobody sees it, because the
+    page shows the field itself at the end.
+  - The two-minute video's next cut drops "We update the rope every day" if the pause runs long.
+  - The video checker gives 0 fails for Wednesday's daily, chapter 1's new cut and Saturday's daily.
+  Next: after midnight, Wednesday's daily with the three old `home.yml` lines, then chapter 1, each in its own pull request. Blocked: nothing.
 - Tue Dec 29, 11:33am PT, iteration 33: the dated corrections are live (site PR 103), and the redrawn field is up for review (site PR 104, a draft): the field and its
   replay on the true statuses, chapters 4 and 5 and the two-minute video.
   - **OpenGoat paused.** Its last task settled at 2:51am PT today and its log's last entry is from 2:54am. Its notice says new tasks and checks are
