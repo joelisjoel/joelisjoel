@@ -79,7 +79,7 @@ pull_say = (f"<b>Correction, Dec 29.</b> At 2:26 the video says Not equal pulled
 RF = json.loads(rd('tourvid', 'data', 'refuted_1212.json'))['sides']; _e, _n = RF['-1'], RF['1']   # pipeline/tug_refuted.py, RESEARCH.md F10.8
 assert _e['sweep'] > 0.8 * _e['claims'] and _n['sweep'] == 0 and 0.5 < _e['other'] / _n['other'] < 1.2, 'fix_say: read the split again'
 fix_say = ("Correction, Dec 29: until then, this page and this video said Equal's steps are shown false far more often: 7.4 in 100 of its settled steps by Dec 13, against 1.2 in 100 for Not equal. That was misleading. "
-           f"On our field of Dec 12, {n(_e['sweep'])} of the {n(_e['claims'])} Equal claims shown false are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
+           f"On OpenGoat's map of Dec 12, {n(_e['sweep'])} of the {n(_e['claims'])} Equal claims shown false are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
 assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: rewrite champ_say'
 # chapter 5: each line of attack on the tug of war page's field (Dec 12), as its video counts them: in play = open, blocked, or proved and under an open claim
 def under(side):   # results (proofs, and a few answered questions) directly under a claim that was still open: the ends of the field's lines (RESEARCH.md F9.9)
