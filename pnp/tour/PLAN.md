@@ -109,7 +109,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       log hasn't moved, `daily_pause.py` without `--draft`, `daily.sh d1230 all`, `site_daily.py`. If it has moved, rewrite b1, b2 and the title first.
     - Thu Dec 31: What happens when an idea is wrong? Every step shown false since Dec 13, by side.
     - Fri Jan 1: What did 2026 add up to? The whole log since Nov 22, day by day.
-    - Sat Jan 2: Which ideas get the most work? Each side's busiest branches this week.
+    - Sat Jan 2: **Which ideas get the most work?** Every task settled since Dec 27, boxed by the question it serves (`tourvid/d0102/`,
+      `pipeline/daily_branches.py`, 92 s + end card). To finish, after midnight Friday: `settled_log.py`, `daily_branches.py <log cache> 2027-01-02
+      tourvid/data/d0102.json`, `daily.sh d0102 all`, `site_daily.py`.
     - Sun Jan 3: How does one lemma get proved? One real mark on the field, from filed to proved (`tourvid/d0103/`, moved from Dec 30; its line on the
       week's count, d1, needs the day's numbers and its rope label new dates).
     - Mon Jan 4: Which new lemma holds up the most? What rests on what, one task page per proved lemma.
@@ -239,6 +241,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   - **Found: what the pause left open.** Of the 905 claims open on our Dec 12 field, 835 have closed (589 with a result) and 70 are still open: 10 for Equal, 60
     for Not equal. Seventeen of those are broad directions; twenty are pieces of one covering puzzle. That is Wednesday's daily: data, script, voice and
     scenes are made and a trial render is running. "How does one lemma get proved?" moves to Sunday.
+  - **Found: where the work goes.** Half of Equal's settled tasks since Sunday sit under 5 questions, all about three-coloring; half of Not equal's takes 544.
+    Part of it is filing (Not equal hangs 44% of its tasks straight from the main question, Equal 16%), and the video says so. Checked against 150
+    tasks picked at random and read. That is Saturday's daily: script, voice and scenes are made.
+  - Chapter 1's new cut is rendered again on the corrected field, stamped Dec 30, and waits for tomorrow.
   Next: PR 104 live on its pass; Wednesday's daily after midnight, with the three old lines in the site's `home.yml`; chapter 1 on the corrected field; Saturday's daily.
   No rope update until the log moves. Blocked: nothing.
 - Tue Dec 29, 9:30am PT: chapter 4's new cut and both dated corrections are live (site PR 102; the live file is the passed one, played on desktop

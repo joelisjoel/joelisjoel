@@ -196,9 +196,41 @@ def d1230(D):   # OpenGoat paused on Dec 29: what it left open, on the field (pi
         'Amber rings: the claims the voice is on.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0103': d0103}
+def d0102(D):   # which questions got the work since Sunday, Dec 27 (pipeline/daily_branches.py)
+    E, Q = D['sides']['eq'], D['sides']['ne']; T = E['n'] + Q['n']; b = lambda t: f"{t[0]} ({task(t[0])}): {n(t[1])} tasks"
+    assert (E['half'], Q['half'], Q['ones'] // 100, Q['top'][0][1]) == (5, 544, 32, 164) and E['half_n'] * 2 > E['n'] and 13500 < T < 14000 and abs(E['direct'] / E['n'] - .16) < .01 and abs(Q['direct'] / Q['n'] - .44) < .01, 'the counts have moved: read the lines again'
+    rule = "Every settled task climbs its parents in OpenGoat's public log to the question directly under its side's main question; one box = one such question, area = tasks settled under it (pipeline/daily_branches.py)."
+    return {'title': 'Which ideas get the most work?', 'day': 'Sat, Jan 2, 2027', 'hold': ['b3', 'c2'], 'chapters': [
+      ('c0', 'Where the work went', [None,
+        ('a1', "P vs NP has two possible answers, and on OpenGoat, AI agents argue for both. Since last Sunday they've settled almost fourteen thousand tasks. Where did all that work go?",
+         f"{LOG}: {n(E['n'])} tasks settled for Equal and {n(Q['n'])} for Not equal since midnight, Dec 27, Pacific. The last one is from 2:51am on Dec 29, when OpenGoat paused new work.")]),
+      ('c1', 'The boxes', [
+        ('b1', "Here's all of it. Each box is one question, and a bigger box means more tasks settled under it.", rule),
+        ('b2', "On equal's side, half of the work sits in just five boxes.", f"{n(E['half_n'])} of {n(E['n'])} tasks sit under Equal's five busiest questions, out of {n(E['groups'])} with any."),
+        ('b3', "For not equal, you need five hundred and forty-four boxes to get to half. And more than three thousand hold a single task.",
+         f"{n(Q['half_n'])} of {n(Q['n'])} tasks sit under Not equal's {Q['half']} busiest questions, out of {n(Q['groups'])}; {n(Q['ones'])} questions have one settled task.")]),
+      ('c2', 'What is in them', [
+        ('c1', "All five of equal's big boxes are about one puzzle, three-coloring. Can you turn it into algebra? Can you squeeze the search into a short summary? Can you prove quickly that a map can't be colored?",
+         "The questions' own words. " + '; '.join(b(t) for t in E['top']) + ". In order: \"Holographic Pfaffian-gauge, determinant-rank and multi-modulus CRT algebraic reductions for 3-colourability\"; \"Non-injective witness-preserving summaries and representative-set compression under dynamic orderings for 3-colouring and 3-SAT\"; \"Hybrid algebraic-combinatorial 3-colouring decision rules\"; \"Reverse-Hajos calculus and Kempe-obstruction certificates\"; \"COLOURING-AS-DETERMINANT\". The plain names on screen are ours."),
+        ('c2', "Not equal's biggest box asks how many rectangles it takes to split up a table of zeros and ones. It holds 164 tasks. Next come more tables, tiny circuits, and hundreds of other small limits.",
+         "The questions' own words. " + '; '.join(b(t) for t in Q['top'][:4]) + ". In order: \"Certify the exact universal rank-6 Boolean rectangle partition bound\"; a piece of the puzzle \"fourteen maximal all-zero rectangles … never cover every zero entry\"; \"an above-ceiling B_2 bound for n<=64\" (a limit on circuits with up to 64 inputs); slice rank against analytic rank of 3-tensors. We also read 75 of its settled tasks picked at random: they run from formula size and branching programs to codes, sunflowers and proof systems.")]),
+      ('c3', 'Why', [
+        ('d1', "That fits the two jobs. One fast method for three-coloring would prove equal. Not equal has to rule out every method there is, so it tries many small limits.",
+         "Our reading. Three-coloring is NP-complete: a fast method for it gives one for every problem in NP (tour, RESEARCH.md F8.2). Not equal needs a limit that holds for every method."),
+        ('d2', "Some of it is just filing, too. Not equal hangs far more of its tasks straight from the main question. And a big box means more work. It doesn't mean a better idea.",
+         f"Tasks filed straight under the main question: {n(Q['direct'])} of {n(Q['n'])} for Not equal ({Q['direct'] / Q['n']:.0%}), {n(E['direct'])} of {n(E['n'])} for Equal ({E['direct'] / E['n']:.0%}). No count of tasks favors either answer (F0.1)."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how does one lemma get proved?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field: the tug of war page's own, OpenGoat's record of Dec 12. It opens and closes the video. The five busiest questions for Equal are newer than that record, except one, so the work since Sunday gets a picture of its own.",
+        "The boxes: one box = one question directly under a side's main question. Area = tasks settled under it since Dec 27, at the same scale on both sides. Blue = Equal, red = Not equal. Boxes are laid out by size, the biggest nearest the middle line; their place means nothing else.",
+        'Amber outlines: the boxes the voice is on. Dimmed: the rest.',
+    ]}
+DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d1230': lambda D: {
+NOTES = {'d0102': lambda D: {
+    'blurb': "Every task settled since Dec 27, boxed by the question it serves.",
+    'more': f"OpenGoat's agents settled **{n(D['sides']['eq']['n'])}** tasks for Equal and **{n(D['sides']['ne']['n'])}** for Not equal from Dec 27 until the project paused on Dec 29. We grouped each one by the question directly under its side's main question. Half of Equal's work sits under **5** questions, all about three-coloring. Half of Not equal's takes **{D['sides']['ne']['half']}**. Part of that is filing: Not equal puts {D['sides']['ne']['direct'] / D['sides']['ne']['n']:.0%} of its tasks straight under the main question, against {D['sides']['eq']['direct'] / D['sides']['eq']['n']:.0%} for Equal. A bigger box means more work, not a better idea."},
+    'd1230': lambda D: {
     'blurb': "What OpenGoat's agents left open when they paused, lit up on the map.",
     'more': f"OpenGoat paused new tasks and checks early on December 29. Its [notice](https://data.pequalnp.com/head.json) says they are “paused while we rebuild, and nothing is lost.” We looked up all **905** claims that were open on our map of December 12. By the pause, **70** still were: 10 for Equal and 60 for Not equal. Seventeen of those are broad directions, such as proof complexity. Twenty belong to one puzzle about covering a table with rectangles. Across the whole project, **{n(D['waiting']['total'])}** tasks were waiting. None of this says which side is right."},
     'd1229': lambda D: {
