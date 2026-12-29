@@ -6,6 +6,8 @@ import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, '..', 'tour', 'RESEARCH.md')
 DATA = {  # comments that name the record rather than an outside source
+    'maps.json': "worked out by this project from the US Census Bureau's 2017 shapes (tourvid/_gen/map_data.mjs), and checked by a second solver (tourvid/_gen/map_check.py)",
+    'two.json': "OpenGoat's public record (opengoat.com/pnp), as saved on Dec 28, 2026",
     'tour.json': "OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py",
     'tug_v2.json': "this project's pull score (pipeline/build_tug_v2.py) over OpenGoat's public record",
     'record': "OpenGoat's public record (data.pequalnp.com)", 'computed': 'computed (arithmetic in the line itself)',
@@ -16,7 +18,21 @@ ILLUS = {'v1': [(80.5, 87.0, "rows of padlocks, drawn; no figures (a text reader
          'v4': [(11.0, 25.0, "the strip of 0s and 1s is a picture of an input; its digits are made up")]}
 
 # What each mark means, for a video whose picture is a map (house rule: faithful to the data; every mark is data)
-MARKS = {'v6': [
+MARKS = {'v7': [
+    'Shapes: the 48 states that touch each other, and their 3,107 counties, from the US Census Bureau (2017). Not drawn: Alaska and Hawaii (no shared state border) and the District of Columbia (not a state).',
+    'Fill: teal, sand, violet and, while four are allowed, pink. Which place gets which is the solver\'s answer; the colors themselves mean nothing.',
+    'Amber with a question mark: a place no color is left for. On the national map, Nevada and West Virginia: 24 pairs of states would do, and these two each sit inside a ring of five.',
+    'Neighbors: two places that share a stretch of border. Meeting at a point (Four Corners) or across water with no drawn border does not count.',
+    'White lines (0:13): the 105 shared borders, looked at from west to east.',
+    'Five small maps (0:31): every way to color Nevada\'s ring with three colors. A ring colored the same way with two colors swapped throughout is the same way.',
+    'County maps (0:38): the 48 states in alphabetical order. Full color = a three-coloring the solver found. Amber with a ring = one county whose neighbors use up all three colors, so that map can\'t be done; the rest is left grey.',
+    'Twelve names (1:04): twelve of the 21 problems on Karp\'s list of 1972 (F8.5). A line = each can be turned into a map to color, and back. Position carries no data.',
+    'Maps on the belt (1:12): the same 48 county maps with their true answers, yes or no. The box "one fast method" is an idea, not a thing anyone has.',
+    'Crossed boxes (1:18): an illustration of "every method", not a count of anything.',
+    '55 boxes (1:25): one for each year from 1971 to 2026.',
+    'Dots in the poll (1:32): one per person, 109 red (not equal) and 15 blue (equal), F2.1.',
+    'Dots in the record (1:39): one per 100 lemmas on Dec 28, 11:14am PT, in order of status. 411,783 in all: 301,740 checked, 44,894 shown false, the rest not settled.',
+], 'v6': [
     'Box or dot: one result. Hollow or outlined = not proved. Amber = claimed, and still being checked (VP ≠ VNP).',
     'Arrow: a proved theorem. Prove the thing at its tail, and the thing at its head follows.',
     'Blue: about P = NP. Red: about P ≠ NP. Pale: about neither.',

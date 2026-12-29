@@ -610,6 +610,39 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 ---
 
+## 8. The map puzzle, for the two-minute video
+
+- F8.1 The four color theorem: the places on any flat map, each in one piece, can be colored with four colors so that no
+  two that share a border match. Kenneth Appel and Wolfgang Haken announced the proof on June 21, 1976; it leaned on a
+  computer. Georges Gonthier's proof, checked by the Coq proof assistant, came in 2005. (Michigan is in two pieces, so the
+  theorem alone doesn't cover the US map; our solver found a four-coloring of it, F8.3.) [search]
+  [Four color theorem (Wikipedia)](https://en.wikipedia.org/wiki/Four_color_theorem);
+  [Gonthier's report](https://www.cl.cam.ac.uk/~lp15/Pages/4colproof.pdf)
+- F8.2 Deciding whether **three** colors are enough for a flat map is NP-complete, even when no place has more than four
+  neighbors: Garey, Johnson and Stockmeyer, "Some simplified NP-complete graph problems," Theoretical Computer Science 1,
+  237–267, 1976. So a method that is fast on every map exists exactly if P = NP, and "fast" here means polynomial time.
+  Many maps are easy: ours were (F8.4). No method is known to be fast on all of them. [search]
+  [Three-Coloring Problem (MathWorld)](https://mathworld.wolfram.com/Three-ColoringProblem.html);
+  [the 1976 paper](https://www.academia.edu/10034375/Some_Simplified_NP_Complete_Graph_Problems)
+- F8.3 The US map, worked out here. The 48 states that touch each other have 105 shared borders. Four colors do it; three
+  don't. Nevada's five neighbors (Arizona, Utah, Idaho, Oregon, California) form a ring. A ring with an odd number of
+  places needs three colors, so none is left for Nevada. No single state can be left out to fix the map; leaving out two
+  can, in 24 ways (for example Nevada and West Virginia), so 46 is the most three colors reach. The ring can be colored in
+  five ways, not counting ways that only swap colors. Computed by `tourvid/_gen/map_data.mjs` and checked again with a SAT
+  solver by `tourvid/_gen/map_check.py`. That Nevada, Kentucky and West Virginia are the states that force a fourth color
+  is a known classroom example. [data; search]
+  [Map Coloring (Texas A&M)](https://see-math.math.tamu.edu/SEE-ProgDescAct/articles/MapColoring/MapColoring.html);
+  [us-atlas, US Census Bureau shapes](https://github.com/topojson/us-atlas)
+- F8.4 The county maps of those 48 states (3,107 counties, parishes and independent cities, 2017), worked out the same way:
+  three colors are enough for seven (Connecticut, Delaware, Maryland, Massachusetts, Nevada, New Hampshire, Rhode Island).
+  In each of the other 41, at least one county sits inside a ring of neighbors that uses up all three colors. The search
+  took at most 225 steps for any one of them. [data] [us-atlas](https://github.com/topojson/us-atlas)
+- F8.5 The twelve problems named on screen are on Karp's 1972 list of 21 (F1.5): satisfiability, clique, 3-dimensional
+  matching, Steiner tree, partition, 0-1 integer programming, job sequencing (job scheduling), set packing, knapsack,
+  Hamiltonian circuit (round trips), max cut and set covering. Each is NP-complete, so each can be turned into a map to
+  color, and back (F1.3, F8.2). [search]
+  [Karp's 21 NP-complete problems (Wikipedia)](https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems)
+
 ## Numbers the page computes
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:

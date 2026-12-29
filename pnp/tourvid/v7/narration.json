@@ -1,0 +1,108 @@
+{
+ "series": "P vs NP in two minutes",
+ "video": 7,
+ "title": "Three colors, a million dollars",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Three colors, a million dollars",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "Color a map so that no two neighbors match. Four colors are always enough. That was proved in 1976."
+    },
+    {
+     "id": "a2",
+     "text": "And an answer is easy to check. This map has 105 shared borders, so look at each one."
+    },
+    {
+     "id": "a3",
+     "text": "Now take one color away. Can three do it? Not here. Three colors stop at 46 of the 48 states."
+    },
+    {
+     "id": "a4",
+     "text": "Nevada shows why. Its five neighbors form a ring, and a ring of five always uses all three colors. Nothing is left for Nevada.",
+     "hold": 2.0
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "The question",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Other maps can be done. We tried the county maps of all 48. Three colors are enough for seven of them.",
+     "hold": 2.0
+    },
+    {
+     "id": "b2",
+     "text": "So is there one method that answers quickly for every map, however big? Nobody has found one. Nobody has proved there isn't one."
+    },
+    {
+     "id": "b3",
+     "text": "That is P vs NP. When an answer is easy to check, is it also easy to find? Settle it either way, and there is a million-dollar prize.",
+     "say": "That is P versus NP. When an answer is easy to check, is it also easy to find? Settle it either way, and there is a million-dollar prize."
+    },
+    {
+     "id": "b4",
+     "text": "And coloring maps stands in for thousands of problems, from scheduling to packing. A fast method for one is a fast method for all."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Two ways to settle it",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "There are two ways to settle it. Equal: find one fast method, and prove that it never fails."
+    },
+    {
+     "id": "c2",
+     "text": "Not equal: prove that no fast method can exist, not even one that nobody has imagined."
+    },
+    {
+     "id": "c3",
+     "text": "Proving a thing impossible can be quick. Nevada took one sentence. This one has held out for fifty-five years."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Where it stands",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Most experts expect not equal. In a 2019 poll, 88 percent did."
+    },
+    {
+     "id": "d2",
+     "text": "And now AI agents are trying both sides, in public. One project, OpenGoat, has logged more than 400,000 small steps. None of them settles it.",
+     "say": "And now AI agents are trying both sides, in public. One project, Open Goat, has logged more than 400,000 small steps. None of them settles it."
+    },
+    {
+     "id": "e1",
+     "text": "So: easy to check. Easy to find? Nobody knows. If you want to see why, the tour has seven short chapters. Start with any of them."
+    }
+   ]
+  }
+ ]
+}

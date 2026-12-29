@@ -13,7 +13,7 @@ Joel on Dec 24, 2026: "put each chapter into a 3-minute video explainer and go d
 | v4 | How the styles differ | `v4/narration.json` |
 | v5 | The champion lines | `v5/narration.json` |
 | v6 | What would answer it? | `v6/narration.json` |
-| v7 | The tour in three minutes (explainer v4: the series' front door) | storyboard only: `v7/STORYBOARD.md` |
+| v7 | Three colors, a million dollars (the tour's front door: P vs NP in two minutes, published by date: `pnp-2026-12-28.mp4`) | `v7/narration.json`; its maps `_gen/map_data.mjs`, checked by `_gen/map_check.py`; its record `_gen/two_data.py` |
 | v8 | Is OpenGoat getting closer? (a review, published by date: `pnp-2026-12-27.mp4`) | `v8/narration.json`; its numbers `_gen/review_data.py` |
 
 The scripts are written in `_gen/scripts.py`, with the research fact behind each line in a comment; it writes the
@@ -66,7 +66,7 @@ each end card.
 Quality passes that exact file; `../pipeline/site_tour.py` then shows each one under its chapter's heading. They go up as
 drafts for Joel to watch there (Joel, Dec 26). Each re-render adds about 100 MB to the website's history, so re-render
 for a fix or a real change in the story, not for each day's record: every number spoken or shown is dated. The review goes up
-by its date, `pnp-2026-12-27.mp4`.
+by its date, `pnp-2026-12-27.mp4`, and so does the two-minute start, `pnp-2026-12-28.mp4`.
 
 **Title cards (house rule, Dec 27):** frame one is a finished cover over a hero shot of the chapter's picture, and it is the poster
 too. `src/covers.js` draws chapters 1 to 5 with one idea: a blue key is a fast method, a red wall is a proof that none exists.

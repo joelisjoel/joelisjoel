@@ -1,4 +1,4 @@
-<!-- The guided tour: seven chapters and a review, one video each, each with 100 to 300 words (Joel, Dec 26, item 9: "The explainers are the main product").
+<!-- The guided tour: a two-minute start, seven chapters and a review, one video each, each with 100 to 300 words (Joel, Dec 26, item 9: "The explainers are the main product").
      A template: pipeline/site_tour.py fills every {name} from tour.json, tourvid/ and the site's videos. The long page this
      replaced, with its interactive pictures, is in this file's history (before Dec 27, 2026). -->
 <style>
@@ -52,7 +52,7 @@ footer a{color:inherit}
 <header class="band"><div class="wrap">
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
-  <p class="find">Nobody has proved either answer. {n_videos} short videos, {minutes} minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>.</p>
+  <p class="find">Nobody has proved either answer. {n_videos} short videos, {minutes} minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>. New here? <a href="#start">Start with two minutes and a map</a>.</p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of {asof} · a draft</p>
 </div></header>
 
@@ -61,6 +61,17 @@ footer a{color:inherit}
 </ol></nav>
 
 <main>
+<section class="band" id="start" data-t="Three colors, a million dollars" data-v="7" data-file="pnp-2026-12-28" data-num="Start here: P vs NP in two minutes" data-nav="Start here" data-mark="&#9656;">
+  <p class="lede">Can you color a map so that no two neighbors match? That puzzle holds the whole question.</p>
+  <ul class="pts">
+    <li><b>Four colors are always enough.</b> That was proved in 1976, for any flat map. <span class="src"><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</a></span></li>
+    <li><b>Three aren't, for the US map.</b> Nevada's five neighbors form a ring, and a ring of five uses up all three colors. The most three colors can reach is {map_best} of the {map_n} connected states.</li>
+    <li><b>Other maps can be done.</b> Three colors are enough for the county maps of {map_yes} of those states: {map_names}.</li>
+    <li><b>Telling them apart is P vs NP.</b> Checking a finished map is quick. A method that is quick for every map, however big, would prove P = NP. A proof that there is none would prove P ≠ NP. <span class="src"><a href="https://mathworld.wolfram.com/Three-ColoringProblem.html">Why this puzzle stands in for the rest</a></span></li>
+    <li>We worked out every coloring from the Census Bureau's map shapes, and a second solver agreed.</li>
+  </ul>
+</section>
+
 <section class="band" id="where" data-t="Where it stands">
   <p class="lede">Can every problem whose answer is easy to check also be solved fast? That is P vs NP, open since 1971.</p>
   <ul class="pts">

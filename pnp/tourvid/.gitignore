@@ -7,3 +7,7 @@ data/*
 !data/record_series.json
 !data/side_live.json
 !data/answer.json
+!data/maps.json
+!data/two.json
+!data/us-counties-albers-10m.json
+!data/US-ATLAS.md

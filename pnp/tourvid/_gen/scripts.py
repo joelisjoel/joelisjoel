@@ -1,5 +1,5 @@
 # The seven narrations of the tour videos, one per tour chapter (pnp/pages/tour.html). Sources: pnp/tour/RESEARCH.md
-# (fact ids in the comments) and pnp/tour/data/tour.json (v0 and v8: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v1 to v5: Dec 27, 19:16 UTC; v6: Dec 28, 19:14 UTC). Writes v0..v6/narration.json.
+# (fact ids in the comments) and pnp/tour/data/tour.json (v0 and v8: the record of Dec 27, 06:51 UTC, which is Dec 26 Pacific; v1 to v5: Dec 27, 19:16 UTC; v6: Dec 28, 19:14 UTC). Writes v0..v8/narration.json; v7 reads the same record as v6.
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
@@ -201,6 +201,26 @@ V['v6'] = ('What would answer it?', [   # second story (Dec 28): a map of what i
   L('f0', 'So the map is short. Its arrows are proved. The boxes they start from are not, on either side.'),  # F0.1, F6.12
   L('f1', 'Until one is proved, and checked by machines and by people, P vs NP stays open. That is the tour. Thanks for watching.')]),
 ])
+V['v7'] = ('Three colors, a million dollars', [   # the front door (Dec 28): P vs NP in about two minutes, on one real puzzle. Under 2:20, so it fits a post on X
+ ('c0', 'Three colors, a million dollars', [TITLE('t0'),
+  L('a1', 'Color a map so that no two neighbors match. Four colors are always enough. That was proved in 1976.'),  # F8.1
+  L('a2', 'And an answer is easy to check. This map has 105 shared borders, so look at each one.'),  # F8.3, maps.json
+  L('a3', 'Now take one color away. Can three do it? Not here. Three colors stop at 46 of the 48 states.'),  # F8.3, maps.json
+  L('a4', 'Nevada shows why. Its five neighbors form a ring, and a ring of five always uses all three colors. Nothing is left for Nevada.')]),  # F8.3, maps.json
+ ('c1', 'The question', [
+  L('b1', 'Other maps can be done. We tried the county maps of all 48. Three colors are enough for seven of them.'),  # F8.4, maps.json
+  L('b2', 'So is there one method that answers quickly for every map, however big? Nobody has found one. Nobody has proved there isn\'t one.'),  # F8.2, F0.1
+  L('b3', 'That is P vs NP. When an answer is easy to check, is it also easy to find? Settle it either way, and there is a million-dollar prize.'),  # F1.1, F0.3
+  L('b4', 'And coloring maps stands in for thousands of problems, from scheduling to packing. A fast method for one is a fast method for all.')]),  # F8.2, F8.5, F1.3, F1.6
+ ('c2', 'Two ways to settle it', [
+  L('c1', 'There are two ways to settle it. Equal: find one fast method, and prove that it never fails.'),  # F1.7
+  L('c2', 'Not equal: prove that no fast method can exist, not even one that nobody has imagined.'),  # F1.7
+  L('c3', 'Proving a thing impossible can be quick. Nevada took one sentence. This one has held out for fifty-five years.')]),  # F1.2: Cook 1971
+ ('c3', 'Where it stands', [
+  L('d1', 'Most experts expect not equal. In a 2019 poll, 88 percent did.'),  # F2.1
+  L('d2', 'And now AI agents are trying both sides, in public. One project, OpenGoat, has logged more than 400,000 small steps. None of them settles it.'),  # F0.18, two.json: 411,783 lemmas and an empty breakthrough field, Dec 28, 11:14am PT
+  L('e1', 'So: easy to check. Easy to find? Nobody knows. If you want to see why, the tour has seven short chapters. Start with any of them.')]),  # F0.1
+])
 V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 11): a follow-on to the tour, published by date. The record of Dec 27, 06:51 UTC
  ('c0', 'Is OpenGoat getting closer?', [TITLE('t0'),
   L('a1', 'OpenGoat\'s AI agents have put more than 400,000 lemmas on the record for P vs NP, almost 300,000 of them checked. Is that getting anyone closer to an answer?')]),  # tour.json record: 401,031 and 295,302 checked (Dec 27, 06:51 UTC), F7.11
@@ -231,11 +251,11 @@ V['v8'] = ('Is OpenGoat getting closer?', [   # the review (Joel, Dec 26, item 1
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': ['a2', 'b5', 'c2', 'c5', 'd5'], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
-        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['b1', 'c3', 'd1'], 'v8': ['b1', 'b4', 'e3', 'g1']}
+        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): byid[i]['hold'] = 2.0
-    cfg = {'series': 'P vs NP: a guided tour' if v != 'v8' else 'P vs NP: a review', 'video': int(v[1]), 'title': title,
+    cfg = {'series': {'v7': 'P vs NP in two minutes', 'v8': 'P vs NP: a review'}.get(v, 'P vs NP: a guided tour'), 'video': int(v[1]), 'title': title,
            'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0,
            'chapters': [{'id': cid, 'title': ct, 'n': k, 'lines': lines} for k, (cid, ct, lines) in enumerate(chapters)]}
     os.makedirs(os.path.join(ROOT, v, 'scenes'), exist_ok=True)

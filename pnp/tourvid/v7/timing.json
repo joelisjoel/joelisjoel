@@ -1,0 +1,146 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Three colors, a million dollars",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "Color a map so that no two neighbors match. Four colors are always enough. That was proved in 1976.",
+     "start": 5.0,
+     "speech": 7.338666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "a2",
+     "text": "And an answer is easy to check. This map has 105 shared borders, so look at each one.",
+     "start": 13.0,
+     "speech": 5.994666666666666,
+     "dur": 6.5
+    },
+    {
+     "id": "a3",
+     "text": "Now take one color away. Can three do it? Not here. Three colors stop at 46 of the 48 states.",
+     "start": 19.5,
+     "speech": 6.634666666666667,
+     "dur": 7.0
+    },
+    {
+     "id": "a4",
+     "text": "Nevada shows why. Its five neighbors form a ring, and a ring of five always uses all three colors. Nothing is left for Nevada.",
+     "start": 26.5,
+     "speech": 8.298666666666668,
+     "dur": 11.0
+    }
+   ],
+   "dur": 37.5
+  },
+  {
+   "id": "c1",
+   "title": "The question",
+   "start": 37.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Other maps can be done. We tried the county maps of all 48. Three colors are enough for seven of them.",
+     "start": 37.5,
+     "speech": 6.1866666666666665,
+     "dur": 8.5
+    },
+    {
+     "id": "b2",
+     "text": "So is there one method that answers quickly for every map, however big? Nobody has found one. Nobody has proved there isn't one.",
+     "start": 46.0,
+     "speech": 7.594666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "b3",
+     "text": "That is P vs NP. When an answer is easy to check, is it also easy to find? Settle it either way, and there is a million-dollar prize.",
+     "start": 54.0,
+     "speech": 8.426666666666666,
+     "dur": 9.0
+    },
+    {
+     "id": "b4",
+     "text": "And coloring maps stands in for thousands of problems, from scheduling to packing. A fast method for one is a fast method for all.",
+     "start": 63.0,
+     "speech": 8.149333333333333,
+     "dur": 8.5
+    }
+   ],
+   "dur": 34.0
+  },
+  {
+   "id": "c2",
+   "title": "Two ways to settle it",
+   "start": 71.5,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "There are two ways to settle it. Equal: find one fast method, and prove that it never fails.",
+     "start": 71.5,
+     "speech": 5.9093333333333335,
+     "dur": 6.5
+    },
+    {
+     "id": "c2",
+     "text": "Not equal: prove that no fast method can exist, not even one that nobody has imagined.",
+     "start": 78.0,
+     "speech": 5.866666666666666,
+     "dur": 6.5
+    },
+    {
+     "id": "c3",
+     "text": "Proving a thing impossible can be quick. Nevada took one sentence. This one has held out for fifty-five years.",
+     "start": 84.5,
+     "speech": 6.8053333333333335,
+     "dur": 7.5
+    }
+   ],
+   "dur": 20.5
+  },
+  {
+   "id": "c3",
+   "title": "Where it stands",
+   "start": 92.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Most experts expect not equal. In a 2019 poll, 88 percent did.",
+     "start": 92.0,
+     "speech": 5.610666666666667,
+     "dur": 6.0
+    },
+    {
+     "id": "d2",
+     "text": "And now AI agents are trying both sides, in public. One project, OpenGoat, has logged more than 400,000 small steps. None of them settles it.",
+     "start": 98.0,
+     "speech": 9.792,
+     "dur": 10.5
+    },
+    {
+     "id": "e1",
+     "text": "So: easy to check. Easy to find? Nobody knows. If you want to see why, the tour has seven short chapters. Start with any of them.",
+     "start": 108.5,
+     "speech": 7.850666666666666,
+     "dur": 8.5
+    }
+   ],
+   "dur": 25.0
+  }
+ ],
+ "total": 117.0,
+ "hold": 6.0
+}

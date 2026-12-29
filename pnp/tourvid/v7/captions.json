@@ -1,0 +1,126 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "Color a map so that no two neighbors match. Four colors are always enough."
+  },
+  {
+   "at": 4.45,
+   "text": "That was proved in 1976."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "And an answer is easy to check. This map has 105 shared borders, so look at each one."
+  }
+ ],
+ "a3": [
+  {
+   "at": 0.0,
+   "text": "Now take one color away. Can three do it? Not here. Three colors stop at 46 of the 48 states."
+  }
+ ],
+ "a4": [
+  {
+   "at": 0.0,
+   "text": "Nevada shows why."
+  },
+  {
+   "at": 1.44,
+   "text": "Its five neighbors form a ring, and a ring of five always uses all three colors."
+  },
+  {
+   "at": 6.06,
+   "text": "Nothing is left for Nevada."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Other maps can be done. We tried the county maps of all 48."
+  },
+  {
+   "at": 3.71,
+   "text": "Three colors are enough for seven of them."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "So is there one method that answers quickly for every map, however big?"
+  },
+  {
+   "at": 3.83,
+   "text": "Nobody has found one. Nobody has proved there isn't one."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "That is P vs NP. When an answer is easy to check, is it also easy to find?"
+  },
+  {
+   "at": 5.0,
+   "text": "Settle it either way, and there is a million-dollar prize."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "And coloring maps stands in for thousands of problems, from scheduling to packing."
+  },
+  {
+   "at": 4.78,
+   "text": "A fast method for one is a fast method for all."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "There are two ways to settle it. Equal: find one fast method, and prove that it never fails."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Not equal: prove that no fast method can exist, not even one that nobody has imagined."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "Proving a thing impossible can be quick. Nevada took one sentence."
+  },
+  {
+   "at": 4.07,
+   "text": "This one has held out for fifty-five years."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Most experts expect not equal. In a 2019 poll, 88 percent did."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "And now AI agents are trying both sides, in public."
+  },
+  {
+   "at": 3.52,
+   "text": "One project, OpenGoat, has logged more than 400,000 small steps. None of them settles it."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "So: easy to check. Easy to find? Nobody knows."
+  },
+  {
+   "at": 3.13,
+   "text": "If you want to see why, the tour has seven short chapters. Start with any of them."
+  }
+ ]
+}

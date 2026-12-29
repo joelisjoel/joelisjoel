@@ -5,7 +5,7 @@
                                    and tourvid/v<n>/; writes <site repo>/projects/pnp/tour/)
 
 pages/tour.html is a template. This fills in each chapter's video (projects/pnp/videos/pnp-tour-<n>.mp4 and its poster; a
-follow-on such as the review names its own file in the template), its length, download link and list of sources, and every number from OpenGoat's record, so the page needs no script to be read.
+video outside the seven chapters, the start or the review, names its own file in the template), its length, download link and list of sources, and every number from OpenGoat's record, so the page needs no script to be read.
 The head carries the title, link preview, Tag Manager and the Google hosts its Content-Security-Policy then needs, the same
 as the site's other full-screen views. A chapter over 300 words, or under 100, stops the build (Joel, Dec 26, item 9).
 """
@@ -83,6 +83,10 @@ champ_say = (f"OpenGoat's fleet has proved most on {NAME[top[0]]}: {pr[0]} steps
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
 flag_say = f"OpenGoat's record has a field named breakthrough. It was still empty on {day(T['generated_at'])}."
 
+# the start video's map puzzle (tourvid/_gen/map_data.mjs)
+MP = json.loads(rd('tourvid', 'data', 'maps.json')); MY = [m['name'] for m in MP['counties']['maps'] if m['ok']]
+assert len(MY) == MP['counties']['yes']
+
 # ---- the chapters: the video first, then the words beside it ----------------------------------------------------------
 vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
 git = lambda *a: subprocess.run(['git', '-C', here, *a], capture_output=True, text=True, check=True).stdout.strip()
@@ -111,7 +115,7 @@ def chapter(m):
     if not a: secs.append(s)
     sha = git('log', '-1', '--format=%H', '--', f'tourvid/v{k}/sources.md')   # the commit that last wrote this chapter's sources
     assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
-    nav.append(f'  <li><a href="#{cid}"><b>{'+' if a else k}</b>{a.get('nav') or title}</a></li>')
+    nav.append(f'  <li><a href="#{cid}"><b>{a.get('mark') or ('+' if a else k)}</b>{a.get('nav') or title}</a></li>')
     src = f'/projects/pnp/videos/{name}.mp4?v={q(mp4)}'
     return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">{num}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
             f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/{name}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n  {share_menu(cid, name, title, re.search(r'<p class="lede">(.*?)</p>', text, re.S).group(1), src)}'
@@ -123,7 +127,8 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'flag_say': flag_say}.items():
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'flag_say': flag_say,
+                 'map_best': str(MP['states']['best']), 'map_n': str(len(MP['states']['names'])), 'map_yes': WORD[len(MY)].lower(), 'map_names': ', '.join(MY[:-1]) + ' and ' + MY[-1]}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'
 words = []
