@@ -50,38 +50,44 @@ def d1229(D):
         'The pile, dimmed: bright dots = tasks whose description is one of a kind; dim dots = tasks that share theirs with another, numbers aside.',
         f"The big picture: time runs left to right, one column = two hours, from Dec 13, 7:16am to midnight Dec 29, Pacific. Blue up = tasks added for Equal, red down = for Not equal, pale row beneath = for Truth, which re-checks known results. The number of tasks per dot is written on the picture; each column is rounded to whole dots.",
     ]}
-def d1230(D):
+def d1230(D):   # the daily follows one real mark on the tug of war field (DAWG check, Dec 29)
     import datetime
     from zoneinfo import ZoneInfo
-    R, X = D['rope'], D['lemma']; E = {e['kind']: e for e in X['events']}; t = {k: datetime.datetime.fromtimestamp(e['at'], ZoneInfo('America/Los_Angeles')) for k, e in E.items()}
-    clock = lambda d: d.strftime('%-I:%M%p').lower(); took = (E['submitted']['at'] - E['taken']['at']) / 60; assert 2.4 < took < 2.6 and t['added'].strftime('%a %H') == 'Sun 17' and t['added'].minute > 50 and t['taken'].strftime('%a') == 'Mon'
-    G = json.load(open('data/trifree.json')); every = sum(G['counts']); three = G['needs']['3']; assert every == len(G['graphs']) and len(G['counts']) == 7
-    page = task(X['id'])
-    return {'title': 'How does one lemma get proved?', 'day': 'Wed, Dec 30, 2026', 'chapters': [
-      ('c0', 'Since Sunday', [None,
-        ('a1', f"Since Sunday, Equal has settled {n(R['eq'])} tasks, and Not equal {n(R['ne'])}. Let's follow just one, from start to finish.",
-         f"Counted by this project from {LOG}: tasks settled from midnight Dec 27 to midnight Dec 30, Pacific (pipeline/settled_log.py). A settled task has its result: a proof, a refutation or an answer.")]),
-      ('c1', 'One lemma', [
-        ('b1', "It's about networks. Draw up to seven dots, and link any pairs you like, but never three in a triangle. The lemma says three colors are always enough to keep linked dots different.",
-         f"Task {X['id']} ({page}): \"{X['plain']}\" Drawn: the {G['counts'][6]}-graph set's seven-dot network with the most links among those that need three colors (tourvid/_gen/trifree.py)."),
-        ('b2', f"It's filed on Sunday, just before six in the evening. It waits all night. On Monday, at {t['taken']:%-I:%M} in the morning, it's picked up.",
-         f"The task's own page, times in Pacific: added {clock(t['added'])} Dec 27 (log line {n(E['added']['n'])}), opened for work {clock(t['opened'])}, taken {clock(t['taken'])} Dec 28 (log line {n(E['taken']['n'])})."),
-        ('b3', "Two and a half minutes later, a proof comes in, written so that a program called Lean can check every step. The verdict: proved, on the first try.",
-         f"Same page: submitted {t['submitted']:%-I:%M:%S}am, {took:.1f} minutes after it was taken; verdict \"proved\", one try, checked with {X['pin']}. The statement on screen is the task's own, in Lean.")]),
-      ('c2', 'Why it is true', [
-        ('c1', f"Why is it true? Small enough to see. Here is every such network: {every} of them, each in its own coloring. Only {three} need the third color.",
-         f"Our own count (tourvid/_gen/trifree.py): networks with 1 to 7 dots and no triangle, one of each shape: {', '.join(map(str, G['counts']))}. The counts match the On-Line Encyclopedia of Integer Sequences, A006785. Every coloring is checked link by link. Not the proof OpenGoat holds: a second look at the same fact."),
-        ('c2', "Does it go on forever? No. This network has eleven dots and no triangle, and three colors fail.",
-         "The Grötzsch graph (https://en.wikipedia.org/wiki/Gr%C3%B6tzsch_graph): 11 dots, 20 links, no triangle. A full search of its three-colorings finds none (tourvid/_gen/trifree.py); the drawing uses four. Shown by Chvátal to be the smallest triangle-free network that needs four (cited in https://arxiv.org/pdf/1707.07581)."),
-        ('c3', "So one lemma is one small fact, checked for good. This one helps with a question on Equal's side: which networks can be colored fast? Tomorrow: what happens when an idea is wrong?",
-         "The chain of parents on the tasks' own pages: " + ' → '.join(f"{c['id']} ({c['kind']})" for c in D['chain']) + f". In OpenGoat's words: \"{D['chain'][1]['plain'][:150]}…\" and \"{D['chain'][2]['plain'][:120]}…\" Plain words are ours. The lemma was known mathematics, and no count of lemmas favors either answer (tour, RESEARCH.md F0.1).")]),
+    R, X, Q = D['rope'], D['claim'], D['question']; pt = lambda s: datetime.datetime.fromtimestamp(s, ZoneInfo('America/Los_Angeles'))
+    E = X['events']; filed, proof, T = E[0]['at'], X['tries'][-1][1], X['tries']; mins = int((proof - filed) // 60); clock = lambda x: pt(x).strftime('%-I:%M:%Sam')
+    assert pt(filed).strftime('%b %d %H') == 'Dec 11 07' and pt(filed).minute < 20 and mins == 22 and len(T) == 3 and D['side'] == '1' and D['gates'][6] == 64
+    page = task(X['id']); big = 2 ** 59; assert 0.5e18 < big < 0.6e18
+    return {'title': 'How does one lemma get proved?', 'day': 'Wed, Dec 30, 2026', 'hold': ['b4', 'c2'], 'chapters': [   # hold: two quiet seconds to look
+      ('c0', 'One mark', [None,
+        ('a1', "P vs NP is one of the biggest open questions in math. Every mark here is one claim in the argument. Let's follow this one, from filed to proved.",
+         f"The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The mark is task {X['id']} ({page}), on Not equal's side: \"{X['plain']}\" One of the seven Millennium Prize Problems (tour, RESEARCH.md F0.3).")]),
+      ('c1', 'Its story', [
+        ('b1', "It's about a row of switches. Count the ones that are on. Is that number odd, or even? The lemma says: flip any switch at all, and the answer changes.",
+         f"The task's own words: \"{X['plain']}\" Parity asks whether the number of ones is odd; sensitivity n means each of the n single flips changes the answer. Seven switches are drawn; the lemma covers any number."),
+        ('b2', "It's filed on December 11th, a little after seven in the morning. It's picked up, and put back. Picked up again, and put back again.",
+         f"The task's own page, times in Pacific: filed {clock(filed)}; taken {clock(T[0][0])}, put back {clock(T[0][1])}; taken {clock(T[1][0])}, put back {clock(T[1][1])}."),
+        ('b3', f"On the third try, a proof comes in, {mins} minutes after it was filed. A program called Lean checks every step. Proved.",
+         f"Same page: taken {clock(T[2][0])}, proof handed in {clock(proof)}, {(proof - filed) / 60:.1f} minutes after filing; verdict \"proved\", checked with {X['pin']}. The statement on screen is the task's own, in Lean."),
+        ('b4', f"It joins {len(Q['deps']) - 1} other proved lemmas, all holding up one open question on not equal's side.",
+         f"Task {Q['id']} ({task(Q['id'])}), open in the record of Dec 12, rests on {len(Q['deps'])} claims, all proved, this one among them. In OpenGoat's words: \"{Q['plain']}…\" Plain words are ours: degree measures how simple a rule's formula is, and block sensitivity how easily flips change its answer.")]),
+      ('c2', 'What it is good for', [
+        ('c1', "And this small fact has teeth. Say you may use only two layers of gates. Because every flip matters, each odd pattern needs a gate of its own.",
+         "Worked out here: an AND of switches that is true only for odd patterns can't ignore a switch, because flipping the ignored one gives an even pattern it accepts too. So an OR of ANDs needs one AND for each odd pattern. Every possible AND on up to seven switches is tried in pipeline/daily_claim.py. The mirror image, an AND of ORs, needs one OR for each even pattern: the same number."),
+        ('c2', "Seven switches, 64 gates. Sixty switches: more than half a quintillion.",
+         f"Odd patterns of n switches: 2^(n−1). For 7, {D['gates'][6]}. For 60, 2^59 = {n(big)}."),
+        ('c3', "In the 1980s, mathematicians proved a blowup like that for any fixed number of layers. That limit is real. To show not equal, you could prove one with no cap on layers, for a problem like SAT. Nobody has.", 
+         "Furst, Saxe and Sipser (1981) and Ajtai (1983): with a fixed number of layers, parity needs more than polynomial size; Yao (1985) and Håstad (1986) made it exponential (tour, RESEARCH.md F2.21). A proof that SAT has no polynomial-size circuits, however deep, would show P ≠ NP (F2.19). None is known (F6.12).")]),
+      ('c3', 'Since Sunday', [
+        ('d1', f"Since Sunday, equal has settled about {about(R['eq'])} tasks, and not equal about {about(R['ne'])}. Each is one small fact. No number of them answers the question.",
+         f"Counted by this project from {LOG}: {n(R['eq'])} and {n(R['ne'])} tasks settled from midnight Dec 27 to midnight Dec 30, Pacific (pipeline/settled_log.py). A settled task has its result: a proof, a refutation or an answer. No count of lemmas favors either answer (tour, RESEARCH.md F0.1)."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what happens when an idea is wrong?", 'Where to find it.')]),
     ], 'marks': [
-        f"Title and the wall of networks: one small drawing = one network with no triangle, all {every} of them, from one dot to seven, fewest links first. A dot's color = its color in a coloring that uses as few as possible. Green, violet and white are the three colors; they don't stand for sides.",
-        "Bright on the wall: the networks that need all three colors.",
-        'Dots on the rope: one dot = the number of settled tasks written above them, since midnight, Dec 27, Pacific. Blue left = Equal, red right = Not equal.',
-        'The line of time: true to scale, Sunday 5pm to Monday 7am, Pacific; each mark is a line of OpenGoat\'s log.',
-        'Eleven dots: the Grötzsch graph, four colors; amber = the dots that need the fourth.',
-        'Four boxes: one task each, linked to the bigger task it names on its page.',
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims. The amber ring marks the claim this video follows. Every mark is explained in v9/sources.md.",
+        'Switches: seven, amber = on. The number under them counts the ones that are on.',
+        "The line of time: true to scale, Dec 11, 7:15 to 7:45am, Pacific. Amber = the claim was picked up; the ends are lines on the task's own page. The second try lasted five seconds.",
+        "Red lines: from the open question to each of the 52 proved claims it names. Many stand almost on top of each other on the field, so the panel counts them out: one dot = one claim, the ring marks ours.",
+        "The 64 strips: one strip = one odd pattern of seven switches, amber = on, in counting order. Each needs an AND gate of its own.",
+        'Since Sunday: exact counts, and the amber knot sits at each side\'s share of them. It shows work, not who is right.',
     ]}
 DAYS = {'d1229': d1229, 'd1230': d1230}
 # What the page says under the video, and the line in What's new. Written by pipeline/site_daily.py.
@@ -90,9 +96,9 @@ NOTES = {'d1229': lambda D: {
     'more': f"OpenGoat's own map of which side each task serves last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **{n(D['total']['eq'])}** tasks for Equal, **{n(D['total']['ne'])}** for Not equal and **{n(D['total']['truth'])}** re-checking known results, through December 28. About {part_of(D['repeats']['tasks'] / sum(D['total'].values()))} read just like another task, except for the numbers, so the count shows where the work is, not who is right.",
     'new': 'Daily update: where the new work went, traced task by task to its side'},
     'd1230': lambda D: {
-    'blurb': 'One small lemma, from the evening it was filed to the proof next morning.',
-    'more': "The lemma: any network of up to seven dots with no triangle can be colored with three colors, so that linked dots always differ. It was filed on Sunday evening, picked up on Monday morning, and proved about two and a half minutes later, with a program called [Lean](https://lean-lang.org/) checking every step. The video draws all **172** such networks, each in its own coloring, and then the network of eleven dots where three colors fail. The fact was known mathematics. It is one of thousands like it, and no number of them favors either answer.",
-    'new': 'Daily update: one lemma followed from filing to proof, with all 172 networks it covers'}}
+    'blurb': 'One mark on the field, followed from filed to proved.',
+    'more': f"The lemma: count the switches that are on, and flipping any one of them turns odd into even, or even into odd. It was filed on the morning of December 11, put back twice, and proved 22 minutes after filing, with a program called [Lean](https://lean-lang.org/) checking every step. It joins **{len(D['question']['deps']) - 1}** other proved lemmas under one open question on Not equal's side. The fact was known mathematics, and it has a consequence you can count: with two layers of gates, seven switches need **{D['gates'][6]}** gates, and sixty need more than half a quintillion.",
+    'new': 'Daily update: one lemma on the field, followed from filed to proved'}}
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
@@ -133,15 +139,17 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1])
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
+                if l[0] in S.get('hold', []): d['hold'] = 2.0
                 L.append(d)
             ch.append({'id': cid, 'title': title, 'n': k, 'lines': L})
         json.dump({'series': 'P vs NP: daily update', 'video': int(v[1:]), 'title': S['title'], 'day': S['day'], 'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0, 'chapters': ch},
                   open(f'{v}/narration.json', 'w'), indent=1, ensure_ascii=False)
         iso = f'2026-{v[1:3]}-{v[3:]}' if v[1:3] == '12' else f'2027-{v[1:3]}-{v[3:]}'
-        json.dump({'group': '#DataArtsWG', 'date': iso, 'data': 'OpenGoat', 'mark': '@joelisjoel', 'with': 'Claude'}, open(f'{v}/overlays.json', 'w'))
+        tag = {'group': '#DataArtsWG'} if v == 'd1229' else {'group': '#DataArts', 'project': '#PvsNP', 'tabs': False}   # house stamp 20261231a; d1229 is published with the old one
+        json.dump({**tag, 'date': iso, 'data': 'OpenGoat', 'mark': '@joelisjoel', 'with': 'Claude'}, open(f'{v}/overlays.json', 'w'))
         for c in ch:
             for l in c['lines']: print(l['id'], l['text'])
         print(v, sum(len(l['text'].split()) for c in ch for l in c['lines']), 'words')

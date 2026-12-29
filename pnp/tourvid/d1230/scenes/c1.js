@@ -1,46 +1,55 @@
-// The lemma: what it says, then its night in OpenGoat's log, line by line.
-import { D, C, W, G, HUE, seg, easeOut, easeInOut, clamp, lerp, fade, ground, head, say, box, pt, net, place } from './lib.js';
-const Q = G.graphs.filter(q => q.k === 3 && q.n === 7).sort((a, b) => b.e.length - a.e.length)[0], EV = Object.fromEntries(D.lemma.events.map(e => [e.kind, e.at]));
-// b1 (voice: "up to seven dots" 1.24, "link any pairs" 2.4, "never three in a triangle" 3.72, "three colors" 6.6): seven dots, their links, the forbidden triangle, then three colors
-function what(g, s) {
-  const t = s.lt, dots = 1.3, links = 2.3, tri = 3.8, col = 6.6, x = 560, y = 480, R = 290;
-  ground(g, { grid: 0.25 });
-  net(g, Q, x, y, R, { r: 34, w: 8, a: fade(t, dots, dots + 0.4), links: easeInOut(seg(t, links, links + 1.7)), color: seg(t, col, col + 1.6) });
-  const X = 1060;
-  head(g, 'THE LEMMA', X, 220, 96, { alpha: fade(t, 0.1) });
-  const row = (i, str, at) => { const a = fade(t, at), yy = 350 + i * 130; g.text(str, X + 130, yy, { size: 46, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: a }); return [a, yy]; };
-  { const [a, yy] = row(0, 'up to seven dots', dots); [0, 1, 2].forEach(i => g.dot(X + 14 + i * 36, yy, 13, { color: '#5d6a65', glow: 0, alpha: a })); }
-  { const [a, yy] = row(1, 'no three in a triangle', tri), p = [[X + 50, yy - 38], [X + 8, yy + 32], [X + 92, yy + 32]]; g.with(c => { c.globalAlpha = a; c.strokeStyle = '#7b8a84'; c.lineWidth = 6; c.beginPath(); p.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.stroke(); p.forEach(q => { c.fillStyle = '#5d6a65'; c.beginPath(); c.arc(...q, 12, 0, 7); c.fill(); }); });
-    const k = easeOut(seg(t, tri + 0.7, tri + 1.0)); if (k > 0) g.line(X - 4, yy + 44, lerp(X - 4, X + 104, k), lerp(yy + 44, yy - 48, k), { color: C.amber, width: 9, glow: 0 }); }
-  { const [a, yy] = row(2, 'three colors are enough', col); [0, 1, 2].forEach(i => g.dot(X + 18 + i * 40, yy, 17, { color: HUE[i], glow: 0, alpha: a })); }
-  say(g, 'linked dots never share a color', X + 130, 676, { size: 36, alpha: fade(t, col + 1.0) });
+// Its story: what it says, its morning in OpenGoat's log, and the question it helps hold up.
+import { D, F, C, W, U, Q, DEPS, NEAR, WEB, odd, sw, ring, floor, plate, head, say, mono, fade, seg, easeOut, easeInOut, lerp, fmt, pt, NOTRUTH, BAND, SUB, CUT } from './lib.js';
+const near = (g, o = {}) => { F.draw(g, { cam: NEAR, a: { ...NOTRUTH, links: 0.5, all: 0.6 }, boost: 1.4, ...o }); floor(g); };
+const tie = (g, x, y, a) => { const [ux, uy] = F.at(U, NEAR), d = Math.hypot(ux - x, uy - y); g.line(x, y, ux - (ux - x) / d * 40, uy - (uy - y) / d * 40, { color: C.amber, width: 3, glow: 0, alpha: a }); ring(g, U, NEAR, { r: 40 }); };
+// b1 (voice: "count" 1.8, "odd" 3.8, "even" 4.3, "flip any switch" 5.9): seven switches, then one flip after another
+const P0 = [1, 0, 1, 1, 0, 1, 0], FLIPS = [[5.95, 1], [6.75, 5], [7.55, 0], [8.2, 6]];
+function lemma(g, s) {
+  const t = s.lt, p = [...P0], x = i => 210 + i * 146, y = 372; near(g); tie(g, 1180, 430, fade(t, 0.1, 0.5)); plate(g, 96, 214, 1084, 452, { edge: C.amber });
+  let hot = -1; for (const [at, i] of FLIPS) if (t >= at) { p[i] = 1 - p[i]; hot = t < at + 0.7 ? i : -1; }
+  mono(g, 'THE LEMMA', 140, 262, { align: 'left', size: 32, color: C.amber });
+  p.forEach((v, i) => { const f = FLIPS.filter(q => q[1] === i && t >= q[0]).at(-1), k = f ? easeOut(seg(t, f[0], f[0] + 0.2)) : 1; sw(g, x(i), y, 112, f ? lerp(1 - v, v, k) : v); if (i === hot) g.line(x(i) - 56, y + 52, x(i) + 56, y + 52, { color: C.fg, width: 5, glow: 0 }); });
+  const n = p.reduce((a, b) => a + b, 0), c = fade(t, 1.8, 2.2), o = fade(t, 3.7, 4.1); head(g, `${n} ON`, 400, 548, 150, { alpha: c }); head(g, odd(p) ? 'ODD' : 'EVEN', 880, 548, 150, { color: C.amber, alpha: o });
+  head(g, 'FLIP ONE SWITCH, AND THE ANSWER CHANGES', 960, BAND, 88, { alpha: fade(t, 5.9, 6.3) });
 }
-// b2, b3: Sunday 5pm to Monday 7am, to scale. Each mark is a line of the log
-const T0 = Date.UTC(2026, 11, 28, 1) / 1000, T1 = Date.UTC(2026, 11, 28, 15) / 1000, xt = at => lerp(200, 1720, (at - T0) / (T1 - T0)), clock = at => pt(at, { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
-function night(g, s) {
-  const t = s.lt, y = 520, on = { added: 0.5, opened: 3.4, taken: 6.1 }, now = t < on.taken ? lerp(EV.added, EV.taken, easeInOut(seg(t, 2.6, on.taken))) : EV.taken;
-  ground(g, { grid: 0.25 });
-  head(g, 'ONE NIGHT IN THE LOG', 160, 220, 110);
-  g.line(xt(T0), y, xt(T1), y, { color: '#33413a', width: 8, glow: 0 }); if (t > on.added) g.line(xt(EV.added), y, xt(now), y, { color: C.eq, width: 14, glow: 0 });
-  for (let h = 0; h <= 14; h += 2) { const at = T0 + h * 3600; g.line(xt(at), y + 14, xt(at), y + 30, { color: C.muted, width: 3, glow: 0 }); g.text(pt(at, { hour: 'numeric' }).toLowerCase().replace(' ', ''), xt(at), y + 62, { size: 30, font: 'mono', color: C.muted }); }
-  g.text('Sunday', xt(T0) - 30, y + 116, { size: 34, font: 'sans', weight: 700, color: C.muted, align: 'left' }); g.text('Monday', xt(T0 + 7 * 3600), y + 116, { size: 34, font: 'sans', weight: 700, color: C.muted, align: 'left' });
-  g.line(xt(T0 + 7 * 3600) - 14, y + 90, xt(T0 + 7 * 3600) - 14, y + 134, { color: C.muted, width: 3, glow: 0 });
-  for (const [k, w, al] of [['added', 'filed', 'left'], ['taken', 'picked up', 'right']]) { const a = fade(t, on[k], on[k] + 0.3); g.dot(xt(EV[k]), y, 22, { color: C.amber, glow: 0, alpha: a }); const x = xt(EV[k]) + (al === 'left' ? -22 : 22); g.text(w, x, y - 132, { size: 54, font: 'sans', weight: 700, color: C.fg, align: al, alpha: a }); g.text(clock(EV[k]), x, y - 72, { size: 44, font: 'mono', weight: 700, color: C.amber, align: al, alpha: a }); }
-  say(g, 'Lines from OpenGoat\'s public log. Pacific time, to scale', 160, 790, { size: 34 });
+// b2, b3: Dec 11, 7:15 to 7:45am Pacific, to scale. Amber: held by someone
+const E = D.claim.events, T = D.claim.tries, filed = E[0].at, done = T[2][1], T0 = Math.floor(filed / 900) * 900, xt = at => lerp(180, 1740, (at - T0) / 1800), AX = 800;
+const hm = at => pt(at, { hour: 'numeric', minute: '2-digit' }).toLowerCase().replace(' ', '');
+function axis(g, now) {
+  g.line(xt(T0), AX, xt(T0 + 1800), AX, { color: '#33413a', width: 8, glow: 0 }); g.line(xt(filed), AX, xt(Math.max(filed, now)), AX, { color: '#7b8a84', width: 8, glow: 0 });
+  for (let m = 0; m <= 30; m += 5) { const at = T0 + m * 60; g.line(xt(at), AX + 12, xt(at), AX + 26, { color: C.muted, width: 3, glow: 0 }); say(g, hm(at), xt(at), AX + 48, { size: 28, color: C.muted }); }
+  for (const [a, b] of T) if (now > a) g.line(xt(a), AX, xt(Math.min(b, now)), AX, { color: C.amber, width: 24, glow: 0, cap: 'butt' });
 }
+const status = (g, str, sub, a = 1, col = C.fg) => { plate(g, 96, 270, 1000, 300, { edge: C.amber, a }); head(g, str, 146, 376, str.length > 12 ? 124 : 150, { align: 'left', color: col, alpha: a }); say(g, sub, 146, 500, { align: 'left', size: 42, color: C.muted, alpha: a }); };
+const tag = (g, str, at, dy, a, al = 'center') => { g.line(xt(at), AX - 14, xt(at), AX - dy + 18, { color: C.muted, width: 2, glow: 0, alpha: a }); say(g, str, xt(at) + (al === 'left' ? -4 : 0), AX - dy, { size: 30, weight: 700, alpha: a, align: al }); };
+const KEYS = [[0.3, filed], [3.7, filed], [4.0, T[0][0]], [4.9, T[0][1]], [5.6, T[1][0] - 1], [5.7, T[1][0]], [6.7, T[1][1]], [7.3, T[1][1]]];
+const run = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], easeInOut(seg(t, K[i - 1][0], K[i][0]))); return K.at(-1)[1]; };
+function morning(g, s) {
+  const t = s.lt, now = run(KEYS, t); near(g); tie(g, 1096, 420, 1);
+  const st = t < 3.8 ? ['FILED', 'December 11, 2026, 7:17am Pacific'] : t < 4.9 ? ['PICKED UP', `first try, ${hm(T[0][0])}`] : t < 5.6 ? ['PUT BACK', 'after 65 seconds'] : t < 6.7 ? ['PICKED UP', `second try, ${hm(T[1][0])}`] : ['PUT BACK', 'after 5 seconds'];
+  status(g, ...st); axis(g, now); tag(g, 'filed', filed, 52, fade(t, 0.3, 0.7), 'right'); tag(g, 'put back', T[0][1], 52, fade(t, 4.9, 5.2)); tag(g, 'put back', T[1][1], 52, fade(t, 6.7, 7.0), 'left');
+}
+// b3 (voice: "a proof comes in" 1.2, "22 minutes" 2.3, "Lean" 5.4, "Proved" 6.9)
+const LEAN = (() => { const w = D.claim.lean.split(' '), out = ['']; for (const x of w) { if ((out.at(-1) + ' ' + x).length > 54) out.push(x); else out[out.length - 1] = (out.at(-1) + ' ' + x).trim(); } return out; })();
 function proof(g, s) {
-  const t = s.lt, sec = EV.submitted - EV.taken, y = 400, x0 = 200, x1 = 1720, xs = u => lerp(x0, x1, u / 180), p = easeInOut(seg(t, 0.1, 1.9));
-  ground(g, { grid: 0.25 });
-  head(g, 'TWO AND A HALF MINUTES', 160, 200, 110);
-  g.line(x0, y, x1, y, { color: '#33413a', width: 8, glow: 0 }); g.line(x0, y, xs(sec * p), y, { color: C.eq, width: 14, glow: 0 });
-  for (let m = 0; m <= 3; m++) { g.line(xs(m * 60), y + 14, xs(m * 60), y + 30, { color: C.muted, width: 3, glow: 0 }); g.text(`${m} min`, xs(m * 60), y + 62, { size: 30, font: 'mono', color: C.muted, align: m === 0 ? 'left' : m === 3 ? 'right' : 'center' }); }
-  g.dot(x0, y, 20, { color: C.amber, glow: 0 }); g.dot(xs(sec), y, 22, { color: C.amber, glow: 0, alpha: fade(t, 1.8, 2.1) });
-  g.text('picked up', x0 - 20, y - 62, { size: 40, font: 'sans', weight: 700, color: C.fg, align: 'left' }); g.text('proof handed in', xs(sec), y - 62, { size: 40, font: 'sans', weight: 700, color: C.fg, alpha: fade(t, 1.8, 2.2) });
-  const a = fade(t, 3.2, 3.7), v = fade(t, s.dur - 3.0, s.dur - 2.6);
-  box(g, 160, 540, 1600, 250, 18, { fill: '#101815', stroke: '#33413a', a });
-  g.text('The lemma, as Lean reads it', 200, 590, { size: 32, font: 'sans', weight: 700, color: C.muted, align: 'left', alpha: a });
-  const [L1, L2] = [D.lemma.lean.slice(0, D.lemma.lean.indexOf('G.CliqueFree')).trim(), D.lemma.lean.slice(D.lemma.lean.indexOf('G.CliqueFree'))];
-  g.text(L1, 200, 656, { size: 40, font: 'mono', color: C.fg, align: 'left', alpha: a }); g.text(L2, 200, 724, { size: 40, font: 'mono', color: C.fg, align: 'left', alpha: a });
-  if (v > 0) { box(g, 1330, 640, 380, 104, 52, { fill: C.eq, a: v }); g.text('PROVED', 1520, 694, { size: 64, font: 'title', weight: 700, color: '#04101d', alpha: v }); }
+  const t = s.lt, now = run([[0.1, T[1][1]], [0.4, T[2][0]], [1.8, done]], t), l = fade(t, 4.4, 4.8), v = fade(t, 6.8, 7.0); near(g); tie(g, 1096, 420, 1);
+  if (l < 1) status(g, t < 1.8 ? 'PICKED UP' : 'A PROOF COMES IN', t < 1.8 ? `third try, ${hm(T[2][0])}` : `${Math.floor((done - filed) / 60)} minutes after it was filed`, 1 - l);
+  axis(g, now); tag(g, 'filed', filed, 52, 1, 'right'); tag(g, 'proof', done, 52, fade(t, 1.8, 2.1));
+  if (l > 0) { plate(g, 96, 214, 1084, 452, { edge: C.amber, a: l }); say(g, 'The lemma, as Lean reads it', 140, 262, { align: 'left', size: 34, weight: 700, color: C.muted, alpha: l });
+    LEAN.forEach((r, i) => g.text(r, 140, 322 + i * 44, { size: 30, font: 'mono', color: C.fg, align: 'left', alpha: l * (v > 0 ? lerp(1, 0.55, v) : 1) }));
+    if (v > 0) { g.with(c => { c.globalAlpha = v; c.fillStyle = C.amber; c.beginPath(); c.roundRect(770, 550, 370, 96, 48); c.fill(); }); head(g, 'PROVED', 955, 601, 72, { color: C.bg, alpha: v }); } }
 }
-export default { id: 'c1', shots: { b1: [what], b2: [night], b3: [proof] } };
+// b4 (voice: "51 other" 0.7, "one open question" 3.6): the open question and every proved claim it rests on
+const LIT = new Set([Q, ...DEPS]);
+function web(g, s) {
+  const t = s.lt, p = easeInOut(seg(t, 0, 1.2)), cam = F.camMix(NEAR, WEB, p), k = easeInOut(seg(t, 0.7, 3.2)), [qx, qy] = F.at(Q, cam), a = fade(t, 3.5, 3.9);
+  F.draw(g, { cam, lit: LIT, dim: lerp(0.6, 0.12, p), side: { '-1': 0.5 }, a: { ...NOTRUTH, links: 0.5 }, boost: 1.6 }); 
+  g.with(c => { c.strokeStyle = C.neq; c.lineWidth = 2.2; c.globalAlpha = 0.75; c.beginPath(); DEPS.slice(0, Math.ceil(k * DEPS.length)).forEach(d => { const [x, y] = F.at(d, cam); c.moveTo(x, y); c.lineTo(lerp(x, qx, easeOut(seg(t, 2.4, 3.6))), lerp(y, qy, easeOut(seg(t, 2.4, 3.6)))); }); c.stroke(); });
+  floor(g); ring(g, U, cam, { r: lerp(40, 22, p) }); if (a > 0) g.with(c => { c.globalAlpha = a; c.strokeStyle = C.fg; c.lineWidth = 5; c.beginPath(); c.arc(qx, qy, 30, 0, 7); c.stroke(); });
+  plate(g, 96, 214, 660, 452, { a, edge: C.neq }); mono(g, 'AN OPEN QUESTION', 140, 262, { align: 'left', size: 32, color: C.neq, alpha: a });
+  ['If a rule has a simple', 'formula, how easily can', 'flips change its answer?'].forEach((r, i) => say(g, r, 140, 326 + i * 54, { align: 'left', size: 44, weight: 700, alpha: a }));
+  // the same claims, counted out: on the field they stand almost on top of each other
+  DEPS.forEach((d, i) => { const x = 156 + (i % 13) * 44, y = 508 + Math.floor(i / 13) * 38, o = fade(t, 3.9 + i * 0.02, 4.1 + i * 0.02); g.dot(x, y, 10, { color: C.neq, glow: 0, alpha: o }); if (d === U && o > 0) g.with(c => { c.globalAlpha = o; c.strokeStyle = C.amber; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 17, 0, 7); c.stroke(); }); });
+  head(g, `IT RESTS ON ${fmt(DEPS.length)} PROVED LEMMAS`, 960, BAND, 104, { alpha: fade(t, 0.7, 1.1) }); say(g, 'the ring marks ours', 960, SUB, { color: C.amber, alpha: fade(t, 0.7, 1.1) });
+}
+export default { id: 'c1', shots: { b1: [lemma], b2: [morning], b3: [proof], b4: [web] } };

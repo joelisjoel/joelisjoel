@@ -15,7 +15,7 @@ const out = await page.evaluate(async ({ step }) => {
   const hit = {}, rows = {}; const add = (k, s, T, b) => { const id = k + '|' + s; (hit[id] ??= { k, s, t: T, n: 0, b }).n++; };
   const over = (p, q) => p.x0 < q.x1 && q.x0 < p.x1 && p.y0 < q.y1 && q.y0 < p.y1;
   for (let T = 0.7; T < player.total; T += step) { now = []; player.renderAt(T);
-    const shot = player.shots.find(s => T >= s.start && T < s.start + s.dur), m = now.find(b => b.s === '@joelisjoel'); if (!m) add('no credit', '', T, {});
+    const shot = player.shots.find(s => T >= s.start && T < s.start + s.dur), m = now.find(b => b.s.includes('@joelisjoel')); if (!m) add('no credit', '', T, {});
     const li = shot?.line, cap = li && li.text && T - li.start <= li.speech + 0.25;
     const mi = now.indexOf(m); let nc = 0; if (cap) for (let i = mi - 1; i >= 0 && Math.abs((now[i].x0 + now[i].x1) / 2 - 960) < 12 && now[i].y0 > 800 && li.text.includes(now[i].s); i--) nc++;
     if (cap) rows[nc] = (rows[nc] || 0) + 1; const caps = now.slice(mi - nc, mi);
