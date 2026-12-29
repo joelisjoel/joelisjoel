@@ -108,7 +108,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     (site pull request 29).
 17b. What's left before any of the videos goes to YouTube or X: names are no longer a hold (Dec 28: we settle them ourselves, sources in
     `tourvid/_gen/NAMES.md`, then Quality's read-back; both stay up as recorded; "Riemann" has its
-    dictionary source, "Mulmuley" is worked out and waits on Quality's call); a separate caption file; and for chapter 0,
+    dictionary source, and passed the read-back; "Mulmuley" has none, so at the next cuts of chapter 5 and the review that name goes on
+    screen and not in the voice. The live videos stand and can be posted); a separate caption file; and for chapter 0,
     at its next cut, the two-corner credits and the quieter music chapters 1 to 6 have. Chapters 1 to 5 had the rest in iteration 24, 6 in 28.
     Each five-chapter re-render adds about 75 MB to the site's history, so cut again only for a real change.
 17c. Sharper titles, at each video's next cut (no re-render just for this). Joel, Dec 27: the opening frame needs "a compelling title"
