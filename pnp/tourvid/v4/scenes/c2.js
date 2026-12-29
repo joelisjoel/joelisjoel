@@ -1,73 +1,17 @@
-// Chapter 2 of video 4, "Two kinds of hope": Gasarch's views held at once (if P = NP, maybe tomorrow; if not, the long
-// haul), then why: an algorithm can appear overnight, a lower bound must first get past every barrier.
-import { W, H, C } from '../../src/tokens.js';
-import { seg, easeOut, easeInOut, backOut, clamp, lerp } from '../../src/ease.js';
-import { ground } from '../../src/series.js';
-import { machine, hatch, climber, arrow, fade } from './lib.js';
-
-// c1 "That is why experts hold two views at once. | Bill Gasarch found most believe P ≠ NP, | that if P = NP it could be
-// known tomorrow, | and that if not, we are in for the long haul." (pauses 2.32–2.78, 5.80–5.96, 8.20–8.39)
-// F4.1 (Gasarch 2019: P ≠ NP; if P = NP it could be known tomorrow; if not, "we are in for the long haul").
-// F2.1: in the 2019 poll, 109 of 124 said P ≠ NP.
-function views(g, s) {
-  ground(g);
-  const lt = s.lt, X0 = 300;
-  g.text('Bill Gasarch · 2019 poll', 960, 170, { size: 64, font: 'title', weight: 700, color: C.fg, alpha: fade(lt, 2.2) });
-  const ma = fade(lt, 3.9);
-  const w1 = g.measure('most believe ', { size: 50, font: 'sans', weight: 700 }), w2 = g.measure('P ≠ NP', { size: 50, font: 'mono', weight: 700 });
-  g.text('most believe ', 960 - (w1 + w2) / 2, 270, { size: 50, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: ma });
-  g.text('P ≠ NP', 960 - (w1 + w2) / 2 + w1, 270, { size: 50, font: 'mono', weight: 700, color: C.neq, align: 'left', alpha: ma });
-  g.text('109 of 124 said so', 960, 325, { size: 30, font: 'mono', color: C.muted, alpha: fade(lt, 4.6) });
-  // the time line from now
-  const na = fade(lt, 0.4);
-  g.line(X0, 420, X0, 760, { color: C.muted, width: 4, glow: 0, alpha: na });
-  g.text('now', X0, 395, { size: 34, font: 'mono', weight: 700, color: C.muted, alpha: na });
-  for (let x = X0 + 160; x < W; x += 160) g.line(x, 752, x, 768, { color: C.muted, width: 2, glow: 0, alpha: na * 0.6 });
-  g.line(X0, 760, W, 760, { color: C.muted, width: 2, glow: 0, alpha: na * 0.6 });
-  // two views, first as ghosts, then named: Equal soon, Not equal far off
-  const ghost = 0.45 * fade(lt, 0.4, 0.5);
-  const pb = easeOut(seg(lt, 6.6, 7.5)), pr = easeInOut(seg(lt, 8.4, 11.4));
-  arrow(g, X0, 500, 560, 500, { color: C.eq, width: 9, head: 30, alpha: Math.max(ghost, pb > 0 ? 1 : 0), p: pb > 0 ? pb : 1 });
-  arrow(g, X0, 680, 1980, 680, { color: C.neq, width: 9, head: 30, alpha: Math.max(ghost, pr > 0 ? 1 : 0), p: pr > 0 ? pr : 1 });
-  const ba = fade(lt, 6.0);
-  g.text('if P = NP', 600, 482, { size: 40, font: 'mono', weight: 700, color: C.eq, align: 'left', alpha: ba });
-  g.text('it could be known tomorrow', 600, 532, { size: 40, font: 'sans', color: C.fg, align: 'left', alpha: fade(lt, 6.9) });
-  const ra = fade(lt, 8.4);
-  g.text('if P ≠ NP', X0 + 30, 625, { size: 40, font: 'mono', weight: 700, color: C.neq, align: 'left', alpha: ra });
-  g.text('“we are in for the long haul”', X0 + 270, 625, { size: 40, font: 'sans', color: C.fg, align: 'left', alpha: fade(lt, 9.4) });
+// Not equal has to rule out every program on the list, and builds up in layers.
+import { glow, F, C, EQ, NE, UNDER, BLUE, RED, COLS, list, card, seg, easeInOut, lerp, fade, fmt, head, say, floor, sides, NOTRUTH, BAND, SUB } from './lib.js';
+const PX = 96, LIT = new Set(NE), open = z => z.filter(u => u.fcat === 'field' || u.fcat === 'parked'), TOP = { ne: open(NE), eq: open(EQ) };   // the claims still open or blocked: a line runs from each to the proofs under it
+// c1 (voice: "rule out" 2.2, "the whole list" 2.8, "nobody has written" 5.0, "never ends" 7.0): struck out in order, faster and faster; the list runs on
+function all(g, s) {
+  const t = s.lt, cam = F.camMix(BLUE, RED, easeInOut(seg(t, 0, 1.4))), done = t < 2.2 ? 0 : 3 * (Math.exp(0.62 * (t - 2.2)) - 1) * 1.6, from = Math.max(0, done / COLS - 4);
+  F.draw(g, { cam, lit: LIT, dim: 0.3, a: { ...NOTRUTH, links: 1.6 }, side: { '1': 0.75, '-1': 0.45 }, boost: 1.4 }); floor(g); card(g, PX, 'NOT EQUAL NEEDS', 'ALL OF THEM RULED OUT', fade(t, 0.8), C.neq); list(g, PX, { a: fade(t, 0.8), from, mark: k => k < done ? 2 : 0 });
+  head(g, 'RULE OUT THE WHOLE LIST', 960, BAND, 104, { color: C.neq, alpha: fade(t, 2.2, 2.6) * (1 - fade(t, 6.2, 6.5)) }); head(g, 'THE LIST NEVER ENDS', 960, BAND, 104, { color: C.neq, alpha: fade(t, 6.6, 7.0) }); say(g, 'a picture of the task: nobody has done it', 960, SUB, { size: 30, color: C.muted, alpha: fade(t, 2.4) });
 }
-
-// c2 "An algorithm can appear overnight. | A lower bound has to get past every barrier first." (pause 1.79–2.13)
-// Barriers: relativization (F2.16), natural proofs (F2.17), algebrization (F2.18).
-function overnight(g, s) {
-  ground(g);
-  const lt = s.lt;
-  const dv = easeInOut(seg(lt, 0, 0.6));
-  g.line(960, 500 - 340 * dv, 960, 500 + 340 * dv, { color: C.rule, width: 3, glow: 0 });
-  // left: a night, and a method that appears all at once
-  const na = fade(lt, 0.0, 0.4);
-  g.with(c => { c.globalAlpha = na; c.fillStyle = C.tru; c.beginPath(); c.arc(190, 230, 52, 0, Math.PI * 2); c.fill(); c.fillStyle = C.bg; c.beginPath(); c.arc(215, 212, 46, 0, Math.PI * 2); c.fill(); });
-  g.text('an algorithm', 520, 200, { size: 72, font: 'title', weight: 700, color: C.eq, alpha: fade(lt, 0.1) });
-  const pop = backOut(seg(lt, 1.15, 1.55));
-  if (pop > 0) g.with(c => { c.translate(480, 500); c.scale(pop, pop); c.translate(-480, -500); machine(g, 480, 500, { w: 360, h: 230, seed: 3 }); });
-  g.text('overnight', 480, 700, { size: 44, font: 'mono', weight: 700, color: C.eq, alpha: fade(lt, 1.3) });
-  // right: a lower bound, under every barrier
-  g.text('a lower bound', 1440, 200, { size: 72, font: 'title', weight: 700, color: C.neq, alpha: fade(lt, 2.15) });
-  const ca = fade(lt, 2.3);
-  arrow(g, 1440, 760, 1440, 300, { color: C.neq, width: 4, head: 20, alpha: ca * 0.6, dash: [10, 12], p: easeOut(seg(lt, 2.4, 3.2)) });
-  g.text('P ≠ NP', 1440, 268, { size: 34, font: 'mono', weight: 700, color: C.fg, alpha: fade(lt, 3.0) });
-  [['relativization', 640], ['natural proofs', 520], ['algebrization', 400]].forEach(([n, y], i) => {
-    const a = fade(lt, 3.3 + i * 0.35, 0.3);
-    hatch(g, 1150, y, 580, 24, { alpha: a, p: easeOut(seg(lt, 3.3 + i * 0.35, 3.7 + i * 0.35)) });
-    g.text(n, 1150, y - 26, { size: 32, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: a });
-  });
-  climber(g, 1440, 760, { r: 24, alpha: ca });
+// c2 (voice: "layers" 1.1, "over six thousand" 2.5, "still open" 5.0, "equal" 6.0, "thirty-six hundred" 7.1)
+function layers(g, s) {
+  const t = s.lt, cam = F.camMix(RED, F.HOME, easeInOut(seg(t, 0, 1.6))), k = easeInOut(seg(t, 2.3, 3.6)), e = fade(t, 5.9, 6.5), n = UNDER.ne.slice(0, Math.ceil(UNDER.ne.length * k)), on = new Set([...n, ...TOP.ne, ...(e > 0 ? [...UNDER.eq, ...TOP.eq] : [])]);
+  F.draw(g, { cam, lit: on, dim: lerp(0.3, 0.14, fade(t, 0.6, 1.8)), a: { ...NOTRUTH, links: 2.2 }, boost: 1.4 }); glow(g, n, cam, { r: 2.2 }); glow(g, UNDER.eq, cam, { r: 2.2, a: e }); floor(g, 1 - seg(t, 0, 1.0)); sides(g, fade(t, 1.0, 1.6));
+  head(g, 'IT BUILDS IN LAYERS', 960, BAND, 104, { color: C.neq, alpha: fade(t, 0.6, 1.0) * (1 - fade(t, 2.0, 2.3)) }); const lab = (x, v, of, col, a) => { head(g, fmt(v), x, BAND - 6, 118, { color: col, alpha: a }); say(g, `proofs under a claim still open on Dec 12 (of ${fmt(of)})`, x, SUB, { size: 28, color: C.muted, alpha: a }); };
+  lab(1440, UNDER.ne.length * k, NE.length, C.neq, fade(t, 2.3)); lab(480, UNDER.eq.length, EQ.length, C.eq, e);
 }
-
-export default {
-  id: 'c2',
-  shots: {
-    c1: [views],
-    c2: [overnight],
-  },
-};
+export default { id: 'c2', shots: { c1: [all], c2: [layers] } };

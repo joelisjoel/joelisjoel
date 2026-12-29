@@ -10,7 +10,7 @@ Joel's request, Dec 24, 2026. The tour's chapters, research
 | v1 | Two kinds of proof | `v1/narration.json` |
 | v2 | Why most experts say not equal | `v2/narration.json` |
 | v3 | Why take equal seriously? | `v3/narration.json` |
-| v4 | How the styles differ | `v4/narration.json` |
+| v4 | Overnight, or the long haul? | `v4/narration.json` |
 | v5 | The champion lines | `v5/narration.json` |
 | v6 | What would answer it? | `v6/narration.json` |
 | v7 | Three colors, a million dollars (the tour's front door until v9: P vs NP in two minutes, published by date: `pnp-2026-12-28.mp4`) | `v7/narration.json`; its maps `_gen/map_data.mjs`, checked by `_gen/map_check.py`; its record `_gen/two_data.py` |

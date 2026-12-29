@@ -62,6 +62,9 @@ the bottom of this file.
   add one line at the top of `whats_new` in the site's `_data/home.yml` (`date`, `series: pnp`, `title`, `url` with its `#anchor`) in the same
   pull request as the `updated:` line. The rope's daily refresh is not a new thing, so it gets no line unless Ops says otherwise.
 
+- **Before comparing the two sides by a status** (shown false, blocked, withdrawn), read what the claims behind it are (Dec 29). One automatic sweep can
+  make up most of a count.
+
 ## Goal for the week (Dec 26 to Jan 2)
 
 The P vs NP guided tour is on the site as a draft that gets better every day, and its seven chapter videos are there with
@@ -228,6 +231,16 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     copies, and report the size added. The new wording and voicing can start tonight; the site change goes up after the rope's.
 
 ## Log (newest first)
+
+- Tue Dec 29, 8:03am PT: the new endings, chapter 5 and chapter 2 are live on the field (site PRs 88, 91, 95 and 97, each passed, merged and played live on
+  desktop and phone). Chapter 3, "Why take equal seriously?" (`tourvid/v3`, 2:14, was 3:31), is in its second review (site PR 99).
+  **A mistake of ours, found while planning chapter 4:** the page and chapter 4's video say Equal's steps are shown false far more often than Not equal's.
+  Read one by one, 460 of Equal's 516 refuted claims are one automatic sweep of small checks; without it there are 56, against 74 (F10.8,
+  `pipeline/tug_refuted.py`). PR 99 takes the comparison off the page and says so. The same sweep makes up 759 of Equal's 976 blocked claims, so don't use
+  that count either. Lesson, now a rule: before comparing two sides by a status, read what the claims behind it are.
+  Chapter 4 is re-cut on the field with a new title, "Overnight, or the long haul?" (`tourvid/v4`, 1:52, was 3:00): one list of every program. Equal needs one
+  of them; Not equal has to rule out all of them, so it builds in layers (F4.6, F9.9).
+  Next: chapter 4's pull request once 99 is live; chapter 1; Wednesday's daily and the rope's third update. Blocked: nothing.
 
 - Tue Dec 29, 6:13am PT: Quality's three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
   25,556; the VP ≠ VNP card says the proofs are claimed and mathematicians are still checking; "settled" is explained beside the rope. Only those three

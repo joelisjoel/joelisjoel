@@ -17,172 +17,117 @@
     },
     {
      "id": "a1",
-     "text": "Equal and Not equal are not just opposite answers. They are opposite kinds of work.",
+     "text": "P vs NP is unsolved. And its two answers would arrive in very different ways.",
      "start": 5.0,
-     "speech": 5.269333333333333,
+     "speech": 5.696,
      "dur": 6.0
-    },
-    {
-     "id": "a2",
-     "text": "Equal builds a method. Not equal builds a wall that every method must hit.",
-     "start": 11.0,
-     "speech": 4.842666666666666,
-     "dur": 5.5
     }
    ],
-   "dur": 16.5
+   "dur": 11.0
   },
   {
    "id": "c1",
-   "title": "How attempts die",
-   "start": 16.5,
+   "title": "Equal needs one",
+   "start": 11.0,
    "lines": [
     {
      "id": "b1",
-     "text": "An Equal attempt can die in a single stroke. One bad input, where the method fails or runs too slowly, and it is over.",
-     "start": 16.5,
-     "speech": 7.8933333333333335,
-     "dur": 8.5
-    },
-    {
-     "id": "b2",
-     "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring.",
-     "start": 25.0,
-     "speech": 8.448,
-     "dur": 9.0
-    },
-    {
-     "id": "b3",
-     "text": "A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough.",
-     "start": 34.0,
-     "speech": 8.042666666666667,
-     "dur": 8.5
-    },
-    {
-     "id": "b3b",
-     "text": "The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style.",
-     "start": 42.5,
-     "speech": 8.298666666666668,
-     "dur": 9.0
-    },
-    {
-     "id": "b4",
-     "text": "Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.",
-     "start": 51.5,
-     "speech": 9.792,
-     "dur": 12.5
-    },
-    {
-     "id": "b5",
-     "text": "So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.",
-     "start": 64.0,
-     "speech": 8.938666666666666,
+     "text": "Every program is a string of zeros and ones. So picture a list of them all. For equal, one of them is enough, if it solves a hard puzzle like three-coloring, fast, every time.",
+     "start": 11.0,
+     "speech": 10.24,
      "dur": 11.5
     },
     {
-     "id": "b6",
-     "text": "Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.",
-     "start": 75.5,
-     "speech": 6.741333333333333,
-     "dur": 7.5
+     "id": "b2",
+     "text": "So equal could come overnight. Someone finds the method, and proves that it works.",
+     "start": 22.5,
+     "speech": 4.928,
+     "dur": 5.5
+    },
+    {
+     "id": "b3",
+     "text": "It can fail overnight, too. One map where the method goes wrong, and it's finished.",
+     "start": 28.0,
+     "speech": 4.864,
+     "dur": 6.0
     }
    ],
-   "dur": 66.5
+   "dur": 23.0
   },
   {
    "id": "c2",
-   "title": "Two kinds of hope",
-   "start": 83.0,
+   "title": "Not equal needs them all",
+   "start": 34.0,
    "lines": [
     {
      "id": "c1",
-     "text": "That is why experts hold two views at once. Bill Gasarch found most believe P \u2260 NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.",
-     "start": 83.0,
-     "speech": 11.477333333333334,
-     "dur": 12.0
+     "text": "Not equal is the opposite. It has to rule out the whole list, even the programs that nobody has written. And the list never ends.",
+     "start": 34.0,
+     "speech": 7.8293333333333335,
+     "dur": 8.5
     },
     {
      "id": "c2",
-     "text": "An algorithm can appear overnight. A lower bound has to get past every barrier first.",
-     "start": 95.0,
-     "speech": 5.568,
-     "dur": 8.0
+     "text": "So that side builds in layers. On our map, over 6,000 of its proofs hold up something still open. For equal, it's about 3,600.",
+     "start": 42.5,
+     "speech": 8.832,
+     "dur": 10.5
     }
    ],
-   "dur": 20.0
+   "dur": 19.0
   },
   {
    "id": "c3",
-   "title": "Where they meet",
-   "start": 103.0,
+   "title": "What experts expect",
+   "start": 53.0,
    "lines": [
     {
      "id": "d1",
-     "text": "But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them.",
-     "start": 103.0,
-     "speech": 6.293333333333333,
-     "dur": 7.0
+     "text": "Experts feel the difference. Bill Gasarch, who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
+     "start": 53.0,
+     "speech": 10.858666666666666,
+     "dur": 12.0
     },
     {
      "id": "d2",
-     "text": "If you can check circuits for satisfiability even slightly faster than brute force, then certain huge problems cannot have small circuits of that kind. A faster algorithm becomes a lower bound.",
-     "start": 110.0,
-     "speech": 11.712,
-     "dur": 12.5
-    },
-    {
-     "id": "d3",
-     "text": "Williams wrote that to separate those huge problems from a circuit class, you need only design faster satisfiability algorithms for those circuits.",
-     "start": 122.5,
-     "speech": 8.896,
-     "dur": 9.5
-    },
-    {
-     "id": "d4",
-     "text": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.",
-     "start": 132.0,
-     "speech": 9.386666666666667,
-     "dur": 12.0
-    },
-    {
-     "id": "d4b",
-     "text": "Why does it work? Suppose the huge problems did have small circuits of that kind. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.",
-     "start": 144.0,
-     "speech": 18.048,
-     "dur": 18.5
-    },
-    {
-     "id": "d4c",
-     "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
-     "start": 162.5,
-     "speech": 9.685333333333332,
-     "dur": 12.0
-    },
-    {
-     "id": "d5",
-     "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms.",
-     "start": 174.5,
-     "speech": 11.968,
-     "dur": 12.5
-    },
-    {
-     "id": "d6",
-     "text": "This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP \u2260 VNP on the other. Neither settles P vs NP.",
-     "start": 187.0,
-     "speech": 11.328,
-     "dur": 12.0
-    },
-    {
-     "id": "d7",
-     "text": "Next: the champion lines, and the ones experts think could one day succeed.",
-     "start": 199.0,
-     "speech": 4.736,
-     "dur": 5.5
+     "text": "This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.",
+     "start": 65.0,
+     "speech": 12.928,
+     "dur": 13.5
     }
    ],
-   "dur": 101.5
+   "dur": 25.5
+  },
+  {
+   "id": "c4",
+   "title": "The bridge",
+   "start": 78.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And here's the twist. In 2010, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you've proved a limit on another.",
+     "start": 78.5,
+     "speech": 9.536,
+     "dur": 10.0
+    },
+    {
+     "id": "e2",
+     "text": "On our map, more than 2,800 of Not equal's claims follow that idea. So even the long haul may turn on somebody finding a faster program.",
+     "start": 88.5,
+     "speech": 8.832,
+     "dur": 10.5
+    },
+    {
+     "id": "f1",
+     "text": "Explore both sides at joelisjoel.org/pnp. Next: each side's best shot.",
+     "start": 99.0,
+     "speech": 6.656,
+     "dur": 7.0
+    }
+   ],
+   "dur": 27.5
   }
  ],
- "total": 204.5,
+ "total": 106.0,
  "hold": 6.0
 }

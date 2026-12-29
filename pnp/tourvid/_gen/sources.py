@@ -34,9 +34,12 @@ MARKS = {'v2': [
     'All of Equal lit (1:37): every claim on its side, 13,224. None gives a fast method for three-coloring: one that is proved would settle P vs NP, which is open (F0.1).',
     'Linear programs (1:45): 25 claims, at least, on that line; the ring = the question they start from (F10.8).'],
  'v4': [
-    'Cards (0:17): inputs of five bits in counting order; the red one, 10110, is the example that fails. A method that fails on one input is refuted.',
-    'Two grids (1:10): one square = 1 in 100 settled steps; amber = shown false, rounded to whole squares and counted from the first square. The exact rates stand beside them.',
-    'Sixteen small chains (0:46): proofs of one style, drawn alike; sixteen stands for all of them.'],
+    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the cards it is dimmed.',
+    'The list (0:11 to 0:42): every string of zeros and ones, shortest first, worked out in the scene (F4.6). The amber frame moves down it one string at a time, as someone searching would; where it stands means nothing. A line through a string = ruled out, in a picture of the task. Nobody has ruled out the list.',
+    'Title and layers (0:00, 0:42): the bright marks are proved claims with an open or blocked claim resting on them: 6,267 of Not equal\'s 12,332 and 3,617 of Equal\'s 13,224 (F9.9). A line runs from each open claim to what it rests on, brighter for a stronger claim, as on the page. It shows how the work is arranged, not who is right.',
+    'This fall (1:05): lit blue = the 66 claims of Equal, at least, that mention SAT or satisfiability (F10.4); lit red = the 789 on the algebra line (F9.7). They stand for the subject of the news, not for the news itself: both results came from outside OpenGoat.',
+    'The arrow (1:25): Williams\' theorem, from a faster program to a limit (F2.28). The cards stand on the side whose kind of work they name.',
+    'Bright marks (1:28): the 2,813 claims that follow Williams\' method (F9.7), lit in the record\'s order. "The most of any line we traced": the next are the direct attack (2,746) and faster algorithms (2,398).'],
  'v2': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed.',
     'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.',
@@ -124,7 +127,7 @@ for line in src:
 
 def mmss(s): return f'{int(s // 60)}:{int(s % 60):02d}'
 
-ON_FIELD = {'v2', 'v3', 'v5'}   # chapters re-cut on the tug of war page's field: their record is the field's
+ON_FIELD = {'v2', 'v3', 'v4', 'v5'}   # chapters re-cut on the tug of war page's field: their record is the field's
 missing_ids = set()
 for vid in sorted(cites):
     T = json.load(open(os.path.join(ROOT, vid, 'timing.json')))

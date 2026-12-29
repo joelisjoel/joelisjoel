@@ -23,115 +23,87 @@
     },
     {
      "id": "a1",
-     "text": "Equal and Not equal are not just opposite answers. They are opposite kinds of work."
-    },
-    {
-     "id": "a2",
-     "text": "Equal builds a method. Not equal builds a wall that every method must hit."
+     "text": "P vs NP is unsolved. And its two answers would arrive in very different ways.",
+     "say": "P versus NP is unsolved. And its two answers would arrive in very different ways."
     }
    ]
   },
   {
    "id": "c1",
-   "title": "How attempts die",
+   "title": "Equal needs one",
    "n": 1,
    "lines": [
     {
      "id": "b1",
-     "text": "An Equal attempt can die in a single stroke. One bad input, where the method fails or runs too slowly, and it is over."
+     "text": "Every program is a string of zeros and ones. So picture a list of them all. For equal, one of them is enough, if it solves a hard puzzle like three-coloring, fast, every time.",
+     "hold": 0.5
     },
     {
      "id": "b2",
-     "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring.",
-     "say": "Open Goat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring."
+     "text": "So equal could come overnight. Someone finds the method, and proves that it works."
     },
     {
      "id": "b3",
-     "text": "A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough."
-    },
-    {
-     "id": "b3b",
-     "text": "The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style."
-    },
-    {
-     "id": "b4",
-     "text": "Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.",
-     "hold": 2.0
-    },
-    {
-     "id": "b5",
-     "text": "So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.",
-     "hold": 2.0
-    },
-    {
-     "id": "b6",
-     "text": "Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right."
+     "text": "It can fail overnight, too. One map where the method goes wrong, and it's finished.",
+     "hold": 0.5
     }
    ]
   },
   {
    "id": "c2",
-   "title": "Two kinds of hope",
+   "title": "Not equal needs them all",
    "n": 2,
    "lines": [
     {
      "id": "c1",
-     "text": "That is why experts hold two views at once. Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.",
-     "say": "That is why experts hold two views at once. Bill [Gasarch](/ɡəsˈɑːɹʃ/) found most believe P does not equal NP, that if P equals NP it could be known tomorrow, and that if not, we are in for the long haul."
+     "text": "Not equal is the opposite. It has to rule out the whole list, even the programs that nobody has written. And the list never ends."
     },
     {
      "id": "c2",
-     "text": "An algorithm can appear overnight. A lower bound has to get past every barrier first.",
-     "hold": 2.0
+     "text": "So that side builds in layers. On our map, over 6,000 of its proofs hold up something still open. For equal, it's about 3,600.",
+     "say": "So that side builds in layers. On our map, over six thousand of its proofs hold up something still open. For equal, it's about thirty-six hundred.",
+     "hold": 1.0
     }
    ]
   },
   {
    "id": "c3",
-   "title": "Where they meet",
+   "title": "What experts expect",
    "n": 3,
    "lines": [
     {
      "id": "d1",
-     "text": "But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them."
+     "text": "Experts feel the difference. Bill Gasarch, who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
+     "say": "Experts feel the difference. Bill [Gasarch](/ɡəsˈɑːɹʃ/), who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
+     "hold": 0.5
     },
     {
      "id": "d2",
-     "text": "If you can check circuits for satisfiability even slightly faster than brute force, then certain huge problems cannot have small circuits of that kind. A faster algorithm becomes a lower bound."
+     "text": "This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.",
+     "say": "This fall, both kinds of work made news. In October, two AI labs claimed a faster method for three-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P versus NP."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "The bridge",
+   "n": 4,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "And here's the twist. In 2010, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you've proved a limit on another.",
+     "say": "And here's the twist. In twenty ten, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you've proved a limit on another."
     },
     {
-     "id": "d3",
-     "text": "Williams wrote that to separate those huge problems from a circuit class, you need only design faster satisfiability algorithms for those circuits."
+     "id": "e2",
+     "text": "On our map, more than 2,800 of Not equal's claims follow that idea. So even the long haul may turn on somebody finding a faster program.",
+     "say": "On our map, more than twenty-eight hundred of Not equal's claims follow that idea. So even the long haul may turn on somebody finding a faster program.",
+     "hold": 1.0
     },
     {
-     "id": "d4",
-     "text": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.",
-     "say": "That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count [modulo](/mˈɑːdʒəloʊ/) any number.",
-     "hold": 2.0
-    },
-    {
-     "id": "d4b",
-     "text": "Why does it work? Suppose the huge problems did have small circuits of that kind. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist."
-    },
-    {
-     "id": "d4c",
-     "text": "Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
-     "say": "[Aaronson](/ˈɛɹənsən/) calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.",
-     "hold": 2.0
-    },
-    {
-     "id": "d5",
-     "text": "Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms.",
-     "say": "[Aaronson](/ˈɛɹənsən/) calls it ironic complexity theory: a duality between impossibility proofs and algorithms. [Aaronson](/ˈɛɹənsən/) even jokes about the ultimate barriers to lower bounds, also known as algorithms."
-    },
-    {
-     "id": "d6",
-     "text": "This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other. Neither settles P vs NP.",
-     "say": "This autumn both styles moved at once: a claimed faster three-SAT method on one side, two proofs of V P does not equal V N P on the other. Neither settles P versus NP."
-    },
-    {
-     "id": "d7",
-     "text": "Next: the champion lines, and the ones experts think could one day succeed."
+     "id": "f1",
+     "text": "Explore both sides at joelisjoel.org/pnp. Next: each side's best shot.",
+     "say": "Explore both sides, at joel is joel dot org, slash P N P. Next: each side's best shot."
     }
    ]
   }

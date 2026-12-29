@@ -429,6 +429,10 @@ ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs
   [Aaronson, Jan 3, 2017, on his survey](https://scottaaronson.blog/?p=3095)
 - F4.5 Both styles moved in autumn 2026: algorithms (ETH refuted, F0.7) and lower bounds (VP ≠ VNP,
   F0.10; ω ≥ 9/4, F0.15). [read, as cited]
+- F4.6 A program is a finite string of symbols, stored as zeros and ones, so every program has a place in the list of all such strings, shortest first: 0, 1, 00, 01, 10, 11,
+  000, and so on. The list has no end. Levin's search (F3.13) runs through a list like it. P = NP asks for one program on the list that solves an NP-complete problem in polynomial
+  time; P ≠ NP says none does (F1.7). Most strings on the list are not working programs. [textbook]
+
 
 ---
 
@@ -669,6 +673,9 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   faster algorithms 2,398, 884 in play (37%), 832 withdrawn (35%); existence without construction 147, 6 in play (4%), all six blocked. Together these lines hold 7,159 of
   Not equal's 12,332 claims and 2,545 of Equal's 13,224; the rest belong to lines no expert names in our sources. A claim belongs to a line by our reading of the line's own title
   (`CHAMPS` in `pipeline/build_tour_data.py`). [data]
+- F9.9 Proved claims with an open or blocked claim resting on them (the page's end zones) on Dec 12: Not equal 6,267 of 12,332 (51%), Equal 3,617 of 13,224 (27%; about 32% if
+  the 1,774 rows of the automatic sweep are left out, F10.8). It shows how the two sides' work is arranged, not which answer is right. Tall towers stand on both sides: the claims with the most
+  others directly under them are Equal's (416 and 415). [data]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC
   (projects/pnp/tug1/data.json on the site, program `gct`). The two attacks that replaced the old programs have no line for it, and none of the 354 titles
   appears on the Dec 12 map word for word. So "no line of its own" is true only of the new map: say what the first one held. Work on the permanent and
@@ -719,8 +726,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:
 
-- Not used any more (Dec 29): the rates of steps shown false (Equal 1,131 of 15,283, Not equal 181 of 14,974). Most of Equal's are one automatic sweep of small
-  checks, so the gap says nothing about the two styles (F10.8). The page now carries a correction, and chapter 4's next cut drops the line.
+- Not used any more (Dec 29): the rates of steps shown false (Equal 1,131 of 15,283, Not equal 181 of 14,974). Many of Equal's are one automatic sweep of small
+  checks (460 of the 516 on the Dec 12 field; the Dec 13 steps weren't read one by one), so the gap says nothing about the two styles (F10.8). The page now carries a correction, and chapter 4's next cut drops the line.
 
 ## What each mark shows
 
@@ -776,7 +783,7 @@ and is not in this file.
   (F2.22); Levin's search (F3.13). Barrier notes quoted from a line (Grigoriev 2001; Kabanets and Impagliazzo
   2003; Immerman 1986, Vardi 1982) are the fleet's own, and the page says so.
 - C7 Corrected Dec 29. Chapter 4 compared the rates of steps shown false, per side, and said they fit the two styles. The map file has no text for those steps, and
-  reading them one by one shows most of Equal's are a single sweep of small checks (F10.8). The two examples of the styles are OpenGoat's own
+  reading the 516 on the Dec 12 field one by one shows 460 are a single sweep of small checks (F10.8). The Dec 13 steps weren't read one by one. The two examples of the styles are OpenGoat's own
   news: A-404 (Dec 17, a graph of at most sixteen dots beats a candidate three-colouring test) and A-423 (Dec 21, a
   ceiling on a classic formula-size method, likely Khrapchenko's, C2). Narration facts: F4.1–F4.5, F1.8, F2.16–F2.18,
   F2.28, F3.16, F0.7, F0.10.

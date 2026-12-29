@@ -73,8 +73,8 @@ else:
     map_say = f'{lead[0]} pulls {lead[2]:.1f} times as hard as {lead[1]}, {own}'
 RF = json.loads(rd('tourvid', 'data', 'refuted_1212.json'))['sides']; _e, _n = RF['-1'], RF['1']   # pipeline/tug_refuted.py, RESEARCH.md F10.8
 assert _e['sweep'] > 0.8 * _e['claims'] and _n['sweep'] == 0 and 0.5 < _e['other'] / _n['other'] < 1.2, 'fix_say: read the split again'
-fix_say = (f"Correction, Dec 29: the video says at 1:04 that Equal's steps are shown false far more often. That was misleading. We read all {n(_e['claims'])} of Equal's claims that were shown false by Dec 12: "
-           f"{n(_e['sweep'])} are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
+fix_say = ("Correction, Dec 29: this page and the video (at 1:04) said Equal's steps are shown false far more often: 7.4 in 100 of its settled steps by Dec 13, against 1.2 in 100 for Not equal. That was misleading. "
+           f"On our field of Dec 12, {n(_e['sweep'])} of the {n(_e['claims'])} Equal claims shown false are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
 assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: rewrite champ_say'
 # chapter 5: each line of attack on the tug of war page's field (Dec 12), as its video counts them: in play = open, blocked, or proved and under an open claim
 FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))

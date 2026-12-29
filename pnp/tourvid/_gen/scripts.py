@@ -114,31 +114,23 @@ V['v3'] = ('Why take equal seriously?', [   # the Dec 29 re-cut: the tug of war 
   L('f1', 'So equal has serious reasons, and no proof.'),  # F0.1
   L('g1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: overnight, or the long haul?', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: overnight, or the long haul?')]),
 ])
-V['v4'] = ('Overnight, or the long haul?', [
+V['v4'] = ('Overnight, or the long haul?', [   # the Dec 29 re-cut: one list of every program, over the tug of war field. Equal needs one of them; Not equal has to rule out all of them
  ('c0', 'Overnight, or the long haul?', [TITLE('t0'),
-  L('a1', 'Equal and Not equal are not just opposite answers. They are opposite kinds of work.'),
-  L('a2', 'Equal builds a method. Not equal builds a wall that every method must hit.')]),
- ('c1', 'How attempts die', [
-  L('b1', 'An Equal attempt can die in a single stroke. One bad input, where the method fails or runs too slowly, and it is over.'),  # F4.2
-  L('b2', 'OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring.'),  # news A-404
-  L('b3', 'A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough.'),  # F4.2
-  L('b3b', 'The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style.'),  # F4.2, F2.16–F2.18
-  L('b4', 'Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.'),  # news A-423, C2
-  L('b5', 'So the record differs by style. On Equal, about seven in every hundred settled steps were shown false. On Not equal, about one in a hundred.'),  # tour.json rates: Equal 1,131 of 15,283 = 7.4 in 100; Not equal 181 of 14,974 = 1.2 in 100, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
-  L('b6', 'Most are small checks inside larger lines. The gap fits the two styles, and says nothing about who is right.')]),  # C7
- ('c2', 'Two kinds of hope', [
-  L('c1', 'That is why experts hold two views at once. Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.'),  # F4.1
-  L('c2', 'An algorithm can appear overnight. A lower bound has to get past every barrier first.')]),  # F2.16, F2.17, F2.18
- ('c3', 'Where they meet', [
-  L('d1', 'But the two styles are not strangers. In 2010, Ryan Williams found a bridge between them.'),  # F2.28
-  L('d2', 'If you can check circuits for satisfiability even slightly faster than brute force, then certain huge problems cannot have small circuits of that kind. A faster algorithm becomes a lower bound.'),  # F2.28
-  L('d3', 'Williams wrote that to separate those huge problems from a circuit class, you need only design faster satisfiability algorithms for those circuits.'),  # F2.28
-  L('d4', 'That is how Williams proved, in 2011, that those huge problems have no small shallow circuits, even with gates that count modulo any number.'),  # F2.24
-  L('d4b', 'Why does it work? Suppose the huge problems did have small circuits of that kind. By guessing a small circuit and checking it with the fast checker, you could solve every one of them a little faster than the time hierarchy theorem allows. That theorem says more time always lets you solve more problems. So the small circuits cannot exist.'),  # F2.28, F2.29
-  L('d4c', 'Aaronson calls the time hierarchy the original technique that dodges natural proofs, though Williams says it is not completely settled whether that proof truly does.'),  # F2.29
-  L('d5', 'Aaronson calls it ironic complexity theory: a duality between impossibility proofs and algorithms. Aaronson even jokes about the ultimate barriers to lower bounds, also known as algorithms.'),  # F4.4, F4.3
-  L('d6', 'This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other. Neither settles P vs NP.'),  # F4.5
-  L('d7', 'Next: the champion lines, and the ones experts think could one day succeed.')]),
+  L('a1', 'P vs NP is unsolved. And its two answers would arrive in very different ways.')]),  # F0.1, F4.1
+ ('c1', 'Equal needs one', [
+  L('b1', 'Every program is a string of zeros and ones. So picture a list of them all. For equal, one of them is enough, if it solves a hard puzzle like three-coloring, fast, every time.'),  # F4.6, F8.2
+  L('b2', 'So equal could come overnight. Someone finds the method, and proves that it works.'),  # F4.1, F1.7
+  L('b3', 'It can fail overnight, too. One map where the method goes wrong, and it\'s finished.')]),  # F4.2
+ ('c2', 'Not equal needs them all', [
+  L('c1', 'Not equal is the opposite. It has to rule out the whole list, even the programs that nobody has written. And the list never ends.'),  # F1.7, F4.6
+  L('c2', 'So that side builds in layers. On our map, over 6,000 of its proofs hold up something still open. For equal, it\'s about 3,600.', say='So that side builds in layers. On our map, over six thousand of its proofs hold up something still open. For equal, it\'s about thirty-six hundred.')]),  # F9.9
+ ('c3', 'What experts expect', [
+  L('d1', 'Experts feel the difference. Bill Gasarch, who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn\'t, we\'re in for the long haul.'),  # F4.1
+  L('d2', 'This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.')]),  # F0.7, F0.10, F0.12, F4.5
+ ('c4', 'The bridge', [
+  L('e1', 'And here\'s the twist. In 2010, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you\'ve proved a limit on another.', say='And here\'s the twist. In twenty ten, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you\'ve proved a limit on another.'),  # F2.28, F4.4
+  L('e2', 'On our map, more than 2,800 of Not equal\'s claims follow that idea. So even the long haul may turn on somebody finding a faster program.', say='On our map, more than twenty-eight hundred of Not equal\'s claims follow that idea. So even the long haul may turn on somebody finding a faster program.'),  # F9.7
+  L('f1', 'Explore both sides at joelisjoel.org/pnp. Next: each side\'s best shot.', say='Explore both sides, at joel is joel dot org, slash P N P. Next: each side\'s best shot.')]),
 ])
 V['v5'] = ('Each side\'s best shot', [   # the Dec 29 re-cut: the tug of war field on screen throughout, each line of attack lit where its claims stand
  ('c0', 'Each side\'s best shot', [TITLE('t0'),
@@ -263,7 +255,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
-        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': [('b2', 1.5), ('b4', 1.0), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
+        'v4': [('b1', 0.5), ('b3', 0.5), ('c2', 1.0), ('d1', 0.5), ('e2', 1.0)], 'v5': [('b2', 1.5), ('b4', 1.0), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): i, sec = i if isinstance(i, tuple) else (i, 2.0); byid[i]['hold'] = sec
