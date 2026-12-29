@@ -17,7 +17,11 @@ changes the next voicing, so make these edits when that video is cut again, then
 | Babai | 3 b3 | **Not said.** "In 2015, a far faster way was found to tell..."; the name on screen |
 | Woeginger | 3 d0 | **Not said.** "One mathematician kept a list until 2016..."; the name on screen |
 | Ketan Mulmuley | 5 b4, 8 b2 | **Not said.** The voice says "geometric complexity theory" and what it does; the name on screen |
-| Vardi, Gowers, Gasarch, Milind Sohoni, Helfgott | 2, 3, 4, 5, 8 | Not on the shared list yet, and not in CMU. Need a source, or they aren't said |
+| Gasarch | 2 a2, 4 c1, 5 e1 | **Wrong now** (GAS-ark). Becomes /ɡəsˈɑːɹʃ/ guh-SARSH ([Wikipedia](https://en.wikipedia.org/wiki/William_Gasarch): /ɡəˈsɑːrʃ/) |
+| Gowers | 5 b3, 8 b2 | Stays, /ɡˈaʊɚz/ (Wikipedia) |
+| Harald Helfgott | 3 b3 | /hˈɑːɹəld hˈɛlfɡˌɑːt/ (CMU dictionary) |
+| Vardi | 3 c5 | **Not said**: no source. "Moshe" alone has one, but a first name on its own reads oddly; say "a computer scientist at Rice" |
+| Milind Sohoni | 5 b4 | **Not said**: no source. Goes with Mulmuley's line |
 | Levin, Leonid, Lipton, Gerhard, Karp, Williams, Valiant | all | The voice's own reading; each is in the CMU dictionary |
 
 What would bring back a name marked "not said": a recording of the person saying it, or of a host introducing them, with the link and the time.

@@ -207,6 +207,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     "Dec 12, 2026 · rope updated daily", and its `blurb` "Which side is settling more? A rope updated daily from OpenGoat's public log, counting since
     Dec 27, above the field where every lemma stood on December 12." Run `site_tug.py` too: the page's error message no longer says "live".
 
+25. **Names recut, chapters 2, 3, 4 and 5** (found Dec 28; take it after Tuesday's rope update). Chapters 2, 4 and 5 say "Gasarch" wrong (GAS-ark; it is
+    guh-SARSH), and that is a real person's name, so this is a real fix. In the same cut, everything else in `tourvid/_gen/NAMES.md` for those chapters,
+    the wording that takes unsourced names out of the voice, the gentler mix if it has been OKed by then, chapter 5's end card (it still names
+    chapter 6's old title) and 17c's titles where they fit. One cut for all of it, not one per fix. Chapter 0 waits for the rope's first week (Jan 3).
+
 ## Log (newest first)
 
 - Mon Dec 28, 5:50pm PT, iteration 29: the tour has a front door, "Three colors, a million dollars": P vs NP in two minutes (2:03), told with one
