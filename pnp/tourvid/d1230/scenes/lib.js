@@ -1,13 +1,14 @@
-// Dec 30: one claim on the field, from filed to proved. data/d1230.json (pipeline/daily_claim.py).
-import { D, F, C, W, clamp, lerp } from '../../src/fielddaily.js';
+// Dec 30: what OpenGoat's agents left open when they paused, on the tug of war field. data/d1230.json (pipeline/daily_pause.py).
+import { D, F, C, sides, plate, head, say, mono, fade, glow, NOTRUTH, lerp } from '../../src/fielddaily.js';
 export * from '../../src/fielddaily.js';
-const S = F.S[D.side]; export const U = S[D.claim.k], Q = S[D.question.k], DEPS = D.question.deps.map(k => S[k]);
-if (U.fcat !== 'endzone' || Q.fcat !== 'field' || !DEPS.includes(U)) throw new Error('the field and the task page disagree');
-export const NEAR = { x: 1408, y: 463, z: 2.6 };                        // the claim, on the right third of the frame
-export const WEB = { x: 1330, y: 400, z: 2.2 };                         // the open question and the proved claims it rests on
-export const odd = p => p.reduce((a, b) => a + b, 0) % 2 === 1;
-export function sw(g, x, y, w, on, { a = 1 } = {}) {                    // one switch, w wide; on 0..1 while it moves
-  const h = w * 0.54, k = clamp(on), kx = lerp(x - w / 2 + h / 2, x + w / 2 - h / 2, k);
-  g.with(c => { c.globalAlpha *= a; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, h / 2); c.fillStyle = k > 0.5 ? C.amber : '#1c2421'; c.fill(); c.strokeStyle = k > 0.5 ? C.amber : '#5d6a65'; c.lineWidth = 3; c.stroke();
-    c.beginPath(); c.arc(kx, y, h * 0.34, 0, 7); c.fillStyle = k > 0.5 ? C.bg : '#8d9a95'; c.fill(); });
-}
+const of = o => [...o['-1'].map(k => F.S['-1'][k]), ...o['1'].map(k => F.S['1'][k])];
+export const OPEN = of(D.open), LEFT = of(D.left), leftSet = new Set(LEFT), CLOSED = OPEN.filter(u => !leftSet.has(u));
+export const DIREC = D.directions.map(k => F.S['1'][k]), PUZZLE = D.puzzle.map(k => F.S['1'][k]), CLOSE = F.S[D.near[0]][D.near[1]];
+if (OPEN.some(u => u.fcat !== 'field')) throw new Error('an open claim is not on the field: the data and the field are from different records');
+if (LEFT.some(u => u.a > CLOSE.a)) throw new Error('c5 names the wrong claim as the closest to the middle');
+// the field dimmed, with a set of claims in full light; `soft` is a second set, fading
+export function lights(g, on, { cam = F.HOME, a = 1, soft = null, sa = 0, dim = 0.13, r = 4.2, links = 0.25 } = {}) {
+  F.draw(g, { cam, lit: new Set(), dim, a: { ...NOTRUTH, links }, boost: 1.35 });
+  if (soft) glow(g, soft, cam, { a: sa, r }); glow(g, on, cam, { a, r }); }
+export const RED = { x: 1130, y: 556, z: 1.2 };   // Not equal's side whole, room for a card on the left (as in the tour's chapter 5)
+export const card = (g, kicker, title, a, { x = 96, y = 250, w = 760, h = 400, col = C.neq } = {}) => { plate(g, x, y, w, h, { edge: col, a }); mono(g, kicker, x + 40, y + 48, { align: 'left', size: 30, color: col, alpha: a }); head(g, title, x + 40, y + 116, 84, { align: 'left', alpha: a }); };

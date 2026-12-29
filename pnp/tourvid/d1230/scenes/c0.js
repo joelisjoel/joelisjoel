@@ -1,11 +1,9 @@
-import { title, sides, head, say, fade, seg, easeInOut, F, C, U, NEAR, ring, floor, NOTRUTH, BAND, SUB, lerp } from './lib.js';
-const mark = g => { const [x, y] = ring(g, U, F.HOME, { r: 24 }); return [x, y]; };
-// a1 (voice: "every mark" 3.8, "this one" 7.5): the whole field, then in to the one mark
-function meet(g, s) {
-  const t = s.lt, p = easeInOut(seg(t, 6.9, 9.4)), cam = F.camMix(F.HOME, NEAR, p);
-  F.draw(g, { cam, a: { ...NOTRUTH, links: lerp(1.6, 0.6, p), all: lerp(1, 0.7, p) }, boost: 1.4, ropeAlpha: 1 - fade(t, 6.6, 7.0) }); floor(g, p); sides(g, 1 - p);
-  const o = 1 - fade(t, 6.6, 7.0), a = fade(t, 3.8, 4.2) * o; ring(g, U, cam, { r: lerp(24, 40, p) });
-  head(g, 'ONE OF MATH’S BIGGEST OPEN QUESTIONS', 960, BAND, 92, { alpha: fade(t, 0.8, 1.2) * (1 - fade(t, 3.4, 3.8)) }); head(g, 'ONE MARK = ONE CLAIM', 960, BAND, 104, { alpha: a }); say(g, 'OpenGoat’s record of December 12', 960, SUB, { color: C.muted, alpha: a });
-  head(g, 'FOLLOW THIS ONE', 960, BAND, 104, { color: C.amber, alpha: fade(t, 7.1, 7.5) });
-}
-export default { id: 'c0', shots: { t0: [title(mark)], a1: [meet] } };
+import { title, lights, lean, F, C, sides, head, say, fade, LEFT, NOTRUTH, BAND, SUB } from './lib.js';
+// frame one: the whole field, and in full light the claims still open when the agents paused
+const lit = g => { lights(g, LEFT, { dim: 0.2, r: 5.4, links: 0.4 }); sides(g); };   // no rope here: the picture is what was left open, and a tilted knot would read as a verdict
+// a1 (voice: "both answers" 2.8, "in public" 4.3, "OpenGoat" 6.4, "Early Tuesday morning" 7.4, "paused" 9.1)
+function meet(g, s) { const t = s.lt, a = fade(t, 1.2, 1.6) * (1 - fade(t, 6.9, 7.3)), b = fade(t, 7.4, 7.8);
+  F.draw(g, { a: { ...NOTRUTH, links: 1.6 }, boost: 1.4, ropeAlpha: 1 }); lean(g, F.knotX(), F.ROPE.y + 58, fade(t, 0.3, 0.7)); sides(g);
+  head(g, 'TWO TEAMS OF AI AGENTS', 960, BAND, 108, { alpha: a }); say(g, 'one argues P = NP, the other P ≠ NP, on OpenGoat’s public record', 960, SUB, { color: C.muted, alpha: a });
+  head(g, t < 9.0 ? 'TUESDAY, DECEMBER 29' : 'PAUSED', 960, BAND, 112, { color: C.amber, alpha: b }); }
+export default { id: 'c0', shots: { t0: [title(lit)], a1: [meet] } };

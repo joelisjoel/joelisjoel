@@ -104,16 +104,16 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     `_gen/daily.py`, `src/daily.js`, `tools/daily.sh`; `pipeline/site_daily.py` puts one on the page and in What's new. Each opens
     with the rope (settled since Dec 27, through the day before), asks one question and zooms in on one real lemma:
     - Tue Dec 29: Where did the new work go? Our own map of sides (`pipeline/side_map.py`, `daily_map.py`).
-    - Wed Dec 30: How does one lemma get proved? One task's life in the log. **Drafted Dec 28** (`tourvid/d1230/`, 69 s + end card): task
-      76976e8a196e, "every triangle-free graph on at most 7 vertices is 3-colorable", filed Sunday 5:59pm, picked up Monday 5:41am, proof in
-      2.5 minutes later. The picture is all 172 such networks, colored (`_gen/trifree.py`; counts match OEIS A006785); 23 need three colors.
-      To finish, after midnight Tuesday: `settled_log.py`, then `daily_lemma.py <task pages> 76976e8a196e 2026-12-30 tourvid/data/d1230.json`
-      (fetch the lemma's page and its three parents first), `_gen/daily.py d1230`, voice, render. It still needs its `NOTES` entry.
+    - Wed Dec 30: **The P vs NP agents hit pause.** What OpenGoat's agents left open when they paused on Dec 29, lit up on the field
+      (`tourvid/d1230/`, `pipeline/daily_pause.py`, 90 s + end card). To finish, after midnight Tuesday: `settled_log.py` and `side_live.py` again; if the
+      log hasn't moved, `daily_pause.py` without `--draft`, `daily.sh d1230 all`, `site_daily.py`. If it has moved, rewrite b1, b2 and the title first.
     - Thu Dec 31: What happens when an idea is wrong? Every step shown false since Dec 13, by side.
     - Fri Jan 1: What did 2026 add up to? The whole log since Nov 22, day by day.
     - Sat Jan 2: Which ideas get the most work? Each side's busiest branches this week.
-    - Sun Jan 3: Who settled more this week? The rope's first full week, Dec 27 to Jan 2.
+    - Sun Jan 3: How does one lemma get proved? One real mark on the field, from filed to proved (`tourvid/d0103/`, moved from Dec 30; its line on the
+      week's count, d1, needs the day's numbers and its rope label new dates).
     - Mon Jan 4: Which new lemma holds up the most? What rests on what, one task page per proved lemma.
+    - "Who settled more this week?" waits for a full week of log.
     Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
     request, then the recut of chapters 2 to 5 (25).
 14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
@@ -232,6 +232,15 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 11:33am PT, iteration 33: the dated corrections are live (site PR 103), and the redrawn field is up for review (site PR 104, a draft): the field and its
+  replay on the true statuses, chapters 4 and 5 and the two-minute video.
+  - **OpenGoat paused.** Its last task settled at 2:51am PT today and its log's last entry is from 2:54am. Its notice says new tasks and checks are
+    "paused while we rebuild, and nothing is lost". The tug of war page and the tour say so. The record is refreshed (Dec 29, 10:59 UTC; totals unchanged).
+  - **Found: what the pause left open.** Of the 905 claims open on our Dec 12 field, 835 have closed (589 with a result) and 70 are still open: 10 for Equal, 60
+    for Not equal. Seventeen of those are broad directions; twenty are pieces of one covering puzzle. That is Wednesday's daily: data, script, voice and
+    scenes are made and a trial render is running. "How does one lemma get proved?" moves to Sunday.
+  Next: PR 104 live on its pass; Wednesday's daily after midnight, with the three old lines in the site's `home.yml`; chapter 1 on the corrected field; Saturday's daily.
+  No rope update until the log moves. Blocked: nothing.
 - Tue Dec 29, 9:30am PT: chapter 4's new cut and both dated corrections are live (site PR 102; the live file is the passed one, played on desktop
   and iPhone 13).
   - **Found: "open" on the field runs behind.** The field takes every status from OpenGoat's map file of Dec 12, 19:36 UTC. On the task pages, 25 of

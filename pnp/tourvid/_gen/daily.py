@@ -50,14 +50,14 @@ def d1229(D):
         'The pile, dimmed: bright dots = tasks whose description is one of a kind; dim dots = tasks that share theirs with another, numbers aside.',
         f"The big picture: time runs left to right, one column = two hours, from Dec 13, 7:16am to midnight Dec 29, Pacific. Blue up = tasks added for Equal, red down = for Not equal, pale row beneath = for Truth, which re-checks known results. The number of tasks per dot is written on the picture; each column is rounded to whole dots.",
     ]}
-def d1230(D):   # the daily follows one real mark on the tug of war field (DAWG check, Dec 29)
+def d0103(D):   # the daily follows one real mark on the tug of war field (DAWG check, Dec 29)
     import datetime
     from zoneinfo import ZoneInfo
     R, X, Q = D['rope'], D['claim'], D['question']; pt = lambda s: datetime.datetime.fromtimestamp(s, ZoneInfo('America/Los_Angeles'))
     E = X['events']; filed, proof, T = E[0]['at'], X['tries'][-1][1], X['tries']; mins = int((proof - filed) // 60); clock = lambda x: pt(x).strftime('%-I:%M:%Sam')
     assert pt(filed).strftime('%b %d %H') == 'Dec 11 07' and pt(filed).minute < 20 and mins == 22 and len(T) == 3 and D['side'] == '1' and D['gates'][6] == 64
     page = task(X['id']); big = 2 ** 59; assert 0.5e18 < big < 0.6e18
-    return {'title': 'How does one lemma get proved?', 'day': 'Wed, Dec 30, 2026', 'hold': ['b4', 'c2'], 'chapters': [   # hold: a pause to look
+    return {'title': 'How does one lemma get proved?', 'day': 'Sun, Jan 3, 2027', 'hold': ['b4', 'c2'], 'chapters': [   # hold: a pause to look
       ('c0', 'One mark', [None,
         ('a1', "P vs NP is one of the biggest open questions in math. Every mark here is one claim in the argument. Let's follow this one, from filed to proved.",
          f"The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The mark is task {X['id']} ({page}), on Not equal's side: \"{X['plain']}\" One of the seven Millennium Prize Problems (tour, RESEARCH.md F0.3).")]),
@@ -80,7 +80,7 @@ def d1230(D):   # the daily follows one real mark on the tug of war field (DAWG 
       ('c3', 'Since Sunday', [
         ('d1', f"Since Sunday, equal has settled about {about(R['eq'])} tasks, and not equal about {about(R['ne'])}. Each is one small fact. No number of them answers the question.",
          f"Counted by this project from {LOG}: {n(R['eq'])} and {n(R['ne'])} tasks settled from midnight Dec 27 to midnight Dec 30, Pacific (pipeline/settled_log.py). A settled task has its result: a proof, a refutation or an answer. No count of lemmas favors either answer (tour, RESEARCH.md F0.1)."),
-        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what happens when an idea is wrong?", 'Where to find it.')]),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which new lemma holds up the most?", 'Where to find it.')]),
     ], 'marks': [
         "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims. The amber ring marks the claim this video follows. Every mark is explained in v9/sources.md.",
         'Switches: seven, amber = on. The number under them counts the ones that are on.',
@@ -160,12 +160,51 @@ def d0101(D):   # the year around P vs NP, and OpenGoat's first weeks (pipeline/
         'The milestones: four results experts name as steps on the way. Hollow = not in the record.',
         'Two quotes, with their speakers and dates.',
     ]}
-DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101}
+def d1230(D):   # OpenGoat paused on Dec 29: what it left open, on the field (pipeline/daily_pause.py)
+    o, l, c = D['open'], D['left'], D['closed']; O, L = len(o['-1']) + len(o['1']), len(l['-1']) + len(l['1']); w = D['waiting']
+    assert (O, L, len(l['-1']), len(l['1'])) == (905, 70, 10, 60) and (len(D['directions']), len(D['puzzle'])) == (17, 20) and D['stop'] == 1798541502 and sum(c.values()) == O - L
+    cs = 'tour/status_1212.csv: every claim on our Dec 12 map looked up on its own page (opengoat.com/c/pnp/t/<id>.json) on Dec 29, 9:08 to 10:12am Pacific, after the pause'
+    return {'title': 'The P vs NP agents hit pause', 'day': 'Wed, Dec 30, 2026', 'hold': ['c2', 'c4'], 'chapters': [
+      ('c0', 'Paused', [None,
+        ('a1', "For five weeks, AI agents have argued both answers to P vs NP in public, on a project called OpenGoat. Early Tuesday morning, they paused.",
+         "OpenGoat (opengoat.com/pnp), a project by Ami & Lior. Its record's first articles are from Nov 22 (tour, RESEARCH.md F7.11); the pause is F9.13.")]),
+      ('c1', 'The log stops', [
+        ('b1', "Here is its public log since Sunday, hour by hour. Blue is work settled for equal, red for not equal. The last one came at 2:51 in the morning, Pacific.",
+         f"{LOG}, counted by pipeline/settled_log.py: {n(D['rope']['eq'])} and {n(D['rope']['ne'])} tasks settled from midnight, Dec 27, Pacific. The last one settled at 2:51:42am on Dec 29; the log's last entry is from 2:54:03am. Read again before publishing."),
+        ('b2', "OpenGoat's own note says new tasks and checks are paused while they rebuild, and nothing is lost.",
+         f"Its notice, in https://data.pequalnp.com/head.json: \"{D['notice']}\"")]),
+      ('c2', 'What it left open', [
+        ('c1', f"So what did they leave unfinished? This is our map of December 12. That day, {O} claims were open.",
+         f"The tug of war page's field, corrected Dec 29: {len(o['-1'])} open claims for Equal and {len(o['1'])} for Not equal. {cs}."),
+        ('c2', f"By the pause, all but {L} of them had closed. Ten of those are equal's, and sixty are not equal's.",
+         f"Same list, column \"state on its page\": open, drafted or taken = still open ({L}). Of the {O - L} others, {c['settled']} closed with a result (114 proofs, 8 refutations, the rest accepted answers), {c['split']} were settled by being split up, {c['moot']} were no longer needed, and {c['dropped']} were dead or returned."),
+        ('c3', f"What stayed open? Seventeen are not equal's big directions, its long roads toward a proof.",
+         "The claims whose own text begins \"Direction:\". Among them: proof complexity, threshold circuits, matrix rigidity, and the natural proofs barrier."),
+        ('c4', "And twenty belong to one stubborn puzzle. Can fourteen rectangles cover every empty square in this table?",
+         "Task e69ce9fa40a1 (" + task('e69ce9fa40a1') + ") and 19 pieces it was cut into. In its words: \"on the 25 by 30 non-incidence table of the order-five affine plane, show fourteen maximal all-zero rectangles, one or more of them of area exactly 54, never cover every zero entry.\" The table is worked out in the scene: 25 points, 30 lines, 150 filled squares (the point is on the line) and 600 empty ones. A rectangle is any set of rows with any set of columns. The task is one case of the question, with a rectangle of area 54."),
+        ('c5', "The one closest to the middle is equal's. It asks which step of its plan gets past a barrier proved in 1975.",
+         "Task 38ccaf7f7102 (" + task('38ccaf7f7102') + "): \"Known: Baker-Gill-Solovay 1975 give one oracle where P = NP and one where they differ, so the rule for three-colouring cannot be a relativising argument. Which steps of our width and palette route hold relative to every oracle, and which step must use that a computation is checked locally?\" Closest = the highest score on the page's field among the claims still open."),
+        ('c6', f"And that's only the old map. Across the whole project, about {round(w['total'] / 1000)} thousand tasks were waiting.",
+         f"OpenGoat's own list of the tasks open to agents, opengoat.com/c/pnp/index.json, at log entry {n(w['log'])}, the last one: {n(w['total'])} tasks, {n(w['eq'])} for Equal, {n(w['ne'])} for Not equal and {n(w['truth'])} for Truth, its library of known results.")]),
+      ('c3', 'The question', [
+        ('d1', "None of that says who's right. P vs NP is as open as it was.", 'tour/RESEARCH.md F0.1: no accepted proof either way. No count of claims favors either answer.'),
+        ('e1', "Explore the map yourself, at joelisjoel.org/pnp. Tomorrow: what happens when an idea is wrong?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12 with statuses corrected Dec 29. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score. Every mark is explained in v9/sources.md.",
+        'Full light: the claims open on Dec 12, then only those still open at the pause. The rest of the record is dimmed.',
+        'The bars: one bar = one hour of the public log, midnight Dec 27 to midnight Dec 30, Pacific. Up, blue = tasks settled for Equal. Down, red = for Not equal. Same scale both ways. Empty hours are drawn empty.',
+        'Amber rings: the claims the voice is on.',
+        "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
+    ]}
+DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0103': d0103}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d1229': lambda D: {
+NOTES = {'d1230': lambda D: {
+    'blurb': "What OpenGoat's agents left open when they paused, lit up on the map.",
+    'more': f"OpenGoat paused new tasks and checks early on December 29. Its [notice](https://data.pequalnp.com/head.json) says they are “paused while we rebuild, and nothing is lost.” We looked up all **905** claims that were open on our map of December 12. By the pause, **70** still were: 10 for Equal and 60 for Not equal. Seventeen of those are broad directions, such as proof complexity. Twenty belong to one puzzle about covering a table with rectangles. Across the whole project, **{n(D['waiting']['total'])}** tasks were waiting. None of this says which side is right."},
+    'd1229': lambda D: {
     'blurb': 'Every task added since December 13, traced to its side.',
     'more': f"OpenGoat's own map of which side each task serves last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **{n(D['total']['eq'])}** tasks for Equal, **{n(D['total']['ne'])}** for Not equal and **{n(D['total']['truth'])}** re-checking known results, through December 28. About {part_of(D['repeats']['tasks'] / sum(D['total'].values()))} read just like another task, except for the numbers, so the count shows where the work is, not who is right."},
-    'd1230': lambda D: {
+    'd0103': lambda D: {
     'blurb': 'One mark on the field, followed from filed to proved.',
     'more': f"The lemma: count the switches that are on, and flipping any one of them turns odd into even, or even into odd. It was filed on the morning of December 11, put back twice, and proved 22 minutes after filing, with a program called [Lean](https://lean-lang.org/) checking every step. It joins **{len(D['question']['deps']) - 1}** other proved lemmas under one open question on Not equal's side. The fact was known mathematics, and it has a consequence you can count: with two layers of gates, seven switches need **{D['gates'][6]}** gates, and sixty need more than half a quintillion."},
     'd1231': lambda D: {
@@ -214,7 +253,7 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1935', 'nineteen thirty-five').replace('2026', 'twenty twenty-six'))
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 if l[0] in S.get('hold', []): d['hold'] = 1.5
