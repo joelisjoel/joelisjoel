@@ -33,6 +33,16 @@ MARKS = {'v2': [
     'Cards (0:17): inputs of five bits in counting order; the red one, 10110, is the example that fails. A method that fails on one input is refuted.',
     'Two grids (1:10): one square = 1 in 100 settled steps; amber = shown false, rounded to whole squares and counted from the first square. The exact rates stand beside them.',
     'Sixteen small chains (0:46): proofs of one style, drawn alike; sixteen stands for all of them.'],
+ 'v2': [
+    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed.',
+    'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.',
+    'Dots of the poll (0:11): one dot = one of 124 answers: 109 not equal, 15 equal.',
+    'The long search (0:20): 2,398 claims on Equal\'s side that follow the line "a faster algorithm" (F9.7), lit in the record\'s order.',
+    'Two bars that meet (0:32): a diagram, not a measurement. Across = how close to the best answer a fast method for Set Cover always gets; the line = about ln n times the best (F2.8).',
+    'Line of three points (0:41): Scott Aaronson\'s own stated confidence, on a scale from 90% to 100% (F2.15).',
+    'The ladder (0:55 to 1:26): each row = one kind of circuit, weakest at the bottom; its number = Not equal\'s claims that name it, at least: 10,174 of its 12,332 statements could be read, each cut at 180 characters. Shallow 91, no NOT gates 89, circuits that count 42, majority gates 76, formulas 256, ordinary circuits 161 (F10.1). "Open" = no such limit is proved for a problem in NP.',
+    'The barriers (1:26, 1:53): claims that name each one, at least (same reading): relativization 33, natural proofs 23, algebrization 3 (F10.2).',
+    'Lines from one claim (1:33): to the 25 claims it names. Red = proved, amber = not (F10.3).'],
  'v5': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
     'Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = in play (open, blocked, or proved and resting under an open claim). Square, in the stands = proved with nothing open resting on it, refuted or withdrawn. The bright lines tie an open claim to what it rests on.',
@@ -44,13 +54,13 @@ MARKS = {'v2': [
  'v9': [
     'The field, in every shot: the tug of war page\'s own (joelisjoel.org/projects/pnp/tug/), the record of Dec 12, drawn by the same rules (pages/tug_v2.sources.md): one mark = one claim; blue = Equal, red = Not equal; height = its place in the record; distance to the middle = our score; white center = strong; thin line = an open claim rests on the claim at the other end. Marks are drawn larger than on the page, for phones. Not drawn: Truth, which supports neither side.',
     'Knot: each side\'s share of the pull on Dec 12 (0:00 to 0:45, 1:32, 1:52, 2:07). On the title card it is drawn larger; its middle is the true place.',
-    'Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count.',
+    'Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count. Birth times are estimated from the record\'s numbering (F9.1), so the count is an estimate, and says so, until it lands on 25,556.',
     'Lines of text (0:35): 24 statements in a row from the record, cut to fit.',
     'One claim (0:55): 118 lines to the claims it rests on. Red = proved, amber = still open. Our plain wording of its statement; the original is in F9.3.',
     'Lit dots (1:04): claims that cite dated published work, lit in the order of the oldest work each one cites.',
     'Names (1:12): every researcher cited by 35 or more claims. Across = the share of those claims that are red. Down = most cited first. Each line = one claim that cites them. It shows who uses the work, not what the person believes.',
     'Lit red dots (1:24): the claims under lines that follow Williams\' method.',
-    'Dots over the rope (1:59): one dot = 20 tasks settled on Dec 27 and 28, Pacific; the knot there = each side\'s share of them.',
+    'Dots over the rope (1:59): one dot = 20 tasks settled on Dec 27 and 28, Pacific; the knot there = each side\'s share of them. Settled = the task has its result, whichever way it went; it isn\'t progress toward a proof.',
 ], 'v7': [
     'Shapes: the 48 states that touch each other, and their 3,107 counties, from the US Census Bureau (2017). Not drawn: Alaska and Hawaii (no shared state border) and the District of Columbia (not a state).',
     'Fill: teal, sand, violet and, while four are allowed, pink. Which place gets which is the solver\'s answer; the colors themselves mean nothing.',

@@ -51,6 +51,7 @@ by hand.
   - F3.7 (read): Knuth (2014): he has "come to believe that P = NP," in the sense that some number M and some algorithm solve every n-bit NP problem in n^M steps; but "such a proof will almost surely be nonconstructive," and "Although I think M probably exists, I also think hu… [Twenty Questions for Donald Knuth, InformIT, May 20, 2014, question 17](https://www.informit.com/articles/article.aspx?p=2213858&seqNum=17)
 - **1:41** `d2` This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow's answer is always the same: 50 years.
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
+  - F0.11 (search): Anthropic's repository says no human mathematician has checked the proof, and that Lean does not check that the formal statement means what is claimed.; says the result was still being verified by human mathematicians [aiweekly.co](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified) [Harvard SEAS](https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai)
   - F0.13 (search): VP ≠ VNP does not imply P ≠ NP. The known link runs the other way: VP = VNP over a suitable field would give P/poly = NP/poly; "no implication in the other direction is known" (as the Anthropic paper reportedly says). [aiweekly.co summary of the paper](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified)
   - F5.2 (read): Aaronson (Nov 25, 2026): "I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far." And on Nov 24: "Will the big one come tomorrow? Next week? Next month? In a year? Who the hell knows?" [Nov 25](https://scottaaronson.blog/?p=10379) [Nov 24](https://scottaaronson.blog/?p=10362)
   - F5.3 (search): Fortnow: 2012, "It will be resolved in an unpredictably long time"; 2019, "It's a Poisson distribution so I'll always say 50 years in the future" [read, polls]. June 2026: we don't even have a viable approach, and he does not expect a proof in his lifetime, by… [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
@@ -64,13 +65,13 @@ by hand.
 
 - The field, in every shot: the tug of war page's own (joelisjoel.org/projects/pnp/tug/), the record of Dec 12, drawn by the same rules (pages/tug_v2.sources.md): one mark = one claim; blue = Equal, red = Not equal; height = its place in the record; distance to the middle = our score; white center = strong; thin line = an open claim rests on the claim at the other end. Marks are drawn larger than on the page, for phones. Not drawn: Truth, which supports neither side.
 - Knot: each side's share of the pull on Dec 12 (0:00 to 0:45, 1:32, 1:52, 2:07). On the title card it is drawn larger; its middle is the true place.
-- Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count.
+- Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count. Birth times are estimated from the record's numbering (F9.1), so the count is an estimate, and says so, until it lands on 25,556.
 - Lines of text (0:35): 24 statements in a row from the record, cut to fit.
 - One claim (0:55): 118 lines to the claims it rests on. Red = proved, amber = still open. Our plain wording of its statement; the original is in F9.3.
 - Lit dots (1:04): claims that cite dated published work, lit in the order of the oldest work each one cites.
 - Names (1:12): every researcher cited by 35 or more claims. Across = the share of those claims that are red. Down = most cited first. Each line = one claim that cites them. It shows who uses the work, not what the person believes.
 - Lit red dots (1:24): the claims under lines that follow Williams' method.
-- Dots over the rope (1:59): one dot = 20 tasks settled on Dec 27 and 28, Pacific; the knot there = each side's share of them.
+- Dots over the rope (1:59): one dot = 20 tasks settled on Dec 27 and 28, Pacific; the knot there = each side's share of them. Settled = the task has its result, whichever way it went; it isn't progress toward a proof.
 
 ## Lines with no source note
 
@@ -84,6 +85,7 @@ Framing or a link between facts, with no outside claim of their own: `e1`. A rev
 - [Cook 1971 (UMD copy)](https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf)
 - [Cook's Clay description](https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf)
 - [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
+- [Harvard SEAS](https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai)
 - [lean-lang.org](https://lean-lang.org/)
 - [Nov 24](https://scottaaronson.blog/?p=10362)
 - [Nov 25](https://scottaaronson.blog/?p=10379)

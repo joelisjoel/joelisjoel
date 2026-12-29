@@ -2,201 +2,155 @@
  "a1": [
   {
    "at": 0.0,
-   "text": "Ask complexity theorists, and most will tell you that P ≠ NP."
+   "text": "P vs NP is unsolved. But ask the people who study it, and most pick the same side."
+  },
+  {
+   "at": 5.61,
+   "text": "In a 2019 poll, 88 percent said not equal."
   }
  ],
  "a2": [
   {
    "at": 0.0,
-   "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal."
-  },
-  {
-   "at": 5.35,
-   "text": "In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts."
-  }
- ],
- "a3": [
-  {
-   "at": 0.0,
-   "text": "Lance Fortnow, in that last poll:"
-  },
-  {
-   "at": 2.11,
-   "text": "people that think P = NP are like people who think Elvis is still alive."
+   "text": "So what makes them so sure? And why has nobody proved it?"
   }
  ],
  "b1": [
   {
    "at": 0.0,
-   "text": "Why so sure, without a proof? First, the search. For half a century, with every incentive,"
+   "text": "First, the long search."
   },
   {
-   "at": 5.07,
-   "text": "nobody has found a fast method for an NP-complete problem."
+   "at": 1.67,
+   "text": "For half a century, people have hunted for a fast way to solve the hardest problems in NP."
+  },
+  {
+   "at": 6.67,
+   "text": "Nobody has found one."
   }
  ],
  "b2": [
   {
    "at": 0.0,
-   "text": "That argument took a hit this autumn:"
+   "text": "Second, a strange coincidence. For many of those problems,"
   },
   {
-   "at": 2.01,
-   "text": "a claimed new 3-SAT method beats the limit most experts assumed,"
+   "at": 3.57,
+   "text": "the best method we know and the best proof of hardness stop at exactly the same line."
   },
   {
-   "at": 6.06,
-   "text": "though it is still far from fast. Aaronson's confidence fell from 97 to 95 percent."
+   "at": 8.08,
+   "text": "If P = NP, why would they?"
   }
  ],
  "b3": [
   {
    "at": 0.0,
-   "text": "Second, the electric fence."
+   "text": "But look at this autumn."
   },
   {
-   "at": 2.05,
-   "text": "For many problems, the best known method and the best hardness proof meet at exactly the same line."
-  }
- ],
- "b4": [
-  {
-   "at": 0.0,
-   "text": "In set cover, the simple greedy method gets within a factor of about log n,"
+   "at": 1.41,
+   "text": "A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95."
   },
   {
-   "at": 4.08,
-   "text": "and doing noticeably better is NP-hard."
-  },
-  {
-   "at": 6.69,
-   "text": "If P = NP, why would so many fences line up so neatly?"
-  }
- ],
- "b5": [
-  {
-   "at": 0.0,
-   "text": "Third, the world it would make."
-  },
-  {
-   "at": 1.87,
-   "text": "If P = NP, Aaronson wrote, everyone who could appreciate a symphony would be Mozart."
+   "at": 7.0,
+   "text": "A claimed proof of the algebra version took it back to 96."
   }
  ],
  "c1": [
   {
    "at": 0.0,
-   "text": "But belief is not proof. Proof attempts climb a ladder, from weak,"
+   "text": "But being sure is not a proof."
   },
   {
-   "at": 3.66,
-   "text": "restricted circuits toward circuits as strong as any computer."
+   "at": 1.7,
+   "text": "A proof has to climb a ladder of circuits, from weak ones up to ordinary ones."
+  },
+  {
+   "at": 5.91,
+   "text": "Here are the claims that name each rung."
   }
  ],
  "c2": [
   {
    "at": 0.0,
-   "text": "The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity."
-  },
-  {
-   "at": 5.38,
-   "text": "Small circuits without NOT gates cannot find cliques."
+   "text": "The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates."
   }
  ],
  "c3": [
   {
    "at": 0.0,
-   "text": "In 1987 it was shown that even shallow circuits with gates that count modulo a prime need exponential size to compute majority."
+   "text": "In 2011, Ryan Williams beat circuits that count by any number,"
+  },
+  {
+   "at": 4.08,
+   "text": "but only for problems far bigger than NP."
   }
  ],
  "c4": [
   {
    "at": 0.0,
-   "text": "For NP itself, that is where the climb stalled."
+   "text": "And the top rung? The best proven limit is about three gates for each input."
   },
   {
-   "at": 2.73,
-   "text": "For ordinary circuits, the best bound for any explicit problem is about 3.1 gates per input."
-  },
-  {
-   "at": 8.23,
-   "text": "Linear, not super-polynomial."
-  }
- ],
- "c5": [
-  {
-   "at": 0.0,
-   "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus,"
-  },
-  {
-   "at": 5.16,
-   "text": "but only for problems far bigger than NP."
+   "at": 4.38,
+   "text": "A proof this way needs more than any polynomial."
   }
  ],
  "d1": [
   {
    "at": 0.0,
-   "text": "Why so stuck? Three barriers, each a theorem about proofs themselves."
+   "text": "Why so stuck? Because there are barriers: theorems about proofs themselves."
+  },
+  {
+   "at": 3.89,
+   "text": "And they are on this map, too."
   }
  ],
  "d2": [
   {
    "at": 0.0,
-   "text": "Relativization, 1975:"
+   "text": "The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ."
   },
   {
-   "at": 2.85,
-   "text": "an argument that works the same in every world with a magic helper cannot settle it."
+   "at": 6.31,
+   "text": "In the other, they are equal. So no argument that works in every world can settle ours."
   }
  ],
  "d3": [
   {
    "at": 0.0,
-   "text": "Natural proofs, 1994: if strong encryption exists,"
+   "text": "OpenGoat's agents have proved that both worlds exist:"
   },
   {
    "at": 4.04,
-   "text": "a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits."
+   "text": "the equal one in November, the other on December 8."
   }
  ],
  "d4": [
   {
    "at": 0.0,
-   "text": "Algebrization, 2008: even the algebraic tricks behind some famous results fall short."
+   "text": "And the second barrier?"
+  },
+  {
+   "at": 1.17,
+   "text": "Aaronson says November's algebra proofs should get around it."
   }
  ],
- "d5": [
+ "e1": [
   {
    "at": 0.0,
-   "text": "Here is the twist."
-  },
-  {
-   "at": 1.2,
-   "text": "November's claimed proofs of VP ≠ VNP use a compression step and then diagonalization,"
-  },
-  {
-   "at": 8.0,
-   "text": "which Aaronson says should let them evade the natural proofs barrier."
+   "text": "So there is strong evidence, no proof, and a map of where the climb is stuck."
   }
  ],
- "d6": [
+ "f1": [
   {
    "at": 0.0,
-   "text": "They do not imply P ≠ NP,"
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
   },
   {
-   "at": 2.85,
-   "text": "but afterwards Aaronson's confidence rose back to 96 percent."
-  }
- ],
- "d7": [
-  {
-   "at": 0.0,
-   "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps."
-  },
-  {
-   "at": 5.44,
-   "text": "About one in a hundred of its settled steps was shown false."
+   "at": 4.55,
+   "text": "Next: why take equal seriously?"
   }
  ]
 }

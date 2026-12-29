@@ -80,16 +80,18 @@ V['v2'] = ('Why most experts say not equal', [   # the Dec 29 re-cut: the tug of
   L('b2', 'Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P = NP, why would they?'),  # F2.8
   L('b3', 'But look at this autumn. A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.', say='But look at this autumn. A claimed new method for three-SAT took Scott Aaronson from ninety-seven percent sure to ninety-five. A claimed proof of the algebra version took it back to ninety-six.')]),  # F0.7, F0.10, F2.15
  ('c2', 'The ladder', [
-  L('c1', 'And sure is not proved. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.'),  # 2d, F10.1
+  L('c1', 'But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.'),  # 2d, F10.1
   L('c2', 'The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.', say='The low rungs fell in the nineteen eighties: shallow circuits, then circuits with no NOT gates.'),  # F2.21, F2.22
   L('c3', 'In 2011, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.', say='In twenty eleven, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.'),  # F2.24
   L('c4', 'And the top rung? The best proven limit is about three gates for each input. A proof this way needs more than any polynomial.')]),  # F2.27, F6.11, F2.19
  ('c3', 'The barriers', [
   L('d1', 'Why so stuck? Because there are barriers: theorems about proofs themselves. And they are on this map, too.'),  # 2c, F10.2
   L('d2', 'The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.', say='The first, from nineteen seventy-five, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.'),  # F2.16
-  L('d3', 'OpenGoat\'s agents have proved that both worlds exist: the equal one in November, the other on December 8.', say='Open Goat\'s agents have proved that both worlds exist: the equal one in November, the other on December eighth.')]),  # F10.3
+  L('d3', 'OpenGoat\'s agents have proved that both worlds exist: the equal one in November, the other on December 8.', say='Open Goat\'s agents have proved that both worlds exist: the equal one in November, the other on December eighth.'),  # F10.3
+  L('d4', 'And the second barrier? Aaronson says November\'s algebra proofs should get around it.')]),  # F0.14, F2.17
  ('c4', 'Where that leaves it', [
-  L('e1', 'So there is strong evidence, no proof, and a map of where the climb is stuck. Explore it at joelisjoel.org/pnp. Next: why take equal seriously?', say='So there is strong evidence, no proof, and a map of where the climb is stuck. Explore it at joel is joel dot org, slash P N P. Next: why take equal seriously?')]),
+  L('e1', 'So there is strong evidence, no proof, and a map of where the climb is stuck.'),  # F0.1
+  L('f1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: why take equal seriously?', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why take equal seriously?')]),
 ])
 V['v3'] = ('Why take equal seriously?', [
  ('c0', 'Why take equal seriously?', [TITLE('t0'),
@@ -257,13 +259,13 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
   L('c3', 'One red idea is Ryan Williams\': turn a faster program into proof of a limit. Nearly 3,000 claims follow it.', say='One red idea is Ryan Williams\': turn a faster program into proof of a limit. Nearly three thousand claims follow it.')]),  # F2.28, F9.4
  ('c3', 'Still unsettled', [
   L('d1', 'Experts don\'t agree either. In a 2019 poll, 88 percent expected not equal. Donald Knuth has come to believe they\'re equal.', say='Experts don\'t agree either. In a twenty nineteen poll, eighty-eight percent expected not equal. Donald Knuth has come to believe they\'re equal.'),  # F2.1, F3.7
-  L('d2', 'This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow\'s answer is always the same: 50 years.', say='This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow\'s answer is always the same: fifty years.'),  # F0.10, F0.13, F5.2, F5.3
+  L('d2', 'This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow\'s answer is always the same: 50 years.', say='This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow\'s answer is always the same: fifty years.'),  # F0.10, F0.11, F0.13, F5.2, F5.3
   L('d3', 'So who\'s winning? The knot leans to the side with more promising work still open. That measures effort, not truth.'),  # F9.5
   L('d4', 'And the argument keeps growing: 195,000 new tasks since December 13th. We update the rope every day.', say='And the argument keeps growing: a hundred and ninety-five thousand new tasks since December thirteenth. We update the rope every day.'),  # F9.6
   L('e1', 'Explore every claim yourself, and watch the series to see how each side could win.')]),
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
-HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': [('b2', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
         'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': [('b2', 1.5), ('b4', 1.0), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}

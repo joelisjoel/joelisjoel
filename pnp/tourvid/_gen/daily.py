@@ -1,4 +1,4 @@
-# The daily videos (Joel, Dec 28: "Make a new daily update and charter a week of updates"). One folder a day, d<month><day>, about a minute
+# The daily videos (at Joel's request, Dec 28). One folder a day, d<month><day>, about a minute
 # each. Usage, from pnp/tourvid: python3 _gen/daily.py d1229        writes d1229/narration.json (before voicing)
 #                                python3 _gen/daily.py d1229 sources writes d1229/sources.md (after voicing: it reads timing.json)
 # Every number a line says is worked out here from data/<day>.json, never typed, so a line can't drift from its picture.

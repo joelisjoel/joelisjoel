@@ -4,7 +4,7 @@ import { W, H, C, F, D, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, head, s
 const SPAN = 9.6, tauAt = T => { const p = clamp((T - 25.2) / SPAN); return p >= 1 ? null : F.END * p; };   // one steady clock, so its speed is the record's own
 function count(g, tau, a = 1) {
   const n = tau === null ? N_EQ + N_NE : F.claims(), day = F.when(tau === null ? F.END : tau);
-  head(g, day.toUpperCase(), 520, BAND, 110, { alpha: a }); head(g, fmt(n), 1400, BAND, 136, { alpha: a, color: C.amber }); say(g, 'claims on record', 1400, SUB, { alpha: a, color: C.muted });
+  head(g, day.toUpperCase(), 520, BAND, 110, { alpha: a }); head(g, fmt(n), 1400, BAND, 136, { alpha: a, color: C.amber }); say(g, tau === null ? 'claims on record' : 'claims on record (estimated)', 1400, SUB, { alpha: a, color: C.muted });
 }
 function replay(g, s) {
   const t = s.lt, tau = tauAt(s.T);

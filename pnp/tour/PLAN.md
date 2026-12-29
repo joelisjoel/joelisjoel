@@ -94,7 +94,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch). Storyboard done Dec 25:
     `tourvid/v7/STORYBOARD.md` (the tour in three minutes; built only after Joel's notes on v0–v6). **Made Dec 28 as a different, shorter video**,
     "Three colors, a million dollars" (2:03, under X's 2:20): one real puzzle instead of a recap. It opens the tour (`#start`). Joel's notes on
-    the chapters came on Dec 26 and 27, with "publish the drafts autonomously for now".
+    the chapters came on Dec 26 and 27; drafts go on the site without waiting for a yes.
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked). Done Dec 26
     (6e101fe): steps 1–3, 6 and 7 run; new `fetch_roots.sh`, `news_v2.py`, `preview_tour.py`.
 13. **Daily videos, Dec 29 to Jan 4** (asked for on the desk, Dec 28: "Make a new daily update and charter a week of updates.
@@ -127,8 +127,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     screen and not in the voice at each video's next cut. The live videos stand and can be posted); a separate caption file; and for chapter 0,
     at its next cut, the two-corner credits and the quieter music chapters 1 to 6 have. Chapters 1 to 5 had the rest in iteration 24, 6 in 28.
     Each five-chapter re-render adds about 75 MB to the site's history, so cut again only for a real change.
-17c. Sharper titles, at each video's next cut (no re-render just for this). Joel, Dec 27: the opening frame needs "a compelling title"
-    over "a money shot of the key visualization or idea". The studio reads that as a question or a claim, not a label, and checks it
+17c. Sharper titles, at each video's next cut (no re-render just for this). Joel, Dec 27: the opening frame needs a strong title
+    over the best picture of the idea. The studio reads that as a question or a claim, not a label, and checks it
     on every new video. Our covers have the picture; most titles are labels. First ideas, each to be checked against its script:
     - 0 "Where it stands" → "Is anyone winning?"
     - 1 "Two kinds of proof" → "One side builds, the other forbids"
@@ -165,7 +165,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       Later updates: `pipeline/daily_rope.sh <site repo>` does one and stops if anything else would change. The studio's rule (Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
       builder's output in the PR. Quality passes the first three; after that such a PR can merge on the builder's checks, and Quality
       looks at one a week. Write this into the series file with the page's review.
-      Before opening a daily PR, run Quality's rope check from the studio repo's `qa/` folder: `python -m sagan_qa rope --site <site checkout>
+      Before opening a daily PR, run Quality's rope check from the studio repo's `qa/` folder: `python -m <checker> rope --site <site checkout>
       --base <main sha> --head <PR sha> --output <the builder's whole output, saved>`. A trial update passed it on Dec 28. The builder
       questions a jump of more than 5 times once, on the first run that has the whole day, not again at every later run.
       From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
@@ -184,7 +184,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 20. The page rule from Dec 26: the videos are the product; each chapter has 100 to 300 words and no trivial interactions.
     `site_tour.py` stops the build outside that range. New depth goes into a video or its `sources.md`, not the page.
 
-21. Know who watches. Joel, Dec 27: leave requirements "so that you can close the growth loop". What this project needs to learn each
+21. Know who watches. Joel, Dec 27: write down what we need to learn from viewers. What this project needs to learn each
     week: which chapters get played, how far, what gets downloaded, and whether people arrive from X, YouTube or the site. Page
     visits and link tags are covered by the studio's plan; plays of the videos on our own pages aren't. Offered to the studio Dec 27: one
     small script that reports start, 25/50/75% and end to the Tag Manager already on the page. It only tells the page's
@@ -194,12 +194,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     page's path only (the studio's limit). It is off: build the tour page with `PLAYS=on` and send it to Quality once the rope is
     live (one site PR at a time), and don't merge it before Joel's yes.
 
-22. **Live Dec 28, 5:51am PT (site PR 56).** One Share menu under each chapter video (Joel, Dec 27: "Share, copy link, x download are all modes of sharing. Collapse into a single
-    “share” menu ... Make this sharing menu a house standard"). It replaces the loose download line. It is the studio's component (web
+22. **Live Dec 28, 5:51am PT (site PR 56).** One Share menu under each chapter video (at Joel's request, Dec 27: every way of sharing in one menu, on every page). It replaces the loose download line. It is the studio's component (web
     style 20261228a, `share/`), pinned in `pages/share/`; `pipeline/site_tour.py` writes its markup. No chapter has a written post, so there is
     no Post on X. The component has merged and `pages/share/` matches the merged version (checked Dec 27). The play counter (21) doesn't report downloads, so the menu's
     Download can't be counted twice by it.
-23. Faithful to the data (Joel, Dec 27: "Please keep the image faithful to the data. Make that a house rule"). Every mark shows an entity, a
+23. Faithful to the data (a house rule, Joel, Dec 27). Every mark shows an entity, a
     number or a relationship, the key names what place, length, size, color and motion mean, and nothing is random or ornament.
     - The tug of war page follows it. A lemma's height is now its place in OpenGoat's record, and the stands are rows whose length
       is a count. That showed what the scatter hid: which proofs sit under which open lemma, and 516 refuted lemmas on Equal's side,
@@ -231,6 +230,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 6:13am PT: Quality's three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
+  25,556; the VP ≠ VNP card says the proofs are claimed and mathematicians are still checking; "settled" is explained beside the rope. Only those three
+  stretches changed. Chapter 6 (site PR 91) has its pass; chapter 5 is up as site PR 95, on top of it.
+  Chapter 2 is re-cut on the field, "Why most experts say not equal" (`tourvid/v2`, 2:17, was 3:28): 124 poll answers as dots, the ladder of circuits
+  with Not equal's claims lit rung by rung, the barriers on the map, and one claim that asks for both of the 1975 worlds (RESEARCH.md F10.1 to F10.3).
+  The rung counts are "at least", on screen too: 10,174 of 12,332 statements could be read. Comments here and on the site no longer quote anyone's notes.
+  Next: chapter 2's site draft; the reviews of 88, 95 and chapter 2; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
+  after midnight. Blocked: nothing.
 - Tue Dec 29, 5:31am PT, iteration 32: chapter 5 is re-cut on the field, with its new title, "Each side's best shot" (`tourvid/v5`, 2:19, was 3:15).
   Each line of attack lights up where its claims stand on the tug of war page's own field. What that shows, and the old charts didn't: nearly nine in
   ten of the claims on Williams' method are still in play, about one in three on the direct attack, and 6 of 147 on "it exists, but nobody will find it"
@@ -241,10 +248,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Also done since 4:50am: chapter 6 has its new ending (site PR 91, on top of PR 88); PR 88 took in the home page's new What's new format;
   Wednesday's daily is rebuilt on the field and waits for the day's numbers.
   Next: the reviews of PR 88 and PR 91; chapter 5's site draft; chapter 2 (script and scenes drafted: Not equal's claims by the rung of the ladder and the barrier they name, `pipeline/tug_rungs.py`); then 3, 4 and 1; after midnight, Wednesday's rope and daily. Blocked: nothing.
-- Tue Dec 29, 4:28am PT: a change of plan from Joel's note on the two-minute video, "Three colors, a million dollars": a solid intro to
-  P vs NP, but it doesn't show the tug of war or the recent moves, and its opening shot should name P vs NP. Redo with the visualization as
-  the focal point: a huge unsolved problem; unsettled arguments on both sides; data arts shows the argument and the people behind
-  the claims; look at the visualization and watch the series. The same check now applies to every video in the series.
+- Tue Dec 29, 4:28am PT: a change of plan (Joel, Dec 29). The two-minute video is redone with the visualization as its subject, and the opening
+  shot names P vs NP. The same check now applies to every video in the series.
   Done: the new video, "The tug of war" (`tourvid/v9`, 2:15), has its script, voice, scenes and sources. The tug of war page's own field is in every shot.
   New data: who the claims cite (2,289 of them cite dated work, 1819 to 2026) and on which side (`tourvid/data/field_1212.json`). Music by
   the new house mix (`tools/encode_bed.sh`). Site PR 79 (Tuesday's daily, the rope) is live.
@@ -313,7 +318,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Quality checked the map facts with a third method of its own and agreed on every one.
   Done: every coloring worked out from Census shapes and checked by a second solver (`_gen/map_data.mjs`, `_gen/map_check.py`). Four colors do the
   48 states, three stop at 46, and Nevada's ring of five neighbors is why. Of the 48 county maps, three colors do 7. Telling which maps they
-  can do is NP-complete, so the puzzle is the question itself (RESEARCH.md section 8). Script, voice, scenes, mix, `sagan_qa` with 0 fails, a "Start
+  can do is NP-complete, so the puzzle is the question itself (RESEARCH.md section 8). Script, voice, scenes, mix, the video checker with 0 fails, a "Start
   here" section on the tour page, first place in the project page's entry. The checking script missed one border at first (Lexington, Virginia, whose
   outline shrinks to a point); explained in the script, and the answer for Virginia is the same either way.
   No refresh: the record of 11:14am PT is under 12 hours old. Joel's desk: nothing new since 11am.
@@ -547,14 +552,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Agrawal and Fortnow readings (af8fd61) and captions inside title-safe (d8812d6, Ops ruling). Each cut -15 LUFS, no
   black stretches, no metadata. Title-safe now flags only scene text near the edges (e.g. chapter 0's claim cards):
   for the holds round in 8c.
-- Fri Dec 25, 2:06am PT, chapter videos: sagan_qa early warning on the seven listen copies (names and pace) sent to
+- Fri Dec 25, 2:06am PT, chapter videos: the checker's early warning on the seven listen copies (names and pace) sent to
   Quality with full provenance; Quality to rule on the names the recognizer flagged (Vardi and Fortnow first).
   Pre-publish steps are backlog 8c.
 - Fri Dec 25, 1:57am PT, chapter videos: all seven cut and sent as phone drafts for one listen (they replace the
   first chapter 1). Quality's second pass: one more on-screen fix (chapter 4's wall card and chapter 5's bridge say
   "of that kind" / "of that class"), László, Babai, Sudoku and Levent said right, chapter 1's switch puzzle and the
   definition of quick read slower (d9d3be1, 2577332). Each cut: -15 LUFS, no black stretches; 2:51.5 to 3:17.
-  Quality's full check (sagan_qa) runs here on each cut; the first two need a sources.md for their numbers (a
+  Quality's full check runs here on each cut; the first two need a sources.md for their numbers (a
   pre-publish step) and list name readings for a reviewer to confirm. Publishing waits for Quality's pass and a yes.
 - Fri Dec 25, 1:17am PT, chapter videos: scene builders re-keyed all seven to the fixed scripts (cc45674, 68fb32c).
   Quality re-read the scripts: PASS with one must-fix: v4 d4 had said "no small circuits" (NEXP outside P/poly, still open),

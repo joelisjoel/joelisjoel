@@ -1,7 +1,7 @@
 {
  "series": "P vs NP: a guided tour",
  "video": 2,
- "title": "Why do experts say not equal?",
+ "title": "Why most experts say not equal",
  "voice": {
   "af_alloy": 0.75,
   "af_heart": 0.25
@@ -13,7 +13,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "Why do experts say not equal?",
+   "title": "Why most experts say not equal",
    "n": 0,
    "lines": [
     {
@@ -23,19 +23,12 @@
     },
     {
      "id": "a1",
-     "text": "Ask complexity theorists, and most will tell you that P ≠ NP.",
-     "say": "Ask complexity theorists, and most will tell you that P does not equal NP."
+     "text": "P vs NP is unsolved. But ask the people who study it, and most pick the same side. In a 2019 poll, 88 percent said not equal.",
+     "say": "P versus NP is unsolved. But ask the people who study it, and most pick the same side. In a twenty nineteen poll, eighty-eight percent said not equal."
     },
     {
      "id": "a2",
-     "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts.",
-     "say": "Bill [Gasarch](/ɡəsˈɑːɹʃ/) has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those [Gasarch](/ɡəsˈɑːɹʃ/) counts as experts.",
-     "hold": 2.0
-    },
-    {
-     "id": "a3",
-     "text": "Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive.",
-     "say": "Lance [Fortnow](/fˈɔːɹtnaʊ/), in that last poll: people that think P equals NP are like people who think Elvis is still alive."
+     "text": "So what makes them so sure? And why has nobody proved it?"
     }
    ]
   },
@@ -46,27 +39,19 @@
    "lines": [
     {
      "id": "b1",
-     "text": "Why so sure, without a proof? First, the search. For half a century, with every incentive, nobody has found a fast method for an NP-complete problem."
+     "text": "First, the long search. For half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one."
     },
     {
      "id": "b2",
-     "text": "That argument took a hit this autumn: a claimed new 3-SAT method beats the limit most experts assumed, though it is still far from fast. Aaronson's confidence fell from 97 to 95 percent.",
-     "say": "That argument took a hit this autumn: a claimed new three-SAT method beats the limit most experts assumed, though it is still far from fast. [Aaronson's](/ˈɛɹənsənz/) confidence fell from 97 to 95 percent."
+     "text": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P = NP, why would they?",
+     "say": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P equals NP, why would they?",
+     "hold": 1.0
     },
     {
      "id": "b3",
-     "text": "Second, the electric fence. For many problems, the best known method and the best hardness proof meet at exactly the same line."
-    },
-    {
-     "id": "b4",
-     "text": "In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard. If P = NP, why would so many fences line up so neatly?",
-     "say": "In set cover, the simple greedy method gets within a factor of about log n, and doing noticeably better is NP-hard. If P equals NP, why would so many fences line up so neatly?"
-    },
-    {
-     "id": "b5",
-     "text": "Third, the world it would make. If P = NP, Aaronson wrote, everyone who could appreciate a symphony would be Mozart.",
-     "say": "Third, the world it would make. If P equals NP, [Aaronson](/ˈɛɹənsən/) wrote, everyone who could appreciate a symphony would be Mozart.",
-     "hold": 2.0
+     "text": "But look at this autumn. A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.",
+     "say": "But look at this autumn. A claimed new method for three-SAT took Scott [Aaronson](/ˈɛɹənsən/) from ninety-seven percent sure to ninety-five. A claimed proof of the algebra version took it back to ninety-six.",
+     "hold": 1.0
     }
    ]
   },
@@ -77,26 +62,22 @@
    "lines": [
     {
      "id": "c1",
-     "text": "But belief is not proof. Proof attempts climb a ladder, from weak, restricted circuits toward circuits as strong as any computer."
+     "text": "But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.",
+     "hold": 1.0
     },
     {
      "id": "c2",
-     "text": "The bottom rungs fell in the 1980s. Small shallow circuits cannot compute parity. Small circuits without NOT gates cannot find cliques.",
-     "hold": 2.0
+     "text": "The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.",
+     "say": "The low rungs fell in the nineteen eighties: shallow circuits, then circuits with no NOT gates."
     },
     {
      "id": "c3",
-     "text": "In 1987 it was shown that even shallow circuits with gates that count modulo a prime need exponential size to compute majority.",
-     "say": "In 1987 it was shown that even shallow circuits with gates that count [modulo](/mˈɑːdʒəloʊ/) a prime need exponential size to compute majority."
+     "text": "In 2011, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.",
+     "say": "In twenty eleven, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP."
     },
     {
      "id": "c4",
-     "text": "For NP itself, that is where the climb stalled. For ordinary circuits, the best bound for any explicit problem is about 3.1 gates per input. Linear, not super-polynomial."
-    },
-    {
-     "id": "c5",
-     "text": "Ryan Williams climbed higher in 2011, past counting gates of any modulus, but only for problems far bigger than NP.",
-     "hold": 2.0
+     "text": "And the top rung? The best proven limit is about three gates for each input. A proof this way needs more than any polynomial."
     }
    ]
   },
@@ -107,38 +88,39 @@
    "lines": [
     {
      "id": "d1",
-     "text": "Why so stuck? Three barriers, each a theorem about proofs themselves."
+     "text": "Why so stuck? Because there are barriers: theorems about proofs themselves. And they are on this map, too."
     },
     {
      "id": "d2",
-     "text": "Relativization, 1975: an argument that works the same in every world with a magic helper cannot settle it.",
-     "say": "Relativization, nineteen seventy-five: an argument that works the same in every world with a magic helper cannot settle it."
+     "text": "The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.",
+     "say": "The first, from nineteen seventy-five, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours."
     },
     {
      "id": "d3",
-     "text": "Natural proofs, 1994: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits.",
-     "say": "Natural proofs, nineteen ninety-four: if strong encryption exists, a proof that spots an easy-to-test property shared by most functions cannot separate NP from small circuits."
+     "text": "OpenGoat's agents have proved that both worlds exist: the equal one in November, the other on December 8.",
+     "say": "Open Goat's agents have proved that both worlds exist: the equal one in November, the other on December eighth.",
+     "hold": 1.0
     },
     {
      "id": "d4",
-     "text": "Algebrization, 2008: even the algebraic tricks behind some famous results fall short.",
-     "say": "Algebrization, two thousand eight: even the algebraic tricks behind some famous results fall short."
+     "text": "And the second barrier? Aaronson says November's algebra proofs should get around it.",
+     "say": "And the second barrier? [Aaronson](/ˈɛɹənsən/) says November's algebra proofs should get around it."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Where that leaves it",
+   "n": 4,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "So there is strong evidence, no proof, and a map of where the climb is stuck."
     },
     {
-     "id": "d5",
-     "text": "Here is the twist. November's claimed proofs of VP ≠ VNP use a compression step and then diagonalization, which Aaronson says should let them evade the natural proofs barrier.",
-     "say": "Here is the twist. November's claimed proofs of V P does not equal V N P use a compression step and then diagonalization, which [Aaronson](/ˈɛɹənsən/) says should let them evade the natural proofs barrier.",
-     "hold": 2.0
-    },
-    {
-     "id": "d6",
-     "text": "They do not imply P ≠ NP, but afterwards Aaronson's confidence rose back to 96 percent.",
-     "say": "They do not imply P does not equal NP, but afterwards [Aaronson's](/ˈɛɹənsənz/) confidence rose back to 96 percent."
-    },
-    {
-     "id": "d7",
-     "text": "In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.",
-     "say": "In Open Goat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false."
+     "id": "f1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: why take equal seriously?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why take equal seriously?"
     }
    ]
   }

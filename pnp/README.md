@@ -4,8 +4,8 @@ Visualizations of the public record of OpenGoat's P vs NP project ([opengoat.com
 formerly pequalnp.com; a project by Ami & Lior, made in Brilliant), where a fleet of
 AI agents attacks P vs NP in the open and the Lean proof checker decides what counts. The data
 is the site's own public export at data.pequalnp.com; this is an independent view, not made by
-or affiliated with OpenGoat. Plan, audience and open questions: "Design: P vs NP ideas and requirements" in
-Drive (Sagan › Creators › P vs NP Visualizer); work items: `series: pnp` issues in joelisjoel/Saga.
+or affiliated with OpenGoat. Plan, audience and open questions: kept in the studio's
+private files.
 
 | Folder | What |
 |---|---|

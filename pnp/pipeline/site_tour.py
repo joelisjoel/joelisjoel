@@ -84,6 +84,10 @@ def line(key, side):
 champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, with {wp}% still in play. "
              f"The direct attack on circuits has {n(dn)}, with {dp}% in play; faster algorithms for Equal, {n(fn)}, with {fp}%. "
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.8
+# chapter 2: Not equal's claims by the rung and the barrier they name (pipeline/tug_rungs.py, RESEARCH.md F10.1 to F10.3)
+RG = json.loads(rd('tourvid', 'data', 'rungs_1212.json')); assert RG['of'] == sum(FD['sides']['1']['count'].values())
+rung_say = (f"The climb shows on OpenGoat's map. Of the {n(RG['read'])} Not equal claims we could read (it had {n(RG['of'])} on Dec 12), {RG['rungs']['ordinary']['n']} name ordinary circuits, the top rung, "
+            f"and {sum(v['n'] for v in RG['barriers'].values())} name a barrier.")
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
 flag_say = f"OpenGoat's record has a field named breakthrough. It was still empty on {day(T['generated_at'])}."
 
@@ -136,7 +140,7 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'flag_say': flag_say,
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'rung_say': rung_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'

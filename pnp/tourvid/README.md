@@ -1,7 +1,7 @@
 # P vs NP: a guided tour, as seven videos
 
-One narrated explainer of about three minutes for each chapter of the guided tour (`../pages/tour.html`), asked for by
-Joel on Dec 24, 2026: "put each chapter into a 3-minute video explainer and go deep." The tour's chapters, research
+One narrated explainer of about three minutes for each chapter of the guided tour (`../pages/tour.html`), made at
+Joel's request, Dec 24, 2026. The tour's chapters, research
 (`../tour/RESEARCH.md`) and data (`../tour/data/tour.json`) are the source; the videos explain more than the page can.
 
 | Video | Chapter | Narration |

@@ -11,9 +11,9 @@ function experts(g, s) {
 // d2: this fall, in order
 function fall(g, s) {
   const t = s.lt, card = (x, w, a, col, day, big, small) => { plate(g, x, 236, w, 420, { a, edge: col }); mono(g, day, x + 40, 290, { align: 'left', size: 30, color: col, alpha: a });
-    big.forEach((r, i) => say(g, r, x + 40, 362 + i * 62, { align: 'left', size: 50, weight: 700, alpha: a })); small.forEach((r, i) => say(g, r, x + 40, 566 + i * 44, { align: 'left', size: 30, color: C.muted, alpha: a })); };
+    big.forEach((r, i) => say(g, r, x + 40, 362 + i * 62, { align: 'left', size: 50, weight: 700, alpha: a })); small.forEach((r, i) => say(g, r, x + 40, (small.length > 2 ? 556 : 566) + i * (small.length > 2 ? 38 : 44), { align: 'left', size: 30, color: C.muted, alpha: a })); };
   F.draw(g, { ...quiet, ropeAlpha: 0 }); sides(g, 0.6);
-  card(96, 560, fade(t, 0.9, 1.3), C.fg, 'NOV 23, 2026', ['An algebra cousin', 'of not equal:', 'VP ≠ VNP'], ['Proofs by Anthropic’s, then', 'OpenAI’s, AI systems']);
+  card(96, 560, fade(t, 0.9, 1.3), C.fg, 'NOV 23, 2026', ['An algebra cousin', 'of not equal:', 'VP ≠ VNP'], ['Claimed proofs, by Anthropic’s', 'then OpenAI’s AI systems.', 'Mathematicians still checking']);
   card(680, 560, fade(t, 4.5, 4.9), C.neq, 'NOV 25, 2026', ['“a proof of', 'P ≠ NP is', 'not far”'], ['Scott Aaronson,', 'on Shtetl-Optimized']);
   card(1264, 560, fade(t, 7.6, 8.0), C.amber, '2019', ['“I’ll always say', '50 years in', 'the future”'], ['Lance Fortnow,', 'in an expert poll']);
   say(g, 'The cousin doesn’t settle P vs NP. Nothing has.', 960, BAND, { size: 44, alpha: fade(t, 3.2, 3.6) });
@@ -33,13 +33,14 @@ function knot(g, s) {
 // d4: the live rope of the page: tasks settled since Dec 27, one dot for 20, over the field
 const R = DAY.rope, PER = 20, TOT = Object.values(DAY.total).reduce((a, b) => a + b, 0);
 function live(g, s) {
-  const t = s.lt, p = easeInOut(seg(t, 0.2, 3.6)), o = 1 - fade(t, 5.6, 5.95), q = fade(t, 6.0, 6.4), P = 17, rows = 22, share = R.ne / (R.eq + R.ne), y = 660;
+  const t = s.lt, p = easeInOut(seg(t, 0.2, 3.6)), o = 1 - fade(t, 5.6, 5.95), q = fade(t, 6.0, 6.4), P = 17, rows = 22, share = R.ne / (R.eq + R.ne), y = 672;
   F.draw(g, { a: { ...NOTRUTH, links: 0.12, all: 0.12 }, boost: 1.35 }); sides(g);
   head(g, fmt(TOT * p), 960, BAND, 136, { color: C.amber, alpha: o }); say(g, 'new tasks since December 13', 960, SUB, { color: C.muted, alpha: o });
   g.with(c => { for (const [n, d, col] of [[R.eq, -1, C.eq], [R.ne, 1, C.neq]]) { const k = Math.round(n / PER); c.fillStyle = col; c.globalAlpha = 0.9; c.beginPath(); for (let i = 0; i < k * p; i++) { const x = 960 + d * (24 + Math.floor(i / rows) * P), yy = 230 + (i % rows) * P; c.moveTo(x + 6, yy); c.arc(x, yy, 6, 0, 7); } c.fill(); } });
   const x0 = 260, x1 = 1660, kx = lerp(x0, x1, lerp(0.5, share, p)); g.line(x0, y, x1, y, { color: C.amber, width: 6, glow: 0 }); g.line(960, y - 22, 960, y + 22, { color: C.muted, width: 3, glow: 0 }); g.dot(kx, y, 20, { color: C.amber, glow: 0 });
   head(g, fmt(R.eq * p), 250, 330, 110, { color: C.eq }); head(g, fmt(R.ne * p), 1670, 330, 110, { color: C.neq });
   for (const x of [250, 1670]) { say(g, 'settled on', x, 414, { color: C.muted, size: 30 }); say(g, 'Dec 27 and 28', x, 454, { color: C.muted, size: 30 }); }
+  say(g, 'settled = a task has its result. It isn’t progress toward a proof.', 960, 624, { size: 30, alpha: fade(t, 0.8, 1.2) });
   head(g, 'UPDATED EVERY DAY', 960, BAND, 104, { alpha: q }); say(g, `one dot = ${PER} settled tasks`, 960, SUB, { color: C.muted, alpha: q });
 }
 // e1: the whole field again, and where to find it

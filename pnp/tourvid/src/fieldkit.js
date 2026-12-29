@@ -29,7 +29,7 @@ export const chapterTitle = ({ n, title, lit = null, dim = 0.3, links = 1.8 }) =
   head(g, T, 960, 812, fit(g, T, 150, 1700)); mono(g, `A GUIDED TOUR  ·  CHAPTER ${n} OF 6`, 960, 914, { size: 36, color: C.amber, spacing: 3 });
 } });
 // A chapter's closing shot: the whole field, where to find it, and the next chapter.
-export const closing = (next, when) => (g, s) => { const t = s.lt, q = fade(t, when), a = fade(t, 0.2, 0.6) * (1 - fade(t, when - 0.4, when)), T = `NEXT: ${next.toUpperCase()}`;
+export const closing = (next, when, big = 'EXPLORE EVERY LINE') => (g, s) => { const t = s.lt, q = fade(t, when), a = fade(t, 0.2, 0.6) * (1 - fade(t, when - 0.4, when)), T = `NEXT: ${next.toUpperCase()}`;
   F.draw(g, { a: { ...NOTRUTH, links: 1.6 }, boost: 1.4, ropeAlpha: 1 }); sides(g);
-  head(g, 'EXPLORE EVERY LINE', 960, BAND - 4, 104, { alpha: a }); if (q > 0) head(g, T, 960, BAND - 4, fit(g, T, 100, 1640), { alpha: q });
+  head(g, big, 960, BAND - 4, 104, { alpha: a }); if (q > 0) head(g, T, 960, BAND - 4, fit(g, T, 100, 1640), { alpha: q });
   mono(g, 'joelisjoel.org/pnp', 960, SUB, { size: 46, color: C.amber, alpha: fade(t, 1.4, 1.8) }); };
