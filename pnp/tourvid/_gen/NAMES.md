@@ -16,5 +16,10 @@ name's language; the person may say it differently, and a recording of them woul
 | Kayal | /kəjˈɑːl/ kuh-YAHL | worked out | Nearest to the Indian vowels; the studio's lexicon has the same note |
 | Vardi, Sohoni, Milind, Levin, Gasarch, Gowers, Lipton | the voice's own reading | not sourced yet | Said the way English spelling suggests. Look each one up at its video's next cut |
 
+**The bar for a reading** (the studio's quality rule, Dec 28): a dictionary, the CMU dictionary, or the person saying their own name in a published
+recording. A worked-out reading doesn't pass on its own. "Mulmuley" has no such source yet: no dictionary, nothing on Wikidata, and the talks
+that may settle it (Institute for Advanced Study 2009 and 2018, the FOCS 2010 tutorial) can't be played from here. If none turns up, the next cut
+of chapter 5 and of the review shows the two names on screen and the voice says only the idea.
+
 Heard back on Dec 28 from the finished lines (sherpa-onnx, which only writes words it knows): "Riemann" as "Remon" with the d of
 "Generalized" run into it, and "Mulmuley" as "Mulmally" and "Momola". Neither shows a wrong sound; the recognizer has no such words.
