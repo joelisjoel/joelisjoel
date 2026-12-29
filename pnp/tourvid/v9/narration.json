@@ -50,7 +50,8 @@
     {
      "id": "b2",
      "text": "Within a week, they had 25,000 claims on record. Nobody can read all that. So we drew it.",
-     "say": "Within a week, they had twenty-five thousand claims on record. Nobody can read all that. So we drew it."
+     "say": "Within a week, they had twenty-five thousand claims on record. Nobody can read all that. So we drew it.",
+     "hold": 2.0
     },
     {
      "id": "b3",
@@ -83,7 +84,8 @@
     },
     {
      "id": "c2",
-     "text": "Here, each name sits where the work gets used: by blue, by red, or by both. Stephen Cook, who posed the question, is cited by both sides."
+     "text": "Here, each name sits where the work gets used: by blue, by red, or by both. Stephen Cook, who posed the question, is cited by both sides.",
+     "hold": 2.0
     },
     {
      "id": "c3",

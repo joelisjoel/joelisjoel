@@ -1,5 +1,5 @@
 // Still unsettled: the experts, this fall, who is ahead (and what that means), how it keeps growing, and where to go next.
-import { W, H, C, F, D, DAY, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, head, say, mono, plate, sides, BAND, NOTRUTH } from './lib.js';
+import { W, H, C, F, D, DAY, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH } from './lib.js';
 const quiet = { a: { ...NOTRUTH, links: 0.7, all: 0.45 }, boost: 1.35 };
 // d1: the experts, each on their side of the field
 function experts(g, s) {
@@ -16,7 +16,7 @@ function fall(g, s) {
   card(96, 560, fade(t, 0.9, 1.3), C.fg, 'NOV 23, 2026', ['An algebra cousin', 'of not equal:', 'VP ≠ VNP'], ['Proofs by Anthropic’s, then', 'OpenAI’s, AI systems']);
   card(680, 560, fade(t, 4.5, 4.9), C.neq, 'NOV 25, 2026', ['“a proof of', 'P ≠ NP is', 'not far”'], ['Scott Aaronson,', 'on Shtetl-Optimized']);
   card(1264, 560, fade(t, 7.6, 8.0), C.amber, '2019', ['“I’ll always say', '50 years in', 'the future”'], ['Lance Fortnow,', 'in an expert poll']);
-  say(g, 'The cousin doesn’t settle P vs NP. Nothing has.', 960, BAND + 6, { size: 44, alpha: fade(t, 3.2, 3.6) });
+  say(g, 'The cousin doesn’t settle P vs NP. Nothing has.', 960, BAND, { size: 44, alpha: fade(t, 3.2, 3.6) });
 }
 // d3: the knot, and what makes it lean
 const KC = { x: 960, y: 448, z: 1.5 };
@@ -24,28 +24,28 @@ function knot(g, s) {
   const t = s.lt, p = easeInOut(seg(t, 0, 1.5)), cam = F.camMix(F.HOME, KC, p), m = easeInOut(seg(t, 1.2, 2.6)), OPENU = knot.o ??= new Set(F.U.filter(u => u.s && u.fcat === 'field'));
   F.draw(g, { cam, lit: OPENU, dim: lerp(0.5, 0.1, p), a: { ...NOTRUTH, links: 0.6 }, boost: 1.4 });
   F.rope(g, cam, { size: 1.5, x: lerp(960, F.knotX(), m) });
-  plate(g, 0, 748, W, H - 748, { fill: C.bg, a: p }); sides(g);
+  plate(g, 0, CUT, W, H - CUT, { fill: C.bg, a: p }); sides(g);
   const e = D.sides['-1'].pull, n = D.sides['1'].pull, a = fade(t, 2.6, 3.0);
-  head(g, fmt(e), 420, BAND, 140, { color: C.eq, alpha: a }); head(g, fmt(n), 1500, BAND, 140, { color: C.neq, alpha: a });
-  say(g, 'pull: our score of its open claims', 420, BAND + 88, { color: C.muted, alpha: a }); say(g, 'December 12, 2026', 1500, BAND + 88, { color: C.muted, alpha: a });
-  head(g, 'EFFORT, NOT TRUTH', 960, BAND + 4, 92, { alpha: fade(t, 4.9, 5.3), color: C.amber });
+  head(g, fmt(e), 420, BAND, 132, { color: C.eq, alpha: a }); head(g, fmt(n), 1500, BAND, 132, { color: C.neq, alpha: a });
+  say(g, 'pull: our score of its open claims', 420, SUB, { color: C.muted, alpha: a }); say(g, 'December 12, 2026', 1500, SUB, { color: C.muted, alpha: a });
+  head(g, 'EFFORT, NOT TRUTH', 960, BAND, 92, { alpha: fade(t, 4.9, 5.3), color: C.amber });
 }
 // d4: the live rope of the page: tasks settled since Dec 27, one dot for 20, over the field
 const R = DAY.rope, PER = 20, TOT = Object.values(DAY.total).reduce((a, b) => a + b, 0);
 function live(g, s) {
-  const t = s.lt, p = easeInOut(seg(t, 0.2, 3.6)), q = fade(t, 5.8, 6.4), P = 17, rows = 22, share = R.ne / (R.eq + R.ne), y = 660;
+  const t = s.lt, p = easeInOut(seg(t, 0.2, 3.6)), o = 1 - fade(t, 5.6, 5.95), q = fade(t, 6.0, 6.4), P = 17, rows = 22, share = R.ne / (R.eq + R.ne), y = 660;
   F.draw(g, { a: { ...NOTRUTH, links: 0.12, all: 0.12 }, boost: 1.35 }); sides(g);
-  head(g, fmt(TOT * p), 960, BAND + 4, 150, { color: C.amber, alpha: 1 - q }); say(g, 'new tasks since December 13', 960, BAND + 98, { color: C.muted, alpha: 1 - q });
+  head(g, fmt(TOT * p), 960, BAND, 136, { color: C.amber, alpha: o }); say(g, 'new tasks since December 13', 960, SUB, { color: C.muted, alpha: o });
   g.with(c => { for (const [n, d, col] of [[R.eq, -1, C.eq], [R.ne, 1, C.neq]]) { const k = Math.round(n / PER); c.fillStyle = col; c.globalAlpha = 0.9; c.beginPath(); for (let i = 0; i < k * p; i++) { const x = 960 + d * (24 + Math.floor(i / rows) * P), yy = 230 + (i % rows) * P; c.moveTo(x + 6, yy); c.arc(x, yy, 6, 0, 7); } c.fill(); } });
   const x0 = 260, x1 = 1660, kx = lerp(x0, x1, lerp(0.5, share, p)); g.line(x0, y, x1, y, { color: C.amber, width: 6, glow: 0 }); g.line(960, y - 22, 960, y + 22, { color: C.muted, width: 3, glow: 0 }); g.dot(kx, y, 20, { color: C.amber, glow: 0 });
   head(g, fmt(R.eq * p), 250, 330, 110, { color: C.eq }); head(g, fmt(R.ne * p), 1670, 330, 110, { color: C.neq });
   for (const x of [250, 1670]) { say(g, 'settled on', x, 414, { color: C.muted, size: 30 }); say(g, 'Dec 27 and 28', x, 454, { color: C.muted, size: 30 }); }
-  head(g, 'A NEW ROPE EVERY DAY', 960, BAND + 4, 104, { alpha: q }); say(g, `one dot = ${PER} settled tasks`, 960, BAND + 88, { color: C.muted, alpha: q });
+  head(g, 'UPDATED EVERY DAY', 960, BAND, 104, { alpha: q }); say(g, `one dot = ${PER} settled tasks`, 960, SUB, { color: C.muted, alpha: q });
 }
 // e1: the whole field again, and where to find it
 function go(g, s) {
   const t = s.lt; F.draw(g, { a: { ...NOTRUTH, links: 1.6 }, boost: 1.4, ropeAlpha: 1 }); sides(g);
-  head(g, 'EXPLORE THE MAP', 540, BAND - 10, 96, { alpha: fade(t, 0.2, 0.6) }); head(g, 'WATCH THE SERIES', 1380, BAND - 10, 96, { alpha: fade(t, 2.4, 2.8) });
-  mono(g, 'joelisjoel.org/pnp', 960, BAND + 78, { size: 46, color: C.amber, alpha: fade(t, 1.2, 1.6) });
+  head(g, 'EXPLORE THE MAP', 540, BAND - 4, 92, { alpha: fade(t, 0.2, 0.6) }); head(g, 'WATCH THE SERIES', 1380, BAND - 4, 92, { alpha: fade(t, 2.4, 2.8) });
+  mono(g, 'joelisjoel.org/pnp', 960, SUB, { size: 46, color: C.amber, alpha: fade(t, 1.2, 1.6) });
 }
 export default { id: 'c3', shots: { d1: [experts], d2: [fall], d3: [knot], d4: [live], e1: [go] } };

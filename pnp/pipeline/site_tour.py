@@ -83,9 +83,9 @@ champ_say = (f"OpenGoat's fleet has proved most on {NAME[top[0]]}: {pr[0]} steps
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
 flag_say = f"OpenGoat's record has a field named breakthrough. It was still empty on {day(T['generated_at'])}."
 
-# the start video's map puzzle (tourvid/_gen/map_data.mjs)
-MP = json.loads(rd('tourvid', 'data', 'maps.json')); MY = [m['name'] for m in MP['counties']['maps'] if m['ok']]
-assert len(MY) == MP['counties']['yes']
+# the start video's field: the tug of war page's record of Dec 12, and who its claims cite (pipeline/build_tug_people.py)
+FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
+assert len(FD['people']) == 24 and all(len(p['eq']) + len(p['ne']) >= FD['min'] for p in FD['people']), 'the list of names changed: reword the start section'
 
 # ---- the chapters: the video first, then the words beside it ----------------------------------------------------------
 before = open(os.path.join(out, 'index.html'), encoding='utf-8').read() if os.path.exists(os.path.join(out, 'index.html')) else ''   # the page this one replaces
@@ -134,7 +134,7 @@ WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'N
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
                  'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'false_say': false_say, 'champ_say': champ_say, 'flag_say': flag_say,
-                 'map_best': str(MP['states']['best']), 'map_n': str(len(MP['states']['names'])), 'map_yes': WORD[len(MY)].lower(), 'map_names': ', '.join(MY[:-1]) + ' and ' + MY[-1]}.items():
+                 'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'
 words = []

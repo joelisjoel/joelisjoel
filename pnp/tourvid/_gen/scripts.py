@@ -274,7 +274,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': ['a2', 'b5', 'c2', 'c5', 'd5'], 'v3': ['a2', 'b4', 'c3', 'c4', 'c5', 'd3'],
-        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': []}
+        'v4': ['b4', 'b5', 'c2', 'd4', 'd4c'], 'v5': ['b7', 'b8', 'd2', 'd3', 'e1', 'e3'], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): byid[i]['hold'] = 2.0

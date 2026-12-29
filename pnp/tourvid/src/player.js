@@ -19,7 +19,7 @@ const CAPTION = { size: 40, maxW: 1560, y: H - 84 };  // bottom row inside title
 const MARK = { text: '@joelisjoel', size: 28, x: 1824, y: 1000 };          // the house style's lower-right credit, on every frame
 let LAST_ROW = 1270;                                                      // a caption's bottom row stays this narrow, clear of the credit
 // The two-corner credits (house video style 20261227a, Joel's pick of Dec 27), for videos with an overlays.json:
-// { group, date, data, mark, with }. The stamp upper left, "data by" over "art by" lower right; captions stay between.
+// { group, project (optional), date, data, mark, with, tabs (false: no chapter tabs) }. The stamp upper left, "data by" over "art by" lower right; captions stay between.
 let OV = null;
 const OVT = { size: 24, x0: 96, x1: 1824, y0: 72, rows: [972, 1008] };
 const WIPE_S = 0.25;
@@ -87,7 +87,7 @@ export async function createPlayer(canvas, { captions = true, only = null } = {}
       g.line(x, 0, x, H, { color: C.amber, width: 4, glow: 0 });
     } else drawShot(sh, T);
 
-    if (sh.first && sh.chapter.stamp !== false && sh.chapter.id !== timing.chapters[0].id) chapterStamp(g, sh.chapter, T - sh.chapter.start);
+    if (sh.first && OV?.tabs !== false && sh.chapter.stamp !== false && sh.chapter.id !== timing.chapters[0].id) chapterStamp(g, sh.chapter, T - sh.chapter.start);
     if (captions) caption(g, sh.line, T);
     mark(g, T);
     vignette(g);
@@ -180,7 +180,7 @@ function wrap(g, text) {
 function mark(g, T) {
   if (OV) {
     const o = { size: OVT.size, font: 'mono', color: C.muted };
-    g.text(`${OV.group} · ${OV.date}`, OVT.x0, OVT.y0, { ...o, align: 'left' });
+    g.text(`${[OV.group, OV.project].filter(Boolean).join(' > ')} · ${OV.date}`, OVT.x0, OVT.y0, { ...o, align: 'left' });
     [`data by ${OV.data}`, `art by ${OV.mark}${OV.with ? ' + ' + OV.with : ''}`].forEach((t, i) => g.text(t, OVT.x1, OVT.rows[i], { ...o, align: 'right' }));
     return;
   }

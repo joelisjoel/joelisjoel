@@ -1,12 +1,11 @@
 // P vs NP, named on frame one over the field itself; the question; what is at stake.
-import { W, H, C, F, seg, easeOut, easeInOut, clamp, lerp, fade, head, say, mono, plate, sides, BAND, NOTRUTH } from './lib.js';
+import { W, H, C, F, seg, easeOut, easeInOut, clamp, lerp, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH } from './lib.js';
 const OPEN = { x: 960, y: 520, z: 1.12 };
 // the title card, finished on frame one: the page's field, its rope, and the question as the knot, at its real place
 function title(g, s) {
   const t = s.t, k = easeInOut(clamp(t / s.dur)), cam = { x: 960, y: 520 + 4 * k, z: 1.12 + 0.03 * k }, out = seg(t, s.dur - 0.4, s.dur);
   F.draw(g, { cam, a: { ...NOTRUTH, links: 2.4 }, boost: 1.6 });
-  const give = 12 * Math.sin(t * 2.1) * easeOut(seg(t, 0, 1.2));   // the rope gives a little each way; none on frame one
-  const y = (F.ROPE.y - cam.y) * cam.z + H / 2, x = (F.knotX() - 960) * cam.z + W / 2 + give, m = 1 - easeInOut(out), hw = lerp(86, 372, m), hh = lerp(32, 118, m);
+  const y = (F.ROPE.y - cam.y) * cam.z + H / 2, x = (F.knotX() - 960) * cam.z + W / 2, m = 1 - easeInOut(out), hw = lerp(86, 372, m), hh = lerp(32, 118, m);
   g.line(0, y, W, y, { color: C.amber, width: 9, glow: 0 });
   g.with(c => { c.fillStyle = 'rgba(9,12,11,0.97)'; c.strokeStyle = C.amber; c.lineWidth = 8; c.beginPath(); c.roundRect(x - hw, y - hh, hw * 2, hh * 2, hh); c.fill(); c.stroke(); });
   head(g, 'P VS NP', x, y + 13 * m, lerp(44, 210, m), { spacing: 4 * m });
@@ -20,7 +19,7 @@ function named(g, s) {
   F.draw(g, { cam, a: { ...NOTRUTH, links: lerp(2.4, 1.4, seg(t, 0, 2.6)) }, boost: lerp(1.6, 1.35, seg(t, 0, 2.6)), ropeAlpha: 1 });
   plate(g, 0, F.L.y1 + 14, W, H, { a: 0 });
   head(g, 'P VS NP: UNSOLVED', 960, BAND, 104, { alpha: fade(t, 1.5, 2.0) });
-  mono(g, 'One of the biggest open problems in computer science', 960, BAND + 72, { alpha: fade(t, 2.4, 2.9), size: 30, weight: 400 });
+  mono(g, 'One of the biggest open problems in computer science', 960, SUB, { alpha: fade(t, 2.4, 2.9), size: 30, weight: 400 });
 }
 // a2: the question, and what each side of the field stands for
 function question(g, s) {
@@ -37,7 +36,7 @@ function stakes(g, s) {
   const t = s.lt;
   F.draw(g, { a: { ...NOTRUTH, links: 0.56, all: 0.4 }, side: { '-1': 2.2, '1': 2.2 }, boost: 1.35, ropeAlpha: 1 }); sides(g);
   mono(g, 'YES', 250, 152, { color: C.eq, size: 36 }); mono(g, 'NO', 1670, 152, { color: C.neq, size: 36 });
-  head(g, '1971', 520, BAND, 150, { alpha: fade(t, 1.2, 1.6) }); say(g, 'Stephen Cook poses the question', 520, BAND + 94, { alpha: fade(t, 1.6, 2.0), color: C.muted });
-  head(g, '$1,000,000', 1400, BAND, 150, { alpha: fade(t, 4.6, 5.0), color: C.amber }); say(g, 'Clay Mathematics Institute, for a proof either way', 1400, BAND + 94, { alpha: fade(t, 5.0, 5.4), color: C.muted });
+  head(g, '1971', 520, BAND, 136, { alpha: fade(t, 1.2, 1.6) }); say(g, 'Stephen Cook poses the question', 520, SUB, { alpha: fade(t, 1.6, 2.0), color: C.muted });
+  head(g, '$1,000,000', 1400, BAND, 136, { alpha: fade(t, 4.6, 5.0), color: C.amber }); say(g, 'Clay Mathematics Institute, for a proof either way', 1400, SUB, { alpha: fade(t, 5.0, 5.4), color: C.muted });
 }
 export default { id: 'c0', shots: { t0: [title], a1: [named], a2: [question], a3: [stakes] } };

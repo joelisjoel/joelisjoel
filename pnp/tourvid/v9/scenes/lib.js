@@ -12,7 +12,7 @@ export const say = (g, s, x, y, o = {}) => g.text(s, x, y, { size: 32, font: 'sa
 export const mono = (g, s, x, y, o = {}) => g.text(s, x, y, { size: 28, font: 'mono', weight: 700, color: C.muted, ...o });
 // a dark plate behind words that stand on the field
 export const plate = (g, x, y, w, h, { a = 1, edge = null, fill = 'rgba(9,12,11,0.90)' } = {}) => { if (a > 0) g.with(c => { c.globalAlpha = a; c.fillStyle = fill; c.fillRect(x, y, w, h); if (edge) { c.fillStyle = edge; c.fillRect(x, y, 6, h); } }); };
-export const BAND = 786;                     // the middle of the free band under the field, for one line of words
+export const BAND = 770, SUB = BAND + 76, CUT = 710;                     // the middle of the free band under the field, for one line of words; SUB = its small label, above the caption band; CUT = where a zoomed field ends
 export const NOTRUTH = { truth: 0 };         // Truth supports neither side; the video leaves its block to the page
 export const EQ = F.S['-1'], NE = F.S['1'], N_EQ = EQ.length, N_NE = NE.length;
 // the two sides' names over their halves of the field

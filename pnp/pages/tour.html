@@ -52,7 +52,7 @@ footer a{color:inherit}
 <header class="band"><div class="wrap">
   <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">joelisjoel</a> / <a href="/projects/pnp/">P vs NP</a> / Guided tour</div>
   <h1>P vs NP: the case for each side</h1>
-  <p class="find">Nobody has proved either answer. {n_videos} short videos, {minutes} minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>. New here? <a href="#start">Start with two minutes and a map</a>.</p>
+  <p class="find">Nobody has proved either answer. {n_videos} short videos, {minutes} minutes in all, show what each side would have to prove and which lines of argument look strongest. Then <a href="#review">a review of OpenGoat's approach</a>. New here? <a href="#start">Start with the two-minute tug of war</a>.</p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a> record of {asof} · a draft</p>
 </div></header>
 
@@ -61,14 +61,14 @@ footer a{color:inherit}
 </ol></nav>
 
 <main>
-<section class="band" id="start" data-t="Three colors, a million dollars" data-v="7" data-file="pnp-2026-12-28" data-num="Start here: P vs NP in two minutes" data-nav="Start here" data-mark="&#9656;">
-  <p class="lede">Can you color a map so that no two neighbors match? That puzzle holds the whole question.</p>
+<section class="band" id="start" data-t="The tug of war" data-v="9" data-file="pnp-2026-12-29-tug" data-num="Start here: P vs NP in two minutes" data-nav="Start here" data-mark="&#9656;">
+  <p class="lede">One of the biggest unsolved problems in computer science, seen as a tug of war between {claims} claims.</p>
   <ul class="pts">
-    <li><b>Four colors are always enough.</b> That was proved in 1976, for any flat map where each place is in one piece. <span class="src"><a href="https://en.wikipedia.org/wiki/Four_color_theorem">Four color theorem</a></span></li>
-    <li><b>Three aren't, for the US map.</b> Nevada's five neighbors form a ring, and a ring of five uses up all three colors. The most three colors can reach is {map_best} of the {map_n} contiguous states.</li>
-    <li><b>Other maps can be done.</b> Three colors are enough for the county maps of {map_yes} of those states: {map_names}.</li>
-    <li><b>Telling them apart is P vs NP.</b> Checking a finished map is quick. A method that is quick for every map, however big, would prove P = NP. A proof that there is none would prove P ≠ NP. <span class="src"><a href="https://mathworld.wolfram.com/Three-ColoringProblem.html">Why this puzzle stands in for the rest</a></span></li>
-    <li>We worked out every coloring from the Census Bureau's map shapes, and a second solver agreed.</li>
+    <li><b>The question.</b> If a computer can check an answer quickly, can it also find one quickly? Yes is P = NP. No is P ≠ NP. Nobody has proved either.</li>
+    <li><b>The argument.</b> On <a href="https://opengoat.com/pnp">OpenGoat</a>, a project by Ami &amp; Lior, AI agents work on both answers. Every dot is one claim, as the record stood on Dec 12. <a href="/projects/pnp/tug/">Open the map</a> to read them.</li>
+    <li><b>The people.</b> {cites} of those claims cite dated work, from {cite_first} to {cite_last}. {cite_names} researchers are cited by {cite_min} or more. A name's place in the video shows which side uses the work, not what the person believes.</li>
+    <li><b>Still unsettled.</b> In a 2019 poll, 88% of 124 people expected not equal. Donald Knuth has "come to believe that P = NP." <span class="src"><a href="https://www.informit.com/articles/article.aspx?p=2213858&amp;seqNum=17">Knuth, 2014</a></span></li>
+    <li><b>Who's ahead?</b> The knot leans to the side with more promising work still open. That is our own score of effort, not of truth.</li>
   </ul>
 </section>
 
@@ -91,7 +91,7 @@ footer a{color:inherit}
   </ul>
 </section>
 
-<section class="band" id="neq" data-t="Why do experts say not equal?">
+<section class="band" id="neq" data-t="The case for not equal">
   <p class="lede">Most experts bet on Not equal. To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been stuck low on it since 1987.</p>
   <ul class="pts">
     <li>In a 2018 poll of 124 people, 88% said P ≠ NP. Among those known to have thought hard about it, 99% did. <span class="src"><a href="https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf">Gasarch 2019</a></span></li>
@@ -101,7 +101,7 @@ footer a{color:inherit}
   </ul>
 </section>
 
-<section class="band" id="eq" data-t="Why take equal seriously?">
+<section class="band" id="eq" data-t="The case for equal">
   <p class="lede">In the 2018 poll, 12% said P = NP. Their case: we have been surprised before, and some fast methods are proved to exist that nobody can write down.</p>
   <ul class="pts">
     <li>Linear programming fell to a polynomial method in 1979, testing primes in 2002, and graph isomorphism came close in 2015. <span class="src"><a href="https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf">Khachiyan</a>, <a href="https://annals.math.princeton.edu/2004/160-2/p12">Agrawal, Kayal, Saxena</a>, <a href="https://www.quantamagazine.org/graph-isomorphism-vanquished-again-20170114/">Babai, via Quanta</a></span></li>
@@ -110,7 +110,7 @@ footer a{color:inherit}
   </ul>
 </section>
 
-<section class="band" id="styles" data-t="Overnight, or the long haul?">
+<section class="band" id="styles" data-t="How the styles differ">
   <p class="lede">An Equal attempt wins in one stroke or dies by one bad input. A Not equal attempt climbs a step at a time and stalls at barriers.</p>
   <ul class="pts">
     <li>OpenGoat's record shows it. {false_say}</li>
@@ -119,7 +119,7 @@ footer a{color:inherit}
   </ul>
 </section>
 
-<section class="band" id="champs" data-t="Each side's best shot">
+<section class="band" id="champs" data-t="The champion lines">
   <p class="lede">Eight lines come up most in expert writing and polls: six for P ≠ NP, two for P = NP. None has a proof, or a known route to one.</p>
   <ul class="pts">
     <li>{champ_say} These counts measure effort, not how close a line is.</li>
