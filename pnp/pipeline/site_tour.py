@@ -96,15 +96,12 @@ wq, dq, fq = plain('williams', '1'), plain('direct', '1'), plain('fastalg', '-1'
 champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, at least {wq}% of them still in play. "
              f"The direct attack on circuits has {n(dn)}, at least {dq}% in play; faster algorithms for Equal, {n(fn)}, at least {fq}%. "
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.7, F9.8
-play_say = (f"Correction, Dec 29: until then, this page and the video (0:31, 0:46 and the chart at 1:48) put {wp}%, {dp}% and {fp}% of those claims in play, and the video said nothing open rests on the others. "
-            "That was wrong. It left out proofs that hold up a weaker open claim.")
+play_say = (f"Corrected Dec 29: until then, this page and the video (0:31, 0:46 and the chart at 1:48) put {wp}%, {dp}% and {fp}% of those claims in play, and the video said nothing open rests on the others. "
+            "That was wrong. It left out proofs that hold up a weaker open claim. The video here now is the corrected one.")
 def above(side):   # proved claims with any open or blocked claim above them (at least: the rows are rounded)
     return sum(FD['cats'][r[0]] in ('endzone', 'stands') and r[2] > 0 for r in FD['sides'][side]['rows'])
-start_say = (f"Correction, Dec 29: at 0:53 the video labels {n(_ce['endzone'])} proofs for Equal and {n(_cn['endzone'])} for Not equal “holding up open claims”. Those are only the ones close under a strong open claim. "
+start_say = (f"Corrected Dec 29: at 0:53 the video used to label {n(_ce['endzone'])} proofs for Equal and {n(_cn['endzone'])} for Not equal “holding up open claims”, on the field of Dec 12. Those are only the ones near a strong open claim, and the label now says so. "
              f"Counting every proof with an open or blocked claim above it, it's at least {n(above('-1'))} and {n(above('1'))}.")
-WD = json.loads(rd('tourvid', 'data', 'withdrawn_1212.json')); assert WD['line'] == fn and WD['untried'] > 0.6 * WD['withdrawn'] and WD['busiest_day'][0] == '2026-12-11'   # pipeline/tug_withdrawn.py, RESEARCH.md F9.10
-gone_say = (f"Note, Dec 29: at 1:36 the video says a third of the claims on Equal's main line are withdrawn. That doesn't mean they failed. OpenGoat's record shows no try on {n(WD['untried'])} of those {n(WD['withdrawn'])}, "
-            f"and {n(WD['busiest_day'][1])} were opened on one day, Dec 11.")
 # chapter 3: Equal's claims about coloring (pipeline/tug_equal.py, RESEARCH.md F10.4)
 EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
 _c = EQ3['groups']['coloring']
@@ -140,6 +137,7 @@ def share_menu(cid, name, title, text, src):
             f'      <li hidden><button type="button" class="share-item" data-method="copy">{svg("copy")}<span class="share-label">Copy link</span></button></li>\n'
             f'      <li><a class="share-item" data-method="download" href="{src}" download="{name}.mp4">{svg("down")}<span class="share-label">Download video (MP4)</span></a></li>\n'
             '    </ul>\n    <span class="share-status" role="status" aria-live="polite"></span>\n  </details>\n')
+NOTES_FIXED = {'2', '3'}
 def chapter(m):
     cid, title, more, text = m.groups(); a = dict(re.findall(r'data-(\w+)="([^"]+)"', more))
     # a chapter is tourvid/v<k> and pnp-tour-<k>.mp4; a follow-on names its own (data-v, data-file, data-num) and isn't counted as a chapter
@@ -150,7 +148,8 @@ def chapter(m):
     assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
     # A new cut can be finished here before it is on the site. While the site still has the file its page was written for, keep that page's length and notes.
     was = re.search(rf'/{re.escape(name)}\.mp4\?v={q(mp4)}".*?<p>(\d+):(\d\d), with captions</p><p><a href="[^"]*/blob/([0-9a-f]{{40}})/pnp/tourvid/v{k}/sources\.md"', before, re.S)
-    if was:
+    # NOTES_FIXED: same video, notes corrected since (the audit of Dec 29, tour/AUDIT.md): link the new ones.
+    if was and not (k in NOTES_FIXED and int(was[1]) * 60 + int(was[2]) == s):
         if was[3] != sha: print(f'v{k}: the video on the site is unchanged, so its page keeps the notes of {was[3][:7]}')
         s, sha = int(was[1]) * 60 + int(was[2]), was[3]
     if not a: secs.append(s)
@@ -166,7 +165,7 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'fix_say': fix_say, 'layer_say': layer_say, 'gone_say': gone_say, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'fix_say': fix_say, 'layer_say': layer_say, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'

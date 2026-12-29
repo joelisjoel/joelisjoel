@@ -21,12 +21,12 @@ by hand.
 - **0:18** `b1` First, Ryan Williams' method. Find a faster program for one problem, and it proves a limit on another. Richard Lipton called it the best chance.
   - F2.28 (read, search): **Williams' algorithmic method.** If satisfiability of polynomial-size circuits can be decided faster than brute force by a superpolynomial factor (2^n / s(n)), then NEXP ⊄ P/poly ("Improving exhaustive search implies superpolynomial lower bounds," STOC 2010; … [Williams' preprint](https://people.csail.mit.edu/rrw/improved-algs-lbs2.pdf) [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
   - F5.4 (read): Richard Lipton (2012 poll): "The approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance." [2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
-- **0:27** `b2` Close to 3,000 claims follow it. And look where they are. Almost nine in ten are still in play.
+- **0:27** `b2` Close to 3,000 claims follow it. And look where they are. Nearly all of them are still in play.
   - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
-- **0:35** `b3` Second, a direct attack. Show that simple circuits fail, then stronger ones, rung by rung. Timothy Gowers called that still the best way to go.
+- **0:34** `b3` Second, a direct attack. Show that simple circuits fail, then stronger ones, rung by rung. Timothy Gowers called that still the best way to go.
   - F2.19 (read): **P/poly is the top rung.** P ⊆ P/poly, so proving NP ⊄ P/poly ("SAT has no polynomial-size circuits") would prove P ≠ NP; it is "only stronger than P ≠ NP." [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
   - F5.6 (read): Timothy Gowers (2012 poll): a "half life" of about 30 years; "a direct attack on proving circuit complexity lower bounds is still the best way to go," and he doesn't expect "some magic bullet from algebraic geometry." (same source)
-- **0:44** `b4` It has almost as many claims. But two in three are in the stands: settled or dropped, with nothing open resting on them.
+- **0:43** `b4` It has almost as many claims, and more than four in five are still in play. But over half of those sit further back, holding up weaker claims.
   - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
 - **0:52** `b5` Third, win the algebra version first. In November, AI systems posted proofs of exactly that, VP ≠ VNP. People are still checking them. Whether it helps with P vs NP is open.
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
@@ -44,7 +44,7 @@ by hand.
 
 ## 1:26 For equal
 
-- **1:26** `c1` For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. But a third of its claims are withdrawn.
+- **1:26** `c1` For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. At least six in ten of its claims are still in play.
   - F1.3 (search): NP-complete means: in NP, and every NP problem can be translated into it in polynomial time. So a fast method for one NP-complete problem gives fast methods for all of NP. [Cook–Levin theorem (Wikipedia)](https://en.wikipedia.org/wiki/Cook%E2%80%93Levin_theorem)
   - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
 - **1:38** `c2` Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play.
@@ -67,11 +67,11 @@ by hand.
 ## What each mark means
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.
-- Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = in play by the page's zones (open, blocked, or proved with a service score of 0.12 or more). Square, in the stands = proved with a lower score, refuted or withdrawn. Correction, Dec 29: the voice at 0:46 says nothing open rests on those in the stands. That is wrong: at least 1,307 of the direct attack's 1,786 are proofs with a weaker open or blocked claim above them (F9.7). The bright lines tie an open claim to what it rests on.
+- Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones). In play is counted plainly, not by zone: open, blocked, or proved with any open or blocked claim above it, near or far (F9.7; at least, because the record's scores are rounded). When the counts split in play from out of play, only the claims in play stay lit. Corrected Dec 29: the cut before this one counted by zone and said nothing open rests on the claims in the stands. The bright lines tie an open claim to what it rests on.
 - They light up in the record's order, first to last, while the count runs.
-- The amber frame: the zone the voice is talking about.
-- Bars (1:48): length = the line's claims, on one scale; bright = in play, pale = in the stands. Sorted by length, each side on its own half.
-- Counts on screen, all from F9.7: Williams' method 2,813, of them 2,484 in play (88%) and 329 in the stands (12%); direct attack 2,746, of them 960 (35%) and 1,786 (65%); algebra 789; proof complexity 716; meta-complexity ("How hard is hardness?") 95; faster algorithms 2,398, of them 832 withdrawn (35%); "it exists, unfound" 147, of them 6 (4%) and 141 (96%). Geometric complexity theory: 354 claims on the first map (F9.8).
+- The amber frame (0:48): the stands. 1,307 of the direct attack's claims there are proofs with a weaker open or blocked claim above them.
+- Bars (1:48): length = the line's claims, on one scale; bright = in play, pale = out of play. Sorted by length, each side on its own half.
+- Counts on screen, all from F9.7: Williams' method 2,813, at least 2,740 in play (97%); direct attack 2,746, at least 2,267 in play (83%), of them 960 on the field or in the end zone and 1,307 in the stands, and 479 out of play; algebra 789; proof complexity 716; meta-complexity ("How hard is hardness?") 95; faster algorithms 2,398, at least 1,449 in play (60%); "it exists, unfound" 147, at least 8 in play (5%). Geometric complexity theory: 354 claims on the first map (F9.8).
 - Dots of the poll (1:57): one dot = one of 124 answers; amber = the 84 that say before 2100.
 
 ## Lines with no source note

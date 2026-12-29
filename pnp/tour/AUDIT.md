@@ -34,3 +34,7 @@ page and the project page's text, for "in play", "in the stands", "end zone", "s
 | Dailies of Dec 29 and 30 | tasks settled and added; 51 lemmas under one question | log; direct | Right |
 
 **The rule from now on.** A label names its basis: end zone, directly under, or anywhere under; open only, or open and blocked. "In play" means the plain count unless the text says "the page's zones".
+
+**Fixed in the videos, Dec 29.** Chapter 5 and the two-minute video were cut again the same day, in place. Chapter 5 now says "nearly all of them are still in play" (0:31), "more than four in
+five are still in play. But over half of those sit further back, holding up weaker claims" (0:45) and "at least six in ten of its claims are still in play" (1:35), and its chart is drawn with
+the plain count. The two-minute video's label now says "proofs near a strong open claim". Both corrections stay on the page, dated.

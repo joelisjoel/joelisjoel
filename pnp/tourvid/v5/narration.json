@@ -44,9 +44,9 @@
     },
     {
      "id": "b2",
-     "text": "Close to 3,000 claims follow it. And look where they are. Almost nine in ten are still in play.",
-     "say": "Close to three thousand claims follow it. And look where they are. Almost nine in ten are still in play.",
-     "hold": 1.5
+     "text": "Close to 3,000 claims follow it. And look where they are. Nearly all of them are still in play.",
+     "say": "Close to three thousand claims follow it. And look where they are. Nearly all of them are still in play.",
+     "hold": 0.5
     },
     {
      "id": "b3",
@@ -54,8 +54,8 @@
     },
     {
      "id": "b4",
-     "text": "It has almost as many claims. But two in three are in the stands: settled or dropped, with nothing open resting on them.",
-     "hold": 1.0
+     "text": "It has almost as many claims, and more than four in five are still in play. But over half of those sit further back, holding up weaker claims.",
+     "hold": 0.5
     },
     {
      "id": "b5",
@@ -81,7 +81,7 @@
    "lines": [
     {
      "id": "c1",
-     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. But a third of its claims are withdrawn."
+     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. At least six in ten of its claims are still in play."
     },
     {
      "id": "c2",

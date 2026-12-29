@@ -14,11 +14,21 @@ DATA = {  # comments that name the record rather than an outside source
 }
 
 # Moments whose on-screen digits are part of the drawing, not figures (start, end in seconds, what they are)
-ILLUS = {'v1': [(80.5, 87.0, "rows of padlocks, drawn; no figures (a text reader sees 8s)")],
-         'v4': [(11.0, 25.0, "the strip of 0s and 1s is a picture of an input; its digits are made up")]}
+ILLUS = {'v4': [(11.0, 25.0, "the strip of 0s and 1s is a picture of an input; its digits are made up")]}
 
 # What each mark means, for a video whose picture is a map (house rule: faithful to the data; every mark is data)
-MARKS = {'v2': [
+MARKS = {'v1': [
+    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
+    'Close-ups: the same field, 12 times larger, on the part of Equal\'s stands where the six claims about primes sit. Bright = the claims the shot is about; the amber frames name them. Nothing has been moved.',
+    'The six (1:04), in the record\'s order: a divisor proves "not prime" (8c7d28d91e24); primes obey a rule (6df1af7b1465); every prime has a short proof (4522ebea3adb, Pratt 1975); the short proof for 101 (44202a9b83bc); those short proofs are right (e89e8b8153ba); only primes obey the rule (a615f40caad2). All proved in Lean on Dec 10. All six are in the stands, with no open or blocked claim above them (F10.9).',
+    '91 (0:12): the remainders of 91 divided by 2, 3, 5 and 7, worked out in the scene.',
+    '101 (0:22): three powers of 2 divided by 101, worked out in the scene. If the 100th leaves 1, and the 50th and the 20th do not, 101 is prime: 2 and 5 are the only primes that divide 100.',
+    'Line of years (0:33): one tick = one year, 1975 to 2002, all the same width.',
+    'Two boxes (0:44): P inside NP. A name sits in the smallest box it is known to belong to. The line joining three puzzles: a fast method for one gives a fast method for all (F1.3). It is a drawing of what is known, not a proof that the boxes differ.',
+    'Lit claims (0:54): Equal\'s claims whose statement mentions coloring: at least 1,991 (F10.4).',
+    'Table (1:14): three rows of OpenGoat\'s checklist of 34, in our words. "Not found" = its closing note of Dec 10, a contributor\'s accepted note, not a checked proof. "Nobody knows" = whether every map that can\'t be colored has a short proof of that is open.',
+    'Pascal\'s triangle (1:23): the inside of row 7 and of row 9, worked out in the scene; crossed out = 9 does not divide it. The 2002 test checks a version of this rule that is fast; checking the whole row is not.',
+], 'v2': [
     'Title: a rung filled in = a class of circuits that NP is proved to need more than small ones of; dashed = still open. Same ladder as from 1:20 on.',
     'Bars of the polls: height = share who said not equal; the counts are under each bar.',
     'Barcodes (2:34): one box = one function of four yes-or-no inputs, its 16 answers in counting order, a bar = yes. 21 are arbitrary (a fixed seed). The three locked ones come from circuits of three or four gates: ab+cd, ac+bd+a and ad+bc+b, where + is exclusive or. The test shown is real: 5 to 11 bars. 60,502 of all 65,536 such functions pass it (92%).',
@@ -52,17 +62,18 @@ MARKS = {'v2': [
     'Lines from one claim (1:33): to the 25 claims it names. Red = proved, amber = not (F10.3).'],
  'v5': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
-    'Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = in play by the page\'s zones (open, blocked, or proved with a service score of 0.12 or more). Square, in the stands = proved with a lower score, refuted or withdrawn. Correction, Dec 29: the voice at 0:46 says nothing open rests on those in the stands. That is wrong: at least 1,307 of the direct attack\'s 1,786 are proofs with a weaker open or blocked claim above them (F9.7). The bright lines tie an open claim to what it rests on.',
+    'Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page\'s zones). In play is counted plainly, not by zone: open, blocked, or proved with any open or blocked claim above it, near or far (F9.7; at least, because the record\'s scores are rounded). When the counts split in play from out of play, only the claims in play stay lit. Corrected Dec 29: the cut before this one counted by zone and said nothing open rests on the claims in the stands. The bright lines tie an open claim to what it rests on.',
     'They light up in the record\'s order, first to last, while the count runs.',
-    'The amber frame: the zone the voice is talking about.',
-    'Bars (1:48): length = the line\'s claims, on one scale; bright = in play, pale = in the stands. Sorted by length, each side on its own half.',
-    'Counts on screen, all from F9.7: Williams\' method 2,813, of them 2,484 in play (88%) and 329 in the stands (12%); direct attack 2,746, of them 960 (35%) and 1,786 (65%); algebra 789; proof complexity 716; meta-complexity ("How hard is hardness?") 95; faster algorithms 2,398, of them 832 withdrawn (35%); "it exists, unfound" 147, of them 6 (4%) and 141 (96%). Geometric complexity theory: 354 claims on the first map (F9.8).',
+    'The amber frame (0:48): the stands. 1,307 of the direct attack\'s claims there are proofs with a weaker open or blocked claim above them.',
+    'Bars (1:48): length = the line\'s claims, on one scale; bright = in play, pale = out of play. Sorted by length, each side on its own half.',
+    'Counts on screen, all from F9.7: Williams\' method 2,813, at least 2,740 in play (97%); direct attack 2,746, at least 2,267 in play (83%), of them 960 on the field or in the end zone and 1,307 in the stands, and 479 out of play; algebra 789; proof complexity 716; meta-complexity ("How hard is hardness?") 95; faster algorithms 2,398, at least 1,449 in play (60%); "it exists, unfound" 147, at least 8 in play (5%). Geometric complexity theory: 354 claims on the first map (F9.8).',
     'Dots of the poll (1:57): one dot = one of 124 answers; amber = the 84 that say before 2100.'],
  'v9': [
     'The field, in every shot: the tug of war page\'s own (joelisjoel.org/projects/pnp/tug/), the record of Dec 12, drawn by the same rules (pages/tug_v2.sources.md): one mark = one claim; blue = Equal, red = Not equal; height = its place in the record; distance to the middle = our score; white center = strong; thin line = an open claim rests on the claim at the other end. Marks are drawn larger than on the page, for phones. Not drawn: Truth, which supports neither side.',
     'Knot: each side\'s share of the pull on Dec 12 (0:00 to 0:45, 1:32, 1:52, 2:07). On the title card it is drawn larger; its middle is the true place.',
     'Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count. Birth times are estimated from the record\'s numbering (F9.1), so the count is an estimate, and says so, until it lands on 25,556.',
     'Lines of text (0:35): 24 statements in a row from the record, cut to fit.',
+    'Two counts (0:53): the page\'s end zones, 3,617 and 6,267. That is a score, not a plain count: proved claims whose service is 0.12 or more, which means close under a strong open claim. Counting every proof with any open or blocked claim above it, near or far, it is at least 5,362 and 9,149 (F9.9). Label corrected Dec 29; it said "proved, holding up open claims".',
     'One claim (0:55): 118 lines to the claims it rests on. Red = proved, amber = still open. Our plain wording of its statement; the original is in F9.3.',
     'Lit dots (1:04): claims that cite dated published work, lit in the order of the oldest work each one cites.',
     'Names (1:12): every researcher cited by 35 or more claims. Across = the share of those claims that are red. Down = most cited first. Each line = one claim that cites them. It shows who uses the work, not what the person believes.',
@@ -127,7 +138,7 @@ for line in src:
 
 def mmss(s): return f'{int(s // 60)}:{int(s % 60):02d}'
 
-ON_FIELD = {'v2', 'v3', 'v4', 'v5'}   # chapters re-cut on the tug of war page's field: their record is the field's
+ON_FIELD = {'v1', 'v2', 'v3', 'v4', 'v5'}   # chapters re-cut on the tug of war page's field: their record is the field's
 missing_ids = set()
 for vid in sorted(cites):
     T = json.load(open(os.path.join(ROOT, vid, 'timing.json')))

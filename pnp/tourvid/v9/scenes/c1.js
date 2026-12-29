@@ -50,7 +50,7 @@ function line(g, s) {
   F.draw(g, { cam, lit: q > 0.02 ? new Set([...PROVED, ...(q < 1 ? [] : [])]) : OPENU, dim: q > 0.02 ? lerp(0.7, 0.2, q) : 0.12, a: { ...NOTRUTH, links: lerp(0.5, 4.5, p) }, boost: 1.35 });
   plate(g, 0, CUT, W, H - CUT, { fill: C.bg, a: 1 - p });
   const a = fade(t, 1.3, 1.7), c = D.sides;
-  for (const [n, x, col] of [[c['-1'].count.endzone, 367, C.eq], [c['1'].count.endzone, 1553, C.neq]]) { head(g, fmt(n), x, BAND, 120, { color: col, alpha: a }); say(g, 'proved, holding up open claims', x, SUB, { alpha: a, color: C.muted }); }
+  for (const [n, x, col] of [[c['-1'].count.endzone, 367, C.eq], [c['1'].count.endzone, 1553, C.neq]]) { head(g, fmt(n), x, BAND, 120, { color: col, alpha: a }); say(g, 'proofs near a strong open claim', x, SUB, { alpha: a, color: C.muted }); }
 }
 // b6: one real claim, then everything it rests on
 const [lx, ly] = [LEAD.u.x, LEAD.u.y], NEAR = { x: lx + 118, y: ly + 34, z: 5 }, HALF = { x: 1290, y: 448, z: 1.6 };

@@ -67,6 +67,7 @@ by hand.
 - Knot: each side's share of the pull on Dec 12 (0:00 to 0:45, 1:32, 1:52, 2:07). On the title card it is drawn larger; its middle is the true place.
 - Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count. Birth times are estimated from the record's numbering (F9.1), so the count is an estimate, and says so, until it lands on 25,556.
 - Lines of text (0:35): 24 statements in a row from the record, cut to fit.
+- Two counts (0:53): the page's end zones, 3,617 and 6,267. That is a score, not a plain count: proved claims whose service is 0.12 or more, which means close under a strong open claim. Counting every proof with any open or blocked claim above it, near or far, it is at least 5,362 and 9,149 (F9.9). Label corrected Dec 29; it said "proved, holding up open claims".
 - One claim (0:55): 118 lines to the claims it rests on. Red = proved, amber = still open. Our plain wording of its statement; the original is in F9.3.
 - Lit dots (1:04): claims that cite dated published work, lit in the order of the oldest work each one cites.
 - Names (1:12): every researcher cited by 35 or more claims. Across = the share of those claims that are red. Down = most cited first. Each line = one claim that cites them. It shows who uses the work, not what the person believes.

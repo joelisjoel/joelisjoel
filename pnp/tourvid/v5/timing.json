@@ -46,60 +46,60 @@
     },
     {
      "id": "b2",
-     "text": "Close to 3,000 claims follow it. And look where they are. Almost nine in ten are still in play.",
+     "text": "Close to 3,000 claims follow it. And look where they are. Nearly all of them are still in play.",
      "start": 27.0,
-     "speech": 5.973333333333334,
-     "dur": 8.0
+     "speech": 5.824,
+     "dur": 7.0
     },
     {
      "id": "b3",
      "text": "Second, a direct attack. Show that simple circuits fail, then stronger ones, rung by rung. Timothy Gowers called that still the best way to go.",
-     "start": 35.0,
+     "start": 34.0,
      "speech": 8.597333333333333,
      "dur": 9.0
     },
     {
      "id": "b4",
-     "text": "It has almost as many claims. But two in three are in the stands: settled or dropped, with nothing open resting on them.",
-     "start": 44.0,
-     "speech": 7.168,
-     "dur": 8.5
+     "text": "It has almost as many claims, and more than four in five are still in play. But over half of those sit further back, holding up weaker claims.",
+     "start": 43.0,
+     "speech": 8.192,
+     "dur": 9.0
     },
     {
      "id": "b5",
      "text": "Third, win the algebra version first. In November, AI systems posted proofs of exactly that, VP \u2260 VNP. People are still checking them. Whether it helps with P vs NP is open.",
-     "start": 52.5,
+     "start": 52.0,
      "speech": 12.693333333333333,
      "dur": 13.0
     },
     {
      "id": "b6",
      "text": "Fourth, show that some true statements have no short proof. That's known for weak proof systems, and open for ordinary ones.",
-     "start": 65.5,
+     "start": 65.0,
      "speech": 7.381333333333333,
      "dur": 8.0
     },
     {
      "id": "b7",
      "text": "And one is missing. In 2012, a founder of geometric complexity theory said that would be the technique. OpenGoat's first map had 354 claims on it. This one has no line.",
-     "start": 73.5,
+     "start": 73.0,
      "speech": 11.776,
      "dur": 13.0
     }
    ],
-   "dur": 68.5
+   "dur": 68.0
   },
   {
    "id": "c2",
    "title": "For equal",
-   "start": 86.5,
+   "start": 86.0,
    "lines": [
     {
      "id": "c1",
-     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. But a third of its claims are withdrawn.",
-     "start": 86.5,
-     "speech": 10.709333333333333,
-     "dur": 11.5
+     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. At least six in ten of its claims are still in play.",
+     "start": 86.0,
+     "speech": 11.221333333333334,
+     "dur": 12.0
     },
     {
      "id": "c2",
@@ -109,7 +109,7 @@
      "dur": 10.0
     }
    ],
-   "dur": 21.5
+   "dur": 22.0
   },
   {
    "id": "c3",

@@ -246,7 +246,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   8:29am: Quality held chapter 4 (site PR 102): 6,267 and 3,617 are the page's end zones, a score, not "proofs under an open claim". Corrected to the plain count, 7,011 and
   3,732. The same mix-up was live in chapter 5 ("nothing open resting on them", 88% against 35%) and in the two-minute video's label at 0:53. All three get dated corrections on
   the page today, and the audit of every number is in `tour/AUDIT.md`. New rule: a label names its basis.
-  Next: chapter 4's pull request, then the two videos corrected in place, then chapter 1 (scenes drafted: "Is finding harder than checking?", told through prime numbers); chapter 1; Wednesday's daily and the rope's third update. Blocked: nothing.
+  8:50am: chapter 5 and the two-minute video cut again with plain counts (v5: 2:19.5, v9: only the 58 frames under its label changed). Chapter 1's notes list every mark.
+  Next: chapter 4 goes live, then the two videos corrected in place, then chapter 1 (scenes drafted: "Is finding harder than checking?", told through prime numbers); chapter 1; Wednesday's daily and the rope's third update. Blocked: nothing.
 
 - Tue Dec 29, 6:13am PT: Quality's three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
   25,556; the VP ≠ VNP card says the proofs are claimed and mathematicians are still checking; "settled" is explained beside the rope. Only those three
