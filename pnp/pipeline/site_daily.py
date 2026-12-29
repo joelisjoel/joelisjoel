@@ -42,6 +42,6 @@ blk = re.sub(r'\n                commit: .*\n                path: .*', f'\n    
 item = item[:a] + blk + item[b:]
 item = re.sub(r'(\n        updated: )\d{4}-\d\d-\d\d', r'\g<1>' + day, item, count=1); n = item.count('\n          - id: ')
 item = re.sub(r'(\n        meta: Visualization · )\d+ versions', rf'\g<1>{n} versions', item, count=1); t = t[:i] + item + t[j:]
-line = f'    - date: {day}\n      series: pnp\n      title: {q(note["new"])}\n      url: /projects/pnp/#daily\n'
+line = f'    - date: {day}\n      series: pnp\n      title: {q(N["title"])}\n      subtitle: {q(note["blurb"])}\n      url: /projects/pnp/#daily\n'
 k = t.index('  items:\n', t.index('\nwhats_new:\n')) + len('  items:\n'); t = t[:k] + line + t[k:]
 open(f, 'w', encoding='utf-8').write(t); print(subprocess.check_output(['git', '-C', SITE, 'diff', '--stat'], text=True)); print('OK', day)
