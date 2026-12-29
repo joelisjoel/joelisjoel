@@ -341,7 +341,7 @@ ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs
   could not contain PSPACE, and that PP and PH were incomparable; Immerman–Szelepcsényi, Shamir and Toda
   proved otherwise. [read]
   [Hemaspaandra's introduction to the 2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
-- F3.2 Hemaspaandra recalls being told, he believes by John Hopcroft, that even if you work all week on
+- F3.2 Hemaspaandra recalls being told, Hemaspaandra believes by John Hopcroft, that even if you work all week on
   proving P ≠ NP, you should keep Friday afternoon for trying to prove P = NP. [read] (same source)
 - F3.3 Linear programming: Khachiyan's ellipsoid method put it in polynomial time ("A polynomial
   algorithm in linear programming," Doklady AN SSSR 244:1093–1096, February 1979). It is slow in

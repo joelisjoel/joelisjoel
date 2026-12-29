@@ -101,7 +101,7 @@ V['v3'] = ('Why take equal seriously?', [
  ('c0', 'Why take equal seriously?', [TITLE('t0'),
   L('a1', 'If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before.'),  # F3.1
   L('a2', 'Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise. Their intuitions had been wrong.'),  # F3.1
-  L('a3', 'Advice that Lane Hemaspaandra believes came from John Hopcroft: even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal.')]),  # F3.2
+  L('a3', 'One computer scientist passes on this advice: even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal.')]),  # F3.2
  ('c1', 'Surprises', [
   L('b1', 'Algorithms have surprised us too. In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time.'),  # F3.3
   L('b2', 'In 2002, Kayal, Saxena and Agrawal showed that testing whether a number is prime is in P.', say='In 2002, Kayal, Saxena, and Agrawal showed that testing whether a number is prime is in P.'),  # F3.4

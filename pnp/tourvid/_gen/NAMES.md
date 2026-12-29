@@ -6,7 +6,7 @@ We settle names ourselves; they aren't a question for Joel. Published videos sta
 The studio keeps one shared list of names with their sources, and it wins over this page. Readings live in `scripts.py` (`SAY`); changing one there
 changes the next voicing, so make these edits when that video is cut again, then ask Quality for the read-back.
 
-**Done in the Dec 29 cut of chapters 2 to 5:** Gasarch, Agrawal, Saxena, Babai, Woeginger, Mulmuley, Sohoni, Vardi (their rows below say what changed).
+**Done in the Dec 29 cut of chapters 2 to 5:** Gasarch, Agrawal, Saxena, Babai, Woeginger, Mulmuley, Sohoni, Vardi, Hemaspaandra, Hopcroft (their rows below say what changed).
 Still to do: Alpöge (chapter 0) and Mulmuley in the review video (8 b2).
 
 | Name | Where | Next cut |
@@ -24,6 +24,7 @@ Still to do: Alpöge (chapter 0) and Mulmuley in the review video (8 b2).
 | Gowers | 5 b3, 8 b2 | Stays, /ɡˈaʊɚz/ (Wikipedia) |
 | Harald Helfgott | 3 b3 | Not said either, since Babai isn't: "another found an error"; the name on screen. If said: /hˈɑːɹəld hˈɛlfɡˌɑːt/ (CMU dictionary) |
 | Vardi | 3 c5 | **Not said**: no source. "Moshe" alone has one, but a first name on its own reads oddly; the voice says "one computer scientist"; the name on screen |
+| Lane Hemaspaandra, John Hopcroft | 3 a3 | **Not said** since the Dec 29 cut: no published reading found (web searches, the CMU dictionary, the shared list). The voice says "One computer scientist passes on this advice"; both names on screen |
 | Milind Sohoni | 5 b4 | **Not said**: no source. Goes with Mulmuley's line |
 | Levin, Leonid, Lipton, Gerhard, Karp, Williams, Valiant | all | The voice's own reading; each is in the CMU dictionary |
 

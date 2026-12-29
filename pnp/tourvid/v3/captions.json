@@ -26,14 +26,10 @@
  "a3": [
   {
    "at": 0.0,
-   "text": "Advice that Lane Hemaspaandra believes came from John Hopcroft:"
+   "text": "One computer scientist passes on this advice: even if you spend the week proving P ≠ NP,"
   },
   {
-   "at": 4.0,
-   "text": "even if you spend the week proving P ≠ NP,"
-  },
-  {
-   "at": 7.41,
+   "at": 6.33,
    "text": "keep Friday afternoon for trying to prove it equal."
   }
  ],

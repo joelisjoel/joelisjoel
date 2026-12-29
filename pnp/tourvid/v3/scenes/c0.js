@@ -68,16 +68,17 @@ function classes(g, s) {
 
 // a3: advice Lane Hemaspaandra believes came from John Hopcroft (2012 poll, F3.2): work all week on P ≠ NP, keep Friday
 // afternoon for trying to prove P = NP. A week of half-days fills red; Friday afternoon lights blue. Keyed to the
-// re-voiced line: "came from John Hopcroft" ~2.4–3.5, "spend the week proving P ≠ NP" 3.98–7.12, "keep Friday afternoon" from 7.38.
+// voiced line, "One computer scientist passes on this advice": "spend the week proving P ≠ NP" 3.7–6.2, "keep Friday afternoon" from 6.5.
+// The voice says neither name (no published reading found), so the heading does.
 const DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
 function friday(g, s) {
   ground(g);
   const t = s.lt, cw = 250, gap = 22, x0 = W / 2 - (5 * cw + 4 * gap) / 2, yA = 340, ch = 196, yB = yA + ch + 18;
   g.text('ADVICE LANE HEMASPAANDRA BELIEVES', W / 2, 150, { size: 42, font: 'title', weight: 700, color: C.amber, alpha: fin(t, 0.3), spacing: 4 });
-  g.text('CAME FROM JOHN HOPCROFT', W / 2, 202, { size: 42, font: 'title', weight: 700, color: C.amber, alpha: fin(t, 2.4), spacing: 4 });
+  g.text('CAME FROM JOHN HOPCROFT', W / 2, 202, { size: 42, font: 'title', weight: 700, color: C.amber, alpha: fin(t, 0.9), spacing: 4 });
   g.text('morning', x0 - 24, yA + ch / 2, { size: 28, font: 'mono', color: C.muted, align: 'right', alpha: fin(t, 0.3) });
   g.text('afternoon', x0 - 24, yB + ch / 2, { size: 28, font: 'mono', color: C.muted, align: 'right', alpha: fin(t, 0.3) });
-  const fill = seg(t, 4.2, 7.0) * 9;   // nine half-days of the week, in order, through Friday morning
+  const fill = seg(t, 3.6, 6.1) * 9;   // nine half-days of the week, in order, through Friday morning
   DAYS.forEach((d, i) => {
     const x = x0 + i * (cw + gap);
     g.text(d, x + cw / 2, yA - 40, { size: 36, font: 'mono', weight: 700, color: i === 4 ? C.fg : C.muted, alpha: fin(t, 0.2 + i * 0.08) });
@@ -92,17 +93,17 @@ function friday(g, s) {
           g.text('P ≠ NP', x + cw / 2, y + ch / 2, { size: 36, font: 'mono', weight: 700, color: C.neq, alpha: f });
         }
       } else {
-        const b = fin(t, 7.45, 0.5);
+        const b = fin(t, 6.5, 0.5);
         if (b > 0) {
           box(g, x - 6 * b, y - 6 * b, cw + 12 * b, ch + 12 * b, { fill: C.eqZone, stroke: C.eq, width: 5, r: 10, alpha: b });
           g.text('P = NP', x + cw / 2, y + ch / 2 - 18, { size: 40, font: 'mono', weight: 700, color: C.eq, alpha: b });
-          g.text('try it', x + cw / 2, y + ch / 2 + 32, { size: 30, font: 'sans', color: C.fg, alpha: fin(t, 8.7) });
+          g.text('try it', x + cw / 2, y + ch / 2 + 32, { size: 30, font: 'sans', color: C.fg, alpha: fin(t, 7.9) });
         }
       }
     });
   });
-  g.text('spend the week on not equal', x0, yB + ch + 76, { size: 36, font: 'sans', weight: 700, color: C.neq, align: 'left', alpha: fin(t, 4.4) });
-  g.text('keep Friday afternoon for equal', x0 + 5 * cw + 4 * gap, yB + ch + 76, { size: 36, font: 'sans', weight: 700, color: C.eq, align: 'right', alpha: fin(t, 7.7) });
+  g.text('spend the week on not equal', x0, yB + ch + 76, { size: 36, font: 'sans', weight: 700, color: C.neq, align: 'left', alpha: fin(t, 3.8) });
+  g.text('keep Friday afternoon for equal', x0 + 5 * cw + 4 * gap, yB + ch + 76, { size: 36, font: 'sans', weight: 700, color: C.eq, align: 'right', alpha: fin(t, 6.8) });
 }
 
 export default {
