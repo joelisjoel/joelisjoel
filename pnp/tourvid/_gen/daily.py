@@ -94,6 +94,34 @@ NOTES = {'d1229': lambda D: {
     'more': "The lemma: any network of up to seven dots with no triangle can be colored with three colors, so that linked dots always differ. It was filed on Sunday evening, picked up on Monday morning, and proved about two and a half minutes later, with a program called [Lean](https://lean-lang.org/) checking every step. The video draws all **172** such networks, each in its own coloring, and then the network of eleven dots where three colors fail. The fact was known mathematics. It is one of thousands like it, and no number of them favors either answer.",
     'new': 'Daily update: one lemma followed from filing to proof, with all 172 networks it covers'}}
 
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+ORD = {'one': 'first', 'two': 'second', 'three': 'third', 'five': 'fifth', 'eight': 'eighth', 'nine': 'ninth', 'twelve': 'twelfth'}
+
+def words(n):
+    if n < 20: return ONES[n]
+    if n < 100: return TENS[n // 10] + ('-' + ONES[n % 10] if n % 10 else '')
+    for size, name in ((10 ** 6, 'million'), (1000, 'thousand'), (100, 'hundred')):
+        if n >= size: return f'{words(n // size)} {name}' + (f' {words(n % size)}' if n % size else '')
+
+def nth(n):
+    w = words(n); i = max(w.rfind(' '), w.rfind('-')) + 1; last = w[i:]
+    return w[:i] + (ORD.get(last) or (last[:-1] + 'ieth' if last.endswith('y') else last + 'th'))
+
+def spell(t):
+    """Numbers as words in what the voice reads, so the reading is fixed (Quality, Dec 29). The caption keeps the digits. Readings already
+    given in the tour's own spoken forms, [word](/ipa/), are left alone. Years and decimals have to be spelled in the line itself."""
+    import re
+    out = []
+    for part in re.split(r'(\[[^\]]*\]\(/[^)]*/\))', t):
+        if not part.startswith('['):
+            bad = re.findall(r'\d+\.\d+|\b(?:19|20)\d\d\b', part); assert not bad, f'write these as words in the line: {bad}'
+            part = re.sub(r'(\d[\d,]*\d|\d)(st|nd|rd|th)\b', lambda m: nth(int(m[1].replace(',', ''))), part)
+            part = re.sub(r'(\d[\d,]*\d|\d)%', lambda m: words(int(m[1].replace(',', ''))) + ' percent', part)
+            part = re.sub(r'\d[\d,]*\d|\d', lambda m: words(int(m[0].replace(',', ''))), part)
+        out.append(part)
+    return ''.join(out)
+
 if __name__ == '__main__':
     v = sys.argv[1]; D = json.load(open(f'data/{v}.json')); S = DAYS[v](D)
     src = {}
@@ -106,6 +134,7 @@ if __name__ == '__main__':
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
                 d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1])
+                if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 L.append(d)
             ch.append({'id': cid, 'title': title, 'n': k, 'lines': L})
