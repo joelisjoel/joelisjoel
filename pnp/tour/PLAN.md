@@ -196,17 +196,22 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     we know, "we've found no word that experts have finished checking"; and the music between lines a little lower. It peaks 1.3 LU over the voice
     there (chapter 5: 0.3 under). If the studio adopts the 20261227a music bed, that has to be 2 under or lower.
 
+24b. For the two-minute video's next cut (Quality's notes of Dec 28, none blocking; no re-render just for these): "for any flat map" needs "each place in
+    one piece" (Michigan is in two; RESEARCH.md F8.1); "Integer programming" is "0-1 integer programming" on Karp's list; the music between lines
+    2 LU under the voice (now 0.9 under, loudest at the section change at 0:36). The page's own wording is fixed in `pages/tour.html`.
+
 ## Log (newest first)
 
 - Mon Dec 28, 5:50pm PT, iteration 29: the tour has a front door, "Three colors, a million dollars": P vs NP in two minutes (2:03), told with one
-  real puzzle, coloring the US map with three colors. Site PR 62 is with Quality.
+  real puzzle, coloring the US map with three colors. Live 6:02pm PT (site PR 62, Quality PASS at af1dbb6; live files match, plays on desktop and phone).
+  Quality checked the map facts with a third method of its own and agreed on every one.
   Done: every coloring worked out from Census shapes and checked by a second solver (`_gen/map_data.mjs`, `_gen/map_check.py`). Four colors do the
   48 states, three stop at 46, and Nevada's ring of five neighbors is why. Of the 48 county maps, three colors do 7. Telling which maps they
   can do is NP-complete, so the puzzle is the question itself (RESEARCH.md section 8). Script, voice, scenes, mix, `sagan_qa` with 0 fails, a "Start
   here" section on the tour page, first place in the project page's entry. The checking script missed one border at first (Lexington, Virginia, whose
   outline shrinks to a point); explained in the script, and the answer for Virginia is the same either way.
   No refresh: the record of 11:14am PT is under 12 hours old. Joel's desk: nothing new since 11am.
-  Next: merge PR 62 on Quality's pass and check it live; the record refresh at 11:17pm; Tuesday morning the second daily rope update (Quality's
+  Next: the page's two wording fixes go out with the next tour update (24b); the record refresh at 11:17pm; Tuesday morning the second daily rope update (Quality's
   pass 2 of 3) and Ops' daily status. Blocked: nothing. Waiting on Joel: "track plays: yes", the gentler mix.
 - Mon Dec 28, 12:15pm PT, iteration 28: chapter 6 has a new cut, "What would answer it?" (3:01). Live 12:36pm PT (site PR 59, Quality PASS at e9c1b7e19c97; live files match, plays on desktop and
   iPhone): joelisjoel.org/projects/pnp/tour/#watch. One map carries it:
