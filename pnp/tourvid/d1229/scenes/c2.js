@@ -1,13 +1,13 @@
 // Every task added since December 13, by side; then what is in the pile.
 import { D, C, W, NC, pile, seg, easeOut, easeInOut, clamp, lerp, fade, ground, head, say, box, pt, fmt } from './lib.js';
-const T = D.total, X = [...D.example.lemmas].sort((a, b) => a.start - b.start);
+const T = D.total, EVERY = Object.values(T).reduce((a, b) => a + b), X = [...D.example.lemmas].sort((a, b) => a.start - b.start);
 function went(g, s) {
   const t = s.lt, p = easeInOut(seg(t, 0.4, Math.min(8, s.dur - 3))), k = 1520;
   ground(g, { grid: 0.25 });
   const per = pile(g, { x: 96, w: 1370, mid: 400, half: 268, truth: 836, upto: NC * p });
   const sum = i => { let n = 0; D.cols.forEach((c, j) => { n += c[i] * clamp(NC * p - j); }); return p >= 1 ? n : n; };
   [['EQUAL', 0, 220, C.eq], ['NOT EQUAL', 1, 520, C.neq], ['RE-CHECKS', 2, 770, C.tru]].forEach(([w, i, y, col]) => { g.text(fmt(sum(i)), k, y, { size: 104, font: 'title', weight: 700, color: col, align: 'left' }); g.text(w, k, y + 78, { size: 44, font: 'title', weight: 700, color: C.fg, align: 'left' }); });
-  say(g, `Tasks added since Dec 13. One dot = ${per}. One column = 2 hours`, 96, 876, { size: 28 });
+  say(g, `${fmt(Math.round(EVERY / 1000) * 1000)} tasks added since Dec 13. One dot = ${per}. One column = 2 hours`, 96, 876, { size: 28 });
 }
 // c2: the lemma and its near copies, each a real task, in the order of their first number
 function copies(g, s) {

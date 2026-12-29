@@ -25,7 +25,7 @@ Where each line of the narration comes from. Every number is worked out from the
 - **1:03** `c2b` Or take this question, from Not equal. It was cut into 847 numbered cases, and 668 of them became tasks.
   - Task af1f77098661 (https://opengoat.com/c/pnp/t/af1f77098661.json): pairs 10 to 20, double scores 3 to 9, thresholds 10 to 20, so 11 × 7 × 11 = 847 cases. Each task's own words give its case ("piece 283 of 847 … pairs=13, double=7, threshold=17"). 666 of the 668 are proved, 0 shown false, 2 not settled.
 - **1:13** `c2c` In all, about three in ten new tasks read just like another one, except for the numbers.
-  - 61,300 of 194,996 tasks (31.4%) share their one-line description with at least one other task added since Dec 13, once every number and task id is taken out; 3,796 descriptions between them. By side: Equal 41%, Not equal 39%, Truth 2%. Their formal statements differ. Counted by pipeline/daily_map.py.
+  - 61,300 of 194,996 tasks (31.4%, 31% on screen) share their one-line description with at least one other task added since Dec 13, once every number and task id is taken out; 3,796 descriptions between them. By side: Equal 41%, Not equal 39%, Truth 2%. Their formal statements differ. Counted by pipeline/daily_map.py.
 - **1:18** `c3` Checking cases is real mathematics. But it means a bigger pile isn't a better chance. Tomorrow: how does one lemma get proved?
   - Framing. No count of lemmas favors either answer (tour, RESEARCH.md F0.1). A proof by cases checks each case; the four color theorem was proved that way (F8.1).
 
