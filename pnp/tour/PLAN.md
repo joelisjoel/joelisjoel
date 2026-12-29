@@ -238,8 +238,12 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     equal seriously?", "Overnight, or the long haul?", "Each side's best shot". No random marks are left as ornament: chapter 3's cover is
     all 4,096 strings of 12 bits, its map is the true shortest loop through 12 US cities (7,858 miles, worked out exactly), and the
     space of programs is drawn as rows that double; chapter 2's natural-proofs test is a real one, on functions from real circuits.
-  - Next: render the four, then finish Tuesday's daily when the log read ends (about 3am PT); one site PR for the daily and the rope, then
-    one for these four chapters. Blocked: nothing.
+  - The four are rendered and checked (Dec 29, 12:35am PT): -14 LUFS, peaks under -2 dB, no empty or black stretch, and each has a written map of
+    its marks in `sources.md`. The checker's only fails are name readings for Quality to confirm by ear. With their site PR go the new titles in
+    `pages/tour.html` (`#neq`, `#eq`, `#styles`, `#champs`) and "three-coloring" there; not before, since Tuesday's PR runs `site_tour.py` too.
+  - Wednesday's daily is drafted (item 13).
+  - Next: finish Tuesday's daily when the log read ends (about 2:45am PT); one site PR for the daily and the rope, then one for these four
+    chapters. Blocked: nothing.
 - Mon Dec 28, 8:22pm PT, iteration 30 (in progress): daily videos are back, and we can draw our own map.
   - **Sides can be told from public data.** Every task added to OpenGoat's log names its parent; climbing parents ends at Equal, Not
     equal or Truth. Checked against OpenGoat's last map (Dec 13): 60 of 60 lemmas picked at random land on the side the map gives.

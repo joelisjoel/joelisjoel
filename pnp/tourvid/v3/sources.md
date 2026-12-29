@@ -53,6 +53,14 @@ by hand.
 - **3:15** `d4` And Equal's steps were shown false six times as often as Not equal's. Most are small checks, and that says nothing about who is right. It says something about style. That is next.
   - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json 6.2 = 1,131 / 181 steps shown false (6.1 as a share of settled steps), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen)
 
+## What each mark means
+
+- Title: behind the key, one dot = one of the 4,096 strings of 12 bits, in counting order (across = the last seven bits, down = the first five). Brighter and larger = more 1s. The key is a drawing: a method nobody has.
+- Rows of programs (2:21): row n = every string of n bits, so 2, 4, 8 ... 1,024, 2,048 of them; every row has the same width. Two shades = the last bit, 0 or 1. From 8 bits on a string is too thin to see. 100 bits: 2 to the 100th power = 1,267,650,600,228,229,401,496,703,205,376. Worked out in code.
+- Stones: one stone = one claimed proof on the list, 116 in all.
+- The map (2:43): 12 US cities; every thin line = a road between two of them; blue = the shortest loop through all 12, 7,858 miles in straight lines, found exactly (_gen/cities.py) among 19,958,400 possible loops.
+- Crosses at the end: one cross = 10 steps shown false, by Dec 13.
+
 ## Lines with no source note
 
 None.

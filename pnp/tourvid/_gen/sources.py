@@ -18,7 +18,25 @@ ILLUS = {'v1': [(80.5, 87.0, "rows of padlocks, drawn; no figures (a text reader
          'v4': [(11.0, 25.0, "the strip of 0s and 1s is a picture of an input; its digits are made up")]}
 
 # What each mark means, for a video whose picture is a map (house rule: faithful to the data; every mark is data)
-MARKS = {'v7': [
+MARKS = {'v2': [
+    'Title: a rung filled in = a class of circuits that NP is proved to need more than small ones of; dashed = still open. Same ladder as from 1:20 on.',
+    'Bars of the polls: height = share who said not equal; the counts are under each bar.',
+    'Barcodes (2:34): one box = one function of four yes-or-no inputs, its 16 answers in counting order, a bar = yes. 21 are arbitrary (a fixed seed). The three locked ones come from circuits of three or four gates: ab+cd, ac+bd+a and ad+bc+b, where + is exclusive or. The test shown is real: 5 to 11 bars. 60,502 of all 65,536 such functions pass it (92%).',
+    'Red squares near the end: one square = 1% of settled steps on Not equal; the crossed one = shown false.'],
+ 'v3': [
+    'Title: behind the key, one dot = one of the 4,096 strings of 12 bits, in counting order (across = the last seven bits, down = the first five). Brighter and larger = more 1s. The key is a drawing: a method nobody has.',
+    'Rows of programs (2:21): row n = every string of n bits, so 2, 4, 8 ... 1,024, 2,048 of them; every row has the same width. Two shades = the last bit, 0 or 1. From 8 bits on a string is too thin to see. 100 bits: 2 to the 100th power = 1,267,650,600,228,229,401,496,703,205,376. Worked out in code.',
+    'Stones: one stone = one claimed proof on the list, 116 in all.',
+    'The map (2:43): 12 US cities; every thin line = a road between two of them; blue = the shortest loop through all 12, 7,858 miles in straight lines, found exactly (_gen/cities.py) among 19,958,400 possible loops.',
+    'Crosses at the end: one cross = 10 steps shown false, by Dec 13.'],
+ 'v4': [
+    'Cards (0:17): inputs of five bits in counting order; the red one, 10110, is the example that fails. A method that fails on one input is refuted.',
+    'Two grids (1:10): one square = 1 in 100 settled steps; amber = shown false, rounded to whole squares and counted from the first square. The exact rates stand beside them.',
+    'Sixteen small chains (0:46): proofs of one style, drawn alike; sixteen stands for all of them.'],
+ 'v5': [
+    'Title and field (1:56): one dot = one step on that line of attack, by Dec 13, in even rows, so a block\'s length is its effort. Next to the rope, pale = still open; behind it, in the side\'s color = proved and checked. The number beside each line counts the proved ones. Blue, left = Equal; red, right = Not equal.',
+    'Dots of the poll (2:28): one dot = one of 124 answers.'],
+ 'v7': [
     'Shapes: the 48 states that touch each other, and their 3,107 counties, from the US Census Bureau (2017). Not drawn: Alaska and Hawaii (no shared state border) and the District of Columbia (not a state).',
     'Fill: teal, sand, violet and, while four are allowed, pink. Which place gets which is the solver\'s answer; the colors themselves mean nothing.',
     'Amber with a question mark: a place no color is left for. On the national map, Nevada and West Virginia: 24 pairs of states would do, and these two each sit inside a ring of five.',

@@ -61,6 +61,12 @@ by hand.
   - F4.5 (see dossier): Both styles moved in autumn 2026: algorithms (ETH refuted, F0.7) and lower bounds (VP ≠ VNP, F0.10; ω ≥ 9/4, F0.15). [read, as cited]
 - **3:19** `d7` Next: the champion lines, and the ones experts think could one day succeed.
 
+## What each mark means
+
+- Cards (0:17): inputs of five bits in counting order; the red one, 10110, is the example that fails. A method that fails on one input is refuted.
+- Two grids (1:10): one square = 1 in 100 settled steps; amber = shown false, rounded to whole squares and counted from the first square. The exact rates stand beside them.
+- Sixteen small chains (0:46): proofs of one style, drawn alike; sixteen stands for all of them.
+
 ## Illustration
 
 - 0:11-0:25 the strip of 0s and 1s is a picture of an input; its digits are made up

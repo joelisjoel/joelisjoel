@@ -61,6 +61,13 @@ by hand.
 - **3:12** `d7` In OpenGoat's record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.
   - OpenGoat's public record (data.pequalnp.com), as built into tour.json by pipeline/build_tour_data.py (tour.json sides.ne: 80 lines, 14,793 proved, 181 shown false, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen)
 
+## What each mark means
+
+- Title: a rung filled in = a class of circuits that NP is proved to need more than small ones of; dashed = still open. Same ladder as from 1:20 on.
+- Bars of the polls: height = share who said not equal; the counts are under each bar.
+- Barcodes (2:34): one box = one function of four yes-or-no inputs, its 16 answers in counting order, a bar = yes. 21 are arbitrary (a fixed seed). The three locked ones come from circuits of three or four gates: ab+cd, ac+bd+a and ad+bc+b, where + is exclusive or. The test shown is real: 5 to 11 bars. 60,502 of all 65,536 such functions pass it (92%).
+- Red squares near the end: one square = 1% of settled steps on Not equal; the crossed one = shown false.
+
 ## Lines with no source note
 
 Framing or a link between facts, with no outside claim of their own: `d1`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.

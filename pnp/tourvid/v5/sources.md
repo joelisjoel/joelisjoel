@@ -69,6 +69,11 @@ by hand.
 - **3:03** `e4` Peter Shor said it best: I think nobody can see more than 30 years in the future.
   - F5.14 (read): Peter Shor (2019): "I think nobody can see more than 30 years in the future." (same source)
 
+## What each mark means
+
+- Title and field (1:56): one dot = one step on that line of attack, by Dec 13, in even rows, so a block's length is its effort. Next to the rope, pale = still open; behind it, in the side's color = proved and checked. The number beside each line counts the proved ones. Blue, left = Equal; red, right = Not equal.
+- Dots of the poll (2:28): one dot = one of 124 answers.
+
 ## Lines with no source note
 
 Framing or a link between facts, with no outside claim of their own: `d4`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.

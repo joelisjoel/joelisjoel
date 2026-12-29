@@ -21,9 +21,9 @@ function oneStroke(g, s) {
   const bad = lt > tStop - 0.05, failA = easeOut(seg(lt, tStop - 0.05, tStop + 0.25));
   for (let k = 0; k < B1BITS.length; k++) {
     const x = mx - rem + (R - k) * sp; if (x < -100 || x > W + 100) continue;
-    const isBad = k === R, passed = x > mx + 60;
-    card(g, x, belt, B1BITS[k], { state: isBad ? 'bad' : passed ? 'ok' : 'wait' });
-    if (passed && !isBad) check(g, x, belt + 120, 44, { color: C.tru, width: 6, p: seg(x, mx + 60, mx + 140) });
+    const isBad = k === R, passed = x > mx + 60, edge = seg(Math.min(x, W - x), 156, 236);
+    card(g, x, belt, B1BITS[k], { state: isBad ? 'bad' : passed ? 'ok' : 'wait', alpha: edge });   // gone before the title-safe edge
+    if (passed && !isBad) check(g, x, belt + 120, 44, { color: C.tru, width: 6, p: Math.min(edge, seg(x, mx + 60, mx + 140)) });
   }
   // the reader: a beam from the method down to the belt, lit as each card passes under it
   const under = B1BITS.some((_, k) => Math.abs(mx - rem + (R - k) * sp - mx) < 50);
