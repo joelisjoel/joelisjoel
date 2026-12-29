@@ -231,6 +231,19 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 3:30am PT, between iterations 31 and 32: Tuesday's daily is made and up for review with the rope's second daily update (site PR 79,
+  a draft until it is passed).
+  - The log read finished: every task added from Dec 13, 7:16am to midnight Dec 29, Pacific, has a side. 194,996 tasks: Equal 75,894, Not equal
+    73,692, Truth 45,182, none of the three 228. 61,300 (31%) share their description with another task, numbers aside: 41% of Equal's, 39% of Not
+    equal's, 2% of Truth's. Most of Truth's came in one burst, Dec 19 to 23.
+  - "You get twenty: four times five" could be heard as "twenty-four times five", so the line now says "That makes twenty, which is four times five."
+  - The rope in the dailies picks its own dot size and tasks per dot, so it stays clear of its numbers as the week's counts grow.
+  - `site_tour.py` keeps a video's length and source link while the site still has the file its page was written for. Without that, this rebuild would
+    have pointed chapters 2 to 5 at the notes of cuts that aren't on the site yet.
+  - A video's note on the project page is now its title and length only (house web style, Dec 29).
+  - The page text for Wednesday's daily is written.
+  - Next: the review's notes on PR 79, merge, check it live; then the pull request for chapters 2 to 5; after midnight, Wednesday's counts, voice and
+    render. Blocked: nothing.
 - Mon Dec 28, 11:40pm PT, iteration 31 (11:17pm run): record refreshed; chapters 2 to 5 rewritten and redrawn.
   - Refresh to 11:13pm PT, twelve hours after the last: 415,365 lemmas (+3,582), 303,861 checked (+2,121), 44,947 shown false (+53). No
     breakthrough flagged, and no news from OpenGoat that names P vs NP. Its map file hasn't changed since Dec 13.

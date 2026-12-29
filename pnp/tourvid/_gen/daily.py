@@ -88,7 +88,11 @@ DAYS = {'d1229': d1229, 'd1230': d1230}
 NOTES = {'d1229': lambda D: {
     'blurb': 'Every task added since December 13, traced to its side.',
     'more': f"OpenGoat's own map of which side each task serves last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **{n(D['total']['eq'])}** tasks for Equal, **{n(D['total']['ne'])}** for Not equal and **{n(D['total']['truth'])}** re-checking known results, through December 28. About {part_of(D['repeats']['tasks'] / sum(D['total'].values()))} read just like another task, except for the numbers, so the count shows where the work is, not who is right.",
-    'new': 'Daily update: where the new work went, traced task by task to its side'}}
+    'new': 'Daily update: where the new work went, traced task by task to its side'},
+    'd1230': lambda D: {
+    'blurb': 'One small lemma, from the evening it was filed to the proof next morning.',
+    'more': "The lemma: any network of up to seven dots with no triangle can be colored with three colors, so that linked dots always differ. It was filed on Sunday evening, picked up on Monday morning, and proved about two and a half minutes later, with a program called [Lean](https://lean-lang.org/) checking every step. The video draws all **172** such networks, each in its own coloring, and then the network of eleven dots where three colors fail. The fact was known mathematics. It is one of thousands like it, and no number of them favors either answer.",
+    'new': 'Daily update: one lemma followed from filing to proof, with all 172 networks it covers'}}
 
 if __name__ == '__main__':
     v = sys.argv[1]; D = json.load(open(f'data/{v}.json')); S = DAYS[v](D)
