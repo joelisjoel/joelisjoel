@@ -94,11 +94,19 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     the chapters came on Dec 26 and 27, with "publish the drafts autonomously for now".
 12. Rewrite RUNBOOK steps 1–7 for the tug of war (needed before the daily clips restart; they stay parked). Done Dec 26
     (6e101fe): steps 1–3, 6 and 7 run; new `fetch_roots.sh`, `news_v2.py`, `preview_tour.py`.
-13. Build the daily tug-of-war clip (RUNBOOK steps 4–5) from the explainer kit's field and the tug_hist replay; skip
-    the clip when neither side moved. Parked until a side moves (both unchanged since Dec 13 15:16 UTC).
-    Small: a fresh data dir has no titles for refuted units (they are never in `open/`), so `refuted_examples` in
-    tour.json comes out empty; no page or video reads it yet. Fetch those titles if a chapter starts showing them.
-
+13. **Daily videos, Dec 29 to Jan 4** (asked for on the desk, Dec 28: "Make a new daily update and charter a week of updates.
+    Make the daily update the lead video in the page."). About a minute each, one folder a day in `tourvid/` (`d1229` …), built with
+    `_gen/daily.py`, `src/daily.js`, `tools/daily.sh`; `pipeline/site_daily.py` puts one on the page and in What's new. Each opens
+    with the rope (settled since Dec 27, through the day before), asks one question and zooms in on one real lemma:
+    - Tue Dec 29: Where did the new work go? Our own map of sides (`pipeline/side_map.py`, `daily_map.py`).
+    - Wed Dec 30: How does one lemma get proved? One task's life in the log.
+    - Thu Dec 31: What happens when an idea is wrong? Every step shown false since Dec 13, by side.
+    - Fri Jan 1: What did 2026 add up to? The whole log since Nov 22, day by day.
+    - Sat Jan 2: Which ideas get the most work? Each side's busiest branches this week.
+    - Sun Jan 3: Who settled more this week? The rope's first full week, Dec 27 to Jan 2.
+    - Mon Jan 4: Which new lemma holds up the most? What rests on what, one task page per proved lemma.
+    Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
+    request, then the recut of chapters 2 to 5 (25).
 14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
     and the biggest lines' certified cuts drawn level by level. Done Dec 26.
     Follow-ups done Dec 26: a watch-list row for each side's biggest line (chapter 6) and the finding in the recap.
@@ -216,6 +224,18 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Mon Dec 28, 8:22pm PT, iteration 30 (in progress): daily videos are back, and we can draw our own map.
+  - **Sides can be told from public data.** Every task added to OpenGoat's log names its parent; climbing parents ends at Equal, Not
+    equal or Truth. Checked against OpenGoat's last map (Dec 13): 60 of 60 lemmas picked at random land on the side the map gives.
+    `pipeline/side_map.py` reads the log from Dec 12 on (one request at a time, about 5 s a page, 5,700 pages) and keeps ids, times,
+    parents and a fingerprint of each task's wording, never names or texts.
+  - OpenGoat also lists every checked proof with its time (`/c/pnp/proofs/<k>.json`, 160 pages): 128,800 since Dec 12.
+  - Found on the way: many new lemmas are one sentence with other numbers. On Dec 28 a sum of even numbers was proved together with five
+    near copies in under three minutes, all for one question about coloring graphs with three colors. It is Tuesday's example.
+  - Built: Tuesday's script and scenes (`tourvid/d1229/`), the shared daily kit, the site step, and a page where the daily's video leads
+    (site branch, no pull request yet). Laid out with stand-in numbers, which are not in the repository.
+  - Next, once the log is read (early Tuesday): `settled_log.py` to midnight, `daily_map.py` (it stops if any task has no side), voice,
+    render, Quality; then the rope update with its new wording, one pull request, live check. Blocked: nothing.
 - Mon Dec 28, 5:50pm PT, iteration 29: the tour has a front door, "Three colors, a million dollars": P vs NP in two minutes (2:03), told with one
   real puzzle, coloring the US map with three colors. Live 6:02pm PT (site PR 62, Quality PASS at af1dbb6; live files match, plays on desktop and phone).
   Quality checked the map facts with a third method of its own and agreed on every one.

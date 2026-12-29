@@ -26,6 +26,10 @@ reviewer can check a cut line by line. `BRIEF.md` is the brief for the scene bui
 One kit for all seven: `src/` (the player, drawing kit and `series.js`, the shared title card, end card and helpers)
 and `tools/`, copied from `../explainer` (the tug-of-war explainer) and pointed at a video folder with `V=`:
 
+**Daily videos** (`d1229` on, about a minute each): `_gen/daily.py` holds each day's script, with every number worked out from
+`data/<day>.json`; `src/daily.js` has the title card, the rope since Sunday and the end card; `tools/daily.sh d1229` voices, renders and
+encodes to `d1229/out/pnp-2026-12-29.mp4`.
+
 ```bash
 python3 _gen/scripts.py                       # narration.json for every video
 python3 _gen/sources.py                       # sources.md for every video (after voicing: it reads timing.json)

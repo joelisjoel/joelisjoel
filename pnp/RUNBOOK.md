@@ -3,6 +3,9 @@
 One run a day, early morning Pacific time, once the daily clips restart. The run **prepares** everything and sends
 Joel the clip; nothing goes on joelisjoel.org and nothing is posted until Joel says so.
 
+**Dec 29 on: the daily videos are back, made another way.** One folder a day in `tourvid/` (`d1229` …): `python3 _gen/daily.py d1229`,
+`tools/daily.sh d1229`, then `pipeline/site_daily.py <site repo> d1229`. The week's questions are in `tour/PLAN.md`, backlog 13.
+
 **Status Dec 26: steps 1 to 3, 6 and 7 work for the tug of war; the daily clip (steps 4 and 5) is not built yet**
 (PLAN backlog 13). The daily clips stay parked until it is, and until a side moves again: both sides' maps have not
 changed since Dec 13, 15:16 UTC, so a clip of the new hours would have nothing to replay. The run that refreshed
