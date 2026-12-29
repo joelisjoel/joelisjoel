@@ -119,7 +119,7 @@ def chapter(m):
     src = f'/projects/pnp/videos/{name}.mp4?v={q(mp4)}'
     return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">{num}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
             f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/{name}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n  {share_menu(cid, name, title, re.search(r'<p class="lede">(.*?)</p>', text, re.S).group(1), src)}'
-            f'    <figcaption><p>{s // 60}:{s % 60:02d}, with captions and a synthetic voice</p>'
+            f'    <figcaption><p>{s // 60}:{s % 60:02d}, with captions</p>'
             f'<p><a href="https://github.com/joelisjoel/joelisjoel/blob/{sha}/pnp/tourvid/v{k}/sources.md" aria-label="Sources, line by line: {title}">Sources, line by line</a></p></figcaption></figure>\n'
             f'  <div class="txt">\n{text.strip(chr(10))}\n  </div>\n  </div>\n</div></section>')
 body = re.sub(r'<section class="band" id="(\w+)" data-t="([^"]+)"([^>]*)>\n(.*?)</section>', chapter, body, flags=re.S)

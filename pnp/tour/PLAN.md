@@ -55,8 +55,9 @@ the bottom of this file.
 - Pages load only their own files (CSP self); check on desktop 1280x900 and iPhone 13 before calling
   anything done.
 
+- **Voice and music are named only in a video's own credits** (house rule, Dec 28): never on a page, in a note, a caption or a post.
 - **What's new** (asked for Dec 28; the list comes with site PR 63, so start once that is live): when something new to watch or open goes up,
-  add one line at the top of `whats_new` in the site's `_data/home.yml` (`date`, `what`, `title`, `url` with its `#anchor`) in the same
+  add one line at the top of `whats_new` in the site's `_data/home.yml` (`date`, `series: pnp`, `title`, `url` with its `#anchor`) in the same
   pull request as the `updated:` line. The rope's daily refresh is not a new thing, so it gets no line unless Ops says otherwise.
 
 ## Goal for the week (Dec 26 to Jan 2)

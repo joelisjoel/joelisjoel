@@ -44,7 +44,7 @@ DAYS = {'d1229': d1229}
 # What the page says under the video, and the line in What's new. Written by pipeline/site_daily.py.
 NOTES = {'d1229': lambda D: {
     'blurb': 'Every task added since December 13, traced to its side.',
-    'more': f"OpenGoat's own map of who is working on what last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **{n(D['total']['eq'])}** tasks for Equal, **{n(D['total']['ne'])}** for Not equal and **{n(D['total']['truth'])}** re-checking known results, through December 28. The count shows where the work is, not who is right. The narration is a synthetic voice.",
+    'more': f"OpenGoat's own map of who is working on what last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **{n(D['total']['eq'])}** tasks for Equal, **{n(D['total']['ne'])}** for Not equal and **{n(D['total']['truth'])}** re-checking known results, through December 28. The count shows where the work is, not who is right.",
     'new': 'Daily update: where the new work went, traced task by task to its side'}}
 
 if __name__ == '__main__':

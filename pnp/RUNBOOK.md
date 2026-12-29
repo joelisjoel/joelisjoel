@@ -126,8 +126,8 @@ In `joelisjoel.github.io`, on the branch:
 
 Send a phone copy of the clip (720p, under 30 MiB, with SendUserFile, display "render") with: big news if any, what
 changed (numbers), a suggested post, and the question "publish to joelisjoel.org?". The suggested post names the data
-source and ends with the disclosure, e.g. "… Data: OpenGoat's public record (opengoat.com/pnp, a project by Ami & Lior).
-Narration is a synthetic voice." Publishing = fast-forward `main` to the site branch, only on Joel's own words, then
+source, e.g. "… Data: OpenGoat's public record (opengoat.com/pnp, a project by Ami & Lior)."
+The voice and the music are named only in the video's credits (house rule, Dec 28). Publishing = fast-forward `main` to the site branch, only on Joel's own words, then
 check the live page.
 
 End the message with a reminder to log yesterday's post in the post log (Google Sheet "P vs NP post
