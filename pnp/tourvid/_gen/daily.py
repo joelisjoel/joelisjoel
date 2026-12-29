@@ -57,7 +57,7 @@ def d1230(D):   # the daily follows one real mark on the tug of war field (DAWG 
     E = X['events']; filed, proof, T = E[0]['at'], X['tries'][-1][1], X['tries']; mins = int((proof - filed) // 60); clock = lambda x: pt(x).strftime('%-I:%M:%Sam')
     assert pt(filed).strftime('%b %d %H') == 'Dec 11 07' and pt(filed).minute < 20 and mins == 22 and len(T) == 3 and D['side'] == '1' and D['gates'][6] == 64
     page = task(X['id']); big = 2 ** 59; assert 0.5e18 < big < 0.6e18
-    return {'title': 'How does one lemma get proved?', 'day': 'Wed, Dec 30, 2026', 'hold': ['b4', 'c2'], 'chapters': [   # hold: two quiet seconds to look
+    return {'title': 'How does one lemma get proved?', 'day': 'Wed, Dec 30, 2026', 'hold': ['b4', 'c2'], 'chapters': [   # hold: a pause to look
       ('c0', 'One mark', [None,
         ('a1', "P vs NP is one of the biggest open questions in math. Every mark here is one claim in the argument. Let's follow this one, from filed to proved.",
          f"The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The mark is task {X['id']} ({page}), on Not equal's side: \"{X['plain']}\" One of the seven Millennium Prize Problems (tour, RESEARCH.md F0.3).")]),
@@ -142,7 +142,7 @@ if __name__ == '__main__':
                 d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
-                if l[0] in S.get('hold', []): d['hold'] = 2.0
+                if l[0] in S.get('hold', []): d['hold'] = 1.5
                 L.append(d)
             ch.append({'id': cid, 'title': title, 'n': k, 'lines': L})
         json.dump({'series': 'P vs NP: daily update', 'video': int(v[1:]), 'title': S['title'], 'day': S['day'], 'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0, 'chapters': ch},
