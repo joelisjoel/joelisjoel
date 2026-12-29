@@ -55,6 +55,10 @@ the bottom of this file.
 - Pages load only their own files (CSP self); check on desktop 1280x900 and iPhone 13 before calling
   anything done.
 
+- **What's new** (asked for Dec 28; the list comes with site PR 63, so start once that is live): when something new to watch or open goes up,
+  add one line at the top of `whats_new` in the site's `_data/home.yml` (`date`, `what`, `title`, `url` with its `#anchor`) in the same
+  pull request as the `updated:` line. The rope's daily refresh is not a new thing, so it gets no line unless Ops says otherwise.
+
 ## Goal for the week (Dec 26 to Jan 2)
 
 The P vs NP guided tour is on the site as a draft that gets better every day, and its seven chapter videos are there with
