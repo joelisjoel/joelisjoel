@@ -73,9 +73,9 @@
    "lines": [
     {
      "id": "d1",
-     "text": "Experts feel the difference. Bill Gasarch, who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
-     "say": "Experts feel the difference. Bill [Gasarch](/ɡəsˈɑːɹʃ/), who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
-     "hold": 0.5
+     "text": "Experts feel the difference. Bill Gasarch runs a poll of them, and says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
+     "say": "Experts feel the difference. Bill [Gasarch](/ɡəsˈɑːɹʃ/) runs a poll of them, and says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
+     "hold": 0.25
     },
     {
      "id": "d2",

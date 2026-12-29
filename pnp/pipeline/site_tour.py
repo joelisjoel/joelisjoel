@@ -73,11 +73,14 @@ else:
     map_say = f'{lead[0]} pulls {lead[2]:.1f} times as hard as {lead[1]}, {own}'
 RF = json.loads(rd('tourvid', 'data', 'refuted_1212.json'))['sides']; _e, _n = RF['-1'], RF['1']   # pipeline/tug_refuted.py, RESEARCH.md F10.8
 assert _e['sweep'] > 0.8 * _e['claims'] and _n['sweep'] == 0 and 0.5 < _e['other'] / _n['other'] < 1.2, 'fix_say: read the split again'
-fix_say = ("Correction, Dec 29: this page and the video (at 1:04) said Equal's steps are shown false far more often: 7.4 in 100 of its settled steps by Dec 13, against 1.2 in 100 for Not equal. That was misleading. "
+fix_say = ("Correction, Dec 29: until then, this page and this video said Equal's steps are shown false far more often: 7.4 in 100 of its settled steps by Dec 13, against 1.2 in 100 for Not equal. That was misleading. "
            f"On our field of Dec 12, {n(_e['sweep'])} of the {n(_e['claims'])} Equal claims shown false are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
 assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: rewrite champ_say'
 # chapter 5: each line of attack on the tug of war page's field (Dec 12), as its video counts them: in play = open, blocked, or proved and under an open claim
 FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
+_ce, _cn = FD['sides']['-1']['count'], FD['sides']['1']['count']
+layer_say = (f"On our field of Dec 12, {n(_cn['endzone'])} of Not equal's {n(sum(_cn.values()))} claims are proofs under a claim that was still open. For Equal it's {n(_ce['endzone'])} of {n(sum(_ce.values()))}. "
+             "That shows how the work is arranged, not who is right.")   # RESEARCH.md F9.9
 def line(key, side):
     z = [FD['cats'][FD['sides'][side]['rows'][j][0]] for j in FD['ideas'][key]]
     return len(z), round(100 * sum(c in ('field', 'endzone', 'parked') for c in z) / len(z))
@@ -85,6 +88,9 @@ def line(key, side):
 champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, with {wp}% still in play. "
              f"The direct attack on circuits has {n(dn)}, with {dp}% in play; faster algorithms for Equal, {n(fn)}, with {fp}%. "
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.8
+WD = json.loads(rd('tourvid', 'data', 'withdrawn_1212.json')); assert WD['line'] == fn and WD['untried'] > 0.6 * WD['withdrawn'] and WD['busiest_day'][0] == '2026-12-11'   # pipeline/tug_withdrawn.py, RESEARCH.md F9.10
+gone_say = (f"Note, Dec 29: the video says at 1:36 that a third of the claims on Equal's main line are withdrawn. That doesn't mean they failed. Of those {n(WD['withdrawn'])}, {n(WD['untried'])} were never tried by anyone, "
+            f"and {n(WD['busiest_day'][1])} were opened on one day, Dec 11.")
 # chapter 3: Equal's claims about coloring (pipeline/tug_equal.py, RESEARCH.md F10.4)
 EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
 _c = EQ3['groups']['coloring']
@@ -146,7 +152,7 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'fix_say': fix_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'fix_say': fix_say, 'layer_say': layer_say, 'gone_say': gone_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'

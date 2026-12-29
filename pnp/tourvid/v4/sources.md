@@ -32,7 +32,7 @@ by hand.
 
 ## 0:53 What experts expect
 
-- **0:53** `d1` Experts feel the difference. Bill Gasarch, who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.
+- **0:53** `d1` Experts feel the difference. Bill Gasarch runs a poll of them, and says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.
   - F4.1 (read): Gasarch (2019) says most people hold three views at once: P ≠ NP; if P = NP it could be known tomorrow; if P ≠ NP "we are in for the long haul." [2019 poll](https://www.cs.umd.edu/users/gasarch/papers/poll3.pdf)
 - **1:05** `d2` This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.
   - F0.7 (read, search): OpenAI and Anthropic each posted preprints in late October 2026 claiming to refute the Exponential Time Hypothesis (ETH): 3-SAT in time 2^O(n log log n / √log n), which is faster than 2^(εn) for every ε > 0. Still far from polynomial.; Aaronson mentions "OpenA… [arXiv 2610.41622, on the crossover points of the Anthropic algorithm](https://arxiv.org/pdf/2610.41622) [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)

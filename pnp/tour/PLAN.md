@@ -240,7 +240,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   that count either. Lesson, now a rule: before comparing two sides by a status, read what the claims behind it are.
   Chapter 4 is re-cut on the field with a new title, "Overnight, or the long haul?" (`tourvid/v4`, 1:52, was 3:00): one list of every program. Equal needs one
   of them; Not equal has to rule out all of them, so it builds in layers (F4.6, F9.9).
-  Next: chapter 4's pull request once 99 is live; chapter 1; Wednesday's daily and the rope's third update. Blocked: nothing.
+  Chapter 3 went live at 8:21am PT with the correction (site PR 99). A second reading: 554 of the 832 "withdrawn" claims behind a line in chapter 5 were never
+  tried by anyone (F9.10), so the page gets a note beside that video. The voice tool dropped the spaces around respelled names ("Bill Gasarch" came out as one
+  word): fixed in `tourvid/tools/tts.py`, for new lines only.
+  Next: chapter 4's pull request; chapter 1; Wednesday's daily and the rope's third update. Blocked: nothing.
 
 - Tue Dec 29, 6:13am PT: Quality's three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
   25,556; the VP ≠ VNP card says the proofs are claimed and mathematicians are still checking; "settled" is explained beside the rope. Only those three

@@ -680,6 +680,9 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   (projects/pnp/tug1/data.json on the site, program `gct`). The two attacks that replaced the old programs have no line for it, and none of the 354 titles
   appears on the Dec 12 map word for word. So "no line of its own" is true only of the new map: say what the first one held. Work on the permanent and
   the determinant, its usual ground, goes on under algebraic circuits (F9.7). [data]
+- F9.10 What "withdrawn" means on Equal's line of faster algorithms: all 832 such claims read one by one on Dec 29 (`pipeline/tug_withdrawn.py`). OpenGoat's record counts no
+  try at all on 554 of them (67%), and 803 were opened on one day, Dec 11 UTC. Most were closed as moot, no longer needed. So "a third of its claims are withdrawn" (chapter 5,
+  1:36) is true, but it is no sign that the idea failed. Say "in play" (37%) in the next cut. [data, read]
 
 ## 10. Chapter 2 on the field: rungs and barriers (Dec 29)
 

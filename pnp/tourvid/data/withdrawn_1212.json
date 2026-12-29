@@ -1,0 +1,11 @@
+{
+ "source": "opengoat.com/c/pnp/t/<id>.json, each withdrawn claim of the line on the Dec 12 field",
+ "line": 2398,
+ "withdrawn": 832,
+ "tried": 278,
+ "untried": 554,
+ "busiest_day": [
+  "2026-12-11",
+  803
+ ]
+}

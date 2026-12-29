@@ -125,7 +125,7 @@ V['v4'] = ('Overnight, or the long haul?', [   # the Dec 29 re-cut: one list of 
   L('c1', 'Not equal is the opposite. It has to rule out the whole list, even the programs that nobody has written. And the list never ends.'),  # F1.7, F4.6
   L('c2', 'So that side builds in layers. On our map, over 6,000 of its proofs hold up something still open. For equal, it\'s about 3,600.', say='So that side builds in layers. On our map, over six thousand of its proofs hold up something still open. For equal, it\'s about thirty-six hundred.')]),  # F9.9
  ('c3', 'What experts expect', [
-  L('d1', 'Experts feel the difference. Bill Gasarch, who polls them, says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn\'t, we\'re in for the long haul.'),  # F4.1
+  L('d1', 'Experts feel the difference. Bill Gasarch runs a poll of them, and says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn\'t, we\'re in for the long haul.'),  # F4.1
   L('d2', 'This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.')]),  # F0.7, F0.10, F0.12, F4.5
  ('c4', 'The bridge', [
   L('e1', 'And here\'s the twist. In 2010, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you\'ve proved a limit on another.', say='And here\'s the twist. In twenty ten, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you\'ve proved a limit on another.'),  # F2.28, F4.4
@@ -255,7 +255,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
 HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
-        'v4': [('b1', 0.5), ('b3', 0.5), ('c2', 1.0), ('d1', 0.5), ('e2', 1.0)], 'v5': [('b2', 1.5), ('b4', 1.0), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
+        'v4': [('b1', 0.5), ('b3', 0.5), ('c2', 1.0), ('d1', 0.25), ('e2', 1.0)], 'v5': [('b2', 1.5), ('b4', 1.0), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
     for i in HOLD.get(v, []): i, sec = i if isinstance(i, tuple) else (i, 2.0); byid[i]['hold'] = sec

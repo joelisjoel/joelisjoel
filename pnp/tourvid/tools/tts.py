@@ -34,7 +34,7 @@ def synth(text, speed=None):
     parts = re.split(r"\[[^\]]*\]\(/([^/]*)/\)", text)
     if len(parts) == 1:
         return kokoro.create(text, voice=voice(), speed=speed or cfg["speed"], lang="en-us")
-    ph = "".join(p if i % 2 else kokoro.tokenizer.phonemize(p, "en-us") if p.strip() else p for i, p in enumerate(parts))
+    ph = "".join(p if i % 2 or not p.strip() else p[:len(p) - len(p.lstrip())] + kokoro.tokenizer.phonemize(p, "en-us") + p[len(p.rstrip()):] for i, p in enumerate(parts))   # phonemize trims, so put the spaces back
     return kokoro.create(ph, voice=voice(), speed=speed or cfg["speed"], lang="en-us", is_phonemes=True)
 
 # PIN_TIMING=<timing.json>: keep every slot as it was there (so a score laid to that timing still fits);

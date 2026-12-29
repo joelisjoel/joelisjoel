@@ -13,6 +13,7 @@ data/*
 !data/rungs_1212.json
 !data/equal_1212.json
 !data/refuted_1212.json
+!data/withdrawn_1212.json
 !data/cities.json
 !data/trifree.json
 !data/us-counties-albers-10m.json
