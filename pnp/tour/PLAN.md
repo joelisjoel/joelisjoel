@@ -231,6 +231,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 4:11am PT: Tuesday's daily and the rope's second daily update are live (site PR 79, passed and merged 3:46am; the live video is the
+  file that was passed). The new cuts of chapters 2 to 5 are up for review (site PR 83).
+  - They replace the published files, so the site gets 1.9 MB smaller. Earlier notes said they add 56 MB: that was their whole size.
+  - Chapter 3 was cut once more: no published reading was found for Hemaspaandra or Hopcroft, so both names are on screen and not spoken.
+  - The tour page has the four new chapter titles, and US spelling throughout.
+  - From Wednesday's daily on, numbers in the voice text are written as words, so the reading is fixed.
+  - Next: the review's notes on PR 83; after midnight, Wednesday's counts, voice and render. Blocked: nothing.
 - Tue Dec 29, 3:30am PT, between iterations 31 and 32: Tuesday's daily is made and up for review with the rope's second daily update (site PR 79,
   a draft until it is passed).
   - The log read finished: every task added from Dec 13, 7:16am to midnight Dec 29, Pacific, has a side. 194,996 tasks: Equal 75,894, Not equal
