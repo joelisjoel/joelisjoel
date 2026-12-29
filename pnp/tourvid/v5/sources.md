@@ -22,12 +22,12 @@ by hand.
   - F2.28 (read, search): **Williams' algorithmic method.** If satisfiability of polynomial-size circuits can be decided faster than brute force by a superpolynomial factor (2^n / s(n)), then NEXP ⊄ P/poly ("Improving exhaustive search implies superpolynomial lower bounds," STOC 2010; … [Williams' preprint](https://people.csail.mit.edu/rrw/improved-algs-lbs2.pdf) [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
   - F5.4 (read): Richard Lipton (2012 poll): "The approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance." [2012 poll](https://www.cs.umd.edu/~gasarch/papers/poll2012.pdf)
 - **0:27** `b2` Close to 3,000 claims follow it. And look where they are. Almost nine in ten are still in play.
-  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 cla…
+  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
 - **0:35** `b3` Second, a direct attack. Show that simple circuits fail, then stronger ones, rung by rung. Timothy Gowers called that still the best way to go.
   - F2.19 (read): **P/poly is the top rung.** P ⊆ P/poly, so proving NP ⊄ P/poly ("SAT has no polynomial-size circuits") would prove P ≠ NP; it is "only stronger than P ≠ NP." [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
   - F5.6 (read): Timothy Gowers (2012 poll): a "half life" of about 30 years; "a direct attack on proving circuit complexity lower bounds is still the best way to go," and he doesn't expect "some magic bullet from algebraic geometry." (same source)
 - **0:44** `b4` It has almost as many claims. But two in three are in the stands: settled or dropped, with nothing open resting on them.
-  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 cla…
+  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
 - **0:52** `b5` Third, win the algebra version first. In November, AI systems posted proofs of exactly that, VP ≠ VNP. People are still checking them. Whether it helps with P vs NP is open.
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
   - F0.11 (search): Anthropic's repository says no human mathematician has checked the proof, and that Lean does not check that the formal statement means what is claimed.; says the result was still being verified by human mathematicians [aiweekly.co](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified) [Harvard SEAS](https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai)
@@ -39,22 +39,22 @@ by hand.
 - **1:13** `b7` And one is missing. In 2012, a founder of geometric complexity theory said that would be the technique. OpenGoat's first map had 354 claims on it. This one has no line.
   - F2.33 (search): **Geometric complexity theory (GCT).** Mulmuley and Sohoni, "Geometric complexity theory I," SIAM J. Comput. 31(2):496–526, 2001: attack permanent vs determinant (and P vs NP) with algebraic geometry and representation theory. [OpenAlex](https://api.openalex.org/works/doi:10.1137%2FS009753970038715X)
   - F5.5 (read): Ketan Mulmuley (2012 poll): "The technique will be Geometric complexity theory (GCT)." (same source)
-  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 cla…
+  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
   - F9.8 (data): OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC (projects/pnp/tug1/data.json on the site, program `gct`). The two attacks that replaced the old programs have no line …
 
 ## 1:26 For equal
 
 - **1:26** `c1` For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. But a third of its claims are withdrawn.
   - F1.3 (search): NP-complete means: in NP, and every NP problem can be translated into it in polynomial time. So a fast method for one NP-complete problem gives fast methods for all of NP. [Cook–Levin theorem (Wikipedia)](https://en.wikipedia.org/wiki/Cook%E2%80%93Levin_theorem)
-  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 cla…
+  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
 - **1:38** `c2` Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play.
   - F3.7 (read): Knuth (2014): he has "come to believe that P = NP," in the sense that some number M and some algorithm solve every n-bit NP problem in n^M steps; but "such a proof will almost surely be nonconstructive," and "Although I think M probably exists, I also think hu… [Twenty Questions for Donald Knuth, InformIT, May 20, 2014, question 17](https://www.informit.com/articles/article.aspx?p=2213858&seqNum=17)
-  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 cla…
+  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
 
 ## 1:48 Side by side
 
 - **1:48** `d1` So here they are, side by side. Bright is still in play. It shows where the work is, not which line will win.
-  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 cla…
+  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
 
 ## 1:56 When?
@@ -67,7 +67,7 @@ by hand.
 ## What each mark means
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.
-- Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = in play (open, blocked, or proved and resting under an open claim). Square, in the stands = proved with nothing open resting on it, refuted or withdrawn. The bright lines tie an open claim to what it rests on.
+- Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = in play by the page's zones (open, blocked, or proved with a service score of 0.12 or more). Square, in the stands = proved with a lower score, refuted or withdrawn. Correction, Dec 29: the voice at 0:46 says nothing open rests on those in the stands. That is wrong: at least 1,307 of the direct attack's 1,786 are proofs with a weaker open or blocked claim above them (F9.7). The bright lines tie an open claim to what it rests on.
 - They light up in the record's order, first to last, while the count runs.
 - The amber frame: the zone the voice is talking about.
 - Bars (1:48): length = the line's claims, on one scale; bright = in play, pale = in the stands. Sorted by length, each side on its own half.

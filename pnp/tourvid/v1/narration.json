@@ -1,7 +1,7 @@
 {
  "series": "P vs NP: a guided tour",
  "video": 1,
- "title": "Two kinds of proof",
+ "title": "Is finding harder than checking?",
  "voice": {
   "af_alloy": 0.75,
   "af_heart": 0.25
@@ -13,7 +13,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "Two kinds of proof",
+   "title": "Is finding harder than checking?",
    "n": 0,
    "lines": [
     {
@@ -23,120 +23,76 @@
     },
     {
      "id": "a1",
-     "text": "Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
-     "say": "Here is a puzzle. A thousand switches. And a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
-     "speed": 0.9,
-     "hold": 2.0
-    },
-    {
-     "id": "a2",
-     "text": "Checking an answer is easy. Set the switches and read down the list. Finding one is another matter."
-    },
-    {
-     "id": "a3",
-     "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.",
-     "speed": 0.88,
-     "keyed": 7.36
+     "text": "P vs NP is unsolved, and it turns on one question. Is finding an answer harder than checking one?",
+     "say": "P versus NP is unsolved, and it turns on one question. Is finding an answer harder than checking one?"
     }
    ]
   },
   {
    "id": "c1",
-   "title": "P and NP",
+   "title": "Prime numbers",
    "n": 1,
    "lines": [
     {
      "id": "b1",
-     "text": "That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find."
+     "text": "Take 91. Is it prime? You could try divisors for a while. But if someone says 7 times 13, you can check that at a glance. It isn't.",
+     "say": "Take ninety-one. Is it prime? You could try divisors for a while. But if someone says seven times thirteen, you can check that at a glance. It isn't.",
+     "hold": 0.5
     },
     {
      "id": "b2",
-     "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.",
-     "say": "Quick has a precise meaning. A number of steps that grows no faster than a fixed power of the input size: n squared, or n cubed. Not two to the n.",
-     "speed": 0.9
+     "text": "Primes have short proofs, too. Here's one for 101. Do three sums, and you're sure. In 1975, a computer scientist showed that every prime has a proof like that.",
+     "say": "Primes have short proofs, too. Here's one for a hundred and one. Do three sums, and you're sure. In nineteen seventy-five, a computer scientist showed that every prime has a proof like that.",
+     "hold": 0.5
     },
     {
      "id": "b3",
-     "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently."
-    },
-    {
-     "id": "b4",
-     "text": "Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.",
-     "hold": 2.0
-    },
-    {
-     "id": "b5",
-     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku.",
-     "say": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to [Sudoku](/suːdˈoʊkuː/)."
-    },
-    {
-     "id": "b6",
-     "text": "They stand or fall together. One key would open every lock.",
-     "hold": 2.0
+     "text": "But how do you find the answer from scratch? For 27 more years, nobody had a sure method that was proved fast. Then, in 2002, three computer scientists found one.",
+     "say": "But how do you find the answer from scratch? For twenty-seven more years, nobody had a sure method that was proved fast. Then, in two thousand two, three computer scientists found one."
     }
    ]
   },
   {
    "id": "c2",
-   "title": "The asymmetry",
+   "title": "NP and P",
    "n": 2,
    "lines": [
     {
      "id": "c1",
-     "text": "Now the two answers. To prove P = NP, you need just one thing: a single method that is correct and fast on every input.",
-     "say": "Now the two answers. To prove P equals NP, you need just one thing: a single method that is correct and fast on every input."
+     "text": "That's the difference between NP and P. In NP, a right answer is quick to check. In P, it's quick to find, too. And primes turned out to be in P.",
+     "hold": 0.5
     },
     {
      "id": "c2",
-     "text": "To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet.",
-     "say": "To prove P does not equal NP, you must rule out every possible method, including ones nobody has imagined yet.",
-     "hold": 2.0
-    },
-    {
-     "id": "c3",
-     "text": "That is a statement about all algorithms at once, and we have very few tools for those."
-    },
-    {
-     "id": "c4",
-     "text": "Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.",
-     "say": "Lance [Fortnow](/fˈɔːɹtnaʊ/) puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question."
-    },
-    {
-     "id": "c5",
-     "text": "The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.",
-     "speed": 0.9,
-     "keyed": 17.323
-    },
-    {
-     "id": "c6",
-     "text": "So decades without a proof of P ≠ NP are only weak evidence against P ≠ NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
-     "say": "So decades without a proof of P does not equal NP are only weak evidence against P does not equal NP. As Scott [Aaronson](/ˈɛɹənsən/) says, lower bounds are harder to prove than upper bounds."
+     "text": "But the hardest puzzles in NP haven't budged. Three-coloring a map is one. And they stand or fall together. A fast method for one is a fast method for all."
     }
    ]
   },
   {
    "id": "c3",
-   "title": "Smaller walls first",
+   "title": "The checklist",
    "n": 3,
    "lines": [
     {
      "id": "d1",
-     "text": "That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones."
+     "text": "So OpenGoat's AI agents asked: could three-coloring fall the way primes did? They proved six pieces of the primes story again, here on equal's side.",
+     "say": "So Open Goat's AI agents asked: could three-coloring fall the way primes did? They proved six pieces of the primes story again, here on equal's side.",
+     "hold": 0.5
     },
     {
      "id": "d2",
-     "text": "Proving that NP has no small circuits would prove P ≠ NP. Experts cannot yet prove it even for far bigger classes.",
-     "say": "Proving that NP has no small circuits would prove P does not equal NP. Experts cannot yet prove it even for far bigger classes."
+     "text": "Then they went down a checklist of what made primes fall, looking for each thing in three-coloring. On December 10th, they closed it, with something missing. Primes obey a rule that you can test without being told any answer. For coloring, they didn't find one.",
+     "say": "Then they went down a checklist of what made primes fall, looking for each thing in three-coloring. On December tenth, they closed it, with something missing. Primes obey a rule that you can test without being told any answer. For coloring, they didn't find one."
     },
     {
-     "id": "d3",
-     "text": "In OpenGoat's record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.",
-     "say": "In Open Goat's record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.",
-     "hold": 2.0
+     "id": "e1",
+     "text": "Equal says there's some way in. Not equal says there's nothing to find.",
+     "hold": 1.0
     },
     {
-     "id": "d4",
-     "text": "Equal, meanwhile, tries to build one fast method. Next: the case for not equal, and why most experts believe it."
+     "id": "f1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: why most experts say not equal.",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why most experts say not equal."
     }
    ]
   }

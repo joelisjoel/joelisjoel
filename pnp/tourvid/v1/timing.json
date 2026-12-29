@@ -5,7 +5,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "Two kinds of proof",
+   "title": "Is finding harder than checking?",
    "start": 0.0,
    "lines": [
     {
@@ -17,167 +17,102 @@
     },
     {
      "id": "a1",
-     "text": "Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?",
+     "text": "P vs NP is unsolved, and it turns on one question. Is finding an answer harder than checking one?",
      "start": 5.0,
-     "speech": 9.024,
-     "dur": 11.5
-    },
-    {
-     "id": "a2",
-     "text": "Checking an answer is easy. Set the switches and read down the list. Finding one is another matter.",
-     "start": 16.5,
-     "speech": 6.016,
-     "dur": 6.5
-    },
-    {
-     "id": "a3",
-     "text": "A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.",
-     "start": 23.0,
-     "speech": 7.914666666666666,
-     "dur": 8.5,
-     "keyed": 7.36
-    }
-   ],
-   "dur": 31.5
-  },
-  {
-   "id": "c1",
-   "title": "P and NP",
-   "start": 31.5,
-   "lines": [
-    {
-     "id": "b1",
-     "text": "That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find.",
-     "start": 31.5,
-     "speech": 8.341333333333333,
-     "dur": 9.0
-    },
-    {
-     "id": "b2",
-     "text": "Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.",
-     "start": 40.5,
-     "speech": 9.749333333333333,
-     "dur": 10.5
-    },
-    {
-     "id": "b3",
-     "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently.",
-     "start": 51.0,
-     "speech": 10.432,
-     "dur": 11.0
-    },
-    {
-     "id": "b4",
-     "text": "Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.",
-     "start": 62.0,
-     "speech": 10.453333333333333,
-     "dur": 13.0
-    },
-    {
-     "id": "b5",
-     "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku.",
-     "start": 75.0,
-     "speech": 9.216,
-     "dur": 10.0
-    },
-    {
-     "id": "b6",
-     "text": "They stand or fall together. One key would open every lock.",
-     "start": 85.0,
-     "speech": 3.904,
-     "dur": 6.5
-    }
-   ],
-   "dur": 60.0
-  },
-  {
-   "id": "c2",
-   "title": "The asymmetry",
-   "start": 91.5,
-   "lines": [
-    {
-     "id": "c1",
-     "text": "Now the two answers. To prove P = NP, you need just one thing: a single method that is correct and fast on every input.",
-     "start": 91.5,
-     "speech": 7.957333333333334,
-     "dur": 8.5
-    },
-    {
-     "id": "c2",
-     "text": "To prove P \u2260 NP, you must rule out every possible method, including ones nobody has imagined yet.",
-     "start": 100.0,
-     "speech": 7.509333333333333,
-     "dur": 10.0
-    },
-    {
-     "id": "c3",
-     "text": "That is a statement about all algorithms at once, and we have very few tools for those.",
-     "start": 110.0,
-     "speech": 5.397333333333333,
-     "dur": 6.0
-    },
-    {
-     "id": "c4",
-     "text": "Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.",
-     "start": 116.0,
-     "speech": 11.818666666666667,
-     "dur": 12.5
-    },
-    {
-     "id": "c5",
-     "text": "The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.",
-     "start": 128.5,
-     "speech": 18.666666666666668,
-     "dur": 19.0,
-     "keyed": 17.323
-    },
-    {
-     "id": "c6",
-     "text": "So decades without a proof of P \u2260 NP are only weak evidence against P \u2260 NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.",
-     "start": 147.5,
-     "speech": 11.477333333333334,
-     "dur": 12.0
-    }
-   ],
-   "dur": 68.0
-  },
-  {
-   "id": "c3",
-   "title": "Smaller walls first",
-   "start": 159.5,
-   "lines": [
-    {
-     "id": "d1",
-     "text": "That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones.",
-     "start": 159.5,
-     "speech": 12.330666666666668,
-     "dur": 13.0
-    },
-    {
-     "id": "d2",
-     "text": "Proving that NP has no small circuits would prove P \u2260 NP. Experts cannot yet prove it even for far bigger classes.",
-     "start": 172.5,
-     "speech": 8.725333333333333,
-     "dur": 9.5
-    },
-    {
-     "id": "d3",
-     "text": "In OpenGoat's record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.",
-     "start": 182.0,
-     "speech": 13.632,
-     "dur": 16.0
-    },
-    {
-     "id": "d4",
-     "text": "Equal, meanwhile, tries to build one fast method. Next: the case for not equal, and why most experts believe it.",
-     "start": 198.0,
-     "speech": 7.125333333333334,
+     "speech": 6.976,
      "dur": 7.5
     }
    ],
-   "dur": 46.0
+   "dur": 12.5
+  },
+  {
+   "id": "c1",
+   "title": "Prime numbers",
+   "start": 12.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Take 91. Is it prime? You could try divisors for a while. But if someone says 7 times 13, you can check that at a glance. It isn't.",
+     "start": 12.5,
+     "speech": 8.234666666666667,
+     "dur": 9.5
+    },
+    {
+     "id": "b2",
+     "text": "Primes have short proofs, too. Here's one for 101. Do three sums, and you're sure. In 1975, a computer scientist showed that every prime has a proof like that.",
+     "start": 22.0,
+     "speech": 10.581333333333333,
+     "dur": 11.5
+    },
+    {
+     "id": "b3",
+     "text": "But how do you find the answer from scratch? For 27 more years, nobody had a sure method that was proved fast. Then, in 2002, three computer scientists found one.",
+     "start": 33.5,
+     "speech": 10.261333333333333,
+     "dur": 11.0
+    }
+   ],
+   "dur": 32.0
+  },
+  {
+   "id": "c2",
+   "title": "NP and P",
+   "start": 44.5,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "That's the difference between NP and P. In NP, a right answer is quick to check. In P, it's quick to find, too. And primes turned out to be in P.",
+     "start": 44.5,
+     "speech": 9.194666666666667,
+     "dur": 10.0
+    },
+    {
+     "id": "c2",
+     "text": "But the hardest puzzles in NP haven't budged. Three-coloring a map is one. And they stand or fall together. A fast method for one is a fast method for all.",
+     "start": 54.5,
+     "speech": 9.578666666666667,
+     "dur": 10.0
+    }
+   ],
+   "dur": 20.0
+  },
+  {
+   "id": "c3",
+   "title": "The checklist",
+   "start": 64.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So OpenGoat's AI agents asked: could three-coloring fall the way primes did? They proved six pieces of the primes story again, here on equal's side.",
+     "start": 64.5,
+     "speech": 8.938666666666666,
+     "dur": 10.0
+    },
+    {
+     "id": "d2",
+     "text": "Then they went down a checklist of what made primes fall, looking for each thing in three-coloring. On December 10th, they closed it, with something missing. Primes obey a rule that you can test without being told any answer. For coloring, they didn't find one.",
+     "start": 74.5,
+     "speech": 13.717333333333332,
+     "dur": 14.5
+    },
+    {
+     "id": "e1",
+     "text": "Equal says there's some way in. Not equal says there's nothing to find.",
+     "start": 89.0,
+     "speech": 4.544,
+     "dur": 6.0
+    },
+    {
+     "id": "f1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: why most experts say not equal.",
+     "start": 95.0,
+     "speech": 7.466666666666667,
+     "dur": 8.0
+    }
+   ],
+   "dur": 38.5
   }
  ],
- "total": 205.5,
+ "total": 103.0,
  "hold": 6.0
 }

@@ -68,30 +68,30 @@
     },
     {
      "id": "c2",
-     "text": "So that side builds in layers. On our map, over 6,000 of its proofs hold up something still open. For equal, it's about 3,600.",
+     "text": "So that side builds in layers. On our map, over 7,000 of its proofs sit right under a claim that's still open. For equal, it's about 3,700.",
      "start": 42.5,
-     "speech": 8.832,
-     "dur": 10.5
+     "speech": 9.557333333333334,
+     "dur": 11.0
     }
    ],
-   "dur": 19.0
+   "dur": 19.5
   },
   {
    "id": "c3",
    "title": "What experts expect",
-   "start": 53.0,
+   "start": 53.5,
    "lines": [
     {
      "id": "d1",
      "text": "Experts feel the difference. Bill Gasarch runs a poll of them, and says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn't, we're in for the long haul.",
-     "start": 53.0,
+     "start": 53.5,
      "speech": 11.370666666666667,
      "dur": 12.0
     },
     {
      "id": "d2",
      "text": "This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.",
-     "start": 65.0,
+     "start": 65.5,
      "speech": 12.928,
      "dur": 13.5
     }
@@ -101,26 +101,26 @@
   {
    "id": "c4",
    "title": "The bridge",
-   "start": 78.5,
+   "start": 79.0,
    "lines": [
     {
      "id": "e1",
      "text": "And here's the twist. In 2010, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you've proved a limit on another.",
-     "start": 78.5,
+     "start": 79.0,
      "speech": 9.536,
      "dur": 10.0
     },
     {
      "id": "e2",
      "text": "On our map, more than 2,800 of Not equal's claims follow that idea. So even the long haul may turn on somebody finding a faster program.",
-     "start": 88.5,
+     "start": 89.0,
      "speech": 8.832,
      "dur": 10.5
     },
     {
      "id": "f1",
      "text": "Explore both sides at joelisjoel.org/pnp. Next: each side's best shot.",
-     "start": 99.0,
+     "start": 99.5,
      "speech": 6.656,
      "dur": 7.0
     }
@@ -128,6 +128,6 @@
    "dur": 27.5
   }
  ],
- "total": 106.0,
+ "total": 106.5,
  "hold": 6.0
 }

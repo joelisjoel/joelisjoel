@@ -27,8 +27,8 @@ by hand.
 - **0:34** `c1` Not equal is the opposite. It has to rule out the whole list, even the programs that nobody has written. And the list never ends.
   - F1.7 (search): Asymmetry: P = NP needs one algorithm, proved correct and fast on every input. P ≠ NP needs a statement about every possible algorithm. Fortnow (2026): we have no way to handle general polynomial-time algorithms except by simulating them, and relativization sh… [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
   - F4.6 (see dossier): A program is a finite string of symbols, stored as zeros and ones, so every program has a place in the list of all such strings, shortest first: 0, 1, 00, 01, 10, 11, 000, and so on. The list has no end. Levin's search (F3.13) runs through a list like it. P = …
-- **0:42** `c2` So that side builds in layers. On our map, over 6,000 of its proofs hold up something still open. For equal, it's about 3,600.
-  - F9.9 (data): Proved claims with an open or blocked claim resting on them (the page's end zones) on Dec 12: Not equal 6,267 of 12,332 (51%), Equal 3,617 of 13,224 (27%; about 32% if the 1,774 rows of the automatic sweep are left out, F10.8). It shows how the two sides' work…
+- **0:42** `c2` So that side builds in layers. On our map, over 7,000 of its proofs sit right under a claim that's still open. For equal, it's about 3,700.
+  - F9.9 (see dossier): How much proved work sits under open claims, on Dec 12. **Directly under a claim still open** (the ends of the field's lines): Not equal 7,011 of 12,332 claims (57%), Equal 3,732 of 13,224 (28%; about 33% if the 1,774 rows of the automatic sweep are left out, …
 
 ## 0:53 What experts expect
 
@@ -40,23 +40,23 @@ by hand.
   - F0.12 (search): Quanta: Lance Fortnow called VP ≠ VNP "for now, the most important computational complexity result of the year." Quanta adds that whether it has implications for P vs NP "remains open." [Quanta, "Dual proofs of the longstanding VP versus VNP conjecture"](https://www.quantamagazine.org/updates/transformation/dual-proofs-of-the-longstanding-vp-versus-vnp-conjecture/)
   - F4.5 (see dossier): Both styles moved in autumn 2026: algorithms (ETH refuted, F0.7) and lower bounds (VP ≠ VNP, F0.10; ω ≥ 9/4, F0.15). [read, as cited]
 
-## 1:18 The bridge
+## 1:19 The bridge
 
-- **1:18** `e1` And here's the twist. In 2010, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you've proved a limit on another.
+- **1:19** `e1` And here's the twist. In 2010, Ryan Williams built a bridge between the two. Find a faster program for one kind of problem, and you've proved a limit on another.
   - F2.28 (read, search): **Williams' algorithmic method.** If satisfiability of polynomial-size circuits can be decided faster than brute force by a superpolynomial factor (2^n / s(n)), then NEXP ⊄ P/poly ("Improving exhaustive search implies superpolynomial lower bounds," STOC 2010; … [Williams' preprint](https://people.csail.mit.edu/rrw/improved-algs-lbs2.pdf) [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
   - F4.4 (read): The two styles meet: Williams' method turns faster algorithms into lower bounds (F2.28), and Aaronson's survey calls this "ironic complexity theory"; its abstract says the works of Williams and Mulmuley "hint at a duality between impossibility proofs and algor… [Aaronson, Jan 3, 2017, on his survey](https://scottaaronson.blog/?p=3095)
-- **1:28** `e2` On our map, more than 2,800 of Not equal's claims follow that idea. So even the long haul may turn on somebody finding a faster program.
-  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 cla…
+- **1:29** `e2` On our map, more than 2,800 of Not equal's claims follow that idea. So even the long haul may turn on somebody finding a faster program.
+  - F9.7 (data): Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands…
 - **1:39** `f1` Explore both sides at joelisjoel.org/pnp. Next: each side's best shot.
 
 ## What each mark means
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the cards it is dimmed.
 - The list (0:11 to 0:42): every string of zeros and ones, shortest first, worked out in the scene (F4.6). The amber frame moves down it one string at a time, as someone searching would; where it stands means nothing. A line through a string = ruled out, in a picture of the task. Nobody has ruled out the list.
-- Title and layers (0:00, 0:42): the bright marks are proved claims with an open or blocked claim resting on them: 6,267 of Not equal's 12,332 and 3,617 of Equal's 13,224 (F9.9). A line runs from each open claim to what it rests on, brighter for a stronger claim, as on the page. It shows how the work is arranged, not who is right.
+- Title and layers (0:00, 0:42): the bright marks are proved claims directly under a claim still open on Dec 12: 7,011 of Not equal's 12,332 and 3,732 of Equal's 13,224 (F9.9). Those in the end zone are dots, tied by a line to the open claim. Those whose open claim scores low sit in the stands, as squares with no line, as on the page. A line runs from each open claim to what it rests on, brighter for a stronger claim, as on the page. It shows how the work is arranged, not who is right.
 - This fall (1:05): lit blue = the 66 claims of Equal, at least, that mention SAT or satisfiability (F10.4); lit red = the 789 on the algebra line (F9.7). They stand for the subject of the news, not for the news itself: both results came from outside OpenGoat.
 - The arrow (1:25): Williams' theorem, from a faster program to a limit (F2.28). The cards stand on the side whose kind of work they name.
-- Bright marks (1:28): the 2,813 claims that follow Williams' method (F9.7), lit in the record's order. "The most of any line we traced": the next are the direct attack (2,746) and faster algorithms (2,398).
+- Bright marks (1:29): the 2,813 claims that follow Williams' method (F9.7), lit in the record's order. "The most of any line we traced": the next are the direct attack (2,746) and faster algorithms (2,398).
 
 ## Illustration
 

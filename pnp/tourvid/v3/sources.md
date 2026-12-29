@@ -61,7 +61,7 @@ by hand.
 ## What each mark means
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.
-- Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.
+- Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones: an end zone holds proofs whose service score is 0.12 or more).
 - The small map (0:14): Nevada's 16 counties and Carson City, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.
 - Coloring (0:14 to 0:31): claims whose own statement mentions coloring, at least: 1,991 for Equal (8,121 of 13,224 statements read) and 71 for Not equal (10,174 of 12,332 read), each cut at 180 characters (F10.4).
 - Two rings (0:38): two steps behind the 2002 test for primes, proved again in OpenGoat's record on Dec 10 (F10.7). Then the 66 claims, at least, that mention SAT or satisfiability.

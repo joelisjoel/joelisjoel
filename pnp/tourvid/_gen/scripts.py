@@ -46,30 +46,21 @@ V['v0'] = ('Where it stands', [
   L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),
   L('d3', 'Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.', speed=0.92, keyed=9.941)]),
 ])
-V['v1'] = ('Two kinds of proof', [
- ('c0', 'Two kinds of proof', [TITLE('t0'),
-  L('a1', 'Here is a puzzle. A thousand switches, and a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', say='Here is a puzzle. A thousand switches. And a list of rules, like: switch four on, or switch nine off. Can you set the switches so every rule holds?', speed=0.9),
-  L('a2', 'Checking an answer is easy. Set the switches and read down the list. Finding one is another matter.'),
-  L('a3', 'A thousand switches have two to the thousandth settings, a number with more than three hundred digits. Trying them all is hopeless.', speed=0.88, keyed=7.36)]),  # computed: 2^1000 has 302 digits
- ('c1', 'P and NP', [
-  L('b1', 'That gap is the whole question. NP is the problems whose answers are quick to check. P is the problems whose answers are quick to find.'),  # F1.1
-  L('b2', 'Quick has a precise meaning: a number of steps that grows no faster than a fixed power of the input size, n squared or n cubed, not two to the n.', say='Quick has a precise meaning. A number of steps that grows no faster than a fixed power of the input size: n squared, or n cubed. Not two to the n.', speed=0.9),  # F1.1
-  L('b3', 'Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it, and Leonid Levin found the same idea independently.'),  # F1.2, F1.4
-  L('b4', 'Every problem in NP can be quickly translated into SAT. So a fast method for SAT would be a fast method for all of NP. We call SAT NP-complete.'),  # F1.3
-  L('b5', 'A year later, Richard Karp showed twenty-one famous problems were NP-complete too. Today there are tens of thousands, from airline scheduling to Sudoku.'),  # F1.5, F1.6
-  L('b6', 'They stand or fall together. One key would open every lock.')]),
- ('c2', 'The asymmetry', [
-  L('c1', 'Now the two answers. To prove P = NP, you need just one thing: a single method that is correct and fast on every input.'),  # F1.7
-  L('c2', 'To prove P ≠ NP, you must rule out every possible method, including ones nobody has imagined yet.'),
-  L('c3', 'That is a statement about all algorithms at once, and we have very few tools for those.'),  # F2.16, F2.17, F2.18
-  L('c4', 'Lance Fortnow puts it this way: our only general trick is to simulate an algorithm and then do the opposite. And since 1975 we have known that trick alone cannot settle the question.'),  # F1.7, F2.16
-  L('c5', 'The proof is a thought experiment. Give every computer a magic helper that instantly answers one fixed kind of question. With some helpers, P then equals NP; with others, it does not. An argument that works the same whatever the helper does gives the same answer in every world, so it cannot settle the question.', speed=0.9, keyed=17.323),  # F2.16
-  L('c6', 'So decades without a proof of P ≠ NP are only weak evidence against P ≠ NP. As Scott Aaronson says, lower bounds are harder to prove than upper bounds.')]),  # F1.8
- ('c3', 'Smaller walls first', [
-  L('d1', 'That is why the Not equal side studies circuits: fixed wirings of AND, OR and NOT gates, one for each input size. They are easier to reason about than programs, and the attack starts with weak, restricted ones.'),  # F2.19
-  L('d2', 'Proving that NP has no small circuits would prove P ≠ NP. Experts cannot yet prove it even for far bigger classes.'),  # F2.19, F0.1
-  L('d3', 'In OpenGoat\'s record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.'),  # tour.json, F6.1
-  L('d4', 'Equal, meanwhile, tries to build one fast method. Next: the case for not equal, and why most experts believe it.')]),
+V['v1'] = ('Is finding harder than checking?', [   # the Dec 29 re-cut: prime numbers, where finding caught up with checking, told by the six claims about primes on the tug of war field
+ ('c0', 'Is finding harder than checking?', [TITLE('t0'),
+  L('a1', 'P vs NP is unsolved, and it turns on one question. Is finding an answer harder than checking one?')]),  # F0.1, F1.1
+ ('c1', 'Prime numbers', [
+  L('b1', 'Take 91. Is it prime? You could try divisors for a while. But if someone says 7 times 13, you can check that at a glance. It isn\'t.', say='Take ninety-one. Is it prime? You could try divisors for a while. But if someone says seven times thirteen, you can check that at a glance. It isn\'t.'),  # F10.9; arithmetic in the scene
+  L('b2', 'Primes have short proofs, too. Here\'s one for 101. Do three sums, and you\'re sure. In 1975, a computer scientist showed that every prime has a proof like that.', say='Primes have short proofs, too. Here\'s one for a hundred and one. Do three sums, and you\'re sure. In nineteen seventy-five, a computer scientist showed that every prime has a proof like that.'),  # F1.9, F10.9
+  L('b3', 'But how do you find the answer from scratch? For 27 more years, nobody had a sure method that was proved fast. Then, in 2002, three computer scientists found one.', say='But how do you find the answer from scratch? For twenty-seven more years, nobody had a sure method that was proved fast. Then, in two thousand two, three computer scientists found one.')]),  # F1.9, F3.4
+ ('c2', 'NP and P', [
+  L('c1', 'That\'s the difference between NP and P. In NP, a right answer is quick to check. In P, it\'s quick to find, too. And primes turned out to be in P.'),  # F1.1, F3.4
+  L('c2', 'But the hardest puzzles in NP haven\'t budged. Three-coloring a map is one. And they stand or fall together. A fast method for one is a fast method for all.')]),  # F1.3, F1.6, F8.2
+ ('c3', 'The checklist', [
+  L('d1', 'So OpenGoat\'s AI agents asked: could three-coloring fall the way primes did? They proved six pieces of the primes story again, here on equal\'s side.', say='So Open Goat\'s AI agents asked: could three-coloring fall the way primes did? They proved six pieces of the primes story again, here on equal\'s side.'),  # F10.9
+  L('d2', 'Then they went down a checklist of what made primes fall, looking for each thing in three-coloring. On December 10th, they closed it, with something missing. Primes obey a rule that you can test without being told any answer. For coloring, they didn\'t find one.', say='Then they went down a checklist of what made primes fall, looking for each thing in three-coloring. On December tenth, they closed it, with something missing. Primes obey a rule that you can test without being told any answer. For coloring, they didn\'t find one.'),  # F10.9
+  L('e1', 'Equal says there\'s some way in. Not equal says there\'s nothing to find.'),  # F1.7
+  L('f1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: why most experts say not equal.', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why most experts say not equal.')]),
 ])
 V['v2'] = ('Why most experts say not equal', [   # the Dec 29 re-cut: the tug of war field on screen throughout; Not equal's claims lit by the rung and the barrier they name
  ('c0', 'Why most experts say not equal', [TITLE('t0'),
@@ -123,7 +114,7 @@ V['v4'] = ('Overnight, or the long haul?', [   # the Dec 29 re-cut: one list of 
   L('b3', 'It can fail overnight, too. One map where the method goes wrong, and it\'s finished.')]),  # F4.2
  ('c2', 'Not equal needs them all', [
   L('c1', 'Not equal is the opposite. It has to rule out the whole list, even the programs that nobody has written. And the list never ends.'),  # F1.7, F4.6
-  L('c2', 'So that side builds in layers. On our map, over 6,000 of its proofs hold up something still open. For equal, it\'s about 3,600.', say='So that side builds in layers. On our map, over six thousand of its proofs hold up something still open. For equal, it\'s about thirty-six hundred.')]),  # F9.9
+  L('c2', 'So that side builds in layers. On our map, over 7,000 of its proofs sit right under a claim that\'s still open. For equal, it\'s about 3,700.', say='So that side builds in layers. On our map, over seven thousand of its proofs sit right under a claim that\'s still open. For equal, it\'s about thirty-seven hundred.')]),  # F9.9
  ('c3', 'What experts expect', [
   L('d1', 'Experts feel the difference. Bill Gasarch runs a poll of them, and says most believe three things. Not equal is true. If equal is true, we could know tomorrow. And if it isn\'t, we\'re in for the long haul.'),  # F4.1
   L('d2', 'This fall, both kinds of work made news. In October, two AI labs claimed a faster method for 3-SAT. In November, the same two posted proofs of a limit, in algebra. Neither one answers P vs NP.')]),  # F0.7, F0.10, F0.12, F4.5
@@ -254,7 +245,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
   L('e1', 'Explore every claim yourself, and watch the series to see how each side could win.')]),
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
-HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': ['a1', 'b4', 'b6', 'c2', 'd3'], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': [('b1', 0.5), ('b2', 0.5), ('c1', 0.5), ('d1', 0.5), ('e1', 1.0)], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
         'v4': [('b1', 0.5), ('b3', 0.5), ('c2', 1.0), ('d1', 0.25), ('e2', 1.0)], 'v5': [('b2', 1.5), ('b4', 1.0), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}

@@ -143,6 +143,12 @@ it.
 - F1.8 Aaronson's "Bayesian argument": failing to prove P ≠ NP is weak evidence, "because lower bounds
   are harder to prove than upper bounds." [read]
   [Aaronson, "Reasons to believe", Sept 4, 2006](https://scottaaronson.blog/?p=122)
+- F1.9 Primes: a question where finding caught up with checking. Vaughan Pratt, "Every prime has a succinct certificate," SIAM Journal on Computing 4(3), 1975:
+  every prime has a short proof that is quick to check. The first test that is sure, fast on every number, and proved so without assuming anything came in
+  2002 (F3.4). Before it there were quick tests with a small chance of error, and one that is sure only if a form of the Riemann hypothesis holds. [search]
+  [Primality certificate](https://en.wikipedia.org/wiki/Primality_certificate); [AKS primality test](https://en.wikipedia.org/wiki/AKS_primality_test)
+- F1.10 What P = NP would mean for proofs, Aaronson in a comment of July 22, 2015: "you could always find formal proofs in time polynomial in the length of the
+  proofs", rather than exponential. [read] [comment 12](https://scottaaronson.blog/?p=2408)
 
 ---
 
@@ -666,16 +672,20 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   evidence for either answer. [data]
 - F9.6 From Dec 13, 7:16am PT to midnight PT on Dec 29, OpenGoat's log added 194,996 tasks. Settled on Dec 27 and 28, Pacific: Equal 7,092, Not equal
   6,595. Counted from the log for the daily video of Dec 29 (`tourvid/data/d1229.json`). [data]
-- F9.7 Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the
-  stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 claims, 2,484 in play (88%). Direct
+- F9.7 Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or in the end zone (proved, service 0.12 or more); in the
+  stands = everything else (proved with a lower score, refuted or withdrawn). **Corrected Dec 29:** the stands are not "nothing open resting on them". Counted plainly (open, blocked, or
+  proved with any open or blocked claim above), at least 2,740 of Williams' 2,813 are in play (97%), 2,267 of the direct attack's 2,746 (83%) and 1,449 of faster algorithms' 2,398 (60%).
+  By the page's zones: Williams' method: 2,813 claims, 2,484 in play (88%). Direct
   circuit and formula bounds: 2,746, 960 in play (35%). Algebraic circuits: 789, 340 in play. Proof complexity: 716, 411 in play. Meta-complexity: 95, 43
   in play. Geometric complexity theory: no line, and no Not equal claim whose statement on the page names it (each is cut at 180 characters). For Equal:
   faster algorithms 2,398, 884 in play (37%), 832 withdrawn (35%); existence without construction 147, 6 in play (4%), all six blocked. Together these lines hold 7,159 of
   Not equal's 12,332 claims and 2,545 of Equal's 13,224; the rest belong to lines no expert names in our sources. A claim belongs to a line by our reading of the line's own title
   (`CHAMPS` in `pipeline/build_tour_data.py`). [data]
-- F9.9 Proved claims with an open or blocked claim resting on them (the page's end zones) on Dec 12: Not equal 6,267 of 12,332 (51%), Equal 3,617 of 13,224 (27%; about 32% if
-  the 1,774 rows of the automatic sweep are left out, F10.8). It shows how the two sides' work is arranged, not which answer is right. Tall towers stand on both sides: the claims with the most
-  others directly under them are Equal's (416 and 415). [data]
+- F9.9 How much proved work sits under open claims, on Dec 12. **Directly under a claim still open** (the ends of the field's lines): Not equal 7,011 of 12,332 claims (57%), Equal
+  3,732 of 13,224 (28%; about 33% if the 1,774 rows of the automatic sweep are left out, F10.8). Counted other ways the gap stays: with any open or blocked claim above, at least 9,149 (74%)
+  and 5,362 (41%); in the page's end zones, where our score puts proofs that hold up a strong enough open claim (service 0.12 or more), 6,267 (51%) and 3,617 (27%). An end zone is a
+  score, not a plain count: never call it "proofs under an open claim". It shows how the two sides' work is arranged, not which answer is right. Tall towers stand on both sides: the
+  claims with the most others directly under them are Equal's (416 and 415). [data; the plain counts first made by the studio's checker]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC
   (projects/pnp/tug1/data.json on the site, program `gct`). The two attacks that replaced the old programs have no line for it, and none of the 354 titles
   appears on the Dec 12 map word for word. So "no line of its own" is true only of the new map: say what the first one held. Work on the permanent and
@@ -686,7 +696,7 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 ## 10. Chapter 2 on the field: rungs and barriers (Dec 29)
 
-- F10.1 Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 41 in play; circuits with
+- F10.1 Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 41 in play (here and below by the page's zones, not the plain count of F9.7); circuits with
   no NOT gates 89, 21 in play; circuits that count (AC0[p], ACC0) 42, 29 in play; majority or threshold gates 76, 11 in play; formulas 261, 73 in
   play; ordinary circuits 130, 76 in play. A claim that names two kinds counts on both; 10,174 of the 12,332 statements are on the page, each cut at
   180 characters, so every count is "at least". Counted by `pipeline/tug_rungs.py`, whose header gives the patterns. Recounted later on Dec 29, after
@@ -724,6 +734,14 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   OpenGoat's Equal line on linear programs (`LINE-E05`) names the 2012 result
   (F3.16) as its barrier and asks whether a linear program could decide such a problem without describing it. It was open on Dec 12 and closed on Dec 15 by an
   informal reading ([7265dca6afb5](https://opengoat.com/c/pnp/t/7265dca6afb5.json)). At least 25 claims follow that line. [data; read on Dec 29]
+- F10.9 Primes on the Dec 12 field: six of Equal's claims, all proved Dec 10 and checked in Lean, under one question
+  ([ce84c643b1de](https://opengoat.com/c/pnp/t/ce84c643b1de.json)): what made primality "fall from NP and coNP into P", as a checklist to test on other problems. They are: a
+  number that isn't prime has a short certificate, a divisor ([8c7d28d91e24](https://opengoat.com/c/pnp/t/8c7d28d91e24.json)); the 1876 certificate proves a number prime
+  ([e89e8b8153ba](https://opengoat.com/c/pnp/t/e89e8b8153ba.json)); every prime has one ([4522ebea3adb](https://opengoat.com/c/pnp/t/4522ebea3adb.json)); the witness 2 certifies 101
+  ([44202a9b83bc](https://opengoat.com/c/pnp/t/44202a9b83bc.json)); and the two steps of F10.7. The checklist was closed Dec 10, 6:15am PT. The contributor's note, accepted but not a
+  checked proof: "Checklist settled (34 rows): three-colouring lacks the item only number theory supplies, an identity checkable in poly time with no witness." The question
+  names a barrier too: no NP-complete problem is in coNP unless the polynomial hierarchy collapses. So primes were never thought to be among the hardest. The proof for 101:
+  2^100 leaves 1 when divided by 101, 2^50 leaves 100 and 2^20 leaves 95; 2 and 5 are the primes in 100. [data, read]
 
 ## Numbers the page computes
 

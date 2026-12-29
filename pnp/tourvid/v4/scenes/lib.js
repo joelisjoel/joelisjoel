@@ -5,7 +5,9 @@ export * from '../../src/fieldkit.js';
 export const EQ = F.S['-1'], NE = F.S['1'], BLUE = { x: 770, y: 556, z: 1.2 }, RED = { x: 1150, y: 556, z: 1.2 };
 const idea = (k, s) => F.D.ideas[k].map(i => F.S[s][i]), Q = await (await fetch('../data/equal_1212.json', { cache: 'no-store' })).json();
 export const WIL = idea('williams', '1'), ALG = idea('alg', '1'), FAST = idea('fastalg', '-1'), SAT = Q.groups.sat['-1'].at.map(k => EQ[k]);
-export const UNDER = { eq: EQ.filter(u => u.fcat === 'endzone'), ne: NE.filter(u => u.fcat === 'endzone') };   // proved, with an open claim resting on them
+const under = z => { const on = new Set(z.filter(u => u.fcat === 'field').flatMap(u => u.fdeps)); return z.filter((u, k) => on.has(k) && (u.fcat === 'endzone' || u.fcat === 'stands')); };
+export const UNDER = { eq: under(EQ), ne: under(NE) };   // proved, and directly under a claim that was still open: the ends of the field's lines (RESEARCH.md F9.9)
+if (UNDER.ne.length !== 7011 || UNDER.eq.length !== 3732) throw new Error('F9.9 and the voice say 7,011 and 3,732');
 if (Math.max(...['direct', 'alg', 'pcx', 'meta'].map(k => F.D.ideas[k].length), FAST.length) >= WIL.length) throw new Error('Williams’ line is no longer the largest: rewrite e2');
 // The list: every string of zeros and ones, shortest first. A program is one of these strings, so every program has a place in it.
 export const nth = i => (i + 2).toString(2).slice(1);

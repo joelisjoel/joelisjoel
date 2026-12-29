@@ -27,7 +27,7 @@ by hand.
 ## 0:53 The ladder
 
 - **0:53** `c1` But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.
-  - F10.1 (data): Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 41 in play; circuits with no NOT gates 89, 21 in play; circuits that count (AC0[p], ACC0) 42, 29 in play; majority or threshold gates 76, 11 in play…
+  - F10.1 (data): Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 41 in play (here and below by the page's zones, not the plain count of F9.7); circuits with no NOT gates 89, 21 in play; circuits that count (AC0[p]…
   - 2d
 - **1:03** `c2` The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.
   - F2.21 (see dossier): **AC0 (proved).** Constant depth, unlimited fan-in. Parity (is the number of 1s odd?) needs more than polynomial size: Furst, Saxe, Sipser (FOCS 1981; Math. Systems Theory 17:13–27, 1984) and independently Ajtai (Annals of Pure and Applied Logic 24:1–48, 1983)… [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf) [Springer, FSS](https://link.springer.com/doi/10.1007/BF01744431) [Håstad's paper](https://people.kth.se/~johanh/largesmalldepth.pdf)
@@ -61,7 +61,7 @@ by hand.
 ## What each mark means
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed.
-- Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.
+- Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones: an end zone holds proofs whose service score is 0.12 or more).
 - Dots of the poll (0:11): one dot = one of 124 answers: 109 not equal, 15 equal.
 - The long search (0:20): 2,398 claims on Equal's side that follow the line "a faster algorithm" (F9.7), lit in the record's order.
 - Two bars that meet (0:32): a diagram, not a measurement. Across = how close to the best answer a fast method for Set Cover always gets; the line = about ln n times the best (F2.8).

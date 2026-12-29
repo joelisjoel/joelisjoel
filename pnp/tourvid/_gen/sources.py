@@ -25,7 +25,7 @@ MARKS = {'v2': [
     'Red squares near the end: one square = 1% of settled steps on Not equal; the crossed one = shown false.'],
  'v3': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
-    'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.',
+    'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page\'s zones: an end zone holds proofs whose service score is 0.12 or more).',
     'The small map (0:14): Nevada\'s 16 counties and Carson City, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.',
     'Coloring (0:14 to 0:31): claims whose own statement mentions coloring, at least: 1,991 for Equal (8,121 of 13,224 statements read) and 71 for Not equal (10,174 of 12,332 read), each cut at 180 characters (F10.4).',
     'Two rings (0:38): two steps behind the 2002 test for primes, proved again in OpenGoat\'s record on Dec 10 (F10.7). Then the 66 claims, at least, that mention SAT or satisfiability.',
@@ -36,13 +36,13 @@ MARKS = {'v2': [
  'v4': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the cards it is dimmed.',
     'The list (0:11 to 0:42): every string of zeros and ones, shortest first, worked out in the scene (F4.6). The amber frame moves down it one string at a time, as someone searching would; where it stands means nothing. A line through a string = ruled out, in a picture of the task. Nobody has ruled out the list.',
-    'Title and layers (0:00, 0:42): the bright marks are proved claims with an open or blocked claim resting on them: 6,267 of Not equal\'s 12,332 and 3,617 of Equal\'s 13,224 (F9.9). A line runs from each open claim to what it rests on, brighter for a stronger claim, as on the page. It shows how the work is arranged, not who is right.',
+    'Title and layers (0:00, 0:42): the bright marks are proved claims directly under a claim still open on Dec 12: 7,011 of Not equal\'s 12,332 and 3,732 of Equal\'s 13,224 (F9.9). Those in the end zone are dots, tied by a line to the open claim. Those whose open claim scores low sit in the stands, as squares with no line, as on the page. A line runs from each open claim to what it rests on, brighter for a stronger claim, as on the page. It shows how the work is arranged, not who is right.',
     'This fall (1:05): lit blue = the 66 claims of Equal, at least, that mention SAT or satisfiability (F10.4); lit red = the 789 on the algebra line (F9.7). They stand for the subject of the news, not for the news itself: both results came from outside OpenGoat.',
     'The arrow (1:25): Williams\' theorem, from a faster program to a limit (F2.28). The cards stand on the side whose kind of work they name.',
-    'Bright marks (1:28): the 2,813 claims that follow Williams\' method (F9.7), lit in the record\'s order. "The most of any line we traced": the next are the direct attack (2,746) and faster algorithms (2,398).'],
+    'Bright marks (1:29): the 2,813 claims that follow Williams\' method (F9.7), lit in the record\'s order. "The most of any line we traced": the next are the direct attack (2,746) and faster algorithms (2,398).'],
  'v2': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed.',
-    'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = in play, square = in the stands.',
+    'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page\'s zones: an end zone holds proofs whose service score is 0.12 or more).',
     'Dots of the poll (0:11): one dot = one of 124 answers: 109 not equal, 15 equal.',
     'The long search (0:20): 2,398 claims on Equal\'s side that follow the line "a faster algorithm" (F9.7), lit in the record\'s order.',
     'Two bars that meet (0:32): a diagram, not a measurement. Across = how close to the best answer a fast method for Set Cover always gets; the line = about ln n times the best (F2.8).',
@@ -52,7 +52,7 @@ MARKS = {'v2': [
     'Lines from one claim (1:33): to the 25 claims it names. Red = proved, amber = not (F10.3).'],
  'v5': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
-    'Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = in play (open, blocked, or proved and resting under an open claim). Square, in the stands = proved with nothing open resting on it, refuted or withdrawn. The bright lines tie an open claim to what it rests on.',
+    'Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = in play by the page\'s zones (open, blocked, or proved with a service score of 0.12 or more). Square, in the stands = proved with a lower score, refuted or withdrawn. Correction, Dec 29: the voice at 0:46 says nothing open rests on those in the stands. That is wrong: at least 1,307 of the direct attack\'s 1,786 are proofs with a weaker open or blocked claim above them (F9.7). The bright lines tie an open claim to what it rests on.',
     'They light up in the record\'s order, first to last, while the count runs.',
     'The amber frame: the zone the voice is talking about.',
     'Bars (1:48): length = the line\'s claims, on one scale; bright = in play, pale = in the stands. Sorted by length, each side on its own half.',

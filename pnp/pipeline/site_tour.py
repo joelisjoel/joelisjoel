@@ -79,17 +79,31 @@ assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: 
 # chapter 5: each line of attack on the tug of war page's field (Dec 12), as its video counts them: in play = open, blocked, or proved and under an open claim
 FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
 _ce, _cn = FD['sides']['-1']['count'], FD['sides']['1']['count']
-layer_say = (f"On our field of Dec 12, {n(_cn['endzone'])} of Not equal's {n(sum(_cn.values()))} claims are proofs under a claim that was still open. For Equal it's {n(_ce['endzone'])} of {n(sum(_ce.values()))}. "
-             "That shows how the work is arranged, not who is right.")   # RESEARCH.md F9.9
+def under(side):   # proved claims directly under a claim that was still open: the ends of the field's lines (RESEARCH.md F9.9)
+    R, C = FD['sides'][side]['rows'], FD['cats']; on = {d for r in R if C[r[0]] == 'field' for d in r[4] or []}
+    return sum(C[R[k][0]] in ('endzone', 'stands') for k in on)
+_un, _ue = under('1'), under('-1'); assert (_un, _ue) == (7011, 3732), 'the chapter 4 video says 7,011 and 3,732'
+layer_say = (f"On our field of Dec 12, {n(_un)} of Not equal's {n(sum(_cn.values()))} claims are proofs directly under a claim that was still open. For Equal it's {n(_ue)} of {n(sum(_ce.values()))}. "
+             "That shows how the work is arranged, not who is right.")
 def line(key, side):
     z = [FD['cats'][FD['sides'][side]['rows'][j][0]] for j in FD['ideas'][key]]
     return len(z), round(100 * sum(c in ('field', 'endzone', 'parked') for c in z) / len(z))
 (wn, wp), (dn, dp), (fn, fp) = line('williams', '1'), line('direct', '1'), line('fastalg', '-1')
-champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, with {wp}% still in play. "
-             f"The direct attack on circuits has {n(dn)}, with {dp}% in play; faster algorithms for Equal, {n(fn)}, with {fp}%. "
-             "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.8
+def plain(key, side):   # still in play, counted plainly: open, blocked, or proved with any open or blocked claim above it (at least: the rows are rounded)
+    R, C = FD['sides'][side]['rows'], FD['cats']; z = [R[k] for k in FD['ideas'][key]]
+    return round(100 * sum(C[r[0]] in ('field', 'parked') or C[r[0]] in ('endzone', 'stands') and r[2] > 0 for r in z) / len(z))
+wq, dq, fq = plain('williams', '1'), plain('direct', '1'), plain('fastalg', '-1')
+champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, at least {wq}% of them still in play. "
+             f"The direct attack on circuits has {n(dn)}, at least {dq}% in play; faster algorithms for Equal, {n(fn)}, at least {fq}%. "
+             "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.7, F9.8
+play_say = (f"Correction, Dec 29: until then, this page and the video (0:31, 0:46 and the chart at 1:48) put {wp}%, {dp}% and {fp}% of those claims in play, and the video said nothing open rests on the others. "
+            "That was wrong. It left out proofs that hold up a weaker open claim.")
+def above(side):   # proved claims with any open or blocked claim above them (at least: the rows are rounded)
+    return sum(FD['cats'][r[0]] in ('endzone', 'stands') and r[2] > 0 for r in FD['sides'][side]['rows'])
+start_say = (f"Correction, Dec 29: at 0:53 the video labels {n(_ce['endzone'])} proofs for Equal and {n(_cn['endzone'])} for Not equal “holding up open claims”. Those are only the ones close under a strong open claim. "
+             f"Counting every proof with an open or blocked claim above it, it's at least {n(above('-1'))} and {n(above('1'))}.")
 WD = json.loads(rd('tourvid', 'data', 'withdrawn_1212.json')); assert WD['line'] == fn and WD['untried'] > 0.6 * WD['withdrawn'] and WD['busiest_day'][0] == '2026-12-11'   # pipeline/tug_withdrawn.py, RESEARCH.md F9.10
-gone_say = (f"Note, Dec 29: the video says at 1:36 that a third of the claims on Equal's main line are withdrawn. That doesn't mean they failed. Of those {n(WD['withdrawn'])}, {n(WD['untried'])} were never tried by anyone, "
+gone_say = (f"Note, Dec 29: at 1:36 the video says a third of the claims on Equal's main line are withdrawn. That doesn't mean they failed. OpenGoat's record shows no try on {n(WD['untried'])} of those {n(WD['withdrawn'])}, "
             f"and {n(WD['busiest_day'][1])} were opened on one day, Dec 11.")
 # chapter 3: Equal's claims about coloring (pipeline/tug_equal.py, RESEARCH.md F10.4)
 EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
@@ -152,7 +166,7 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'fix_say': fix_say, 'layer_say': layer_say, 'gone_say': gone_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'fix_say': fix_say, 'layer_say': layer_say, 'gone_say': gone_say, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'

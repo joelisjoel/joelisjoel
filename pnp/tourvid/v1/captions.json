@@ -2,227 +2,113 @@
  "a1": [
   {
    "at": 0.0,
-   "text": "Here is a puzzle."
+   "text": "P vs NP is unsolved, and it turns on one question."
   },
   {
-   "at": 1.06,
-   "text": "A thousand switches, and a list of rules, like: switch four on, or switch nine off."
-  },
-  {
-   "at": 5.95,
-   "text": "Can you set the switches so every rule holds?"
-  }
- ],
- "a2": [
-  {
-   "at": 0.0,
-   "text": "Checking an answer is easy. Set the switches and read down the list."
-  },
-  {
-   "at": 3.93,
-   "text": "Finding one is another matter."
-  }
- ],
- "a3": [
-  {
-   "at": 0.0,
-   "text": "A thousand switches have two to the thousandth settings,"
-  },
-  {
-   "at": 3.06,
-   "text": "a number with more than three hundred digits. Trying them all is hopeless."
+   "at": 4.12,
+   "text": "Is finding an answer harder than checking one?"
   }
  ],
  "b1": [
   {
    "at": 0.0,
-   "text": "That gap is the whole question. NP is the problems whose answers are quick to check."
+   "text": "Take 91. Is it prime? You could try divisors for a while."
   },
   {
-   "at": 5.0,
-   "text": "P is the problems whose answers are quick to find."
+   "at": 3.57,
+   "text": "But if someone says 7 times 13, you can check that at a glance. It isn't."
   }
  ],
  "b2": [
   {
    "at": 0.0,
-   "text": "Quick has a precise meaning:"
+   "text": "Primes have short proofs, too. Here's one for 101. Do three sums, and you're sure."
   },
   {
-   "at": 1.81,
-   "text": "a number of steps that grows no faster than a fixed power of the input size,"
-  },
-  {
-   "at": 5.91,
-   "text": "n squared or n cubed, not two to the n."
+   "at": 5.32,
+   "text": "In 1975, a computer scientist showed that every prime has a proof like that."
   }
  ],
  "b3": [
   {
    "at": 0.0,
-   "text": "Our switch puzzle is called SAT. In 1971 Stephen Cook proved something remarkable about it,"
+   "text": "But how do you find the answer from scratch?"
   },
   {
-   "at": 6.78,
-   "text": "and Leonid Levin found the same idea independently."
-  }
- ],
- "b4": [
-  {
-   "at": 0.0,
-   "text": "Every problem in NP can be quickly translated into SAT."
+   "at": 2.12,
+   "text": "For 27 more years, nobody had a sure method that was proved fast."
   },
   {
-   "at": 3.68,
-   "text": "So a fast method for SAT would be a fast method for all of NP."
-  },
-  {
-   "at": 7.7,
-   "text": "We call SAT NP-complete."
-  }
- ],
- "b5": [
-  {
-   "at": 0.0,
-   "text": "A year later, Richard Karp showed twenty-one famous problems were NP-complete too."
-  },
-  {
-   "at": 4.74,
-   "text": "Today there are tens of thousands, from airline scheduling to Sudoku."
-  }
- ],
- "b6": [
-  {
-   "at": 0.0,
-   "text": "They stand or fall together. One key would open every lock."
+   "at": 6.16,
+   "text": "Then, in 2002, three computer scientists found one."
   }
  ],
  "c1": [
   {
    "at": 0.0,
-   "text": "Now the two answers. To prove P = NP, you need just one thing:"
+   "text": "That's the difference between NP and P. In NP, a right answer is quick to check."
   },
   {
-   "at": 4.33,
-   "text": "a single method that is correct and fast on every input."
+   "at": 4.8,
+   "text": "In P, it's quick to find, too. And primes turned out to be in P."
   }
  ],
  "c2": [
   {
    "at": 0.0,
-   "text": "To prove P ≠ NP, you must rule out every possible method,"
+   "text": "But the hardest puzzles in NP haven't budged. Three-coloring a map is one."
   },
   {
-   "at": 4.67,
-   "text": "including ones nobody has imagined yet."
-  }
- ],
- "c3": [
-  {
-   "at": 0.0,
-   "text": "That is a statement about all algorithms at once, and we have very few tools for those."
-  }
- ],
- "c4": [
-  {
-   "at": 0.0,
-   "text": "Lance Fortnow puts it this way:"
-  },
-  {
-   "at": 1.85,
-   "text": "our only general trick is to simulate an algorithm and then do the opposite."
-  },
-  {
-   "at": 6.26,
-   "text": "And since 1975 we have known that trick alone cannot settle the question."
-  }
- ],
- "c5": [
-  {
-   "at": 0.0,
-   "text": "The proof is a thought experiment."
-  },
-  {
-   "at": 1.99,
-   "text": "Give every computer a magic helper that instantly answers one fixed kind of question."
-  },
-  {
-   "at": 6.76,
-   "text": "With some helpers, P then equals NP; with others, it does not."
-  },
-  {
-   "at": 11.09,
-   "text": "An argument that works the same whatever the helper does gives the same answer in every world,"
-  },
-  {
-   "at": 15.74,
-   "text": "so it cannot settle the question."
-  }
- ],
- "c6": [
-  {
-   "at": 0.0,
-   "text": "So decades without a proof of P ≠ NP are only weak evidence against P ≠ NP."
-  },
-  {
-   "at": 6.89,
-   "text": "As Scott Aaronson says, lower bounds are harder to prove than upper bounds."
+   "at": 4.31,
+   "text": "And they stand or fall together. A fast method for one is a fast method for all."
   }
  ],
  "d1": [
   {
    "at": 0.0,
-   "text": "That is why the Not equal side studies circuits:"
+   "text": "So OpenGoat's AI agents asked: could three-coloring fall the way primes did?"
   },
   {
-   "at": 2.71,
-   "text": "fixed wirings of AND, OR and NOT gates, one for each input size."
-  },
-  {
-   "at": 6.89,
-   "text": "They are easier to reason about than programs,"
-  },
-  {
-   "at": 9.05,
-   "text": "and the attack starts with weak, restricted ones."
+   "at": 4.75,
+   "text": "They proved six pieces of the primes story again, here on equal's side."
   }
  ],
  "d2": [
   {
    "at": 0.0,
-   "text": "Proving that NP has no small circuits would prove P ≠ NP."
+   "text": "Then they went down a checklist of what made primes fall,"
   },
   {
-   "at": 4.85,
-   "text": "Experts cannot yet prove it even for far bigger classes."
+   "at": 2.59,
+   "text": "looking for each thing in three-coloring."
+  },
+  {
+   "at": 4.74,
+   "text": "On December 10th, they closed it, with something missing."
+  },
+  {
+   "at": 7.63,
+   "text": "Primes obey a rule that you can test without being told any answer."
+  },
+  {
+   "at": 11.2,
+   "text": "For coloring, they didn't find one."
   }
  ],
- "d3": [
+ "e1": [
   {
    "at": 0.0,
-   "text": "In OpenGoat's record,"
-  },
-  {
-   "at": 1.43,
-   "text": "the Not equal line with the most checked steps maps routes to one such milestone:"
-  },
-  {
-   "at": 5.8,
-   "text": "that problems checkable in exponential time have no small circuits."
-  },
-  {
-   "at": 9.69,
-   "text": "It has 2,002, and the milestone is still open."
+   "text": "Equal says there's some way in. Not equal says there's nothing to find."
   }
  ],
- "d4": [
+ "f1": [
   {
    "at": 0.0,
-   "text": "Equal, meanwhile, tries to build one fast method."
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
   },
   {
-   "at": 3.02,
-   "text": "Next: the case for not equal, and why most experts believe it."
+   "at": 4.6,
+   "text": "Next: why most experts say not equal."
   }
  ]
 }
