@@ -4,6 +4,7 @@ import { W, H, C } from '../../src/tokens.js';
 import { seg, easeOut, easeInOut, clamp, lerp } from '../../src/ease.js';
 import * as F from '../../src/tugfield.js';
 export { W, H, C, seg, easeOut, easeInOut, clamp, lerp, F };
+export { lean } from '../../src/fieldkit.js';
 export const D = F.D, DAY = await (await fetch('../data/d1229.json', { cache: 'no-store' })).json();
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const fade = (t, a, b = a + 0.4) => easeOut(seg(t, a, b));

@@ -41,7 +41,7 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .then{border-top:1px solid var(--rule);padding-bottom:12px}
 .then h2{margin:0;font-size:clamp(28px,3.6vw,40px)}
 .then p{margin:8px 0 0;max-width:72ch}
-.then .fix{border-left:3px solid var(--amber);padding:2px 0 2px 14px;margin:12px 0 14px}
+.fix{border-left:3px solid var(--amber);padding:2px 0 2px 14px;margin:12px 0 14px;max-width:70ch}
 .fixh{margin-top:30px;scroll-margin-top:16px}.fixl{margin:8px 0 0;padding-left:18px;max-width:60ch}.fixl li{margin:0 0 8px}.fixl a{color:var(--amber);text-underline-offset:3px}
 .then b.eq{color:var(--eq)}.then b.neq{color:var(--neq)}
 .fig{position:relative;height:min(74svh,640px);min-height:420px;margin-inline:max(1vw,8px);border-radius:10px;overflow:hidden;background:var(--stands)}
@@ -86,6 +86,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <h1 id="h">P vs NP: the tug of war</h1>
   <p class="find" id="find">Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. The rope leans toward whichever has settled more tasks.</p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a>'s public log<span id="asof"></span></p>
+  <p class="fix"><b>Paused Dec 29.</b> OpenGoat's <a href="https://data.pequalnp.com/head.json">notice</a> says new tasks and checks are “paused while we rebuild, and nothing is lost.” The last task settled at 2:51 AM PT, so the rope stands still until they restart.</p>
 </header>
 <div class="live" id="live"><canvas id="lv" role="img" aria-label="A rope between Equal and Not equal"></canvas></div>
 <div class="band cap"><p id="lcap"><noscript>The rope and the field are drawn by a script, so they need JavaScript.</noscript></p></div>
@@ -135,7 +136,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
       <li><b>Up and down:</b> its place in OpenGoat's record, first at the top.</li>
       <li><b>Bigger and brighter:</b> stronger, by the score below.</li>
       <li><b>Thin lines:</b> from an open lemma to the ones it rests on, brighter for a stronger lemma.</li>
-      <li><b>Stands:</b> each row is a slice of the record, as long as the number of its lemmas that have left play. Results come first, in the side's color, then refuted in white and withdrawn in gray.</li>
+      <li><b>Stands:</b> each row is a slice of the record, as long as the number of its lemmas that have left play. Results come first, in the side's color, then refuted in white, then gray for withdrawn or closed without a result.</li>
       <li><b>Truth:</b> one square per item in its record, down then across. Pale is proved. Amber is everything else: open, in work, blocked, withdrawn or refuted.</li>
     </ul>
     <h2 style="color:var(--fg);margin-top:22px">How the pull is scored</h2>
@@ -160,7 +161,7 @@ const $ = (s) => document.querySelector(s);
 const fig = $('#fig'), cv = $('#cv'), ctx = cv.getContext('2d'), card = $('#card');
 const COL = { '-1': '#4da3ff', '1': '#ff5f64', '0': '#d6ddd9' };
 const CAT = ['field', 'parked', 'endzone', 'stands', 'refuted', 'withdrawn', 'truth'];
-const CATW = { field: 'Open, pulling', parked: 'Parked (blocked)', endzone: 'Results, in service', stands: 'Results, retired to the stands', refuted: 'Refuted', withdrawn: 'Withdrawn', truth: 'Truth: neutral, supports neither side' };
+const CATW = { field: 'Open, pulling', parked: 'Parked (blocked)', endzone: 'Results, in service', stands: 'Results, retired to the stands', refuted: 'Refuted', withdrawn: 'Withdrawn, or closed without a result', truth: 'Truth: neutral, supports neither side' };
 const STW = ['proved', 'conjecture', 'in work', 'refuted', 'blocked', 'withdrawn'];
 const n = (x) => Math.round(x).toLocaleString('en-US');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

@@ -29,6 +29,10 @@
 
 ## What each mark shows
 
+The pause (Dec 29): the notice is OpenGoat's own, in https://data.pequalnp.com/head.json (`notice`, file made 2:59am PT, read 11:19am PT): "The hub is in deep research on both causes, P vs NP
+and rare diseases. New tasks and checks are paused while we rebuild, and nothing is lost." The last task in its public log settled at 2:51:42am PT and the log's last entry is
+from 2:54:03am PT (number 3,761,451); at 11:20am PT nothing had been added. Take the note off the page when the log moves again.
+
 The rope (live):
 
 - Knot, left to right: Not equal's share of the tasks the two sides have settled since midnight on Dec 27, Pacific time. The amber stem is the exact place.

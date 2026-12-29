@@ -1,5 +1,5 @@
 // P vs NP, named on frame one over the field itself; the question; what is at stake.
-import { W, H, C, F, seg, easeOut, easeInOut, clamp, lerp, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH } from './lib.js';
+import { W, H, C, F, seg, easeOut, easeInOut, clamp, lerp, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH, lean } from './lib.js';
 const OPEN = { x: 960, y: 520, z: 1.12 };
 // the title card, finished on frame one: the page's field, its rope, and the question as the knot, at its real place
 function title(g, s) {
@@ -9,6 +9,7 @@ function title(g, s) {
   g.line(0, y, W, y, { color: C.amber, width: 9, glow: 0 });
   g.with(c => { c.fillStyle = 'rgba(9,12,11,0.97)'; c.strokeStyle = C.amber; c.lineWidth = 8; c.beginPath(); c.roundRect(x - hw, y - hh, hw * 2, hh * 2, hh); c.fill(); c.stroke(); });
   head(g, 'P VS NP', x, y + 13 * m, lerp(44, 210, m), { spacing: 4 * m });
+  lean(g, x, y + hh + 38, 1 - out);
   plate(g, 0, 748, W, H - 748, { fill: C.bg });
   head(g, 'THE TUG OF WAR', 960, 838, 150, { alpha: 1 - out });
   mono(g, '25,556 CLAIMS ABOUT A MILLION-DOLLAR QUESTION'.replace('25,556', (F.S['-1'].length + F.S['1'].length).toLocaleString('en-US')), 960, 938, { size: 34, color: C.amber, spacing: 2, alpha: 1 - out });

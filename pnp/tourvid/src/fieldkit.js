@@ -18,6 +18,8 @@ export function ring(g, u, cam, { r = 26, a = 1, width = 5, color = C.amber } = 
 export function glow(g, list, cam = F.HOME, { a = 1, r = 3.1 } = {}) { if (a <= 0) return; const z = Math.pow(cam.z, 0.8);
   g.with(c => { c.globalCompositeOperation = 'lighter'; for (const s of [-1, 1]) for (const [test, al, sq] of [[u => u.fcat === 'field' || u.fcat === 'endzone' || u.fcat === 'parked', 0.62, 0], [u => u.fcat !== 'field' && u.fcat !== 'endzone' && u.fcat !== 'parked', 0.95, 4.2]]) { c.fillStyle = F.COL[s]; c.globalAlpha = al * a; c.beginPath();
     for (const u of list) { if (u.s !== s || !test(u)) continue; const [x, y] = F.at(u, cam); if (sq) c.rect(x - sq * cam.z / 2, y - sq * cam.z / 2, sq * cam.z, sq * cam.z); else { c.moveTo(x + r * z, y); c.arc(x, y, r * z, 0, 7); } } c.fill(); } }); }
+// What the knot's place means, said where the knot is big: the page's own words (Quality, Dec 29).
+export const lean = (g, x, y, a = 1) => { plate(g, x - 236, y - 22, 472, 44, { fill: 'rgba(9,12,11,0.9)', a }); mono(g, 'leans by pull, not proof', x, y, { size: 28, color: C.fg, alpha: 0.9 * a }); };
 // The title card of a tour chapter, finished on frame one: the field with this chapter's claims lit, P vs NP on the rope at its real place,
 // and the chapter's own title.
 export const chapterTitle = ({ n, title, lit = null, dim = 0.3, links = 1.8 }) => ({ draw(g, s) {
@@ -25,7 +27,7 @@ export const chapterTitle = ({ n, title, lit = null, dim = 0.3, links = 1.8 }) =
   F.draw(g, { lit, dim, a: { ...NOTRUTH, links }, boost: 1.45 }); if (lit) glow(g, lit, F.HOME, { r: 2.4 }); sides(g);
   g.line(F.ROPE.x0, y, F.ROPE.x1, y, { color: C.amber, width: 6, glow: 0 });
   g.with(c => { c.fillStyle = 'rgba(9,12,11,0.97)'; c.strokeStyle = C.amber; c.lineWidth = 6; c.beginPath(); c.roundRect(x - hw, y - hh, hw * 2, hh * 2, hh); c.fill(); c.stroke(); });
-  head(g, 'P VS NP', x, y + 8, 132, { spacing: 3 });
+  head(g, 'P VS NP', x, y + 8, 132, { spacing: 3 }); lean(g, x, y + hh + 34);
   head(g, T, 960, 812, fit(g, T, 150, 1700)); mono(g, `A GUIDED TOUR  ·  CHAPTER ${n} OF 6`, 960, 914, { size: 36, color: C.amber, spacing: 3 });
 } });
 // A chapter's closing shot: the whole field, where to find it, and the next chapter.

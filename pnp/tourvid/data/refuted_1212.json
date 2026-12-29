@@ -1,18 +1,18 @@
 {
  "source": "opengoat.com/c/pnp/t/<id>.json, each refuted claim of the Dec 12 field",
- "generated_at": "2026-12-12T19:36:05.550Z",
+ "generated_at": "2026-12-12T12:56:59Z",
  "sides": {
   "-1": {
-   "claims": 516,
+   "claims": 521,
    "of": 13224,
    "sweep": 460,
-   "other": 56
+   "other": 61
   },
   "1": {
-   "claims": 74,
+   "claims": 83,
    "of": 12332,
    "sweep": 0,
-   "other": 74
+   "other": 83
   }
  }
 }

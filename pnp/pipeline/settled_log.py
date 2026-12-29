@@ -35,6 +35,8 @@ else:   # find the first event of the start day by halving
         else: hi = mid
     at = lo
 first, new, seen, n, last_at = at, [], {r[4] for r in rows}, 0, START * 1000
+J = OUT.replace('.csv', '.json')
+if rows and os.path.exists(J): last_at = json.load(open(J))['to'] * 1000   # a quiet log doesn't move the end back (OpenGoat paused Dec 29)
 while at < head['n']:
     p = page(at)
     if not p or not p['events']: break

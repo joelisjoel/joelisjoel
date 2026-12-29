@@ -690,7 +690,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   claims had closed, and 905 were still open, 198 of them with no closing date. Of the 619 it calls open for Equal, 451 had closed
   (235 proved, 211 answered, 5 refuted); of Not equal's 1,092, 355 had (233, 113, 9). All 1,120 it calls blocked (976 and 144) had been closed without a result: dead, not needed or superseded.
   Another 23 and 175 open claims are moot or split up now, with no date; they are counted as open. If all of them had closed by then, the pull would be about 32 and 115 instead of 38 and 170, and the results directly under an open claim 3,065 and 6,299;
-  the shares in play (F9.7) and the results with any open claim above them would move by less than one point. The
+  the shares in play (F9.7) and the results with any open claim above them would move by less than one point. Our score fades with the hours since a claim last changed, and those
+  hours now count to 12:56 instead of 19:36: that alone adds 0.7 to Equal's pull and 3.1 to Not equal's (37.0 and 167.1 without it). The
   closings have 117 and 105 different parents, and come in two waves: answers late on Dec 11, proofs in the last three hours. At least 14 and 28 claims filed by then weren't on the map (7 of the 14 were filed in its last ten seconds). That is a floor: a claim filed and closed again
   quickly may be on no map we have. [data]
 - F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
@@ -736,9 +737,9 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   ([6df1af7b1465](https://opengoat.com/c/pnp/t/6df1af7b1465.json), 4:36am PT) and the harder direction of the binomial test behind it
   ([a615f40caad2](https://opengoat.com/c/pnp/t/a615f40caad2.json), 4:46am PT). Not the whole theorem. At least 66 of Equal's claims on the Dec 12 field mention SAT or
   satisfiability. [data; read on Dec 29]
-- F10.8 Claims shown false on the Dec 12 field: 516 of Equal's 13,224 and 74 of Not equal's 12,332. **The gap is not about ideas.** Read one by one on Dec 29
-  (`pipeline/tug_refuted.py`), 460 of Equal's 516 are one automatic sweep: "Relation N on k classes equals (or differs from) the set of 0/1 points of its hull modulo m", a small
-  yes-or-no check asked for many tables in turn. Without it there are 56, against 74 for Not equal, which has no such sweep. "Shown false" can also be good news: some of the
+- F10.8 Claims shown false on the Dec 12 field: 521 of Equal's 13,224 and 83 of Not equal's 12,332 (516 and 74 on OpenGoat's map; 5 and 9 more by their own pages, F9.11). **The gap is not about ideas.** Read one by one on Dec 29
+  (`pipeline/tug_refuted.py`), 460 of Equal's 521 are one automatic sweep: "Relation N on k classes equals (or differs from) the set of 0/1 points of its hull modulo m", a small
+  yes-or-no check asked for many tables in turn. Without it there are 61, against 83 for Not equal, which has no such sweep. "Shown false" can also be good news: some of the
   statements begin "It is false that", so refuting one proves the claim inside it. Don't compare these totals as a sign of how either side is doing. [data, read]
   OpenGoat's Equal line on linear programs (`LINE-E05`) names the 2012 result
   (F3.16) as its barrier and asks whether a linear program could decide such a problem without describing it. It was open on Dec 12 and closed on Dec 15 by an
@@ -757,7 +758,7 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:
 
 - Not used any more (Dec 29): the rates of steps shown false (Equal 1,131 of 15,283, Not equal 181 of 14,974). Many of Equal's are one automatic sweep of small
-  checks (460 of the 516 on the Dec 12 field; the Dec 13 steps weren't read one by one), so the gap says nothing about the two styles (F10.8). The page now carries a correction, and chapter 4's next cut drops the line.
+  checks (460 of the 521 on the Dec 12 field; the Dec 13 steps weren't read one by one), so the gap says nothing about the two styles (F10.8). The page now carries a correction, and chapter 4's next cut drops the line.
 
 ## What each mark shows
 
@@ -813,7 +814,7 @@ and is not in this file.
   (F2.22); Levin's search (F3.13). Barrier notes quoted from a line (Grigoriev 2001; Kabanets and Impagliazzo
   2003; Immerman 1986, Vardi 1982) are the fleet's own, and the page says so.
 - C7 Corrected Dec 29. Chapter 4 compared the rates of steps shown false, per side, and said they fit the two styles. The map file has no text for those steps, and
-  reading the 516 on the Dec 12 field one by one shows 460 are a single sweep of small checks (F10.8). The Dec 13 steps weren't read one by one. The two examples of the styles are OpenGoat's own
+  reading the 521 on the Dec 12 field one by one shows 460 are a single sweep of small checks (F10.8). The Dec 13 steps weren't read one by one. The two examples of the styles are OpenGoat's own
   news: A-404 (Dec 17, a graph of at most sixteen dots beats a candidate three-colouring test) and A-423 (Dec 21, a
   ceiling on a classic formula-size method, likely Khrapchenko's, C2). Narration facts: F4.1–F4.5, F1.8, F2.16–F2.18,
   F2.28, F3.16, F0.7, F0.10.

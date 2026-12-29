@@ -79,7 +79,7 @@ pull_say = (f"<b>Correction, Dec 29.</b> At 2:26 the video says Not equal pulled
 RF = json.loads(rd('tourvid', 'data', 'refuted_1212.json'))['sides']; _e, _n = RF['-1'], RF['1']   # pipeline/tug_refuted.py, RESEARCH.md F10.8
 assert _e['sweep'] > 0.8 * _e['claims'] and _n['sweep'] == 0 and 0.5 < _e['other'] / _n['other'] < 1.2, 'fix_say: read the split again'
 fix_say = ("Correction, Dec 29: until then, this page and this video said Equal's steps are shown false far more often: 7.4 in 100 of its settled steps by Dec 13, against 1.2 in 100 for Not equal. That was misleading. "
-           f"On OpenGoat's map of Dec 12, {n(_e['sweep'])} of the {n(_e['claims'])} Equal claims shown false are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
+           f"On our field of Dec 12, {n(_e['sweep'])} of the {n(_e['claims'])} Equal claims shown false are one automatic sweep of small yes-or-no checks. Without it there are {n(_e['other'])}, against {n(_n['other'])} for Not equal.")
 assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: rewrite champ_say'
 # chapter 5: each line of attack on the tug of war page's field (Dec 12), as its video counts them: in play = open, blocked, or proved and under an open claim
 def under(side):   # results (proofs, and a few answered questions) directly under a claim that was still open: the ends of the field's lines (RESEARCH.md F9.9)
@@ -100,7 +100,7 @@ champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' met
              f"The direct attack on circuits has {n(dn)}, about {dq}% in play; faster algorithms for Equal, {n(fn)}, about {fq}%. "
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.7, F9.8
 play_say = (f"<b>Correction, Dec 29.</b> The video {'used to put' if RECUT else 'puts'} 88%, 35% and 37% in play (0:31, 0:46, 1:48), and {'said' if RECUT else 'says'} nothing open rests on the rest. That left out results that hold up a weaker open claim. "
-            f"For part of Dec 29 this page said 97%, 83% and 60%. Also wrong: {LAG}. {'The video here now is the corrected one.' if RECUT else SOON + ' At 1:36 the video says a third of the claims on Equal\'s main line are withdrawn. That doesn\'t mean they failed: on 554 of those 832, the record shows no try.'}")
+            f"For part of Dec 29 this page said 83% for the direct attack and 60% for faster algorithms. Also wrong: {LAG}. {'The video here now is the corrected one.' if RECUT else SOON + ' At 1:36 the video says a third of the claims on Equal\'s main line are withdrawn. That doesn\'t mean they failed: on 554 of those 832, the record shows no try.'}")
 def above(side):   # results with any open claim above them, near or far
     return sum(FD['cats'][r[0]] in ('endzone', 'stands') and r[2] > 0 for r in FD['sides'][side]['rows'])
 OLD = {'-1': (619, 3617), '1': (1092, 6267)}   # what the two-minute video's cut of Dec 29 drew: open claims, end zone
