@@ -686,12 +686,15 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   the open claims with the most results directly under them are Equal's (405 and 393; Not equal's largest is 112). **Corrected Dec 29** from 7,011 and 3,732 (F9.11). [data]
 - F9.11 What the Dec 12 map got wrong, found Dec 29. OpenGoat's map file of that day is stamped 19:36 UTC, but no claim on it was filed after 12:47 UTC and none was settled after 12:56, on either
   side: it shows the record at 12:56 UTC (4:56am PT). And it ran behind the task pages. All 2,831 claims it calls open or blocked were looked up one by one (`pipeline/fix_tug_status.py`,
-  `tour/status_1212.csv`). A claim counts as closed when its page has a dated verdict (proved or refuted) or a dated conclusion by 12:56 UTC. Of the 619 it calls open for Equal, 451 had closed
+  `tour/status_1212.csv`). A claim counts as closed when its page has a dated verdict (proved or refuted) or a dated conclusion by 12:56 UTC. Together 806 of its 1,711 open
+  claims had closed, and 905 were still open, 198 of them with no closing date. Of the 619 it calls open for Equal, 451 had closed
   (235 proved, 211 answered, 5 refuted); of Not equal's 1,092, 355 had (233, 113, 9). All 1,120 it calls blocked (976 and 144) had been closed without a result: dead, not needed or superseded.
   Another 23 and 175 open claims are moot or split up now, with no date; they are counted as open. If all of them had closed by then, the pull would be about 32 and 115 instead of 38 and 170, and the results directly under an open claim 3,065 and 6,299;
   the shares in play (F9.7) and the results with any open claim above them would move by less than one point. The
   closings have 117 and 105 different parents, and come in two waves: answers late on Dec 11, proofs in the last three hours. At least 14 and 28 claims filed by then weren't on the map (7 of the 14 were filed in its last ten seconds). That is a floor: a claim filed and closed again
   quickly may be on no map we have. [data]
+- F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
+  map wasn't checked against the task pages, so both are probably too high, for the same reason (F9.11). [data, not recounted]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC
   (projects/pnp/tug1/data.json on the site, program `gct`). The two attacks that replaced the old programs have no line for it, and none of the 354 titles
   appears on the Dec 12 map word for word. So "no line of its own" is true only of the new map: say what the first one held. Work on the permanent and
