@@ -236,7 +236,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   with Not equal's claims lit rung by rung, the barriers on the map, and one claim that asks for both of the 1975 worlds (RESEARCH.md F10.1 to F10.3).
   The rung counts are "at least", on screen too: 10,174 of 12,332 statements could be read. Comments here and on the site no longer quote anyone's notes.
   6:20am: chapter 5 has its pass; chapter 2 is up as site PR 97. Merge order: 88 (its recheck is pending), 91, 95, 97.
-  Next: the reviews of 88 and 97, then the merges; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
+  6:33am: "The tug of war" is live (site PR 88), and joelisjoel.org/pnp opens the project page. Checked on desktop and iPhone 13. The other three are
+  restacked on it and wait for their passes at the new versions.
+  Next: the re-passes of 91, 95 and 97, then the merges, one at a time; chapters 3, 4 and 1; the record's refresh from 11:13am PT; Wednesday's daily and rope
   after midnight. Blocked: nothing.
 - Tue Dec 29, 5:31am PT, iteration 32: chapter 5 is re-cut on the field, with its new title, "Each side's best shot" (`tourvid/v5`, 2:19, was 3:15).
   Each line of attack lights up where its claims stand on the tug of war page's own field. What that shows, and the old charts didn't: nearly nine in
