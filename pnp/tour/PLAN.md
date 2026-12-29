@@ -200,6 +200,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     one piece" (Michigan is in two; RESEARCH.md F8.1); "Integer programming" is "0-1 integer programming" on Karp's list; the music between lines
     2 LU under the voice (now 0.9 under, loudest at the section change at 0:36). The page's own wording is fixed in `pages/tour.html`.
 
+18b. With the rope update of Tue Dec 29 (it gets a Quality pass anyway): in the site's `_data/home.yml`, the tug of war's date line "live since Dec 27"
+    becomes "counting since Dec 27". The count starts that day; the rope itself went up on Dec 28 (Quality's note).
+
 ## Log (newest first)
 
 - Mon Dec 28, 5:50pm PT, iteration 29: the tour has a front door, "Three colors, a million dollars": P vs NP in two minutes (2:03), told with one
