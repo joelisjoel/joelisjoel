@@ -238,6 +238,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     render, Quality; then the rope update with its new wording, one pull request, live check. Blocked: nothing.
   - The tour's Share menu now tags links the house way (web style 20261228c: `utm_source`, `utm_medium=share`, `utm_campaign` = the video's
     file name). Goes out with the same pull request, through `site_tour.py`.
+  - The pull request changes a template other projects share (`_includes/versions.html`), so it needs Ops' OK as well as Quality's pass.
+    Its description names the setting (`versions_index: after`, off unless an item sets it) and the pages compared before and after:
+    Riemann, Riemann for High School, Thought Balloons and Left to Solve are the same but for white space; every other page is identical.
 - Mon Dec 28, 5:50pm PT, iteration 29: the tour has a front door, "Three colors, a million dollars": P vs NP in two minutes (2:03), told with one
   real puzzle, coloring the US map with three colors. Live 6:02pm PT (site PR 62, Quality PASS at af1dbb6; live files match, plays on desktop and phone).
   Quality checked the map facts with a third method of its own and agreed on every one.
