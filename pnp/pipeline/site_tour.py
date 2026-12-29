@@ -66,7 +66,7 @@ own = 'by our own score of effort and promise. It isn\'t a probability.'
 # The correction of Dec 29 (tour/AUDIT.md, pipeline/fix_tug_status.py): statuses on the Dec 12 field come from each claim's own page. RECUT = the re-cut videos are on the site.
 RECUT = True
 LAG = "OpenGoat's map called many claims open that had already closed on their own pages"
-HOW = '<a href="/projects/pnp/tug/#field">How sure is that?</a>'   # the tug of war page's notice has the range
+HOW = '<a href="/projects/pnp/tug/#fix">How sure is that?</a>'   # the tug of war page's notice has the range
 SOON = 'A corrected video is on the way.'
 FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
 _ce, _cn = FD['sides']['-1']['count'], FD['sides']['1']['count']; assert FD['generated_at'].startswith('2026-12-12T12:56'), 'the field is not the corrected one'
