@@ -17,7 +17,7 @@ RUNGS = {
     'monotone': r'(?i:\bmonotone\b)' + CIRC + r'|(?i:\bcircuits?\b[^.;]{0,30}\bmonotone\b)|(?i:\bNOT[- ]?free\b)|(?i:slice function)|MONOTONE-CLIQUE',
     'counting': r'\bAC\^?0\s*\[|\bACC\^?0?\b|\bACC⁰|(?i:\bmod[- _]?\w{1,2}[- ]gates?\b)|(?i:\b(?:parity|counting) gates?\b)|\bAC0 with MOD',
     'majority': r'\bTC\^?0\b|\bTC⁰|(?i:\bthreshold (?:gates?|circuits?|formulas?|of threshold))|(?i:\bmajority (?:gates?|circuits?))|(?i:linear threshold)|\bLTFs?\b',
-    'formula': r'\bNC\^?1\b|(?i:\bformula (?:size|leaf|leaves|depth|complexity|lower bound))|(?i:\bde ?morgan)|Khrapchenko|(?i:\bformula(?:s|e)?\b[^.;]{0,30}\b(?:leaves|leaf|floor)\b)|\bKRW\b',
+    'formula': r'\bNC\^?1\b|(?i:\bformula (?:size|leaf|leaves|depth|complexity|lower bound))|(?i:\bde ?morgan formula)|\bDMFormula\b|Defs/DeMorganFormula|Khrapchenko|(?i:\bformula(?:s|e)?\b[^.;]{0,30}\b(?:leaves|leaf|floor)\b)|\bKRW\b',
     'ordinary': r'\bP/poly\b|(?<![-\w])SIZE\b|(?i:\bgate elimination\b)|(?i:\bgeneral circuits?\b)|(?i:\bfan-?in[- ](?:two|2)\b)(?![^.;]{0,30}(?:NOT[- ]?free|monotone))' + CIRC + r'|(?i:\btwo-input gates?\b)|(?i:(?<!monotone )\bcircuit (?:size|complexity)\b)',
 }
 BARRIERS = {
@@ -25,11 +25,17 @@ BARRIERS = {
     'natural': r'(?i:natural proof|naturali[sz]|natural property)|RAZBOROV-RUDICH|Razborov-Rudich',
     'algebrization': r'(?i:algebri[sz])',
 }
+# What a rung leaves out. Shallow: circuits of sums and products, which are algebra's. Ordinary: a fan-in-two circuit or a circuit size said of a circuit
+# without NOT gates, unless the same statement also names ordinary circuits outright (P/poly, SIZE, "general circuit", gate elimination).
+NOT_SHALLOW = re.compile(r'(?i)arithmetic circuit|sigma-pi|\blinear circuit|homogeneous depth')
+WEAK = re.compile(r'(?i)\bmonotone|\bNOT[- ]?free\b|AND/OR(?!/NOT)|\{and, or\}|\bAND and OR gates only')
+OUTRIGHT = re.compile(r'\bP/poly\b|(?<![-\w])SIZE\b|(?i:\bgate elimination\b)|(?i:\bgeneral circuits?\b)')
 LIVE = {'field', 'endzone', 'parked'}
-def pick(rx): R = re.compile(rx); return [k for k, i in enumerate(ids) if R.search(A['titles'].get(i, ''))]
+def keep(name, t): return not (name == 'shallow' and NOT_SHALLOW.search(t)) and not (name == 'ordinary' and WEAK.search(t) and not OUTRIGHT.search(t))
+def pick(name, rx): R = re.compile(rx); return [k for k, i in enumerate(ids) if R.search(t := A['titles'].get(i, '')) and keep(name, t)]
 out = {'record': A['generated_at'], 'read': sum(i in A['titles'] for i in ids), 'of': len(ids)}
 for name, G in (('rungs', RUNGS), ('barriers', BARRIERS)):
-    out[name] = {k: {'at': (u := pick(rx)), 'n': len(u), 'play': sum(F['cats'][rows[j][0]] in LIVE for j in u)} for k, rx in G.items()}
+    out[name] = {k: {'at': (u := pick(k, rx)), 'n': len(u), 'play': sum(F['cats'][rows[j][0]] in LIVE for j in u)} for k, rx in G.items()}
 json.dump(out, open(sys.argv[3], 'w'), separators=(',', ':'))
 for name in ('rungs', 'barriers'):
     for k, v in out[name].items():

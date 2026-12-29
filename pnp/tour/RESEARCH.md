@@ -676,10 +676,12 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 ## 10. Chapter 2 on the field: rungs and barriers (Dec 29)
 
-- F10.1 Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 91, 42 in play; circuits with
-  no NOT gates 89, 21 in play; circuits that count (AC0[p], ACC0) 42, 29 in play; majority or threshold gates 76, 11 in play; formulas 256, 66 in
-  play; ordinary circuits 161, 82 in play. A claim that names two kinds counts on both; 10,174 of the 12,332 statements are on the page, each cut at
-  180 characters, so every count is "at least". Counted by `pipeline/tug_rungs.py`, whose header gives the patterns. [data]
+- F10.1 Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 41 in play; circuits with
+  no NOT gates 89, 21 in play; circuits that count (AC0[p], ACC0) 42, 29 in play; majority or threshold gates 76, 11 in play; formulas 261, 73 in
+  play; ordinary circuits 130, 76 in play. A claim that names two kinds counts on both; 10,174 of the 12,332 statements are on the page, each cut at
+  180 characters, so every count is "at least". Counted by `pipeline/tug_rungs.py`, whose header gives the patterns. Recounted later on Dec 29, after
+  Quality's sample: algebra's circuits no longer count as shallow, nor circuits without NOT gates as ordinary, unless ordinary ones are named too
+  (before: 91, 256 and 161). [data]
 - F10.2 Not equal's claims that name a barrier, on Dec 12: relativization 33, natural proofs 23, algebrization 3 (same script): 59 claims in all, none of them on two barriers. Each barrier has a
   claim of its own that asks for it "as theorems of ours": og-a7f3a6d600e5, og-ce1556c2c5a8 and og-b323cfa9acab. [data]
 - F10.3 The two worlds of Baker, Gill and Solovay (F2.16), proved in OpenGoat's record with a machine-checked proof each. A world where P = NP: Nov 22,

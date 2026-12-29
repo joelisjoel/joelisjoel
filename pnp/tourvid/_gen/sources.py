@@ -40,7 +40,7 @@ MARKS = {'v2': [
     'The long search (0:20): 2,398 claims on Equal\'s side that follow the line "a faster algorithm" (F9.7), lit in the record\'s order.',
     'Two bars that meet (0:32): a diagram, not a measurement. Across = how close to the best answer a fast method for Set Cover always gets; the line = about ln n times the best (F2.8).',
     'Line of three points (0:41): Scott Aaronson\'s own stated confidence, on a scale from 90% to 100% (F2.15).',
-    'The ladder (0:55 to 1:26): each row = one kind of circuit, weakest at the bottom; its number = Not equal\'s claims that name it, at least: 10,174 of its 12,332 statements could be read, each cut at 180 characters. Shallow 91, no NOT gates 89, circuits that count 42, majority gates 76, formulas 256, ordinary circuits 161 (F10.1). "Open" = no such limit is proved for a problem in NP.',
+    'The ladder (0:55 to 1:26): each row = one kind of circuit, weakest at the bottom; its number = Not equal\'s claims that name it, at least: 10,174 of its 12,332 statements could be read, each cut at 180 characters. Shallow 78, no NOT gates 89, circuits that count 42, majority gates 76, formulas 261, ordinary circuits 130 (F10.1). "Open" = no such limit is proved for a problem in NP.',
     'The barriers (1:26, 1:53): claims that name each one, at least (same reading): relativization 33, natural proofs 23, algebrization 3 (F10.2).',
     'Lines from one claim (1:33): to the 25 claims it names. Red = proved, amber = not (F10.3).'],
  'v5': [
