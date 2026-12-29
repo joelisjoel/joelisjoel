@@ -10,6 +10,5 @@ export default { draw(g, s) {
     'Quotes and outside facts are dated and sourced in the notes. Counts of steps measure effort, not odds.',
     'An independent review, not made by OpenGoat.',
     'Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
-    'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',
   ].forEach((r, i) => g.text(r, W / 2, 560 + i * 50, { size: 28, font: 'sans', color: C.muted, alpha: easeOut(seg(s.t, 0.5 + i * 0.1, 1.2 + i * 0.1)) }));
 } };

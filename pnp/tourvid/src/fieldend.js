@@ -12,7 +12,7 @@ export function fieldEnd({ kicker, title, next, still = 'P vs NP is still open.'
     g.text('joelisjoel.org/pnp', W / 2, 428, { size: 60, font: 'mono', weight: 700, color: C.amber, alpha: a });
     say('Explore the map  ·  Watch the series', 512, { size: 44, weight: 700, color: C.fg, alpha: f(0) }); say(next || still, 598, { size: 40, color: C.muted, alpha: f(1) });
     [`Record: OpenGoat's public data (opengoat.com/pnp), a project by Ami & Lior, as of ${record}. Field: Dec 12.`, 'An independent explainer, not made by OpenGoat. Outside facts are dated and sourced in the tour notes.',
-      'Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).', 'Strings: VSCO 2 Community Edition by Versilian Studios (CC0). Double bass: D. Smolken (CC0).',
+      'Piano: Salamander Grand Piano by Alexander Holm (CC BY 3.0).',
     ].forEach((r, i) => say(r, 748 + i * 46, { size: 28, color: C.muted, alpha: f(i + 1) }));
   } };
 }
