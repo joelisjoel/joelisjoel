@@ -135,7 +135,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - 2 "The case for not equal" → "Why most experts say not equal" (RESEARCH.md 2a, the polls)
     - 3 "The case for equal" → "Why Knuth came to believe they're equal" (F3.7; keep his own limits on it in the first minute)
     - 4 "How the styles differ" → "Same question, opposite ways of thinking"
-    - 5 "The champion lines" → "Each side's best shot"
+    - 5 "The champion lines" → "Each side's best shot": made Dec 29
     - 6 "What to watch" → "What would answer it?": made Dec 28 (site PR 59). Chapter 5's end card still names the old title until its next cut. (Not "settle": the tug of war page uses "settled" for OpenGoat's finished tasks)
     - Chapter 0's next cut waits for the rope's first full week (Jan 3), so it can show a week instead of a day.
     - The review, "Is OpenGoat getting closer?", is already a question.
@@ -231,6 +231,16 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 5:31am PT, iteration 32: chapter 5 is re-cut on the field, with its new title, "Each side's best shot" (`tourvid/v5`, 2:19, was 3:15).
+  Each line of attack lights up where its claims stand on the tug of war page's own field. What that shows, and the old charts didn't: nearly nine in
+  ten of the claims on Williams' method are still in play, about one in three on the direct attack, and 6 of 147 on "it exists, but nobody will find it"
+  (RESEARCH.md F9.7). The tour page's section quotes the same counts. New shared code: `src/fieldkit.js` (drawing helpers for the dailies and the chapters).
+  A correction found on the way: our videos and the tour page said geometric complexity theory "has no line of its own". That is true of the map since Dec 7,
+  but OpenGoat's first map had a whole program for it, 354 claims (RESEARCH.md F9.8). Chapter 5 and the page now say both. The review video
+  (`tourvid/v8`, 1:02 or so, line b4) still says only the first half: fix it at its next cut. The page has a dated correction beside it.
+  Also done since 4:50am: chapter 6 has its new ending (site PR 91, on top of PR 88); PR 88 took in the home page's new What's new format;
+  Wednesday's daily is rebuilt on the field and waits for the day's numbers.
+  Next: the reviews of PR 88 and PR 91; chapter 5's site draft; chapter 2 (script and scenes drafted: Not equal's claims by the rung of the ladder and the barrier they name, `pipeline/tug_rungs.py`); then 3, 4 and 1; after midnight, Wednesday's rope and daily. Blocked: nothing.
 - Tue Dec 29, 4:28am PT: a change of plan from Joel's note on the two-minute video, "Three colors, a million dollars": a solid intro to
   P vs NP, but it doesn't show the tug of war or the recent moves, and its opening shot should name P vs NP. Redo with the visualization as
   the focal point: a huge unsolved problem; unsettled arguments on both sides; data arts shows the argument and the people behind

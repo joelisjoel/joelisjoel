@@ -45,7 +45,7 @@ people.sort(key=lambda p: -(len(p['eq']) + len(p['ne'])))
 out = {'source': "OpenGoat's record of Dec 12, 2026, as joelisjoel.org/projects/pnp/tug/ shows it", 'generated_at': A['generated_at'], 'cats': A['cats'],
        'sides': {s: {'ids': None, 'rows': A['sides'][s]['rows'], 'count': A['sides'][s]['count'], 'pull': A['sides'][s]['pull']} for s in A['sides']},
        'read': dict(read), 'cites': {s: len(cites[s]) for s in cites}, 'cite': {s: [[k, first[s][k]] for k in sorted(cites[s])] for s in cites}, 'years': [min(years), max(years)], 'min': MIN, 'people': people,
-       'ideas': {k: IDEAS[k] for k in ('williams', 'exist', 'direct', 'pcx', 'alg', 'fastalg')}}
+       'ideas': {k: IDEAS[k] for k in ('williams', 'exist', 'direct', 'pcx', 'alg', 'fastalg', 'meta', 'gct')}}
 for s in out['sides']: del out['sides'][s]['ids']
 lead = lambda s: max((r for r in enumerate(A['sides'][s]['rows']) if A['cats'][r[1][0]] == 'field'), key=lambda r: r[1][3])
 out['lead'] = {s: {'k': lead(s)[0], 'id': A['sides'][s]['ids'][lead(s)[0]], 'title': A['titles'][A['sides'][s]['ids'][lead(s)[0]]],

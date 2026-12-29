@@ -74,17 +74,20 @@ else:
 per100 = lambda S: f"{100 * S['counts']['refuted'] / (S['counts']['proved'] + S['counts']['refuted']):.1f} in 100"   # of settled steps, as in chapter 4's video
 false_say = (f"By {MAP_DAY}, {n(E['counts']['refuted'])} of Equal's steps had been shown false and {n(E['counts']['proved'])} proved: {per100(E)} were false. "
              f"For Not equal it was {n(N['counts']['refuted'])} and {n(N['counts']['proved'])}: {per100(N)}.")   # not "settled": the tug of war page uses that in OpenGoat's wider sense
-NAME = {'williams': "Williams' method, which turns faster algorithms into proofs of hardness", 'direct': 'direct circuit bounds', 'fastalg': 'faster algorithms for Equal',
-        'alg': 'algebraic circuits', 'pcx': 'proof complexity', 'meta': 'meta-complexity', 'exist': 'proofs that a method exists', 'gct': 'geometric complexity theory'}
-top = sorted(CHAMP, key=lambda k: -CHAMP[k]['counts'].get('proved', 0))[:3]; pr = [n(CHAMP[k]['counts']['proved']) for k in top]
 assert CHAMP['gct']['lines'] == 0, 'geometric complexity theory now has a line: rewrite champ_say'
-champ_say = (f"OpenGoat's fleet has proved most on {NAME[top[0]]}: {pr[0]} steps by {MAP_DAY}. Next come {NAME[top[1]]} ({pr[1]}) and {NAME[top[2]]} ({pr[2]}). "
-             "Geometric complexity theory, its co-founder's pick in 2012, has no line of its own.")
+# chapter 5: each line of attack on the tug of war page's field (Dec 12), as its video counts them: in play = open, blocked, or proved and under an open claim
+FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
+def line(key, side):
+    z = [FD['cats'][FD['sides'][side]['rows'][j][0]] for j in FD['ideas'][key]]
+    return len(z), round(100 * sum(c in ('field', 'endzone', 'parked') for c in z) / len(z))
+(wn, wp), (dn, dp), (fn, fp) = line('williams', '1'), line('direct', '1'), line('fastalg', '-1')
+champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' method, which turns faster algorithms into proofs of hardness: {n(wn)}, with {wp}% still in play. "
+             f"The direct attack on circuits has {n(dn)}, with {dp}% in play; faster algorithms for Equal, {n(fn)}, with {fp}%. "
+             "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.8
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
 flag_say = f"OpenGoat's record has a field named breakthrough. It was still empty on {day(T['generated_at'])}."
 
 # the start video's field: the tug of war page's record of Dec 12, and who its claims cite (pipeline/build_tug_people.py)
-FD = json.loads(rd('tourvid', 'data', 'field_1212.json')); FN = sum(sum(FD['sides'][k]['count'].values()) for k in ('-1', '1'))
 assert len(FD['people']) == 24 and all(len(p['eq']) + len(p['ne']) >= FD['min'] for p in FD['people']), 'the list of names changed: reword the start section'
 
 # ---- the chapters: the video first, then the words beside it ----------------------------------------------------------

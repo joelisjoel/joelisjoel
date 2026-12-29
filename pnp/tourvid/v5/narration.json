@@ -23,12 +23,13 @@
     },
     {
      "id": "a1",
-     "text": "If P vs NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one.",
-     "say": "If P versus NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one."
+     "text": "P vs NP is unsolved. But when experts say how it might fall, the same few lines of attack keep coming up.",
+     "say": "P versus NP is unsolved. But when experts say how it might fall, the same few lines of attack keep coming up."
     },
     {
      "id": "a2",
-     "text": "Here are eight that experts name in their writing and in the polls. Six aim at not equal, two at equal."
+     "text": "So let's light them up, one at a time, on a map of 25,000 claims.",
+     "say": "So let's light them up, one at a time, on a map of twenty-five thousand claims."
     }
    ]
   },
@@ -39,38 +40,37 @@
    "lines": [
     {
      "id": "b1",
-     "text": "One: Williams' algorithmic method, turning faster algorithms into lower bounds. Its best result reaches problems far bigger than NP."
+     "text": "First, Ryan Williams' method. Find a faster program for one problem, and it proves a limit on another. Richard Lipton called it the best chance."
     },
     {
      "id": "b2",
-     "text": "Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance."
+     "text": "Close to 3,000 claims follow it. And look where they are. Almost nine in ten are still in play.",
+     "say": "Close to three thousand claims follow it. And look where they are. Almost nine in ten are still in play.",
+     "hold": 1.5
     },
     {
      "id": "b3",
-     "text": "Two: direct attacks on circuits and formulas, rung by rung. Timothy Gowers, in the 2012 poll, called a direct attack still the best way to go."
+     "text": "Second, a direct attack. Show that simple circuits fail, then stronger ones, rung by rung. Timothy Gowers called that still the best way to go."
     },
     {
      "id": "b4",
-     "text": "Three: geometric complexity theory. It uses algebraic geometry and symmetry. The aim: show that the permanent is no small determinant. One of its founders, in the 2012 poll: the technique will be GCT."
+     "text": "It has almost as many claims. But two in three are in the stands: settled or dropped, with nothing open resting on them.",
+     "hold": 1.0
     },
     {
      "id": "b5",
-     "text": "Its simplest tools were ruled out in 2016, and this year's claimed algebraic breakthrough came without it."
+     "text": "Third, win the algebra version first. In November, AI systems posted proofs of exactly that, VP ≠ VNP. People are still checking them. Whether it helps with P vs NP is open.",
+     "say": "Third, win the algebra version first. In November, AI systems posted proofs of exactly that, V P does not equal V N P. People are still checking them. Whether it helps with P versus NP is open."
     },
     {
      "id": "b6",
-     "text": "Four: algebraic circuits first, then ordinary ones. VP ≠ VNP is now claimed and checked in Lean, with human review under way. The question is whether its method carries over.",
-     "say": "Four: algebraic circuits first, then ordinary ones. V P does not equal V N P is now claimed and checked in Lean, with human review under way. The question is whether its method carries over."
+     "text": "Fourth, show that some true statements have no short proof. That's known for weak proof systems, and open for ordinary ones."
     },
     {
      "id": "b7",
-     "text": "Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs.",
-     "hold": 2.0
-    },
-    {
-     "id": "b8",
-     "text": "Six: meta-complexity and hardness magnification, where tiny lower bounds for the right problems would give huge ones.",
-     "hold": 2.0
+     "text": "And one is missing. In 2012, a founder of geometric complexity theory said that would be the technique. OpenGoat's first map had 354 claims on it. This one has no line.",
+     "say": "And one is missing. In twenty twelve, a founder of geometric complexity theory said that would be the technique. Open Goat's first map had three hundred and fifty-four claims on it. This one has no line.",
+     "hold": 0.5
     }
    ]
   },
@@ -81,34 +81,24 @@
    "lines": [
     {
      "id": "c1",
-     "text": "For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path Knuth expects, a fast method proved to exist but never found.",
-     "say": "For equal, seven: faster algorithms, aimed at every NP problem at once. And eight: existence without construction, the path [Knuth](/kənˈuːθ/) expects, a fast method proved to exist but never found."
+     "text": "For equal, the main line is a faster algorithm. Solve one problem like SAT fast enough, and every problem in NP falls with it. But a third of its claims are withdrawn."
+    },
+    {
+     "id": "c2",
+     "text": "Donald Knuth expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play.",
+     "say": "Donald [Knuth](/kənˈuːθ/) expects something stranger: a fast method that exists, but that nobody will ever find. Few claims go that way, and almost none are still in play."
     }
    ]
   },
   {
    "id": "c3",
-   "title": "Where the fleet works",
+   "title": "Side by side",
    "n": 3,
    "lines": [
     {
      "id": "d1",
-     "text": "Now compare where OpenGoat's fleet puts its effort, by checked steps on each line.",
-     "say": "Now compare where Open Goat's fleet puts its effort, by checked steps on each line."
-    },
-    {
-     "id": "d2",
-     "text": "Williams' method leads, with about 3,500. Direct circuit bounds have about 2,800, and faster algorithms for equal about 1,800.",
-     "hold": 2.0
-    },
-    {
-     "id": "d3",
-     "text": "Geometric complexity theory, the line its co-founder expects to win, has no line of its own.",
-     "hold": 2.0
-    },
-    {
-     "id": "d4",
-     "text": "Remember, these counts measure effort, not how close a line is to a proof."
+     "text": "So here they are, side by side. Bright is still in play. It shows where the work is, not which line will win.",
+     "hold": 1.0
     }
    ]
   },
@@ -119,23 +109,13 @@
    "lines": [
     {
      "id": "e1",
-     "text": "So when? In the 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.",
-     "hold": 2.0
+     "text": "And when? In a 2019 poll, 84 of 124 people guessed before 2100. Peter Shor said nobody can see more than 30 years ahead.",
+     "say": "And when? In a twenty nineteen poll, eighty-four of a hundred and twenty-four people guessed before twenty-one hundred. Peter Shor said nobody can see more than thirty years ahead."
     },
     {
-     "id": "e2",
-     "text": "This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far.",
-     "say": "This November, [Aaronson](/ˈɛɹənsən/) wrote: I now feel in my bones, for the first time ever, that a proof of P does not equal NP is not far."
-    },
-    {
-     "id": "e3",
-     "text": "In June, before the autumn's results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow's lifetime, by people or machines.",
-     "say": "In June, before the autumn's results, [Fortnow](/fˈɔːɹtnaʊ/) said we do not even have a viable approach, and did not expect to see a proof in [Fortnow](/fˈɔːɹtnaʊ/)'s lifetime, by people or machines.",
-     "hold": 2.0
-    },
-    {
-     "id": "e4",
-     "text": "Peter Shor said it best: I think nobody can see more than 30 years in the future."
+     "id": "f1",
+     "text": "Explore every line yourself, at joelisjoel.org/pnp. Next: what would answer it?",
+     "say": "Explore every line yourself, at joel is joel dot org, slash P N P. Next: what would answer it?"
     }
    ]
   }

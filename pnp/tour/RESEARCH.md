@@ -662,6 +662,31 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   evidence for either answer. [data]
 - F9.6 From Dec 13, 7:16am PT to midnight PT on Dec 29, OpenGoat's log added 194,996 tasks. Settled on Dec 27 and 28, Pacific: Equal 7,092, Not equal
   6,595. Counted from the log for the daily video of Dec 29 (`tourvid/data/d1229.json`). [data]
+- F9.7 Where each line of attack stands on Dec 12, by the page's own zones. In play = open, blocked, or proved and resting under an open claim; in the
+  stands = everything else (proved with nothing open resting on it, refuted or withdrawn). Williams' method: 2,813 claims, 2,484 in play (88%). Direct
+  circuit and formula bounds: 2,746, 960 in play (35%). Algebraic circuits: 789, 340 in play. Proof complexity: 716, 411 in play. Meta-complexity: 95, 43
+  in play. Geometric complexity theory: no line, and no Not equal claim whose statement on the page names it (each is cut at 180 characters). For Equal:
+  faster algorithms 2,398, 884 in play (37%), 832 withdrawn (35%); existence without construction 147, 6 in play (4%), all six blocked. Together these lines hold 7,159 of
+  Not equal's 12,332 claims and 2,545 of Equal's 13,224; the rest belong to lines no expert names in our sources. A claim belongs to a line by our reading of the line's own title
+  (`CHAMPS` in `pipeline/build_tour_data.py`). [data]
+- F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC
+  (projects/pnp/tug1/data.json on the site, program `gct`). The two attacks that replaced the old programs have no line for it, and none of the 354 titles
+  appears on the Dec 12 map word for word. So "no line of its own" is true only of the new map: say what the first one held. Work on the permanent and
+  the determinant, its usual ground, goes on under algebraic circuits (F9.7). [data]
+
+## 10. Chapter 2 on the field: rungs and barriers (Dec 29)
+
+- F10.1 Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 91, 42 in play; circuits with
+  no NOT gates 89, 21 in play; circuits that count (AC0[p], ACC0) 42, 29 in play; majority or threshold gates 76, 11 in play; formulas 256, 66 in
+  play; ordinary circuits 161, 82 in play. A claim that names two kinds counts on both; 10,174 of the 12,332 statements are on the page, each cut at
+  180 characters, so every count is "at least". Counted by `pipeline/tug_rungs.py`, whose header gives the patterns. [data]
+- F10.2 Not equal's claims that name a barrier, on Dec 12: relativization 33, natural proofs 23, algebrization 3 (same script). Each barrier has a
+  claim of its own that asks for it "as theorems of ours": og-a7f3a6d600e5, og-ce1556c2c5a8 and og-b323cfa9acab. [data]
+- F10.3 The two worlds of Baker, Gill and Solovay (F2.16), proved in OpenGoat's record with a machine-checked proof each. A world where P = NP: Nov 22,
+  2026, 5:50am PT, on the first map ([478a0a2c4165](https://opengoat.com/c/pnp/t/478a0a2c4165.json), state "verified", result "proved"). A world where
+  they differ: Dec 8, 4:00am PT ([f89c849161f6](https://opengoat.com/c/pnp/t/f89c849161f6.json), "Proved, checked in house"). On the Dec 12 map
+  the claim that asks for both names 25 others (18 proved, 5 open, 1 blocked, 1 withdrawn); the second attack's own version of the equal world was still open there (og-8cef2362331a), and was closed
+  on Dec 13 by pointing to the first map's proof. Both are known theorems of 1975, not new mathematics. [data; read on Dec 29]
 
 ## Numbers the page computes
 
