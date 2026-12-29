@@ -129,7 +129,38 @@ def d1231(D):   # one refuted claim whose idea is right: a missing pair of brack
         'Lines (d2): from the question to the claims filed under it. Times are the tasks\' own, Pacific.',
         'Two bars: one length scale, tasks settled by a proof and by a refutation since Sunday.',
     ]}
-DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231}
+def d0101(D):   # the year around P vs NP, and OpenGoat's first weeks (pipeline/daily_year.py)
+    first, last = D['series'][0], D['series'][-1]; k = round(last[1] / 1000); assert 290 < k < 340 and D['events'][2][0] == '2026-11-22'
+    return {'title': 'What did 2026 add up to?', 'day': 'Fri, Jan 1, 2027', 'hold': ['b3', 'd1'], 'chapters': [
+      ('c0', 'Still unsolved', [None,
+        ('a1', "P vs NP began 2026 unsolved, and it ends 2026 unsolved. Nobody has shown that finding an answer is as easy as checking one, or that it isn't. But a lot moved around it.",
+         'tour/RESEARCH.md F0.1: no accepted proof either way; looked at again on Dec 29 and before publishing.')]),
+      ('c1', 'The year next door', [
+        ('b1', "Here is the year. In October, two old records fell. Two researchers, with a key idea from an AI model, sped up puzzles that had stood still for half a century.",
+         'F0.9: Virginia Vassilevska Williams and Josh Alman, Oct 5: 3SUM in O(n^1.9992) and all-pairs shortest paths in O(n^2.9995). "Both broke half-century-old conjectures" (Aaronson, Oct 7).'),
+        ('b2', "The same month, two AI labs claimed a faster way to solve SAT, a puzzle that could settle P vs NP. Faster than many experts thought possible, but nowhere near fast enough to settle it.",
+         'F0.7: preprints by OpenAI and Anthropic, late October, claiming to refute the Exponential Time Hypothesis: 3-SAT in 2^O(n log log n / √log n). Still far from polynomial time.'),
+        ('b3', "And in November, the same two labs claimed to have settled a cousin of P vs NP, about formulas. Even if it holds, the big question stays open.",
+         'F0.10, F0.11 and F0.13: VP ≠ VNP, Nov 23, with Lean proofs; no human check was reported by Nov 24. VP ≠ VNP is not known to imply P ≠ NP. The date of the last look is on screen.')]),
+      ('c2', 'The record next to it', [
+        ('c1', "That same week, OpenGoat's public record began. Its AI agents argue both answers, one small claim at a time. Here are six days of December on our map, filling up.",
+         "The record's first articles are from Nov 22 (F7.11). The replay is the tug of war page's own, Dec 7 to Dec 12, from OpenGoat's record."),
+        ('c2', f"By its own count, OpenGoat has now checked about {k} thousand claims, up from {round(first[1] / 1000)} thousand in late November.",
+         f"OpenGoat's own totals, one point for each of our {len(D['series'])} readings: {n(first[1])} checked on Nov 25, Pacific, and {n(last[1])} at the last reading. The total counts every program, and it includes claims that repeat one another."),
+        ('c3', "But more isn't the same as closer. Experts name milestones on the way to an answer. We looked for them in OpenGoat's articles, and found none.",
+         "F7.11 and section 6: NEXP not in P/poly, NP not in ACC0, strong lower bounds for Frege proofs, and whether MCSP is NP-hard. Looked for in the titles and summaries of the record's articles; looked at again before publishing.")]),
+      ('c3', 'How near?', [
+        ('d1', "So is an answer near? Experts don't agree. One now feels a proof is not far. Another always gives the same answer: fifty years.",
+         'F5.2: Scott Aaronson, Nov 25, 2026: "I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far." F5.3: Lance Fortnow, 2019 poll: "It\'s a Poisson distribution so I\'ll always say 50 years in the future."'),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which ideas get the most work?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field: the tug of war page's own, OpenGoat's record of Dec 12; in the replay, Dec 7 to Dec 12. One mark = one claim; blue = Equal, red = Not equal. Every mark is explained in v9/sources.md.",
+        'The year: one line, January to December, to scale. A tick = an outside result on the day it was posted (late October for SAT, drawn at the end of the month). Amber = the one the voice is on.',
+        "The curve: OpenGoat's own total of checked claims, one dot for each reading we saved; straight lines between them.",
+        'The milestones: four results experts name as steps on the way. Hollow = not in the record.',
+        'Two quotes, with their speakers and dates.',
+    ]}
+DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
 NOTES = {'d1229': lambda D: {
     'blurb': 'Every task added since December 13, traced to its side.',
@@ -139,7 +170,10 @@ NOTES = {'d1229': lambda D: {
     'more': f"The lemma: count the switches that are on, and flipping any one of them turns odd into even, or even into odd. It was filed on the morning of December 11, put back twice, and proved 22 minutes after filing, with a program called [Lean](https://lean-lang.org/) checking every step. It joins **{len(D['question']['deps']) - 1}** other proved lemmas under one open question on Not equal's side. The fact was known mathematics, and it has a consequence you can count: with two layers of gates, seven switches need **{D['gates'][6]}** gates, and sixty need more than half a quintillion."},
     'd1231': lambda D: {
     'blurb': 'A claim about coloring a ring, refuted because of one missing pair of brackets.',
-    'more': f"The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **{len(D['rings'])}** ways to ban two of the colors on rings of three, five and seven dots, and the idea held every time. [Lean](https://lean-lang.org/), the program that checks the proofs, still refuted it in under eight minutes, because it was typed without one pair of brackets. A sister claim about the same rings was proved nine minutes later. At least **{len(D['known'])}** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them."}}
+    'more': f"The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **{len(D['rings'])}** ways to ban two of the colors on rings of three, five and seven dots, and the idea held every time. [Lean](https://lean-lang.org/), the program that checks the proofs, still refuted it in under eight minutes, because it was typed without one pair of brackets. A sister claim about the same rings was proved nine minutes later. At least **{len(D['known'])}** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them."},
+    'd0101': lambda D: {
+    'blurb': 'The year around P vs NP on one line, and the first weeks of OpenGoat\'s record.',
+    'more': f"P vs NP began 2026 unsolved and ends it unsolved. In October, [two half-century-old records fell](https://scottaaronson.blog/?p=10169), and two AI labs claimed a faster way to solve SAT, still far from fast enough to settle the question. In November both claimed a proof that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP; mathematicians are still checking. OpenGoat's public record began the same week. By its own count it has checked **{n(D['series'][-1][1])}** claims, up from {n(D['series'][0][1])} on November 25. None of the milestones experts name has turned up in its articles so far."}}
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
