@@ -95,7 +95,7 @@ ICON = {'share': '<path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2
         'copy': '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
         'down': '<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/>'}
 def share_menu(cid, name, title, text, src):
-    """One Share menu per video, the house standard (Joel, Dec 27): the markup of the studio's web style 20261228a share/share.html, filled here
+    """One Share menu per video, the house standard (Joel, Dec 27): the markup of the studio's web style 20261228c share/share.html, filled here
     because this page isn't built by Jekyll. No chapter has a written post yet, so there is no Post on X entry."""
     e = lambda s: html.escape(s, quote=True)
     svg = lambda k: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICON[k]}</svg>'
