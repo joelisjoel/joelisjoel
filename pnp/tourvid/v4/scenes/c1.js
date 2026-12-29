@@ -2,16 +2,16 @@
 // (a graph that slips past a hoped-for three-colouring test, drawn as an illustration), the staircase (a Not equal
 // argument stalls under a barrier), the asymmetry, OpenGoat's Dec 21 ceiling, and the rates of steps shown false.
 import { W, H, C } from '../../src/tokens.js';
-import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
+import { seg, easeOut, easeInOut, backOut, clamp, lerp } from '../../src/ease.js';
 import { ground, TD, fmt, MAP_DAY } from '../../src/series.js';
-import { machine, wall, hatch, stairs, climber, report, NEWS, numberIn, RATE, card, bitsOf, check, cross, clock, arrow, box, fade, out, mix } from './lib.js';
+import { machine, wall, hatch, stairs, climber, report, NEWS, numberIn, RATE, card, check, cross, clock, arrow, box, fade, out, mix } from './lib.js';
 
 // ---------------------------------------------------------------------------------------------------------------------
 // b1 "An Equal attempt can die in a single stroke. | One bad input, | where the method fails or runs too slowly, | and it
 // is over." (pauses 2.30–2.90, 3.86–4.02, 6.21–6.33). F4.2: an Equal attempt is refuted by one input where it fails or
 // runs slowly. A method reads inputs off a belt; every one passes until a red one stops it.
 const B1 = { mx: 960, my: 320, mw: 420, mh: 250, belt: 640, sp: 165, v: 330, R: 9, tStop: 3.3 };
-const B1BITS = (() => { const r = rng(41); return Array.from({ length: 16 }, () => bitsOf(r)); })();
+const B1BITS = Array.from({ length: 16 }, (_, k) => (22 - 9 + k).toString(2).padStart(5, '0'));   // inputs in counting order: the tenth is 10110
 function oneStroke(g, s) {
   ground(g);
   const lt = s.lt, { mx, my, mw, mh, belt, sp, v, R, tStop } = B1;
@@ -22,7 +22,7 @@ function oneStroke(g, s) {
   for (let k = 0; k < B1BITS.length; k++) {
     const x = mx - rem + (R - k) * sp; if (x < -100 || x > W + 100) continue;
     const isBad = k === R, passed = x > mx + 60;
-    card(g, x, belt, isBad ? '10110' : B1BITS[k], { state: isBad ? 'bad' : passed ? 'ok' : 'wait' });
+    card(g, x, belt, B1BITS[k], { state: isBad ? 'bad' : passed ? 'ok' : 'wait' });
     if (passed && !isBad) check(g, x, belt + 120, 44, { color: C.tru, width: 6, p: seg(x, mx + 60, mx + 140) });
   }
   // the reader: a beam from the method down to the belt, lit as each card passes under it
@@ -48,7 +48,7 @@ function oneStroke(g, s) {
 // b2 "OpenGoat reported an example on December 17th: | a graph of at most sixteen dots slipped past a hoped-for shortcut
 // for three-colouring." (pause 2.81–3.32). Their report A-404 (TD.news.styles), not checked by us. We don't have their
 // graph: the drawing is an illustration, the Grötzsch graph (11 dots, no 3-colouring), coloured greedily until a dot
-// has no colour left. The "at most N dots" figure is read from the report's own title.
+// has no color left. The "at most N dots" figure is read from the report's own title.
 const A404 = NEWS['A-404'] || { title: '' };
 const DOTS = numberIn(A404.title, /at most (\w+) dots/i);
 const K3 = ['#7fd6a0', '#b9a2ff', '#d6ddd9'];   // the three colours (not the sides' blue and red)
@@ -73,7 +73,7 @@ function threeColour(g, s) {
     const T = [[960, 400], [860, 570], [1060, 570]];
     [[0, 1], [1, 2], [2, 0]].forEach(([a, b]) => g.line(...T[a], ...T[b], { color: C.muted, width: 4, glow: 0, alpha: ra }));
     T.forEach(([x, y], i) => g.dot(x, y, 30, { color: K3[i], glow: 0, alpha: ra * fade(lt, 1.0 + i * 0.25, 0.3) }));
-    g.text('three colours · linked dots differ', 960, 690, { size: 44, font: 'sans', weight: 700, color: C.fg, alpha: ra });
+    g.text('three colors · linked dots differ', 960, 690, { size: 44, font: 'sans', weight: 700, color: C.fg, alpha: ra });
   }
   // the graph (an illustration), dots then links
   const ga = fade(lt, 3.3, 0.3), { pts, E, col, order, stuck } = GG;
@@ -102,7 +102,7 @@ function threeColour(g, s) {
   const wa = fade(lt, stuckAt + 0.2);
   if (wa > 0) {
     g.line(bx + 60, by + 150, lerp(bx + 60, bx + bw - 60, easeOut(seg(lt, stuckAt + 0.2, stuckAt + 0.6))), by + 150, { color: C.neq, width: 8, glow: 0 });
-    g.text('no colour left', bx + bw / 2, by + bh + 70, { size: 44, font: 'sans', weight: 700, color: C.neq, alpha: wa });
+    g.text('no color left', bx + bw / 2, by + bh + 70, { size: 44, font: 'sans', weight: 700, color: C.neq, alpha: wa });
     g.text('one graph breaks the shortcut', bx + bw / 2, by + bh + 130, { size: 36, font: 'sans', color: C.fg, alpha: fade(lt, stuckAt + 0.8) });
   }
 }
@@ -152,7 +152,7 @@ function staircase(g, s) {
 // b3b "The asymmetry is built in. | Killing a method takes one example. | Killing a style of argument takes a theorem about
 // every proof of that style." (pauses 1.49–1.76, 3.48–3.78). F4.2; the theorems that do this: relativization (Baker,
 // Gill, Solovay 1975, F2.16), natural proofs (Razborov, Rudich 1994, F2.17), algebrization (Aaronson, Wigderson 2008, F2.18).
-const CH = (() => { const r = rng(5), a = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) a.push({ x: 1110 + j * 185, y: 390 + i * 82, n: 3 + Math.floor(r() * 2), d: r() }); return a; })();
+const CH = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) CH.push({ x: 1110 + j * 185, y: 390 + i * 82, n: 3 });   // sixteen proofs of one style, drawn alike; the number stands for "every"
 function asymmetry(g, s) {
   ground(g);
   const lt = s.lt;
@@ -170,7 +170,7 @@ function asymmetry(g, s) {
   const kill = easeOut(seg(lt, 6.2, 6.8));
   CH.forEach((c, k) => {
     const a = fade(lt, 3.8 + k * 0.05, 0.35); if (a <= 0) return;
-    const col = mix(C.neq, '#5d6a63', kill), pts = Array.from({ length: c.n }, (_, i) => [c.x + i * 46, c.y + (i % 2 ? -12 : 12) * (c.d - 0.5)]);
+    const col = mix(C.neq, '#5d6a63', kill), pts = Array.from({ length: c.n }, (_, i) => [c.x + i * 46, c.y]);
     g.path(pts, { color: col, width: 4, glow: 0, alpha: a });
     pts.forEach(([x, y]) => g.dot(x, y, 10, { color: col, glow: 0, alpha: a }));
   });
@@ -245,12 +245,12 @@ function ceiling(g, s) {
 // ---------------------------------------------------------------------------------------------------------------------
 // b5 "So the record differs by style. | On Equal, about seven in every hundred settled steps were shown false. | On Not
 // equal, about one in a hundred." (pauses 1.61–1.92, 5.68–6.09). Rates from TD.sides.*.counts, refuted ÷ (proved +
-// refuted) (C7); each grid is 100 settled steps with the rounded number shown false lit amber.
+// refuted) (C7); each grid is 100 settled steps; the rounded number shown false is lit amber, counted from the first square.
 const SIDES = [
-  { key: 'eq', name: 'EQUAL', color: C.eq, zone: 'rgba(77,163,255,0.30)', gx: 110, fx: 790, fill: [2.1, 3.6], hot: 5.0, num: 2.6, seed: 17 },
-  { key: 'ne', name: 'NOT EQUAL', color: C.neq, zone: 'rgba(255,95,100,0.30)', gx: 1040, fx: 1706, fill: [6.25, 7.0], hot: 7.15, num: 7.1, seed: 29 },
+  { key: 'eq', name: 'EQUAL', color: C.eq, zone: 'rgba(77,163,255,0.30)', gx: 110, fx: 790, fill: [2.1, 3.6], hot: 5.0, num: 2.6 },
+  { key: 'ne', name: 'NOT EQUAL', color: C.neq, zone: 'rgba(255,95,100,0.30)', gx: 1040, fx: 1706, fill: [6.25, 7.0], hot: 7.15, num: 7.1 },
 ];
-const HOT = Object.fromEntries(SIDES.map(sd => { const n = Math.round(RATE[sd.key]), r = rng(sd.seed), set = new Set(); while (set.size < n) set.add(Math.floor(r() * 100)); return [sd.key, set]; }));
+const HOT = Object.fromEntries(SIDES.map(sd => [sd.key, new Set(Array.from({ length: Math.round(RATE[sd.key]) }, (_, i) => i))]));
 function grid100(g, sd, lt, { gy = 300, dim = 0 } = {}) {
   const cs = 38, gap = 8, set = HOT[sd.key];
   for (let i = 0; i < 100; i++) {

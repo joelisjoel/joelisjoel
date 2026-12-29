@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAY = [  # spoken forms; captions keep the symbols
     ('VP ≠ VNP', 'V P does not equal V N P'), ('P ≠ NP', 'P does not equal NP'), ('P = NP', 'P equals NP'),
     ('P vs NP', 'P versus NP'), ('3-SAT', 'three-SAT'), ('3SUM', 'three-sum'), ('NEXP', 'N-E-X-P'),
-    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ˈæɡɹəwɑːl/)'), ('Kayal', '[Kayal](/kəjˈɑːl/)'), ('Saxena', '[Saxena](/sæksˈeɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Dec 27', 'December twenty-seventh'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
+    ('ACC⁰', '[A C C zero](/ˈeɪ sˈiː sˈiː zˈiəɹoʊ/)'), ('Knuth', '[Knuth](/kənˈuːθ/)'), ('Babai', '[Babai](/bˈɑːbaɪ/)'), ('Frege', '[Frege](/fɹˈeɪɡə/)'), ('modulo', '[modulo](/mˈɑːdʒəloʊ/)'), ('Mulmuley', '[Mulmuley](/mˈʊlmʊleɪ/)'), ('Woeginger', '[Woeginger](/vˈɜːɡɪŋɚ/)'), ('Alpöge', '[Alpöge](/ˈɑːlpəɡeɪ/)'), ('Gasarch', '[Gasarch](/ɡəsˈɑːɹʃ/)'), ('Khachiyan', '[Khachiyan](/kˌɑːtʃiˈjɑːn/)'), ('Agrawal', '[Agrawal](/ɐɡɹˈæwəl/)'), ('Kayal', '[Kayal](/kəjˈɑːl/)'), ('Saxena', '[Saxena](/sˈæksɪnə/)'), ("Aaronson's", '\x00AP\x00'), ('Aaronson', '[Aaronson](/ˈɛɹənsən/)'), ('\x00AP\x00', "[Aaronson's](/ˈɛɹənsənz/)"), ('Moshe', '[Moshe](/mˈoʊʃɛ/)'), ('Ketan', '[Ketan](/kˈeɪtən/)'), ('László', '[László](/lˈɑːsloʊ/)'), ('Sudoku', '[Sudoku](/suːdˈoʊkuː/)'), ('Levent', '[Levent](/lɛvˈɛnt/)'), ('Fortnow', '[Fortnow](/fˈɔːɹtnaʊ/)'), ('Ami & Lior', 'Ami and Lior'), ('OpenGoat', 'Open Goat'), ('Dec 13', 'December thirteenth'), ('Dec 27', 'December twenty-seventh'), ('Riemann', '[Riemann](/ɹˈiːmɑːn/)'),
 ]
 def say(t):   # an override already written by hand in the line is left alone
     out = re.split(r'(\[[^\]]*\]\(/[^/]*/\))', t)
@@ -71,8 +71,8 @@ V['v1'] = ('Two kinds of proof', [
   L('d3', 'In OpenGoat\'s record, the Not equal line with the most checked steps maps routes to one such milestone: that problems checkable in exponential time have no small circuits. It has 2,002, and the milestone is still open.'),  # tour.json, F6.1
   L('d4', 'Equal, meanwhile, tries to build one fast method. Next: the case for not equal, and why most experts believe it.')]),
 ])
-V['v2'] = ('The case for not equal', [
- ('c0', 'The case for not equal', [TITLE('t0'),
+V['v2'] = ('Why do experts say not equal?', [
+ ('c0', 'Why do experts say not equal?', [TITLE('t0'),
   L('a1', 'Ask complexity theorists, and most will tell you that P ≠ NP.'),  # F2.2
   L('a2', 'Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts.'),  # F2.1, F2.2
   L('a3', 'Lance Fortnow, in that last poll: people that think P = NP are like people who think Elvis is still alive.')]),  # F2.6
@@ -97,15 +97,15 @@ V['v2'] = ('The case for not equal', [
   L('d6', 'They do not imply P ≠ NP, but afterwards Aaronson\'s confidence rose back to 96 percent.'),  # F0.13, F2.15
   L('d7', 'In OpenGoat\'s record, Not equal has eighty lines and nearly fifteen thousand checked steps. About one in a hundred of its settled steps was shown false.')]),  # tour.json sides.ne: 80 lines, 14,793 proved, 181 shown false, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
 ])
-V['v3'] = ('The case for equal', [
- ('c0', 'The case for equal', [TITLE('t0'),
+V['v3'] = ('Why take equal seriously?', [
+ ('c0', 'Why take equal seriously?', [TITLE('t0'),
   L('a1', 'If nearly every expert says not equal, why take equal seriously? Because this field has been surprised before.'),  # F3.1
   L('a2', 'Theorists once expected some famous classes to differ, or one to be far weaker than another, and proofs showed otherwise. Their intuitions had been wrong.'),  # F3.1
   L('a3', 'Advice that Lane Hemaspaandra believes came from John Hopcroft: even if you spend the week proving P ≠ NP, keep Friday afternoon for trying to prove it equal.')]),  # F3.2
  ('c1', 'Surprises', [
   L('b1', 'Algorithms have surprised us too. In 1979, Leonid Khachiyan showed that linear programming, the math of scheduling and shipping, can be solved in polynomial time.'),  # F3.3
-  L('b2', 'In 2002, Agrawal, Kayal and Saxena proved that testing whether a number is prime is in P.', say='In 2002, Agrawal, Kayal, and Saxena proved that testing whether a number is prime is in P.'),  # F3.4
-  L('b3', 'In 2015, László Babai found a far faster way to tell whether two networks are the same network in disguise. In 2017, Harald Helfgott found an error, then confirmed the fix Babai made within days.'),  # F3.5
+  L('b2', 'In 2002, Kayal, Saxena and Agrawal showed that testing whether a number is prime is in P.', say='In 2002, Kayal, Saxena, and Agrawal showed that testing whether a number is prime is in P.'),  # F3.4
+  L('b3', 'In 2015, a mathematician found a far faster way to tell whether two networks are the same network in disguise. In 2017, another found an error, then confirmed the fix made within days.'),  # F3.5
   L('b3b', 'Leslie Valiant\'s holographic algorithms found fast methods, almost by accident, for problems that looked hard. Whether they can ever reach an NP-complete problem is still open.'),  # F3.14
   L('b4', 'And this autumn, AI labs and researchers working with them claimed faster methods for 3-SAT, 3SUM and shortest paths. None runs in polynomial time on an NP-complete problem.')]),  # F3.15
  ('c2', 'Exists, but unknown', [
@@ -113,21 +113,21 @@ V['v3'] = ('The case for equal', [
   L('c2', 'Donald Knuth said in 2014 that this tipped the balance. Knuth believes P = NP in that sense: a fast method exists, but such a proof will almost surely be nonconstructive.'),  # F3.7
   L('c3', 'About its exponent, Knuth wrote: I also think human beings will never know such a value.'),  # F3.7
   L('c4', 'Leonid Levin showed something like it. If P = NP, a program you could write today would already find satisfying settings fast whenever they exist. We just could not prove how fast, and it would be useless in practice.'),  # F3.13
-  L('c5', 'So P = NP might be true and change nothing. As Moshe Vardi put it: the space of algorithms is very large, and we are only at the beginning of its exploration.')]),  # F3.9
+  L('c5', 'So P = NP might be true and change nothing. As one computer scientist put it in 2012: the space of algorithms is very large, and we are only at the beginning of its exploration.')]),  # F3.9
  ('c3', 'The graveyard', [
-  L('d0', 'Equal has its graveyard too. When Gerhard Woeginger stopped keeping a list in 2016, it held 116 claimed proofs, in both directions.'),  # F2.14
+  L('d0', 'Equal has its graveyard too. One mathematician kept a list of claimed proofs until 2016. It held 116, in both directions.'),  # F2.14
   L('d1', 'Many claimed proofs of equal wrote the traveling salesman problem as a small linear program. In 2012, that whole approach was proved impossible.'),  # F3.16
   L('d2', 'In OpenGoat\'s record, Equal has seventy-two lines. Of its fourteen biggest, three aim at all of NP, holding about eighteen hundred checked steps.'),  # tour.json reach all (labelled for the 14 largest lines only, as on the tour page), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
   L('d3', 'Its biggest line, writing the permanent as a small determinant, has 5,760 checked steps. Even total success there would stop short of P = NP.'),  # tour.json, as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
   L('d4', 'And Equal\'s steps were shown false six times as often as Not equal\'s. Most are small checks, and that says nothing about who is right. It says something about style. That is next.')]),  # tour.json 6.2 = 1,131 / 181 steps shown false (6.1 as a share of settled steps), as of Dec 13, when OpenGoat's map file stopped (map.changed_at); dated on screen
 ])
-V['v4'] = ('How the styles differ', [
- ('c0', 'How the styles differ', [TITLE('t0'),
+V['v4'] = ('Overnight, or the long haul?', [
+ ('c0', 'Overnight, or the long haul?', [TITLE('t0'),
   L('a1', 'Equal and Not equal are not just opposite answers. They are opposite kinds of work.'),
   L('a2', 'Equal builds a method. Not equal builds a wall that every method must hit.')]),
  ('c1', 'How attempts die', [
   L('b1', 'An Equal attempt can die in a single stroke. One bad input, where the method fails or runs too slowly, and it is over.'),  # F4.2
-  L('b2', 'OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring.'),  # news A-404
+  L('b2', 'OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring.'),  # news A-404
   L('b3', 'A Not equal attempt rarely dies like that. It stalls, against a barrier that says this kind of argument can never go far enough.'),  # F4.2
   L('b3b', 'The asymmetry is built in. Killing a method takes one example. Killing a style of argument takes a theorem about every proof of that style.'),  # F4.2, F2.16–F2.18
   L('b4', 'Their example, December 21st: a proved ceiling on a classic way of showing formulas must be large, the method that compares inputs differing in a single spot.'),  # news A-423, C2
@@ -147,15 +147,15 @@ V['v4'] = ('How the styles differ', [
   L('d6', 'This autumn both styles moved at once: a claimed faster 3-SAT method on one side, two proofs of VP ≠ VNP on the other. Neither settles P vs NP.'),  # F4.5
   L('d7', 'Next: the champion lines, and the ones experts think could one day succeed.')]),
 ])
-V['v5'] = ('The champion lines', [
- ('c0', 'The champion lines', [TITLE('t0'),
+V['v5'] = ('Each side\'s best shot', [
+ ('c0', 'Each side\'s best shot', [TITLE('t0'),
   L('a1', 'If P vs NP falls, how might it happen? Experts name a handful of lines of attack. None has a proof, or a known route to one.'),  # F5.7
   L('a2', 'Here are eight that experts name in their writing and in the polls. Six aim at not equal, two at equal.')]),  # F5.1, F5.4, F5.5, F5.13; each line is sourced where it plays
  ('c1', 'For not equal', [
   L('b1', 'One: Williams\' algorithmic method, turning faster algorithms into lower bounds. Its best result reaches problems far bigger than NP.'),  # F2.28, F2.24
   L('b2', 'Richard Lipton, in 2012: the approach based on upper bounds, as used by Ryan Williams, seems to me to be the best chance.'),  # F5.4
   L('b3', 'Two: direct attacks on circuits and formulas, rung by rung. Timothy Gowers, in the 2012 poll, called a direct attack still the best way to go.'),  # F5.6
-  L('b4', 'Three: geometric complexity theory, founded by Ketan Mulmuley and Milind Sohoni, uses algebraic geometry and symmetry to show the permanent is no small determinant. Mulmuley, in the 2012 poll: the technique will be GCT.'),  # F2.33, F5.5
+  L('b4', 'Three: geometric complexity theory. It uses algebraic geometry and symmetry. The aim: show that the permanent is no small determinant. One of its founders, in the 2012 poll: the technique will be GCT.'),  # F2.33, F5.5
   L('b5', 'Its simplest tools were ruled out in 2016, and this year\'s claimed algebraic breakthrough came without it.'),  # F2.34, F0.14
   L('b6', 'Four: algebraic circuits first, then ordinary ones. VP ≠ VNP is now claimed and checked in Lean, with human review under way. The question is whether its method carries over.'),  # F0.10, F0.11, F0.13
   L('b7', 'Five: proof complexity. Show some true statements have no short proofs in any proof system. It is proved for weak systems, open for ordinary step-by-step proofs.'),  # F2.36–F2.38
@@ -168,7 +168,7 @@ V['v5'] = ('The champion lines', [
   L('d3', 'Geometric complexity theory, the line its co-founder expects to win, has no line of its own.'),  # champions.gct
   L('d4', 'Remember, these counts measure effort, not how close a line is to a proof.')]),
  ('c4', 'When?', [
-  L('e1', 'So when? In Gasarch\'s 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.'),  # F5.12
+  L('e1', 'So when? In the 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.'),  # F5.12
   L('e2', 'This November, Aaronson wrote: I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far.'),  # F5.2
   L('e3', 'In June, before the autumn\'s results, Fortnow said we do not even have a viable approach, and did not expect to see a proof in Fortnow\'s lifetime, by people or machines.'),  # F5.3
   L('e4', 'Peter Shor said it best: I think nobody can see more than 30 years in the future.')]),  # F5.14

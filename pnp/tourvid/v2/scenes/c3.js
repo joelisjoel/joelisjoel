@@ -84,15 +84,18 @@ function relativize(g, s) {
 
 // d3 A: "Natural proofs, 1994:" 0–2.0 · "if strong encryption exists," 2.4–3.9 · "a proof that spots an easy-to-test property
 // shared by most functions" 4.0–7.5. F2.17: such a property would also catch encryption's look-alikes.
-// A grid of functions (their truth tables as barcodes); a few are made by small circuits and only look random (locked).
+// A grid of functions of four yes-or-no inputs (their 16 answers as barcodes, inputs in counting order). 21 are arbitrary, fixed by a
+// seed. The three locked ones are worked out from circuits of three or four gates (SMALL), and they are as unlike any plain sum of their
+// inputs as a function of four inputs can be ("bent"): made simply, but patternless to an easy look. The property tested is a real one: 5 to 11 of the 16 answers are yes.
+// 60,502 of all 65,536 such functions have it (92%), so most functions share it and it is easy to test.
 const GRID = { cols: 8, rows: 3, x0: 300, y0: 450, cw: 150, ch: 84, gap: 20 };
+const SMALL = { 3: (a, b, c, d) => (a & b) ^ (c & d), 13: (a, b, c, d) => (a & c) ^ (b & d) ^ a, 21: (a, b, c, d) => (a & d) ^ (b & c) ^ b };
 const CELLS = (() => {
   const r = rng(1994), out = [];
   for (let i = 0; i < GRID.cols * GRID.rows; i++) {
-    const bits = Array.from({ length: 16 }, () => r() < 0.5 ? 1 : 0);
-    out.push({ i, bits, locked: [4, 9, 19].includes(i), pass: true });
+    const by = SMALL[i], bits = Array.from({ length: 16 }, (_, n) => { const q = r() < 0.5 ? 1 : 0; return by ? by(n >> 3 & 1, n >> 2 & 1, n >> 1 & 1, n & 1) : q; });
+    const yes = bits.reduce((a, b) => a + b); out.push({ i, bits, locked: !!by, pass: yes >= 5 && yes <= 11 });
   }
-  out.forEach(c => { if (!c.locked && r() < 0.16) c.pass = false; });   // a few random-looking ones lack the property
   return out;
 })();
 const cellXY = i => [GRID.x0 + (i % GRID.cols) * (GRID.cw + GRID.gap), GRID.y0 + Math.floor(i / GRID.cols) * (GRID.ch + GRID.gap)];
@@ -110,13 +113,13 @@ function natural(g, s) {
     const tested = sweep > 0 && sx > x + GRID.cw / 2, ok = tested && c.pass;
     box(g, x, y, GRID.cw, GRID.ch, { r: 8, fill: 'rgba(238,241,239,0.04)', stroke: ok ? C.amber : C.line, width: ok ? 4 : 2, alpha: a });
     g.with(ctx => { ctx.globalAlpha = a * (tested && !c.pass ? 0.35 : 0.85); ctx.fillStyle = C.tru; c.bits.forEach((b, k) => { if (b) ctx.fillRect(x + 12 + k * 8, y + 14, 6, GRID.ch - 28); }); });
-    if (c.locked && la > 0) { box(g, x + GRID.cw - 40, y - 18, 44, 44, { r: 10, fill: C.bg, alpha: la }); lock(g, x + GRID.cw - 18, y + 6, la); }
+    if (c.locked && la > 0) { box(g, x + GRID.cw - 40, y - 32, 44, 44, { r: 10, fill: C.bg, alpha: la }); lock(g, x + GRID.cw - 18, y - 8, la); }
   });
   if (sweep > 0 && sweep < 1) g.line(sx, GRID.y0 - 24, sx, GRID.y0 + GRID.rows * (GRID.ch + GRID.gap) + 4, { color: C.amber, width: 5, glow: 0 });
   g.text('functions', GRID.x0, GRID.y0 - 50, { size: 32, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: fade(t, 0.4, 0.9) });
   g.text('locked: made by small circuits, look random', GRID.x0 + 1340, GRID.y0 - 50, { size: 30, font: 'sans', weight: 700, color: C.amber, align: 'right', alpha: la });
   const by = GRID.y0 + GRID.rows * (GRID.ch + GRID.gap) + 40;
-  g.text('easy-to-test property: most functions have it', GRID.x0, by, { size: 34, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 4.2, 4.7) });
+  g.text('easy test: 5 to 11 of 16 bars. Most functions pass', GRID.x0, by, { size: 34, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fade(t, 4.2, 4.7) });
   g.text('the locked ones pass too', GRID.x0 + 1340, by, { size: 34, font: 'sans', weight: 700, color: C.fg, align: 'right', alpha: fade(t, 6.4, 6.9) });
 }
 // d3 B: "cannot separate NP from small circuits." 7.8–10.1. Where the wall stands on the ladder: from TC0 up, since TC0

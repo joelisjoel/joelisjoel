@@ -1,7 +1,7 @@
 {
  "series": "P vs NP: a guided tour",
  "video": 4,
- "title": "How the styles differ",
+ "title": "Overnight, or the long haul?",
  "voice": {
   "af_alloy": 0.75,
   "af_heart": 0.25
@@ -13,7 +13,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "How the styles differ",
+   "title": "Overnight, or the long haul?",
    "n": 0,
    "lines": [
     {
@@ -42,8 +42,8 @@
     },
     {
      "id": "b2",
-     "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring.",
-     "say": "Open Goat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring."
+     "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring.",
+     "say": "Open Goat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring."
     },
     {
      "id": "b3",
@@ -77,7 +77,7 @@
     {
      "id": "c1",
      "text": "That is why experts hold two views at once. Bill Gasarch found most believe P ≠ NP, that if P = NP it could be known tomorrow, and that if not, we are in for the long haul.",
-     "say": "That is why experts hold two views at once. Bill Gasarch found most believe P does not equal NP, that if P equals NP it could be known tomorrow, and that if not, we are in for the long haul."
+     "say": "That is why experts hold two views at once. Bill [Gasarch](/ɡəsˈɑːɹʃ/) found most believe P does not equal NP, that if P equals NP it could be known tomorrow, and that if not, we are in for the long haul."
     },
     {
      "id": "c2",

@@ -2,8 +2,8 @@
 // sense and that humans will never know the exponent; Levin's search would already be fast if P = NP, unprovably and
 // uselessly; Vardi: the space of algorithms is large and barely explored.
 import { W, H, C } from '../../src/tokens.js';
-import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
-import { ground, quote } from '../../src/series.js';
+import { seg, easeOut, easeInOut, backOut, clamp, lerp } from '../../src/ease.js';
+import { ground, quote, fmt } from '../../src/series.js';
 import { fin, box, power, cross, tick, net } from './lib.js';
 
 // A face-down card: the back of one forbidden pattern nobody has seen.
@@ -195,56 +195,29 @@ function levin(g, s) {
   }
 }
 
-// c5: Moshe Vardi (2012 poll, F3.9): "The space of algorithms is very large and we are only at the beginning of its
-// exploration." A dark field of possible algorithms; the camera pulls back from the small lit patch we have explored.
-const FIELD = (() => {
-  const R = rng(3303), pts = [];
-  for (let i = 0; i < 3200; i++) pts.push([(R() * 2 - 1) * 3800, (R() * 2 - 1) * 2200, 0.15 + R() * 0.35, 2 + R() * 1.5]);
-  return pts;
-})();
-const PATCH = [-2150, 680], PR = 230;
-const KNOWN = (() => {
-  const R = rng(77), pts = [];
-  for (let i = 0; i < 260; i++) { const a = R() * Math.PI * 2, r = PR * Math.sqrt(R()) * (0.8 + 0.2 * Math.cos(3 * a)); pts.push([PATCH[0] + r * Math.cos(a), PATCH[1] + r * Math.sin(a) * 0.85]); }
-  return pts;
-})();
-const LEVIN = [PATCH[0] + 175, PATCH[1] - 20];
-const Z0 = 1.0, Z1 = 0.29, AT0 = [720, 500];   // start: the patch at AT0, one world unit per pixel; end: the whole field
+// c5: Moshe Vardi (2012 poll, F3.9): "The space of algorithms is very large and we are only at the beginning of its exploration."
+// First Levin's search, from the line before (F3.13). Then the space itself: a program is a string of bits, and each row holds every
+// string one bit longer, so it has twice as many. Every row is 1,024 pixels wide; from 8 bits on its strings are
+// too thin to tell apart, so the row is one even shade.
 function space(g, s) {
-  g.clear(C.bg);
-  const t = s.lt, m = easeInOut(seg(t, 3.4, 6.9));
-  const z = Math.exp(lerp(Math.log(Z0), Math.log(Z1), m));
-  const cx = lerp(PATCH[0] + (W / 2 - AT0[0]) / Z0, 0, m), cy = lerp(PATCH[1] + (H / 2 - AT0[1]) / Z0, 0, m);
-  const sx = x => W / 2 + (x - cx) * z, sy = y => H / 2 + (y - cy) * z;
-  g.with(c => {
-    c.fillStyle = C.muted;
-    for (const [x, y, a, r] of FIELD) {
-      const X = sx(x), Y = sy(y);
-      if (X < -5 || X > W + 5 || Y < -5 || Y > H + 5) continue;
-      c.globalAlpha = a; c.beginPath(); c.arc(X, Y, r, 0, Math.PI * 2); c.fill();
-    }
-    c.fillStyle = C.fg; c.globalAlpha = 0.85;
-    const r = lerp(3.6, 2.2, m);
-    for (const [x, y] of KNOWN) { c.beginPath(); c.arc(sx(x), sy(y), r, 0, Math.PI * 2); c.fill(); }
-  });
-  const near = 1 - fin(t, 3.3, 0.4);
-  g.text('algorithms we know', sx(PATCH[0]), sy(PATCH[1]) - PR * z - 46, { size: 34, font: 'mono', weight: 700, color: C.fg, alpha: fin(t, 0.3) * near });
-  // Levin's search is one of them: if P = NP it is already fast (F3.13), and still useless
-  const lx = sx(LEVIN[0]), ly = sy(LEVIN[1]);
-  g.circle(lx, ly, lerp(14, 6, m), { color: C.eq, width: 3, glow: 0, fill: C.eq });
-  const la = fin(t, 0.6) * near;
-  g.line(lx + 18, ly, sx(PATCH[0]) + PR * z + 40, ly, { color: C.eq, width: 2, glow: 0, alpha: la });
-  g.text("Levin's search", sx(PATCH[0]) + PR * z + 56, ly - 22, { size: 36, font: 'mono', weight: 700, color: C.eq, align: 'left', alpha: la });
-  g.text('if P = NP: fast, and useless', sx(PATCH[0]) + PR * z + 56, ly + 24, { size: 30, font: 'mono', color: C.fg, align: 'left', alpha: fin(t, 1.2) * near });
-  g.text('MOSHE VARDI', 120, 176, { size: 64, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: fin(t, 3.4) });
-  g.text('2012 poll', 120, 232, { size: 30, font: 'mono', color: C.muted, align: 'left', alpha: fin(t, 3.6) });
-  g.text('the space of algorithms', W / 2 + 300, 420, { size: 52, font: 'title', weight: 700, color: C.muted, alpha: fin(t, 5.2), spacing: 3 });
-  // the explored patch, ringed
-  const ra = fin(t, 7.0);
-  if (ra > 0) {
-    g.circle(sx(PATCH[0]), sy(PATCH[1]), PR * z * 1.3, { color: C.amber, width: 4, glow: 0, alpha: ra, progress: seg(t, 7.0, 7.6) });
-    g.text('explored so far', sx(PATCH[0]) + PR * z * 1.3 + 24, sy(PATCH[1]), { size: 36, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 7.4) });
+  ground(g, { grid: 0.25 });
+  const t = s.lt, near = 1 - fin(t, 3.2, 0.35), X0 = 430, X1 = X0 + 1024, Y = 300, P = 44, R = 11;
+  g.text("LEVIN'S SEARCH", W / 2, 400, { size: 92, font: 'title', weight: 700, color: C.eq, alpha: fin(t, 0.1) * near });
+  g.text('if P = NP: already fast', W / 2, 520, { size: 48, font: 'sans', weight: 700, color: C.fg, alpha: fin(t, 0.7) * near });
+  g.text('and still useless in practice', W / 2, 590, { size: 48, font: 'sans', color: C.muted, alpha: fin(t, 2.0) * near });
+  g.text('MOSHE VARDI', 120, 176, { size: 64, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: fin(t, 3.6) });
+  g.text('2012 poll', 120, 232, { size: 30, font: 'mono', color: C.muted, align: 'left', alpha: fin(t, 3.8) });
+  g.text('a program is a string of bits', X1, 232, { size: 36, font: 'sans', weight: 700, color: C.fg, align: 'right', alpha: fin(t, 4.2) });
+  for (let n = 1; n <= R; n++) {
+    const a = fin(t, 4.6 + n * 0.2, 0.25), N = 2 ** n, y = Y + (n - 1) * P, w = (X1 - X0) / N; if (a <= 0) continue;
+    g.text(`${n} bit${n > 1 ? 's' : ''}`, X0 - 24, y + 17, { size: 28, font: 'mono', color: C.muted, align: 'right', alpha: a });
+    g.with(c => { c.globalAlpha = a; if (w < 8) { c.fillStyle = '#3e87d3'; c.fillRect(X0, y, X1 - X0, P - 14); } else for (let k = 0; k < N; k++) { c.fillStyle = k % 2 ? '#2f6ca8' : C.eq; c.fillRect(X0 + k * w, y, w - 2, P - 14); } });   // two shades: the last bit, 0 or 1
+    g.text(fmt(N), X1 + 24, y + 17, { size: 28, font: 'mono', weight: 700, color: C.fg, align: 'left', alpha: a });
   }
+  g.text('too thin to see', X1 + 150, Y + 8.5 * P + 17, { size: 28, font: 'sans', color: C.muted, align: 'left', alpha: fin(t, 7.0) });
+  const b = fin(t, 7.6);
+  g.text('100 bits:', X0 - 24, 832, { size: 32, font: 'mono', weight: 700, color: C.amber, align: 'right', alpha: b });
+  g.text((2n ** 100n).toLocaleString('en-US'), X0, 832, { size: 36, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: b });
 }
 
 export default {

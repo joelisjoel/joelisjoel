@@ -5,7 +5,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "How the styles differ",
+   "title": "Overnight, or the long haul?",
    "start": 0.0,
    "lines": [
     {
@@ -46,7 +46,7 @@
     },
     {
      "id": "b2",
-     "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-colouring.",
+     "text": "OpenGoat reported an example on December 17th: a graph of at most sixteen dots slipped past a hoped-for shortcut for three-coloring.",
      "start": 25.0,
      "speech": 8.448,
      "dur": 9.0

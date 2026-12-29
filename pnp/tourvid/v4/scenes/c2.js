@@ -1,7 +1,7 @@
 // Chapter 2 of video 4, "Two kinds of hope": Gasarch's views held at once (if P = NP, maybe tomorrow; if not, the long
 // haul), then why: an algorithm can appear overnight, a lower bound must first get past every barrier.
 import { W, H, C } from '../../src/tokens.js';
-import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
+import { seg, easeOut, easeInOut, backOut, clamp, lerp } from '../../src/ease.js';
 import { ground } from '../../src/series.js';
 import { machine, hatch, climber, arrow, fade } from './lib.js';
 
@@ -39,7 +39,6 @@ function views(g, s) {
 
 // c2 "An algorithm can appear overnight. | A lower bound has to get past every barrier first." (pause 1.79–2.13)
 // Barriers: relativization (F2.16), natural proofs (F2.17), algebrization (F2.18).
-const STARS = (() => { const r = rng(9); return Array.from({ length: 14 }, () => [80 + r() * 800, 90 + r() * 260, 1.5 + r() * 2.5]); })();
 function overnight(g, s) {
   ground(g);
   const lt = s.lt;
@@ -47,7 +46,6 @@ function overnight(g, s) {
   g.line(960, 500 - 340 * dv, 960, 500 + 340 * dv, { color: C.rule, width: 3, glow: 0 });
   // left: a night, and a method that appears all at once
   const na = fade(lt, 0.0, 0.4);
-  STARS.forEach(([x, y, r], i) => g.dot(x, y, r, { color: C.tru, glow: 0, alpha: na * (0.4 + 0.3 * Math.sin(lt * 3 + i)) }));
   g.with(c => { c.globalAlpha = na; c.fillStyle = C.tru; c.beginPath(); c.arc(190, 230, 52, 0, Math.PI * 2); c.fill(); c.fillStyle = C.bg; c.beginPath(); c.arc(215, 212, 46, 0, Math.PI * 2); c.fill(); });
   g.text('an algorithm', 520, 200, { size: 72, font: 'title', weight: 700, color: C.eq, alpha: fade(lt, 0.1) });
   const pop = backOut(seg(lt, 1.15, 1.55));

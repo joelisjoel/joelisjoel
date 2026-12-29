@@ -26,14 +26,14 @@ function symbol(g, s) {
 }
 
 // a2: Gasarch's polls (F2.1, table: respondents and P ≠ NP answers) and the experts of 2019 (F2.2: 99%).
-// Bars grow on their years (re-voiced line, measured): "In 2002" ~2.4 s, "In 2012" ~5.4 s, "In 2019" ~7.8 s,
-// "99 percent" ~9.1–9.9 s, "experts" ~12.3 s.
+// Bars grow on their years (re-voiced line, measured): "In 2002" 2.28 s, "In 2012" 5.32 s, "In 2019" 7.70 s,
+// "99 percent" ~10.5 s, "experts" ~12.3 s.
 const POLLS = [
   { year: '2002', yes: 61, of: 100, at: 2.6 },    // F2.1 (asked 2001)
   { year: '2012', yes: 126, of: 152, at: 5.6 },   // F2.1 (asked 2011)
   { year: '2019', yes: 109, of: 124, at: 8.0 },   // F2.1 (asked 2018)
 ];
-const EXPERTS = { year: '2019', pct: 99, at: 9.4 };  // F2.2: those Gasarch counts as experts
+const EXPERTS = { year: '2019', pct: 99, at: 10.3 };  // F2.2: those Gasarch counts as experts
 function polls(g, s) {
   ground(g);
   const t = s.lt, base = 740, top = 270, span = base - top, bw = 190;

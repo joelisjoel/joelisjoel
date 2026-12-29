@@ -112,10 +112,10 @@ function cells(g, x, y, n, cell, color, a, entry = '') {
 }
 function permdet(g, t, a) {
   if (a <= 0) return;
-  // b4 wav: "uses algebraic geometry" from 4.91, "symmetry" ~6.4, "permanent" ~7.4, "is no small determinant" 8.05-9.32
-  chip(g, 'ALGEBRAIC GEOMETRY', 700, 318, { a: fadeIn(t, 5.1, 5.6) * a, color: C.fg });
-  chip(g, 'SYMMETRY', 1180, 318, { a: fadeIn(t, 6.4, 6.9) * a, color: C.fg });
-  const pa = fadeIn(t, 7.3, 7.8) * a, na = fadeIn(t, 8.05, 8.5) * a, da = fadeIn(t, 8.45, 9.0) * a;
+  // b4 wav: "uses algebraic geometry" from 2.16, "symmetry" ~3.95, "The aim" 4.90, "permanent" ~6.2, "is no small determinant" 6.7-7.66
+  chip(g, 'ALGEBRAIC GEOMETRY', 700, 318, { a: fadeIn(t, 2.7, 3.2) * a, color: C.fg });
+  chip(g, 'SYMMETRY', 1180, 318, { a: fadeIn(t, 3.9, 4.4) * a, color: C.fg });
+  const pa = fadeIn(t, 6.0, 6.4) * a, na = fadeIn(t, 6.7, 7.1) * a, da = fadeIn(t, 7.0, 7.4) * a;
   cells(g, 520, 372, 3, 46, C.fg, pa, 'x');
   g.text('permanent', 589, 556, { size: 32, font: 'mono', weight: 700, color: C.fg, alpha: pa });
   g.text('≠', 900, 445, { size: 120, font: 'title', weight: 700, color: C.neq, alpha: na });
@@ -123,12 +123,11 @@ function permdet(g, t, a) {
   cells(g, 1100, 368, 7, 22, C.muted, da);
   g.text('small determinant', 1177, 556, { size: 32, font: 'mono', weight: 700, color: C.muted, alpha: da });
 }
-// GCT's founders and first paper (F2.33), under the title, each name on its spoken word
-// (b4 wav: "founded by Ketan Mulmuley" ~2.4-3.5, "and Milind Sohoni" ~3.6-4.58)
+// GCT's founders and first paper (F2.33), under the title: named on screen, not in the voice (_gen/NAMES.md)
 function founders(g, t) {
   const f = { size: 32, font: 'mono', weight: 700 };
   let x = 198;
-  for (const [str, color, t0] of [['Mulmuley', C.fg, 2.6], [' & Sohoni', C.fg, 3.75], [' · 2001', C.muted, 4.3]]) {
+  for (const [str, color, t0] of [['founded by Ketan Mulmuley and Milind Sohoni', C.fg, 0.9], [' · 2001', C.muted, 1.2]]) {
     g.text(str, x, 258, { ...f, color, align: 'left', alpha: fadeIn(t, t0, t0 + 0.4) });
     x += g.measure(str, f);
   }
@@ -138,10 +137,10 @@ function gct(g, s) {
   const t = s.lt;
   header(g, GCT);
   founders(g, t);
-  permdet(g, t, 1 - seg(t, 9.35, 9.7));
-  // Mulmuley, co-founder, 2012 poll (F5.5, F2.33): named on "Mulmuley, in the 2012 poll" (9.72), words on "the technique will be GCT" (11.94-13.4)
+  permdet(g, t, 1 - seg(t, 8.0, 8.3));
+  // Mulmuley, co-founder, 2012 poll (F5.5, F2.33): shown on "One of its founders, in the 2012 poll" (8.00), words on "the technique will be GCT" (10.46-11.90)
   quoteBlock(g, 'The technique will be Geometric complexity theory (GCT).', 'KETAN MULMULEY · CO-FOUNDER · 2012 POLL',
-    { x: 260, y: 336, w: 1420, size: 56, p: t > 9.7 ? 1 : 0, rev: seg(t, 11.9, 13.3), whoA: fadeIn(t, 9.75, 10.25) });
+    { x: 260, y: 336, w: 1420, size: 56, p: t > 8.25 ? 1 : 0, rev: seg(t, 10.4, 11.8), whoA: fadeIn(t, 8.3, 8.8) });
   track(g, GCT, { r: reveal3(t, 0.9) });
 }
 

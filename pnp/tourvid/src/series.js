@@ -3,8 +3,8 @@
 import { W, H, C } from './tokens.js';
 import { clamp, seg, easeOut, easeInOut } from './ease.js';
 
-export const TITLES = ['Where it stands', 'Two kinds of proof', 'The case for not equal', 'The case for equal',
-  'How the styles differ', 'The champion lines', 'What would answer it?'];
+export const TITLES = ['Where it stands', 'Two kinds of proof', 'Why do experts say not equal?', 'Why take equal seriously?',
+  'Overnight, or the long haul?', 'Each side’s best shot', 'What would answer it?'];
 
 // The tour's data (pnp/tour/data/tour.json, built by pnp/pipeline/build_tour_data.py from OpenGoat's record):
 // every number on screen comes from here, or from tug_v2.json through field.js, never typed into a scene.

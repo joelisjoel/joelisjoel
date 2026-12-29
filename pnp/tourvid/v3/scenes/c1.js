@@ -16,12 +16,12 @@ const PX = Z.p[0] + 30;             // and land at the left of "in P"
 
 // When things happen, as [line id, seconds into the line] (keyed to the narration's words).
 // Re-keyed Dec 25 to the re-voiced lines: b1 "Leonid Khachiyan" from 3.77, "linear programming" ~5.2, "polynomial
-// time" ~9.0–9.87; b2 "Agrawal" from 1.34, "a number is prime" ~3.2, "is in P" 4.49–5.57; b3 "In 2017" from 7.02, "Harald Helfgott found an error"
-// 8.40–9.98, "then confirmed the fix" from 10.26; b4 "three-SAT" 4.17, "three-sum" 5.28, "shortest paths" ~6.0, "None" 7.41.
+// time" ~9.0–9.87; b2 the names from 1.35, "a number is prime" ~4.5, "is in P" 5.0–5.66; b3 "In 2017" from 6.90, "another found an error"
+// 8.34–9.44, "then confirmed the fix" from 9.72 (re-keyed Dec 28); b4 "three-SAT" 4.17, "three-sum" 5.28, "shortest paths" ~6.0, "None" 7.41.
 const EV = {
   lpIn: ['b1', 4.6], lpGo: ['b1', 10.55], y79: ['b1', 2.4], lpWho: ['b1', 3.8],
-  y02: ['b2', 0.15], prIn: ['b2', 3.0], prWho: ['b2', 1.34], prGo: ['b2', 4.5],
-  y15: ['b3', 0.1], giIn: ['b3', 0.4], giGo: ['b3', 1.9], y17: ['b3', 7.1], helf: ['b3', 8.4], giErr: ['b3', 9.3], giFix: ['b3', 10.35],
+  y02: ['b2', 0.15], prIn: ['b2', 3.9], prWho: ['b2', 1.34], prGo: ['b2', 5.0],
+  y15: ['b3', 0.1], giIn: ['b3', 0.4], giGo: ['b3', 1.9], y17: ['b3', 7.0], helf: ['b3', 8.3], giErr: ['b3', 8.9], giFix: ['b3', 9.8],
   hoIn: ['b3b', 4.75], hoGo: ['b3b', 5.1], hoQ: ['b3b', 6.65], hoOpen: ['b3b', 8.9],
   y26: ['b4', 0.2], sat: ['b4', 4.2], s3: ['b4', 5.3], sp: ['b4', 6.05], none: ['b4', 7.45],
 };
@@ -30,7 +30,7 @@ const lineOf = (s, id) => s.chapter.lines.find(l => l.id === id);
 
 // The NP-complete side, there from the start: SAT (Cook 1971, F1.2), three-colouring (Garey, Johnson, Stockmeyer 1976,
 // C4b), 3-SAT (named in the narration), and "tens of thousands" more (F1.6).
-const NPC = [['SAT', 0], ['3-COLOURING', 1], ['3-SAT', 2]];
+const NPC = [['SAT', 0], ['3-COLORING', 1], ['3-SAT', 2]];
 
 function timeline(g, s, T) {
   const a = 1;
@@ -51,8 +51,8 @@ function timeline(g, s, T) {
   const notes = [
     [at(s, 'b1') + 0.5, ev(s, 'y79') - 0.1, 'P vs NP posed', C.muted, 1971],   // F1.2
     [ev(s, 'lpWho'), at(s, 'b2'), 'Khachiyan · ellipsoid method', C.fg, 1979],                    // F3.3
-    [ev(s, 'prWho'), at(s, 'b3'), 'Agrawal · Kayal · Saxena', C.fg, 2002],                       // F3.4
-    [ev(s, 'y15') + 0.4, ev(s, 'y17') - 0.1, 'Babai · Dec 2015', C.fg, 2015],                       // F3.5
+    [ev(s, 'prWho'), at(s, 'b3'), 'Kayal · Saxena · Agrawal', C.fg, 2002],                       // F3.4
+    [ev(s, 'y15') + 0.4, ev(s, 'y17') - 0.1, 'László Babai · Dec 2015', C.fg, 2015],                       // F3.5
     [ev(s, 'helf'), ev(s, 'giFix'), 'error found by Harald Helfgott · Jan 2017', C.neq, 2017],     // F3.5
     [ev(s, 'giFix'), at(s, 'b3b') - 0.1, 'fix · Jan 9, 2017 · confirmed', C.eq, 2017],             // F3.5: Babai's fix, which Helfgott confirmed
     [ev(s, 'y26') + 0.4, at(s, 'b4') + 99, 'autumn 2026 · claimed', C.amber, 2026],                 // F0.7, F0.9
@@ -209,7 +209,7 @@ function iso(g, s) {
   g.text('yes: the same network in disguise', W / 2, 238, { size: 32, font: 'sans', weight: 700, color: C.eq, alpha: same });
   g.text('?', W / 2, cy, { size: 120, font: 'title', weight: 700, color: C.amber, alpha: fin(t, 4.2) * (1 - same) });
   g.text('=', W / 2, cy, { size: 120, font: 'title', weight: 700, color: C.eq, alpha: same });
-  g.text('Babai, 2015: far faster · quasi-polynomial time', W / 2, 840, { size: 30, font: 'mono', color: C.muted, alpha: fin(t, 3.2) });
+  g.text('László Babai, 2015: far faster · quasi-polynomial time', W / 2, 840, { size: 30, font: 'mono', color: C.muted, alpha: fin(t, 3.2) });
 }
 
 // b3b: Valiant's holographic algorithms, built from matchgates (F3.14), drawn as a grid of nodes paired off in different

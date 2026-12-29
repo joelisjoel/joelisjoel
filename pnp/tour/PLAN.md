@@ -225,6 +225,17 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Mon Dec 28, 11:40pm PT, iteration 31 (11:17pm run): record refreshed; chapters 2 to 5 rewritten and redrawn.
+  - Refresh to 11:13pm PT, twelve hours after the last: 415,365 lemmas (+3,582), 303,861 checked (+2,121), 44,947 shown false (+53). No
+    breakthrough flagged, and no news from OpenGoat that names P vs NP. Its map file hasn't changed since Dec 13.
+  - Tuesday's daily has a new finding, from the part of the log read so far (Dec 13 to 17): about two in five new tasks read just like
+    another one, except for the numbers. One question alone was cut into 847 numbered cases. The final numbers wait for the whole log.
+  - Chapters 2 to 5: every name fix from `_gen/NAMES.md` is in and listened to. New titles: "Why do experts say not equal?", "Why take
+    equal seriously?", "Overnight, or the long haul?", "Each side's best shot". No random marks are left as ornament: chapter 3's cover is
+    all 4,096 strings of 12 bits, its map is the true shortest loop through 12 US cities (7,858 miles, worked out exactly), and the
+    space of programs is drawn as rows that double; chapter 2's natural-proofs test is a real one, on functions from real circuits.
+  - Next: render the four, then finish Tuesday's daily when the log read ends (about 3am PT); one site PR for the daily and the rope, then
+    one for these four chapters. Blocked: nothing.
 - Mon Dec 28, 8:22pm PT, iteration 30 (in progress): daily videos are back, and we can draw our own map.
   - **Sides can be told from public data.** Every task added to OpenGoat's log names its parent; climbing parents ends at Equal, Not
     equal or Truth. Checked against OpenGoat's last map (Dec 13): 60 of 60 lemmas picked at random land on the side the map gives.

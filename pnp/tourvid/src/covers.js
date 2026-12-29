@@ -49,11 +49,10 @@ function pill(g, s, x, y, hw, hh, size) {
   g.text(s, x, y + size * 0.07, { size, font: 'title', weight: 700, color: C.fg, spacing: 3 });
 }
 
-// 3 ---- a fast method may exist and never be seen (Knuth's view; Vardi's space of algorithms)
-const sky = layer(c => {
-  const r = rng(33), g0 = c.createRadialGradient(960, MIDY, 60, 960, MIDY, 1100); g0.addColorStop(0, '#12263c'); g0.addColorStop(1, 'rgba(9,12,11,0)'); c.fillStyle = g0; c.fillRect(0, 0, W, BOT);
-  for (let i = 0; i < 5200; i++) { const x = r() * W, y = 60 + r() * (BOT - 60), b = r(); c.globalAlpha = 0.18 + 0.6 * b * b; c.fillStyle = b > 0.86 ? '#ffffff' : C.eq; c.beginPath(); c.arc(x, y, 0.9 + 2.1 * b * b, 0, 7); c.fill(); }
-});
+// 3 ---- a fast method may exist and never be seen (Knuth's view; Vardi's space of algorithms). A program is a string of bits: behind
+// the key stand all 4,096 strings of 12 bits, in counting order (a column = the last 7 bits, a row = the first 5). Brighter = more 1s.
+const ones = n => { let k = 0; for (; n; n >>= 1) k += n & 1; return k; };
+const sky = layer(c => { for (let n = 0; n < 4096; n++) { const q = ones(n) / 12; c.globalAlpha = 0.07 + 0.85 * q * q; c.fillStyle = C.eq; c.beginPath(); c.arc((n % 128 + 0.5) * 15, 118 + (Math.floor(n / 128) + 0.5) * 20.3, 1.6 + 3.2 * q, 0, 7); c.fill(); } });
 function unseen(g, t) {
   g.ctx.drawImage(sky, 0, 0);
   const a = -0.16, L = 760, x = 1560, y = 344, R = L * 0.26, cx = x - (L + R) * Math.cos(a), cy = y - (L + R) * Math.sin(a);

@@ -2,16 +2,17 @@
 // linear-program route, ruled out in 2012; then Equal in OpenGoat's record: 72 lines, the few that aim at all of NP,
 // the biggest line stopping short, and how often its steps were shown false (effort and style, not evidence).
 import { W, H, C } from '../../src/tokens.js';
-import { seg, easeOut, easeInOut, backOut, clamp, lerp, rng } from '../../src/ease.js';
+import { seg, easeOut, easeInOut, backOut, clamp, lerp } from '../../src/ease.js';
 import { ground, TD, fmt, TITLES, MAP_DAY } from '../../src/series.js';
 import { fin, box, tomb, cross, net } from './lib.js';
+import { US, fit, to, states } from '../../v7/scenes/lib.js';
 
 // ---- d0: Woeginger's list ------------------------------------------------------------------------------------------
 const WOEGINGER = { claims: 116, stopped: 2016 };   // F2.14
 const ROWS = 4, PER = Math.ceil(WOEGINGER.claims / ROWS);
 function graveyard(g, s) {
   ground(g, { grid: 0.3 });
-  const t = s.lt, t0 = 0.5, dt = 5.6 / WOEGINGER.claims;
+  const t = s.lt, t0 = 1.9, dt = 5.0 / WOEGINGER.claims;   // the last stone lands on "116"
   let shown = 0;
   for (let i = 0; i < WOEGINGER.claims; i++) {
     const r = Math.floor(i / PER), c = i % PER, sc = 0.78 + 0.22 * r / (ROWS - 1);
@@ -22,9 +23,9 @@ function graveyard(g, s) {
     const rise = easeOut(seg(t, t0 + i * dt, t0 + i * dt + 0.25));
     tomb(g, x, base, 44 * sc, 68 * sc * rise, { alpha: a, stroke: C.muted });
   }
-  g.text('WOEGINGER’S LIST', 120, 182, { size: 64, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: fin(t, 2.1) });
-  g.text(`kept until ${WOEGINGER.stopped}`, 120, 244, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 4.6) });
-  const bd = fin(t, 7.8);
+  g.text('GERHARD WOEGINGER’S LIST', 120, 182, { size: 64, font: 'title', weight: 700, color: C.fg, align: 'left', alpha: fin(t, 2.1) });
+  g.text(`kept until ${WOEGINGER.stopped}`, 120, 244, { size: 34, font: 'mono', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 4.7) });
+  const bd = fin(t, 8.0);
   const w1 = g.text('both directions:', 120, 302, { size: 32, font: 'mono', color: C.muted, align: 'left', alpha: bd });
   const w2 = g.text('P = NP', 120 + w1 + 20, 302, { size: 32, font: 'mono', weight: 700, color: C.eq, align: 'left', alpha: bd });
   g.text('and  P ≠ NP', 120 + w1 + 20 + w2 + 14, 302, { size: 32, font: 'mono', weight: 700, color: C.neq, align: 'left', alpha: bd });
@@ -35,21 +36,20 @@ function graveyard(g, s) {
 
 // ---- d1: the travelling salesman as a small linear program, ruled out (F3.16: no polynomial-size linear program
 // describes the travelling-salesman polytope; Fiorini, Massar, Pokutta, Tiwary, de Wolf, STOC 2012) ---------------------
-const CITIES = (() => {
-  const R = rng(2012), pts = [];
-  for (let i = 0; i < 9; i++) { const a = i * 2 * Math.PI / 9 + (R() - 0.5) * 0.5, r = 150 + R() * 110; pts.push([520 + r * Math.cos(a), 560 + r * Math.sin(a) * 0.85]); }
-  return pts;
-})();
+// Twelve US cities and the shortest loop through all of them, worked out exactly (_gen/cities.py); the map is the two-minute video's.
+const TSP = await (await fetch('../data/cities.json', { cache: 'no-store' })).json(), MAPV = fit(US, 110, 330, 780, 450);
+const CITIES = TSP.tour.map(i => to(MAPV, ...TSP.cities[i].at));   // in the loop's order
 const LP_ROWS = ['x + y + z = 2', 'x + u + v = 2', 'y + u + w ≤ 2', '0 ≤ x, y, z … ≤ 1'];
 function salesman(g, s) {
   ground(g);
   const t = s.lt;
   g.text('TRAVELING SALESMAN', 520, 260, { size: 52, font: 'title', weight: 700, color: C.fg, alpha: fin(t, 1.5), spacing: 2 });
+  states(g, MAPV, () => ({ fill: '#121a17' }), { a: fin(t, 0, 0.35), edge: '#26332d', w: 1.5 });
   const roads = 0.35 * fin(t, 0, 0.35) * (1 - 0.6 * seg(t, 1.8, 3.1));   // every road the tour could take
   CITIES.forEach(([a, b], i) => CITIES.slice(i + 1).forEach(([x, y]) => g.line(a, b, x, y, { color: C.muted, width: 2, glow: 0, alpha: roads })));
   g.path(CITIES, { color: C.eq, width: 4, glow: 0, closed: true, progress: seg(t, 1.8, 3.1) });
   CITIES.forEach(([x, y], i) => g.dot(x, y, 12, { color: C.fg, glow: 0, alpha: fin(t, i * 0.05, 0.25) }));
-  g.text('the shortest tour through every city', 520, 820, { size: 30, font: 'sans', color: C.muted, alpha: fin(t, 2.4) });
+  g.text(`the shortest of ${fmt(TSP.loops)} loops through ${CITIES.length} cities`, 520, 820, { size: 30, font: 'sans', color: C.muted, alpha: fin(t, 2.4) });
   const ar = easeOut(seg(t, 3.2, 3.6));
   g.line(880, 560, 880 + 120 * ar, 560, { color: C.muted, width: 4, glow: 0, alpha: ar });
   if (ar > 0.9) g.path([[984, 544], [1002, 560], [984, 576]], { color: C.muted, width: 4, glow: 0 });
@@ -224,7 +224,8 @@ function refuted(g, s) {
   g.text('most are small checks', X, 580, { size: 36, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: fin(t, 4.0) });
   g.text('says nothing about', X, 650, { size: 36, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 5.3) });
   g.text('who is right', X, 696, { size: 36, font: 'sans', weight: 700, color: C.amber, align: 'left', alpha: fin(t, 5.3) });
-  g.text(`next: ${TITLES[4]}`, X, 820, { size: 32, font: 'mono', weight: 700, color: C.muted, align: 'left', alpha: fin(t, 8.6) });
+  g.text('next:', X, 790, { size: 30, font: 'mono', color: C.muted, align: 'left', alpha: fin(t, 8.6) });
+  g.text(TITLES[4], X, 834, { size: 32, font: 'sans', weight: 700, color: C.fg, align: 'left', alpha: fin(t, 8.6) });
 }
 
 export default {

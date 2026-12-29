@@ -1,7 +1,7 @@
 {
  "series": "P vs NP: a guided tour",
  "video": 5,
- "title": "The champion lines",
+ "title": "Each side's best shot",
  "voice": {
   "af_alloy": 0.75,
   "af_heart": 0.25
@@ -13,7 +13,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "The champion lines",
+   "title": "Each side's best shot",
    "n": 0,
    "lines": [
     {
@@ -51,8 +51,7 @@
     },
     {
      "id": "b4",
-     "text": "Three: geometric complexity theory, founded by Ketan Mulmuley and Milind Sohoni, uses algebraic geometry and symmetry to show the permanent is no small determinant. Mulmuley, in the 2012 poll: the technique will be GCT.",
-     "say": "Three: geometric complexity theory, founded by [Ketan](/kˈeɪtən/) [Mulmuley](/mˈʊlmʊleɪ/) and Milind Sohoni, uses algebraic geometry and symmetry to show the permanent is no small determinant. [Mulmuley](/mˈʊlmʊleɪ/), in the 2012 poll: the technique will be GCT."
+     "text": "Three: geometric complexity theory. It uses algebraic geometry and symmetry. The aim: show that the permanent is no small determinant. One of its founders, in the 2012 poll: the technique will be GCT."
     },
     {
      "id": "b5",
@@ -120,7 +119,7 @@
    "lines": [
     {
      "id": "e1",
-     "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.",
+     "text": "So when? In the 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s. Eleven said never.",
      "hold": 2.0
     },
     {

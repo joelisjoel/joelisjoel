@@ -2,7 +2,7 @@
 // took this autumn (a running-time sketch, then Aaronson's confidence 97 → 95). 2, the electric fence (best method and
 // best hardness proof meet at one line; set cover; many fences). 3, the world it would make (the Mozart line).
 import { W, H, C } from '../../src/tokens.js';
-import { seg, easeOut, easeInOut, clamp, rng } from '../../src/ease.js';
+import { seg, easeOut, easeInOut, clamp } from '../../src/ease.js';
 import { ground, wrap, TD } from '../../src/series.js';
 import { fade, header, sup, box, dashed, head, gauge, gx, GZ } from './lib.js';
 
@@ -123,20 +123,12 @@ function sure(g, s) {
 
 // ------------------------------------------------------------------ b3–b4: the electric fence (F2.8)
 // One fence: the best method rises from below (blue: what fast methods reach), the best hardness proof comes down
-// from above (red: what is NP-hard), and they meet at the same line. Sparks flicker on the wires.
-function fence(g, x0, x1, y, { p = 1, a = 1, T = 0, posts = 125, spark = 1 } = {}) {
+// from above (red: what is NP-hard), and they meet at the same line.
+function fence(g, x0, x1, y, { p = 1, a = 1, posts = 125 } = {}) {
   if (a <= 0 || p <= 0) return;
   const xe = x0 + (x1 - x0) * easeInOut(p);
   for (const dy of [-26, 0, 26]) g.line(x0, y + dy, xe, y + dy, { color: C.amber, width: 3, glow: 0, alpha: a });
   for (let x = x0; x <= xe + 1; x += posts) g.line(x, y - 44, x, y + 44, { color: C.tru, width: 6, glow: 0, alpha: a });
-  if (spark > 0) {
-    const r = rng(1 + Math.floor(T * 10));
-    for (let k = 0; k < 3; k++) {
-      const sx = x0 + r() * (xe - x0), sy = y + (Math.floor(r() * 3) - 1) * 26, pts = [[sx, sy]];
-      for (let j = 1; j <= 4; j++) pts.push([sx + j * 9, sy + (j % 2 ? -1 : 1) * (6 + r() * 10)]);
-      g.path(pts, { color: C.amberHi, width: 3, glow: 0, alpha: a * spark * 0.9 });
-    }
-  }
 }
 // A column: blue from the floor up to the fence, red from the ceiling down to it.
 function column(g, x, w, yF, { top = 230, bot = 820, up = 1, down = 1, a = 1 } = {}) {
@@ -158,7 +150,7 @@ function electric(g, s) {
   header(g, '2 · THE ELECTRIC FENCE', fade(t, 0, 0.4));
   const up = seg(t, 2.9, 4.0), down = seg(t, 4.1, 5.3);
   column(g, 960, 420, yF, { up, down });
-  fence(g, 420, 1500, yF, { p: seg(t, 0.05, 1.2), T: s.T, spark: 0.4 + 0.6 * fade(t, 5.3, 5.6) });
+  fence(g, 420, 1500, yF, { p: seg(t, 0.05, 1.2) });
   g.text('best known method', 720, 700, { size: 42, font: 'sans', weight: 700, color: C.eq, align: 'right', alpha: fade(t, 3.2, 3.8) });
   g.text('what fast methods reach', 720, 752, { size: 30, font: 'sans', color: C.muted, align: 'right', alpha: fade(t, 3.5, 4.0) });
   g.text('best hardness proof', 1200, 300, { size: 42, font: 'sans', weight: 700, color: C.neq, align: 'left', alpha: fade(t, 4.4, 5.0) });
@@ -222,7 +214,7 @@ function fences(g, s) {
   // the set cover column, shrinking into the first of many
   const x = 960 + (MANY[0].x - 960) * z, w = 420 + (170 - 420) * z, fx0 = x - w / 2 - 120 * (1 - z) - 20 * z, fx1 = x + w / 2 + 120 * (1 - z) + 20 * z;
   column(g, x, w, 500, { up: 1, down: seg(t, 4.5, 5.3) });
-  fence(g, fx0, fx1, 500, { T: s.T, posts: 1 - z > 0.5 ? 125 : 95 });
+  fence(g, fx0, fx1, 500, { posts: 1 - z > 0.5 ? 125 : 95 });
   const la = 1 - fade(t, 6.6, 7.0);
   g.text('greedy', 720 - 0, 700, { size: 42, font: 'sans', weight: 700, color: C.eq, align: 'right', alpha: la });
   g.text('fast, within ≈ ln n', 720, 752, { size: 30, font: 'sans', color: C.muted, align: 'right', alpha: la });
@@ -234,7 +226,7 @@ function fences(g, s) {
   MANY.slice(1).forEach((f, i) => {
     const a = fade(t, 7.1 + i * 0.12, 7.5 + i * 0.12);
     column(g, f.x, 170, f.yF, { a, up: seg(t, 7.2 + i * 0.12, 7.8 + i * 0.12), down: seg(t, 7.2 + i * 0.12, 7.8 + i * 0.12) });
-    fence(g, f.x - 105, f.x + 105, f.yF, { a, T: s.T + i, posts: 105, spark: fade(t, 8.2 + i * 0.35, 8.5 + i * 0.35) });
+    fence(g, f.x - 105, f.x + 105, f.yF, { a, posts: 105 });
   });
   const lit = Math.floor(clamp((t - 8.1) / 0.4, 0, 5));
   MANY.forEach((f, i) => { if (i < lit) g.line(f.x - 85, f.yF, f.x + 85, f.yF, { color: C.amberHi, width: 9, glow: 0 }); });

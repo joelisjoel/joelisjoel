@@ -54,17 +54,17 @@
  "b2": [
   {
    "at": 0.0,
-   "text": "In 2002, Agrawal, Kayal and Saxena proved that testing whether a number is prime is in P."
+   "text": "In 2002, Kayal, Saxena and Agrawal showed that testing whether a number is prime is in P."
   }
  ],
  "b3": [
   {
    "at": 0.0,
-   "text": "In 2015, László Babai found a far faster way to tell whether two networks are the same network in disguise."
+   "text": "In 2015, a mathematician found a far faster way to tell whether two networks are the same network in disguise."
   },
   {
-   "at": 6.88,
-   "text": "In 2017, Harald Helfgott found an error, then confirmed the fix Babai made within days."
+   "at": 6.93,
+   "text": "In 2017, another found an error, then confirmed the fix made within days."
   }
  ],
  "b3b": [
@@ -145,22 +145,22 @@
    "text": "So P = NP might be true and change nothing."
   },
   {
-   "at": 3.38,
-   "text": "As Moshe Vardi put it: the space of algorithms is very large,"
+   "at": 3.33,
+   "text": "As one computer scientist put it in 2012: the space of algorithms is very large,"
   },
   {
-   "at": 7.0,
+   "at": 8.72,
    "text": "and we are only at the beginning of its exploration."
   }
  ],
  "d0": [
   {
    "at": 0.0,
-   "text": "Equal has its graveyard too. When Gerhard Woeginger stopped keeping a list in 2016,"
+   "text": "Equal has its graveyard too. One mathematician kept a list of claimed proofs until 2016."
   },
   {
-   "at": 5.49,
-   "text": "it held 116 claimed proofs, in both directions."
+   "at": 6.24,
+   "text": "It held 116, in both directions."
   }
  ],
  "d1": [

@@ -65,10 +65,10 @@ function gateShape(c, kind, x, y, w, h) {   // x,y = left-middle of the gate
 }
 export function machine(g, cx, cy, { w = 360, h = 240, p = 1, color = C.eq, fill = C.eqZone, alpha = 1, seed = 1, fail = 0, crack = 0, wires = true } = {}) {
   if (alpha <= 0 || p <= 0) return;
-  const R = rng(seed * 977 + 13), kinds = [0, 1, 2].map(() => R() < 0.5 ? 'and' : 'or'), jit = [0, 1, 2].map(() => (R() - 0.5) * 0.12);
+  const R = rng(seed * 977 + 13), kinds = [0, 1, 2].map(() => R() < 0.5 ? 'and' : 'or');   // one of the eight three-gate circuits, by seed
   const draw = (col) => {
     const x0 = cx - w / 2, y0 = cy - h / 2, gw = w * 0.2, gh = h * 0.24;
-    const G = [[cx - w * 0.2, cy - h * (0.2 + jit[0])], [cx - w * 0.2, cy + h * (0.2 + jit[1])], [cx + w * 0.12, cy + h * jit[2]]];
+    const G = [[cx - w * 0.2, cy - h * 0.2], [cx - w * 0.2, cy + h * 0.2], [cx + w * 0.12, cy]];
     const ins = [cy - h * 0.3, cy, cy + h * 0.3];
     // the box
     const pf = seg(p, 0, 0.45);
@@ -208,4 +208,3 @@ export function card(g, x, y, bits, { s = 120, state = 'wait', alpha = 1 } = {})
   box(g, x - s / 2, y - s / 2, s, s, { stroke: col, fill: state === 'bad' ? 'rgba(255,95,100,0.16)' : C.bg, width: state === 'bad' ? 5 : 3, r: 12, alpha });
   g.text(bits, x, y + 2, { size: Math.round(s * 0.25), font: 'mono', weight: 700, color: state === 'wait' ? C.muted : col, alpha });
 }
-export function bitsOf(R, n = 5) { let b = ''; for (let i = 0; i < n; i++) b += R() < 0.5 ? '0' : '1'; return b; }

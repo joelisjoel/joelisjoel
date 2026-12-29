@@ -4,7 +4,7 @@
 // Geometric complexity theory has a place but no line of its own (champions.gct.lines === 0). Counts come from OpenGoat's
 // map file, so they are as of the file's last change (TD.map.changed_at), and the rest of each side is counted below.
 import { W, H, C } from '../../src/tokens.js';
-import { seg, easeOut, easeInOut, lerp, clamp, rng } from '../../src/ease.js';
+import { seg, easeOut, easeInOut, lerp, clamp } from '../../src/ease.js';
 import { ground, TD, fmt } from '../../src/series.js';
 import { LINES, LINE, colOf, zoneOf, sideOf, fitText, fillRect, roundRect } from './lib.js';
 
@@ -27,12 +27,12 @@ const stripMid = k => laneY(k) + 40 + STRIP / 2;
 
 // each lane's dots, drawn once: column by column out from the rope, open steps first
 const LANES = Object.fromEntries(KEYS.filter(hasLine).map(k => {
-  const w = Math.ceil(lenOf(k)) + 8, cv = document.createElement('canvas'), R = 2, r = rng(100 + LINE[k].n); cv.width = w * R; cv.height = (STRIP + 6) * R;
+  const w = Math.ceil(lenOf(k)) + 8, cv = document.createElement('canvas'), R = 2; cv.width = w * R; cv.height = (STRIP + 6) * R;
   const c = cv.getContext('2d'); c.scale(R, R);
   const no = open(k), N = no + proved(k);
   for (let i = 0; i < N; i++) {
-    const col = Math.floor(i / ROWS), row = i % ROWS, x = 3 + (col + 0.5) * PITCH + (r() - 0.5) * 1.1, y = 3 + (row + 0.5) * PITCH + (r() - 0.5) * 1.1;
-    c.globalAlpha = i < no ? 1 : 0.55 + 0.4 * r(); c.fillStyle = i < no ? '#fff' : colOf(k);
+    const col = Math.floor(i / ROWS), row = i % ROWS, x = 3 + (col + 0.5) * PITCH, y = 3 + (row + 0.5) * PITCH;
+    c.globalAlpha = i < no ? 1 : 0.8; c.fillStyle = i < no ? '#fff' : colOf(k);
     c.beginPath(); c.arc(dirOf(k) > 0 ? x : w - x, y, i < no ? 1.5 : 1.3, 0, 7); c.fill();
   }
   return [k, { cv, w }];

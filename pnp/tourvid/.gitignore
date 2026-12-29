@@ -9,6 +9,7 @@ data/*
 !data/answer.json
 !data/maps.json
 !data/two.json
+!data/cities.json
 !data/us-counties-albers-10m.json
 !data/US-ATLAS.md
 !data/d[0-9][0-9][0-9][0-9].json

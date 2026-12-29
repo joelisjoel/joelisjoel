@@ -52,15 +52,15 @@
  "b4": [
   {
    "at": 0.0,
-   "text": "Three: geometric complexity theory, founded by Ketan Mulmuley and Milind Sohoni,"
+   "text": "Three: geometric complexity theory. It uses algebraic geometry and symmetry."
   },
   {
-   "at": 5.05,
-   "text": "uses algebraic geometry and symmetry to show the permanent is no small determinant."
+   "at": 4.93,
+   "text": "The aim: show that the permanent is no small determinant."
   },
   {
-   "at": 9.73,
-   "text": "Mulmuley, in the 2012 poll: the technique will be GCT."
+   "at": 8.04,
+   "text": "One of its founders, in the 2012 poll: the technique will be GCT."
   }
  ],
  "b5": [
@@ -160,11 +160,11 @@
  "e1": [
   {
    "at": 0.0,
-   "text": "So when? In Gasarch's 2019 poll, 84 of 124 guessed before 2100."
+   "text": "So when? In the 2019 poll, 84 of 124 guessed before 2100. Twenty-six guessed the 2020s."
   },
   {
-   "at": 6.66,
-   "text": "Twenty-six guessed the 2020s. Eleven said never."
+   "at": 8.9,
+   "text": "Eleven said never."
   }
  ],
  "e2": [

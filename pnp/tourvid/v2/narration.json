@@ -1,7 +1,7 @@
 {
  "series": "P vs NP: a guided tour",
  "video": 2,
- "title": "The case for not equal",
+ "title": "Why do experts say not equal?",
  "voice": {
   "af_alloy": 0.75,
   "af_heart": 0.25
@@ -13,7 +13,7 @@
  "chapters": [
   {
    "id": "c0",
-   "title": "The case for not equal",
+   "title": "Why do experts say not equal?",
    "n": 0,
    "lines": [
     {
@@ -29,6 +29,7 @@
     {
      "id": "a2",
      "text": "Bill Gasarch has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those Gasarch counts as experts.",
+     "say": "Bill [Gasarch](/ɡəsˈɑːɹʃ/) has polled them three times. In 2002, 61 percent said not equal. In 2012, 83 percent. In 2019, 88 percent, and 99 percent of those [Gasarch](/ɡəsˈɑːɹʃ/) counts as experts.",
      "hold": 2.0
     },
     {
