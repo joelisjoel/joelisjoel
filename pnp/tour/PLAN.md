@@ -238,7 +238,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Done: the new video, "The tug of war" (`tourvid/v9`, 2:15), has its script, voice, scenes and sources. The tug of war page's own field is in every shot.
   New data: who the claims cite (2,289 of them cite dated work, 1819 to 2026) and on which side (`tourvid/data/field_1212.json`). Music by
   the new house mix (`tools/encode_bed.sh`). Site PR 79 (Tuesday's daily, the rope) is live.
-  4:52am: the final cut is 2:19 and up for review (site PR 88). It is first on the tour, and joelisjoel.org/pnp opens the project page.
+  4:50am: the final cut is 2:19 and up for review (site PR 88). It is first on the tour, and joelisjoel.org/pnp opens the project page.
   Measured against the same check: the field is on screen 0 of 207 seconds in chapter 2, 0 of 211 in chapter 3, 0 of 210 in chapter 4, and about
   40 of 195 in chapter 5. So site PR 83 stays on hold, and chapters 1 to 5 get re-cut with the field as the stage, chapter 5 first.
   Chapter 6 needs only its ending: a spoken line and the address.
