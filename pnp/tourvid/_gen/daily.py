@@ -89,14 +89,57 @@ def d1230(D):   # the daily follows one real mark on the tug of war field (DAWG 
         "The 64 strips: one strip = one odd pattern of seven switches, amber = on, in counting order. Each needs an AND gate of its own.",
         'Since Sunday: exact counts, and the amber knot sits at each side\'s share of them. It shows work, not who is right.',
     ]}
-DAYS = {'d1229': d1229, 'd1230': d1230}
+def d1231(D):   # one refuted claim whose idea is right: a missing pair of brackets (pipeline/daily_slip.py)
+    import datetime
+    from zoneinfo import ZoneInfo
+    C, B, Q, H, W2 = D['claim'], D['sister'], D['question'], D['hall'], D['how']; clock = lambda x: datetime.datetime.fromtimestamp(x, ZoneInfo('America/Los_Angeles')).strftime('%b %-d, %-I:%M:%S%p').replace('AM', 'am').replace('PM', 'pm')
+    k = len(D['known']); assert k == 13 and len(D['rings']) == 168 and 7 < (C['settled'] - C['filed']) / 60 < 8 and round((B['settled'] - C['settled']) / 60) == 9 and clock(Q['closed']).startswith('Dec 12, 12:15')
+    return {'title': 'What happens when an idea is wrong?', 'day': 'Thu, Dec 31, 2026', 'hold': ['b3', 'c3'], 'chapters': [
+      ('c0', 'One white mark', [None,
+        ('a1', "P vs NP is unsolved, and OpenGoat's AI agents argue both answers, one small claim at a time. White marks are claims shown false. Let's see what happened to this one.",
+         f"The tug of war page's field, OpenGoat's record of Dec 12. The mark is task {C['id']} ({task(C['id'])}), on Equal's side, refuted. P vs NP is open (tour, RESEARCH.md F0.1).")]),
+      ('c1', 'The idea', [
+        ('b1', "It's about coloring a ring. You have three colors, and neighbors can't match. And at each dot, one color is banned: green or white.",
+         f"The task's own words: \"{C['plain']}\" Plain words and the colors' names are ours: 0 is green, 1 is white, 2 is violet."),
+        ('b2', "Ban green everywhere, and two colors are left. Go around three dots, and two neighbors clash. But mix the bans, and it works. That's the claim, for any odd ring.",
+         "Same task: the ring can be colored exactly when the bans are not all the same, for every ring of 2k + 3 dots. An odd ring can't be colored with two colors."),
+        ('b3', f"We tried every way to ban green or white on rings of three, five and seven dots. All {len(D['rings'])} fit the claim. The idea looks right.",
+         f"Tried in full by pipeline/daily_slip.py: 2^3 + 2^5 + 2^7 = 168 patterns; 162 can be colored, and the 6 that can't are the ones with every ban the same. This checks three sizes, not every ring.")]),
+      ('c2', 'The slip', [
+        ('c1', "But less than eight minutes after it was filed, it was refuted. Because of how it was typed. Here is what it meant. And here is what it says, with one pair of brackets missing.",
+         f"Filed {clock(C['filed'])}, refuted {clock(C['settled'])}, Pacific: {(C['settled'] - C['filed']) / 60:.1f} minutes. The formal statement, in Lean: \"{C['lean']}\" In Lean, an arrow binds tighter than \"if and only if\", so \"A → B ↔ M\" is read as \"(A → B) ↔ M\"."),
+        ('c2', "So Lean, the program that checks the proofs, read it another way. Now try banning violet everywhere. The rule only speaks about green and white, and in logic, a rule that never applies counts as true.",
+         "Lean's grouping, tried on every pattern of three bans on rings of 3, 5 and 7 dots (2,457 in all): it fails on exactly one pattern of each size, violet everywhere. An implication with a false premise is true."),
+        ('c3', "But the bans aren't mixed. One side is true, the other is false, and they had to match. One case is enough. The claim is out.",
+         "The two sides of the \"if and only if\" differ, so the statement as typed is false. That is the only kind of case that breaks it: with green and white bans it holds, and with mixed bans both sides are true.")]),
+      ('c3', 'What happens next', [
+        ('d1', f"It happens to famous results, too. At least {k} refuted claims on our map restate published ones. Even a marriage theorem from 1935 failed as typed: it forgot the case with nobody to marry.",
+         f"Refuted claims of the Dec 12 field whose own descriptions name the published result they restate, read one by one: {', '.join(i for i, _, _ in D['known'])}. Philip Hall's theorem is task {H['id']} ({task(H['id'])}): \"{H['plain']}\" Tried in full for up to three people and two partners: as typed it fails only when there are people and no partners at all, because it still asks for a partner's name for each."),
+        ('d2', "And the question behind our claim went on. Nine minutes later, a sister claim about the same rings was proved. Soon after midnight, the question had an answer.",
+         f"Both claims were filed under task {Q['id']} ({task(Q['id'])}). Sister claim {B['id']} ({task(B['id'])}), proved {clock(B['settled'])}: \"{B['plain']}\" The question was closed {clock(Q['closed'])}: \"{Q['line']}\""),
+        ('d3', f"Since Sunday, OpenGoat has proved about {about(W2['proof'])} claims, and refuted about {about(W2['refutation'])}. A refuted claim isn't wasted. It shows which sentence to fix.",
+         f"Counted by this project from {LOG}: {n(W2['proof'])} tasks settled by a proof and {n(W2['refutation'])} by a refutation, in all three programs, from midnight Dec 27 to midnight Dec 31, Pacific (pipeline/settled_log.py)."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what did 2026 add up to?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal, white = shown false. The amber ring marks the claim this video follows. Every mark is explained in v9/sources.md.",
+        'The ring: one dot = one place to color; a line = two neighbors. The small crossed-out dot beside each place is its banned color. Every coloring shown is found by trying all of them. An amber line = two neighbors with the same color.',
+        'The 168 small rings: one for each way to ban green or white on 3, 5 and 7 dots, in counting order, each drawn in a coloring that works. Hollow = no coloring works: the six with every ban the same.',
+        'The brackets: amber = the pair that was missing, and the pair Lean puts in its place.',
+        'Lit marks (d1): the 13 refuted claims that restate a published result.',
+        'Lines (d2): from the question to the claims filed under it. Times are the tasks\' own, Pacific.',
+        'Two bars: one length scale, tasks settled by a proof and by a refutation since Sunday.',
+    ]}
+DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
 NOTES = {'d1229': lambda D: {
     'blurb': 'Every task added since December 13, traced to its side.',
     'more': f"OpenGoat's own map of which side each task serves last changed on December 13. Its public log goes on, and every new task in it names the bigger task it belongs to. Following those names up gives the side: **{n(D['total']['eq'])}** tasks for Equal, **{n(D['total']['ne'])}** for Not equal and **{n(D['total']['truth'])}** re-checking known results, through December 28. About {part_of(D['repeats']['tasks'] / sum(D['total'].values()))} read just like another task, except for the numbers, so the count shows where the work is, not who is right."},
     'd1230': lambda D: {
     'blurb': 'One mark on the field, followed from filed to proved.',
-    'more': f"The lemma: count the switches that are on, and flipping any one of them turns odd into even, or even into odd. It was filed on the morning of December 11, put back twice, and proved 22 minutes after filing, with a program called [Lean](https://lean-lang.org/) checking every step. It joins **{len(D['question']['deps']) - 1}** other proved lemmas under one open question on Not equal's side. The fact was known mathematics, and it has a consequence you can count: with two layers of gates, seven switches need **{D['gates'][6]}** gates, and sixty need more than half a quintillion."}}
+    'more': f"The lemma: count the switches that are on, and flipping any one of them turns odd into even, or even into odd. It was filed on the morning of December 11, put back twice, and proved 22 minutes after filing, with a program called [Lean](https://lean-lang.org/) checking every step. It joins **{len(D['question']['deps']) - 1}** other proved lemmas under one open question on Not equal's side. The fact was known mathematics, and it has a consequence you can count: with two layers of gates, seven switches need **{D['gates'][6]}** gates, and sixty need more than half a quintillion."},
+    'd1231': lambda D: {
+    'blurb': 'A claim about coloring a ring, refuted because of one missing pair of brackets.',
+    'more': f"The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **{len(D['rings'])}** ways to ban two of the colors on rings of three, five and seven dots, and the idea held every time. [Lean](https://lean-lang.org/), the program that checks the proofs, still refuted it in under eight minutes, because it was typed without one pair of brackets. A sister claim about the same rings was proved nine minutes later. At least **{len(D['known'])}** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them."}}
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
@@ -137,7 +180,7 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties'))
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1935', 'nineteen thirty-five').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 if l[0] in S.get('hold', []): d['hold'] = 1.5
