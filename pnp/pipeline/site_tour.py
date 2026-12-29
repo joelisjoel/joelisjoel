@@ -64,7 +64,7 @@ n = lambda x: f'{x:,}'
 E, N, M, CHAMP = T['sides']['eq'], T['sides']['ne'], T['map'], T['champions']
 own = 'by our own score of effort and promise. It isn\'t a probability.'
 # The correction of Dec 29 (tour/AUDIT.md, pipeline/fix_tug_status.py): statuses on the Dec 12 field come from each claim's own page. RECUT = the re-cut videos are on the site.
-RECUT = False
+RECUT = True
 LAG = "OpenGoat's map called many claims open that had already closed on their own pages"
 HOW = '<a href="/projects/pnp/tug/#field">How sure is that?</a>'   # the tug of war page's notice has the range
 SOON = 'A corrected video is on the way.'
