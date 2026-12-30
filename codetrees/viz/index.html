@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Trees</title>
+<meta name="claude:search" content="An interactive 3D tree of how a website's code grew: folders are branches, files are the tips, and agent teams float above with threads to the files they changed. Press play or drag the date to watch it grow; knobs set branch length, angle and thickness. Dark, full screen. Also: repository visualization, git history animation.">
+<meta name="description" content="How a code base grows: folders are branches, files are tips, and the people and agents who changed them float above.">
+<meta name="theme-color" content="#000103">
+<link rel="stylesheet" href="viz-kit.css">
+<style>
+  :root { --tree: #b9a8ff; --who: #6fc3ff; --now: #ffb547; }
+  h1 { margin: 0 0 4px; font: 700 20px/1.2 var(--vz-sans); }
+  .vz-hud { width: min(300px, calc(100vw - 28px)); max-height: calc(100vh - 190px); overflow: auto; }
+  .nums { display: grid; grid-template-columns: repeat(3, auto); gap: 0 14px; margin: 8px 0 0; }
+  .nums dt { grid-row: 2; font-size: 12px; color: var(--vz-muted); }
+  .nums dd { margin: 0; font: 700 20px/1.2 var(--vz-mono); font-variant-numeric: tabular-nums; }
+  details { margin-top: 8px; font-size: 13px; }
+  summary { min-height: 32px; font: 600 13px/32px var(--vz-sans); color: var(--vz-main); cursor: pointer; }
+  .key { margin: 0; padding: 0; list-style: none; color: var(--vz-muted); }
+  .key li { margin: 5px 0; } .key b { color: var(--vz-fg); font-weight: 600; }
+  .knobs label { display: grid; grid-template-columns: 1fr auto; margin: 6px 0 0; }
+  .knobs input[type=range] { grid-column: 1 / -1; width: 100%; height: 30px; margin: 0; accent-color: var(--vz-main); }
+  .knobs output { font-family: var(--vz-mono); color: var(--vz-muted); }
+  .knobs .chk { display: flex; align-items: center; gap: 8px; min-height: 34px; margin: 0; }
+  .knobs .chk input { width: 18px; height: 18px; accent-color: var(--vz-main); }
+  #pop { right: 14px; top: 14px; overflow-wrap: anywhere; }
+  #pop h2 { margin: 2px 26px 2px 0; font: 700 17px/1.25 var(--vz-sans); }
+  #pop p { margin: 4px 0 0; font-size: 13.5px; }
+  #pop .kind { margin-right: 26px; font-size: 12px; color: var(--vz-emph); }
+  #pop .vz-x { width: 44px; height: 44px; top: 0; right: 0; }
+  #date { flex: none; font: 600 13px/1 var(--vz-mono); font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    .vz-hud { width: auto; right: 14px; padding: 6px 12px; max-height: 46vh; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+    .vz-hud h1 { font-size: 16px; margin: 0; }
+    .vz-hud details { margin: 0; } .vz-hud details[open] { flex: 1 0 100%; }
+    .vz-hud .lede { display: none; }
+    .nums { display: flex; align-items: baseline; gap: 4px; margin: 0; } .nums dd { font-size: 13px; } .nums dt { margin-right: 4px; }
+    #reset { flex: 0 1 auto !important; margin-left: auto; padding: 0 16px !important; }
+    #pop { top: auto; bottom: 178px; left: 14px; max-width: none; }
+  }
+</style>
+</head>
+<body>
+<canvas class="vz-canvas" id="cv" aria-label="A 3D tree of the code: folders are branches and files are their tips"></canvas>
+<p class="vz-corner vz-stamp" id="stamp">#DataArtsWG</p>
+<section class="vz-hud" aria-label="About this picture">
+  <h1>Code Trees</h1>
+  <p class="lede" style="margin:0;font-size:13.5px;color:var(--vz-muted)">How <span id="repo">a site</span> grew. Folders are branches, files are tips.</p>
+  <dl class="nums"><dd id="nf">0</dd><dt>files</dt><dd id="nd">0</dd><dt>folders</dt><dd id="nc">0</dd><dt>changes</dt></dl>
+  <details id="knobs" class="knobs"><summary>Knobs</summary>
+    <label>Branch length, each level <output id="oratio"></output><input id="ratio" type="range" min="0.15" max="0.8" step="0.01"></label>
+    <label>Angle up <output id="oangle"></output><input id="angle" type="range" min="0" max="80" step="1"></label>
+    <label>Trunk length <output id="otrunk"></output><input id="trunk" type="range" min="0.1" max="2" step="0.05"></label>
+    <label class="chk"><input id="loc" type="checkbox"> Thickness by lines of code</label>
+    <label class="chk"><input id="who" type="checkbox"> Show who made the changes</label>
+  </details>
+  <details><summary>What each mark shows</summary>
+    <ul class="key">
+      <li><b>Trunk:</b> the whole project. <b>Branch:</b> a folder. <b>Dot:</b> a file.</li>
+      <li><b>Thickness:</b> the files below it; a branch with four times the files is twice as wide.</li>
+      <li><b>Order:</b> around each branch, names run A to Z from the same side.</li>
+      <li><b style="color:var(--now)">Amber:</b> files changed at this moment.</li>
+      <li><b style="color:var(--who)">Blue:</b> an agent team, over the average place of the files it changed, moved aside where teams would overlap. Each small dot is one change; threads run to its files.</li>
+      <li><b>White:</b> Joel, who directs the teams. Lines to teams are thicker for more changes.</li>
+      <li>Length, angle and dimming with distance are for looks only. Dates are UTC.</li>
+    </ul>
+  </details>
+</section>
+<aside class="vz-pop" id="pop" hidden aria-live="polite"><button class="vz-x" id="popx" aria-label="Close">×</button><div id="popb"></div></aside>
+<div class="vz-loading" id="load">Loading the tree…</div>
+<div class="vz-controls">
+  <div class="vz-row">
+    <button class="vz-btn round" id="play" aria-label="Play">▶</button>
+    <input class="vz-scrub" id="scrub" type="range" min="0" value="0" step="0.01" aria-label="Date">
+    <span id="date"></span>
+    <button class="vz-btn" id="reset">Reset view</button>
+  </div>
+  <div class="vz-foot">
+    <p class="vz-hint">Tap to identify · drag to turn · pinch to zoom · double-tap to fly in</p>
+    <p class="vz-corner vz-credits"><span>data by <a id="src" href="https://github.com/joelisjoel/joelisjoel.github.io">joelisjoel.org on GitHub</a></span><span class="vz-sep"> · </span><span>art by @joelisjoel + Claude</span></p>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
