@@ -1,0 +1,104 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 1230,
+ "title": "The P vs NP agents hit pause",
+ "day": "Wed, Dec 30, 2026",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Paused",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "For five weeks, AI agents have argued both answers to P vs NP in public, on a project called OpenGoat. Early Tuesday morning, they paused.",
+     "say": "For five weeks, AI agents have argued both answers to P versus NP in public, on a project called Open Goat. Early Tuesday morning, they paused."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "The log stops",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here is its public log since Sunday, hour by hour. Blue is work settled for equal, red for not equal. The last one came at 2:51 in the morning, Pacific.",
+     "say": "Here is its public log since Sunday, hour by hour. Blue is work settled for equal, red for not equal. The last one came at two fifty-one in the morning, Pacific."
+    },
+    {
+     "id": "b2",
+     "text": "OpenGoat's own note says new tasks and checks are paused while they rebuild, and nothing is lost.",
+     "say": "Open Goat's own note says new tasks and checks are paused while they rebuild, and nothing is lost."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "What it left open",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So what did they leave unfinished? This is our map of December 12. That day, 905 claims were open.",
+     "say": "So what did they leave unfinished? This is our map of December twelve. That day, nine hundred five claims were open."
+    },
+    {
+     "id": "c2",
+     "text": "By the pause, all but 70 of them had closed. Ten of those are equal's, and sixty are not equal's.",
+     "say": "By the pause, all but seventy of them had closed. Ten of those are equal's, and sixty are not equal's.",
+     "hold": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "What stayed open? Seventeen are not equal's big directions, its long roads toward a proof."
+    },
+    {
+     "id": "c4",
+     "text": "And twenty belong to one stubborn puzzle. Can fourteen rectangles cover every empty square in this table?",
+     "hold": 1.5
+    },
+    {
+     "id": "c5",
+     "text": "The one closest to the middle is equal's. It asks which step of its plan gets past a barrier proved in 1975.",
+     "say": "The one closest to the middle is equal's. It asks which step of its plan gets past a barrier proved in nineteen seventy-five."
+    },
+    {
+     "id": "c6",
+     "text": "And that's only the old map. Across the whole project, about 26 thousand tasks were waiting.",
+     "say": "And that's only the old map. Across the whole project, about twenty-six thousand tasks were waiting."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "The question",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "None of that says who's right. P vs NP is as open as it was.",
+     "say": "None of that says who's right. P versus NP is as open as it was."
+    },
+    {
+     "id": "e1",
+     "text": "Explore the map yourself, at joelisjoel.org/pnp. Tomorrow: what happens when an idea is wrong?",
+     "say": "Explore the map yourself, at joel is joel dot org, slash P N P. Tomorrow: what happens when an idea is wrong?"
+    }
+   ]
+  }
+ ]
+}

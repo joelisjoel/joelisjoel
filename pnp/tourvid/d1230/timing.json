@@ -1,0 +1,125 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Paused",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "For five weeks, AI agents have argued both answers to P vs NP in public, on a project called OpenGoat. Early Tuesday morning, they paused.",
+     "start": 5.0,
+     "speech": 9.664,
+     "dur": 10.0
+    }
+   ],
+   "dur": 15.0
+  },
+  {
+   "id": "c1",
+   "title": "The log stops",
+   "start": 15.0,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here is its public log since Sunday, hour by hour. Blue is work settled for equal, red for not equal. The last one came at 2:51 in the morning, Pacific.",
+     "start": 15.0,
+     "speech": 9.728,
+     "dur": 10.5
+    },
+    {
+     "id": "b2",
+     "text": "OpenGoat's own note says new tasks and checks are paused while they rebuild, and nothing is lost.",
+     "start": 25.5,
+     "speech": 5.802666666666667,
+     "dur": 6.5
+    }
+   ],
+   "dur": 17.0
+  },
+  {
+   "id": "c2",
+   "title": "What it left open",
+   "start": 32.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So what did they leave unfinished? This is our map of December 12. That day, 905 claims were open.",
+     "start": 32.0,
+     "speech": 6.933333333333334,
+     "dur": 7.5
+    },
+    {
+     "id": "c2",
+     "text": "By the pause, all but 70 of them had closed. Ten of those are equal's, and sixty are not equal's.",
+     "start": 39.5,
+     "speech": 5.973333333333334,
+     "dur": 8.0
+    },
+    {
+     "id": "c3",
+     "text": "What stayed open? Seventeen are not equal's big directions, its long roads toward a proof.",
+     "start": 47.5,
+     "speech": 5.76,
+     "dur": 6.5
+    },
+    {
+     "id": "c4",
+     "text": "And twenty belong to one stubborn puzzle. Can fourteen rectangles cover every empty square in this table?",
+     "start": 54.0,
+     "speech": 6.570666666666667,
+     "dur": 8.5
+    },
+    {
+     "id": "c5",
+     "text": "The one closest to the middle is equal's. It asks which step of its plan gets past a barrier proved in 1975.",
+     "start": 62.5,
+     "speech": 7.445333333333333,
+     "dur": 8.0
+    },
+    {
+     "id": "c6",
+     "text": "And that's only the old map. Across the whole project, about 26 thousand tasks were waiting.",
+     "start": 70.5,
+     "speech": 6.016,
+     "dur": 6.5
+    }
+   ],
+   "dur": 45.0
+  },
+  {
+   "id": "c3",
+   "title": "The question",
+   "start": 77.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "None of that says who's right. P vs NP is as open as it was.",
+     "start": 77.0,
+     "speech": 4.522666666666667,
+     "dur": 5.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore the map yourself, at joelisjoel.org/pnp. Tomorrow: what happens when an idea is wrong?",
+     "start": 82.0,
+     "speech": 7.338666666666667,
+     "dur": 8.0
+    }
+   ],
+   "dur": 13.0
+  }
+ ],
+ "total": 90.0,
+ "hold": 6.0
+}
