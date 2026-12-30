@@ -265,6 +265,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 3:22am PT (between iterations).** Done: the guided tour is live in the tug of war page (site PR 120, merged 3:10am as ec3f104dee6d, all eight stops checked live on desktop and iPhone 13).
+  Thursday's daily is up as a draft pull request, to merge on Thursday. Two fixes on the way: each earlier day's What's new line now opens its own video (`site_daily.py` does it from
+  now on), and the page text explains 460 answers from 438 cases (22 were asked twice). Next: Quality's look at Thursday's daily. Blocked: nothing.
 - **Dec 30, 2:58am PT (between iterations).** Done: site PR 120's one open point. The tour's page now shows words for 1,550 more claims, and three stops still counted without them. They now
   count and light every statement the page shows: Cook 62, coloring 2,096 and 90, circuits without NOT gates 94 (F10.16). All new matches were read by eye. For chapter 2's next cut:
   leave out the 8 claims of its 89 on that rung that are about something else (`OFF` in `build_tug_walk.py`); "at least 89" stays true meanwhile, since 94 are right. Next: Quality's second look at

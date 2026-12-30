@@ -1,5 +1,5 @@
 # Put one daily video on the site: copies the file and its poster, adds it first in the P vs NP item's "daily" block (made the first time,
-# at the top of the page), adds a What's new line and sets the item's updated: date. Nothing else changes.
+# at the top of the page), adds a What's new line, points the earlier days' lines at their own videos and sets the item's updated: date.
 # Usage: site_daily.py <site repo> d1229     (from anywhere; the video must be built, its sources.md committed and pushed)
 import json, os, re, shutil, subprocess, sys
 SITE, v = sys.argv[1:3]; ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); T = os.path.join(ROOT, 'tourvid', v)
@@ -41,5 +41,7 @@ item = item[:a] + blk + item[b:]
 item = re.sub(r'(\n        updated: )\d{4}-\d\d-\d\d', r'\g<1>' + day, item, count=1); n = item.count('\n          - id: ')
 item = re.sub(r'(\n        meta: Visualization · )\d+ versions', rf'\g<1>{n} versions', item, count=1); t = t[:i] + item + t[j:]
 line = f'    - date: {day}\n      series: pnp\n      title: {q(N["title"])}\n      subtitle: {q(note["blurb"])}\n      url: /projects/pnp/#daily\n'
-k = t.index('  items:\n', t.index('\nwhats_new:\n')) + len('  items:\n'); t = t[:k] + line + t[k:]
+k = t.index('  items:\n', t.index('\nwhats_new:\n')) + len('  items:\n')
+t = t[:k] + re.sub(r'(    - date: (\d{4}-\d\d-\d\d)\n(?:      (?!url:).*\n)+      url: /projects/pnp/#)daily\n', r'\1v-pnp-\2\n', t[k:])   # an earlier day's line opens its own video, now in the earlier-days row
+t = t[:k] + line + t[k:]
 open(f, 'w', encoding='utf-8').write(t); print(subprocess.check_output(['git', '-C', SITE, 'diff', '--stat'], text=True)); print('OK', day)
