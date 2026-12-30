@@ -10,7 +10,7 @@ site, [joelisjoel.org](https://github.com/joelisjoel/joelisjoel.github.io).
 - `tools/check.py`: the file's shape and privacy. Run it before every commit
   of new data.
 
-Style: `viz/20261229b`. `viz-kit.css` and `viewlink.js` are pinned copies. Known difference:
+Style: `viz/20261230a`. `viz-kit.css` and `viewlink.js` are pinned copies. Known difference:
 phones get the whole tree too, as the Tree of Math does, in place of the one-level view. The pop-up's
 path and rows reach every folder and file by name.
 
