@@ -30,7 +30,7 @@ export const go = (tomorrow, when, word = 'TOMORROW') => (g, s) => { const t = s
   const q = fade(t, when, when + 0.4), a = fade(t, 0.2, 0.6) * (1 - fade(t, when - 0.4, when));
   head(g, 'EXPLORE EVERY CLAIM', 960, BAND - 4, 104, { alpha: a }); if (q > 0) { const T = `${word}: ${tomorrow.toUpperCase()}`; head(g, T, 960, BAND - 4, fit(g, T, 92, 1640), { alpha: q }); }
   mono(g, 'joelisjoel.org/pnp', 960, SUB, { size: 46, color: C.amber, alpha: fade(t, 1.4, 1.8) }); };
-export const end = (tomorrow, word = 'Tomorrow') => fieldEnd({ kicker: `P vs NP daily · ${N.day}`, title: N.title, next: `${word}: ${tomorrow}`, record: pt(D.to ? D.to - 1 : Date.parse(D.record) / 1000, { month: 'short', day: 'numeric', year: 'numeric' }) });
+export const end = (tomorrow, word = 'Tomorrow') => fieldEnd({ kicker: `P vs NP daily · ${N.day}`, title: N.title, next: tomorrow && `${word}: ${tomorrow}`, record: pt(D.to ? D.to - 1 : Date.parse(D.record) / 1000, { month: 'short', day: 'numeric', year: 'numeric' }) });
 // The field from further back, whole, with its side names above it, so a card or a log can sit under it; p = 0 is the home view
 export const SMALL = { x: 960, y: 754, z: 0.64 };
 export const small = (g, p = 1) => { const y = lerp(150, 122, p), dx = 480 * lerp(1, SMALL.z, p); head(g, 'P = NP', 960 - dx, y, lerp(62, 54, p), { color: C.eq }); head(g, 'P ≠ NP', 960 + dx, y, lerp(62, 54, p), { color: C.neq }); };

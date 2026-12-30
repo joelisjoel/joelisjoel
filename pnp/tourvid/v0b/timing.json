@@ -96,44 +96,44 @@
     },
     {
      "id": "c4",
-     "text": "That's honest work, but it isn't distance. Take out that one question, and not equal has filed more.",
+     "text": "That's honest work, but it isn't distance. Take out that one question, and the bigger number changes sides again.",
      "start": 69.0,
-     "speech": 5.994666666666666,
-     "dur": 6.5
+     "speech": 6.4,
+     "dur": 7.0
     }
    ],
-   "dur": 33.0
+   "dur": 33.5
   },
   {
    "id": "c3",
    "title": "Zero to zero",
-   "start": 75.5,
+   "start": 76.0,
    "lines": [
     {
      "id": "d1",
      "text": "Only one count would settle it. For equal, one method that's fast on every input. For not equal, one argument that covers every method there could ever be.",
-     "start": 75.5,
+     "start": 76.0,
      "speech": 9.237333333333334,
      "dur": 10.0
     },
     {
      "id": "d2",
      "text": "So far, that score is zero to zero.",
-     "start": 85.5,
+     "start": 86.0,
      "speech": 2.9013333333333335,
      "dur": 4.5
     },
     {
      "id": "d3",
      "text": "Experts do have a favorite. In a 2019 poll, 88 percent said not equal. But that's a forecast, not a score.",
-     "start": 90.0,
+     "start": 90.5,
      "speech": 7.466666666666667,
      "dur": 8.0
     },
     {
      "id": "e1",
      "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: is finding harder than checking?",
-     "start": 98.0,
+     "start": 98.5,
      "speech": 7.338666666666667,
      "dur": 8.0
     }
@@ -141,6 +141,6 @@
    "dur": 30.5
   }
  ],
- "total": 106.0,
+ "total": 106.5,
  "hold": 6.0
 }

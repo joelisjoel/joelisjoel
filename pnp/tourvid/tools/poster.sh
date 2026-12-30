@@ -3,7 +3,7 @@
 # opens on a finished title card (house rule, Dec 27: `first`), else the end of one telling line.
 # Run from pnp/tourvid: ./tools/poster.sh v0 v1 ...
 set -euo pipefail
-declare -A AT=([v0]=first [v1]=first [v2]=first [v3]=first [v4]=first [v5]=first [v6]=first [v7]=first [v8]=first [v9]=first)
+declare -A AT=([v0]=first [v0b]=first [v1]=first [v2]=first [v3]=first [v4]=first [v5]=first [v6]=first [v7]=first [v8]=first [v9]=first)
 FF=$(command -v ffmpeg || python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
 for v in "$@"; do
   n=$(python3 -c "

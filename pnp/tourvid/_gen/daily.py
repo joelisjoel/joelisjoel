@@ -236,6 +236,40 @@ def d0102(D):   # whose ideas are on this map: the published work the claims nam
         'Amber rings and lines: the claims the voice is on.',
     ]}
 
+def d0104(D):   # the longest chain of questions on the map, and what became of it (pipeline/daily_deep.py)
+    P, G = D['steps'], D['road']; pt = lambda i: task(P[i - 1]['id'])
+    assert len(P) == 22 and D['longest'] == {'eq': 7, 'ne': 22} and D['minutes'] == 86.1 and G['n'] == 17 and len(G['at']) == 15 and D['game']['cups'] == 6
+    return {'title': 'How deep does one question go?', 'day': 'Mon, Jan 4, 2027', 'hold': ['b2', 'c2', 'd2'], 'chapters': [
+      ('c0', 'The longest chain', [None,
+        ('a1', "P vs NP is one of the biggest open questions in math. Here, AI agents break big questions into smaller ones. This is the longest chain on the map: 22 steps.",
+         f"The tug of war page's field, OpenGoat's record of Dec 12. Each claim names the one it serves, so a chain is read straight off the map. The longest on Not equal's side has 22 steps; on Equal's, {D['longest']['eq']}. {D['ends']} claims share the last place; we follow one of them. One of the seven Millennium Prize Problems (tour, RESEARCH.md F0.3).")]),
+      ('c1', 'Down', [
+        ('b1', "Step one is about tables of yes and no answers. Some need huge circuits. Could an easier table pass for one of those, if you only check certain counts?",
+         f"Task {P[0]['id']} ({pt(1)}): does every k-bit Boolean table, for k large enough, share its exact subset sums up to order log k with a table whose circuit has at most 2^k / (64k) gates? \"Easier\" is our word for such a table: its circuit may still be large, about 1/64 of the most any table needs (roughly 2^k / k, by theorems of Shannon and Lupanov). \"Counts\" is our word for those sums. If yes, the counts alone can't show that a table needs more than that."),
+        ('b2', "That led to a smaller question, and that one to another. 19 questions, in 86 minutes.",
+         f"Steps 2 to 20, by the times on their own pages: added from 10:56:48am to 12:22:55pm on Dec 11, Pacific ({D['minutes']} minutes). First {pt(2)}, last {pt(20)}."),
+        ('b3', "And the subject drifts. Circuits turn into graphs. Graphs turn into rings. And rings turn into a guessing game.",
+         "Read from the statements: steps 1 to 5 are about circuits, their wires and the inputs that test them; 6 to 12 about graphs; 13 to 16 about rings (\"cycles\"); 17 to 21 about finding a hidden pair by asking questions. The four names are ours.")]),
+      ('c2', 'The game at the bottom', [
+        ('c1', "Here it is, with cups. Two of the six hide a coin. Pick any two cups, and you learn if exactly one has a coin. But you'll lose one answer. How many picks do you need?",
+         f"Task {P[20]['id']} ({pt(21)}), for any number of positions from five up: each question tells the parity of two memberships, all questions are fixed in advance, and any one reply may be erased (you see which). The cups, the coins and the number six are our example."),
+        ('c2', "Five. Go around a ring of five cups, and never touch the sixth. The agents proved the best answer for any number of cups, from five up.",
+         "The task's own answer: the least number is n minus the whole part of n/6, reached on Dec 14. For five, six and seven cups we tried every set of picks: 5, 5 and 6 are needed. The ring of five works on six cups whichever answer is lost (pipeline/daily_deep.py).")]),
+      ('c3', 'And back up?', [
+        ('d1', "Did that answer climb back up? It never had to. Step one was answered by another road: 17 smaller claims, all proved. And yes, the easier table can pass.",
+         f"Step 1's page, closed Dec 15: \"Certified split 72a624783c1e has all seventeen terminal claims proved in house.\" We followed that split to its 17 claims; none is in the chain. {len(G['at'])} of them are on the map of Dec 12. The other two aren't in that record."),
+        ('d2', "The 19 steps between were marked moot: no longer needed. A deep chain isn't a win. It's a search.",
+         "Steps 2 to 20 read \"moot\" on their own pages, seen Dec 30. \"No longer needed\" is our plain reading of the word. No count of lemmas, and no depth, favors either answer (tour, RESEARCH.md F0.1, F10.15)."),
+        ('e1', "P vs NP itself is still open. Explore every claim yourself, at joelisjoel.org/pnp.", 'Where to find it.')]),
+    ], 'marks': [
+        "The field: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score. Every mark is explained in v9/sources.md.",
+        'The amber path: from each step to the one it led to, through their own places on the field. Numbers count the steps from the top.',
+        "The clock: the time each step was added, from its own page. The path grows in the order and at the pace of those times.",
+        "The road: lines from step one to the 15 of its 17 claims that are on this map.",
+        'The two small tables: an example, made up to show the idea, with simpler counts than the real ones: each has 36 answers, filled = yes, and every row and every column of both holds three. One is a checkerboard; the other is the same table shuffled.',
+        'The cups: an example, made up to show the rule. A coin = a hidden one; a line = one pick; a dashed line = the lost answer.',
+    ]}
+
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -272,9 +306,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0102': lambda D: {
+NOTES = {'d0104': lambda D: {
+    'blurb': 'The longest chain on the map: 22 questions, each one under the last.',
+    'more': f"OpenGoat's agents break big questions into smaller ones. The longest chain on our map has **{len(D['steps'])}** steps, on Not equal's side; Equal's longest has {D['longest']['eq']}. It starts with circuits and ends with a puzzle about finding two hidden things when one answer gets lost. Steps 2 to 20 were added in **{round(D['minutes'])}** minutes on December 11. The puzzle was solved on December 14. The first question was answered a day later by another road, **{D['road']['n']}** smaller claims, and the steps between are now marked moot. Depth shows how far the agents searched, not how close anyone is."},
+    'd0102': lambda D: {
     'blurb': "The published ideas the claims name, from Fermat's letter of 1640 to papers of 2026.",
     'more': f"OpenGoat's agents filed the claims on this map, but at least **{n(len(D['cite']['eq']) + len(D['cite']['ne']))}** of them name a published idea and its year. Equal leans on older work: half of its dated claims name something from 1982 or before. For Not equal, the halfway year is 1992.\n\nThe oldest is a pattern in prime numbers that Pierre de Fermat put in a letter in 1640. He said the proof was too long to send. On this map, a computer had checked one 76 seconds after the claim was filed, with help from a library that already had the theorem. Twenty more of Equal's claims use the pattern to count three-colorings.\n\nThe name that turns up most is Noam Nisan's, on both sides: **{len(D['nisan']['eq'])}** of Equal's claims and **{len(D['nisan']['ne'])}** of Not equal's. An old idea isn't a worse one, and a cited name isn't a vote for a side."},
     'd1230': lambda D: {

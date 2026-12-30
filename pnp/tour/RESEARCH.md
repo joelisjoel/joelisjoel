@@ -818,6 +818,17 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
     monotone computations" (Journal of Symbolic Logic 62(3), 1997) (62 claims): an exponential lower bound on the length of cutting plane proofs [search, abstract].
   - The surname in most claims: Nisan, 194 (66 Equal, 128 Not equal), all Noam Nisan, checked by eye. Next: Pudlák 152, Wigderson 148. Surnames can hide different people:
     at least three Cooks and three Blums are on the map.
+- F10.15 The longest chain on the map (`pipeline/daily_deep.py`, record of Dec 12, task pages read Dec 30). Each claim names one parent, so chains read straight off the map. The longest on
+  Not equal's side has 22 steps (21 claims share the last place, all with the same 21 above them); on Equal's, 7.
+  - Step 1, `og-9df9d6d82328`: does every large table share its exact subset sums up to order log k with a table whose circuit has at most 2^k / 64k gates? Answered yes on Dec 15, 4:12pm PT,
+    through another split: 17 claims, all proved, none in the chain, 15 of them on the Dec 12 map. Our reading: those counts alone can't pick out the hardest
+    tables. "Easier", not "easy": the bound is about 1/64 of the most any table needs (roughly 2^k / k, by Shannon and Lupanov; sources disagree on the years, so give none [search]), so that circuit can still be huge.
+  - Steps 2 to 20 were added from 10:56:48am to 12:22:55pm PT on Dec 11 (86 minutes), each under the one before. All 19 read "moot" now, with no date. So nothing says the answer to
+    step 1 is what made them moot; the video says only that they were marked so.
+  - Step 21, `og-09561e446f0d`: to find a hidden pair among n places with parity questions about two places each, all fixed in advance, when any one known reply is lost, n − ⌊n/6⌋ questions
+    are needed and enough, for n of at least five. Answered Dec 14, 11:10pm PT. Checked here by trying every set of questions for n = 5, 6, 7 (5, 5, 6). For six, a ring of five works
+    and the sixth place is never asked about.
+  - The lesson is about search, not progress: a deep chain says how far the agents looked, not how near an answer is.
 
 ## Numbers the page computes
 

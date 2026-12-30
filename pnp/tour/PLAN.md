@@ -109,7 +109,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       log hasn't moved, `daily_pause.py` without `--draft`, `daily.sh d1230 all`, `site_daily.py`. If it has moved, rewrite b1, b2 and the title first.
     - **From Dec 30 on, every daily opens on the whole tug of war** (at Joel's request): the full field at full brightness on frame one, with one to three things
       called out (`callout()` in `tourvid/src/fieldkit.js`), then a zoom into each. A chart never covers the field: the camera steps back and the chart goes under it
-      (d1230 `c1.js`, `SMALL`). Done: d1230, d1229 (recast as `d1229b`), d1231, and chapter 1. Still to do this way: d0101, d0102, d0103, and chapter 0's next cut (`v0b`).
+      (d1230 `c1.js`, `SMALL`). Done: d1230, d1229 (recast as `d1229b`), d1231, and chapter 1. d0101 to d0104 too. Still to do this way: chapter 0's next cut (`v0b`).
     - Thu Dec 31: **What happens when an idea is wrong?** One claim, refuted over a missing pair of brackets; then where most white marks come from (`tourvid/d1231/`,
       1:58 + end card, RESEARCH.md F10.12). It uses only the Dec 12 map, so it doesn't wait for midnight. To publish on Thursday: `site_daily.py <site> d1231`.
     - Fri Jan 1: **What did 2026 add up to?** The year's news, placed on the map (`tourvid/d0101/`, 1:39 + end card, `pipeline/daily_year.py`, RESEARCH.md F10.13).
@@ -121,9 +121,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       both sides. Names the voice can't source are on screen only.
     - Sun Jan 3: **How does one lemma get proved?** Ready (`tourvid/d0103/`, 1:35 + end card, `pipeline/daily_claim.py`). One real mark, from filed to proved. The field is never covered:
       the switches, the clock and the gates sit under it. Its week's count is gone (OpenGoat is paused); it ends on every claim with a result.
-    - Mon Jan 4: **How deep does one question go?** To build. It replaces "Which new lemma holds up the most?": on this map each claim has one parent, so nothing holds up two. The
-      longest chain has 22 steps, all Not equal's, from a question about circuit tables down to a puzzle about finding something hidden when one answer is lost; 21 of the 22 are open.
-      Equal's longest is 7. Follow it down the field, one zoom a step, and say plainly what a chain does and doesn't buy.
+    - Mon Jan 4: **How deep does one question go?** Ready (`tourvid/d0104/`, 1:21 + end card, `pipeline/daily_deep.py`, RESEARCH.md F10.15). The longest chain on the map, 22 steps,
+      drawn on the whole field, then followed down: 19 questions in 86 minutes, a puzzle about cups at the bottom, and step 1 answered by another road of 17 claims. It replaces
+      "Which new lemma holds up the most?": on this map each claim has one parent, so nothing holds up two. **Before publishing:** open step 1's and one middle step's page again; if
+      "moot" or "accepted" has changed, d1 and d2 change. It names no "tomorrow": the next week's plan isn't written yet.
     - "Who settled more this week?" waits for a full week of log.
     Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
     request, then the recut of chapters 2 to 5 (25).
@@ -152,6 +153,12 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - 6 "What to watch" → "What would answer it?": made Dec 28 (site PR 59). Chapter 5's end card still names the old title until its next cut. (Not "settle": the tug of war page uses "settled" for OpenGoat's finished tasks)
     - Chapter 0's next cut waited for the rope's first full week (Jan 3). With OpenGoat paused since Dec 29 there won't be one, so the draft in `tourvid/v0b/`
       (Dec 29) uses the days there are: "Is anyone winning?", four fair counts whose bigger number changes sides every time. It moves to `v0/` in its own slot.
+      Recast Dec 30 so the map leads every shot: the stripe is called out on frame one, and the hourly log, the four counts and the zeros sit under the field, never on it.
+      **To release (Jan 1 or later, one pull request):** move `v0b/` over `v0/` and `V['v0b']` over `V['v0']` in `_gen/scripts.py` (same in `HOLD`, `MARKS`, `ON_FIELD`, `poster.sh`); put the
+      real date in `overlays.json`; build `pnp-tour-0.mp4` in place. On the page, section `where`:
+      - Title "Is anyone winning?". Lede: "P vs NP has been open since 1971. This December, AI agents argued both answers in public. Who's ahead depends on what you count."
+      - Points: the four counts in one list, each with its date and "OpenGoat, our count"; "One small question, asked about 438 cases both ways, is 1,679 of Equal's claims. Without it, Not equal has filed more: 12,332 to 11,545."; "Only one count would settle it: an accepted proof. So far it's 0 to 0."; keep Aaronson's line, OpenGoat's introduction with the pause, and the link to the tug of war.
+      - Dated correction, in place of `pull_say`: what the old video said (2:26, Not equal 757 to Equal 636, on the map of Dec 13), why both were probably too high (F9.12), and that the new video uses the corrected field of Dec 12.
     - The review, "Is OpenGoat getting closer?", is already a question.
 16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter

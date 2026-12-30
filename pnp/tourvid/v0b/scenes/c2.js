@@ -1,10 +1,12 @@
 // What is in a count: one question, asked about 438 cases, that fills a stripe of Equal's stands.
-import { N, F, C, W, H, SETS, NAMES, sides, plate, head, say, mono, fade, seg, lerp, easeInOut, fmt, NOTRUTH, BAND, SUB, box, score } from './lib.js';
+import { N, F, C, W, H, SETS, NAMES, sides, plate, head, say, mono, fade, seg, lerp, easeInOut, fmt, NOTRUTH, BAND, SUB, box, score, back, zoomTo, floor, top } from './lib.js';
 // c1 (voice: "changes sides" 2.2, "what's in a count" 4.2)
+const SHORT = ['filed by Dec 12', 'with a result', 'settled Dec 27 to 29', 'our pull score'];
 function table(g, s) {
-  const t = s.lt; F.draw(g, { a: { ...NOTRUTH, links: 0.3, all: 0.28 }, boost: 1.35 }); plate(g, 200, 126, 1520, 566, { a: 0.94 }); head(g, 'P = NP', 1080, 176, 52, { color: C.eq }); head(g, 'P ≠ NP', 1380, 176, 52, { color: C.neq }); mono(g, 'bigger', 1600, 178, { size: 28 });
-  NAMES.forEach((n, i) => { const y = 270 + i * 112, q = fade(t, 1.7 + i * 0.28, 1.95 + i * 0.28); say(g, n, 260, y, { align: 'left', size: 40 }); g.line(260, y - 56, 1660, y - 56, { color: '#3a4540', width: 2, glow: 0 }); head(g, fmt(SETS[i]['-1']), 1080, y + 4, 80, { color: C.eq }); head(g, fmt(SETS[i]['1']), 1380, y + 4, 80, { color: C.neq }); box(g, 1600, y, 64, q, i); });
-  head(g, 'THE BIGGER NUMBER KEEPS CHANGING SIDES', 960, BAND, 96, { alpha: fade(t, 1.5, 1.9) * (1 - fade(t, 3.7, 4.0)) }); head(g, 'WHAT’S IN A COUNT?', 960, BAND, 112, { color: C.amber, alpha: fade(t, 4.0, 4.4) });
+  const t = s.lt; back(g, easeInOut(seg(t, 0, 1.0)));
+  SHORT.forEach((n, i) => { const x = 330 + i * 420, a = fade(t, 0.5 + i * 0.1, 0.9 + i * 0.1), q = fade(t, 1.7 + i * 0.28, 1.95 + i * 0.28); if (i) g.line(x - 210, 536, x - 210, 700, { color: '#3a4540', width: 2, glow: 0, alpha: a }); say(g, n, x, 548, { size: 32, color: C.muted, alpha: a });
+    head(g, fmt(SETS[i]['-1']), x - 92, 604, 62, { color: C.eq, alpha: a }); head(g, fmt(SETS[i]['1']), x + 92, 604, 62, { color: C.neq, alpha: a }); if (a > 0.99) box(g, x, 672, 52, q, i); });
+  head(g, 'THE BIGGER NUMBER KEEPS CHANGING SIDES', 960, BAND + 8, 96, { alpha: fade(t, 1.5, 1.9) * (1 - fade(t, 3.7, 4.0)) }); head(g, 'WHAT’S IN A COUNT?', 960, BAND + 8, 112, { color: C.amber, alpha: fade(t, 4.0, 4.4) });
 }
 // The stripe: Equal's claims that ask one question, in their own places in the stands (the page's colors: blue = proved, white = shown false, gray = withdrawn).
 // The cases run from the last to the first, so the shot ends on the plainest one. A relation's code can be 39 digits long; a long one is cut to its first five.
@@ -22,8 +24,8 @@ const KEY = 'one square = one claim: blue proved, white shown false, gray never 
 const cover = (g, a) => { plate(g, 0, 0, W, 100, { fill: C.bg, a }); plate(g, 1010, 0, W - 1010, H, { fill: C.bg, a }); plate(g, 0, 706, W, H - 706, { fill: C.bg, a }); };   // clears the space around the stripe
 // c2 (voice: "stripe" 0.5, "1,679" 1.6, "one small question" 4.7, "over and over" 5.8, "little cases" 7.5, "both ways" 9.4, "true" 10.3, "not" 11.1)
 function stripe(g, s) {
-  const t = s.lt, k = easeInOut(seg(t, 0.2, 1.6)), cam = F.camMix(F.HOME, NEAR, k), p = easeInOut(seg(t, 5.4, 9.0)), i = LAST - Math.min(LAST, Math.floor(p * (LAST + 0.999))), cs = CASES[i], a = fade(t, 4.4, 4.8);
-  F.draw(g, { cam, lit: SAME, dim: lerp(1, 0.1, k), a: { ...NOTRUTH, links: 0 }, boost: 1.4 }); squares(g, cam, k); if (k < 1) sides(g, 1 - seg(k, 0, 0.3)); cover(g, seg(k, 0.6, 1));
+  const t = s.lt, k = easeInOut(seg(t, 0.2, 1.6)), cam = zoomTo(F.HOME, NEAR, k, [(ax + bx) / 2, (ay + by) / 2]), p = easeInOut(seg(t, 5.4, 9.0)), i = LAST - Math.min(LAST, Math.floor(p * (LAST + 0.999))), cs = CASES[i], a = fade(t, 4.4, 4.8);
+  F.draw(g, { cam, lit: SAME, dim: lerp(1, 0.1, k), a: { ...NOTRUTH, links: 0 }, boost: 1.4 }); squares(g, cam, k); if (k < 1) sides(g, 1 - seg(k, 0, 0.3)); floor(g); top(g, seg(k, 0, 0.3)); cover(g, seg(k, 0.6, 1));
   frames(g, [...cs[3], ...cs[4]], cam, a); ask(g, cs, false, a, fade(t, 10.2)); ask(g, cs, true, a, fade(t, 11.0));
   head(g, '1,679 OF EQUAL’S CLAIMS', 960, BAND, 112, { alpha: fade(t, 1.6, 2.0) * (1 - fade(t, 4.4, 4.7)) }); head(g, 'ONE QUESTION, 438 CASES', 960, BAND, 112, { color: C.amber, alpha: fade(t, 4.8, 5.2) * (1 - fade(t, 8.7, 9.0)) }); head(g, 'EVERY CASE, BOTH WAYS', 960, BAND, 112, { alpha: fade(t, 9.1, 9.5) });
   say(g, KEY, 960, SUB, { size: 30, color: C.muted, alpha: fade(t, 1.8, 2.2) * (1 - a) }); mono(g, `case ${i + 1} of 438`, 960, SUB, { size: 32, color: C.muted, alpha: a });
@@ -37,8 +39,8 @@ function pairs(g, s) {
 }
 // c4 (voice: "honest work" 0.3, "distance" 1.8, "take out" 2.6, "one question" 3.3, "not equal" 4.5): the whole field again, without that one question
 function without(g, s) {
-  const t = s.lt, k = easeInOut(seg(t, 1.4, 2.6)), cam = F.camMix(NEAR, F.HOME, k), out = easeInOut(seg(t, 2.8, 4.4)); F.draw(g, { cam, a: { ...NOTRUTH, links: 0 }, boost: 1.4, ...(k < 1 ? { lit: SAME, dim: lerp(0.1, 1, k) } : { lit: REST, dim: 1 - out }) });
-  squares(g, cam, 1 - k, 0.3 + 0.7 * k); cover(g, 1 - seg(k, 0, 0.4)); sides(g, seg(k, 0.6, 1));
+  const t = s.lt, k = easeInOut(seg(t, 1.4, 2.6)), cam = zoomTo(NEAR, F.HOME, k, [(ax + bx) / 2, (ay + by) / 2]), out = easeInOut(seg(t, 2.8, 4.4)); F.draw(g, { cam, a: { ...NOTRUTH, links: 0 }, boost: 1.4, ...(k < 1 ? { lit: SAME, dim: lerp(0.1, 1, k) } : { lit: REST, dim: 1 - out }) });
+  squares(g, cam, 1 - k, 0.3 + 0.7 * k); floor(g); top(g, 1 - seg(k, 0.7, 1)); cover(g, 1 - seg(k, 0, 0.4)); sides(g, seg(k, 0.6, 1));
   const a = 1 - fade(t, 2.2, 2.5); head(g, 'HONEST WORK, NOT DISTANCE', 960, BAND, 112, { alpha: fade(t, 0.2, 0.5) * a }); say(g, NOTE, 960, SUB, { size: 32, color: C.muted, alpha: a });
   score(g, 0, fade(t, 2.6, 2.9), 1, { set: { '-1': N.filed['-1'] - Q.claims * out, '1': N.filed['1'] }, name: out > 0.5 ? 'claims filed, without that one question' : NAMES[0] });
 }

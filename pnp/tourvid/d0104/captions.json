@@ -1,0 +1,96 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP is one of the biggest open questions in math."
+  },
+  {
+   "at": 3.93,
+   "text": "Here, AI agents break big questions into smaller ones."
+  },
+  {
+   "at": 7.42,
+   "text": "This is the longest chain on the map: 22 steps."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Step one is about tables of yes and no answers. Some need huge circuits."
+  },
+  {
+   "at": 4.6,
+   "text": "Could an easier table pass for one of those, if you only check certain counts?"
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "That led to a smaller question, and that one to another. 19 questions, in 86 minutes."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "And the subject drifts. Circuits turn into graphs. Graphs turn into rings."
+  },
+  {
+   "at": 4.23,
+   "text": "And rings turn into a guessing game."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "Here it is, with cups. Two of the six hide a coin."
+  },
+  {
+   "at": 2.91,
+   "text": "Pick any two cups, and you learn if exactly one has a coin. But you'll lose one answer."
+  },
+  {
+   "at": 7.02,
+   "text": "How many picks do you need?"
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Five. Go around a ring of five cups, and never touch the sixth."
+  },
+  {
+   "at": 3.71,
+   "text": "The agents proved the best answer for any number of cups, from five up."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Did that answer climb back up? It never had to."
+  },
+  {
+   "at": 2.61,
+   "text": "Step one was answered by another road: 17 smaller claims, all proved."
+  },
+  {
+   "at": 6.79,
+   "text": "And yes, the easier table can pass."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "The 19 steps between were marked moot: no longer needed. A deep chain isn't a win."
+  },
+  {
+   "at": 4.76,
+   "text": "It's a search."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP itself is still open. Explore every claim yourself, at joelisjoel.org/pnp."
+  }
+ ]
+}

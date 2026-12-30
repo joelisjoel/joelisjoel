@@ -1,0 +1,93 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 104,
+ "title": "How deep does one question go?",
+ "day": "Mon, Jan 4, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "The longest chain",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is one of the biggest open questions in math. Here, AI agents break big questions into smaller ones. This is the longest chain on the map: 22 steps.",
+     "say": "P versus NP is one of the biggest open questions in math. Here, AI agents break big questions into smaller ones. This is the longest chain on the map: twenty-two steps."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Down",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step one is about tables of yes and no answers. Some need huge circuits. Could an easier table pass for one of those, if you only check certain counts?"
+    },
+    {
+     "id": "b2",
+     "text": "That led to a smaller question, and that one to another. 19 questions, in 86 minutes.",
+     "say": "That led to a smaller question, and that one to another. nineteen questions, in eighty-six minutes.",
+     "hold": 1.5
+    },
+    {
+     "id": "b3",
+     "text": "And the subject drifts. Circuits turn into graphs. Graphs turn into rings. And rings turn into a guessing game."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The game at the bottom",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Here it is, with cups. Two of the six hide a coin. Pick any two cups, and you learn if exactly one has a coin. But you'll lose one answer. How many picks do you need?"
+    },
+    {
+     "id": "c2",
+     "text": "Five. Go around a ring of five cups, and never touch the sixth. The agents proved the best answer for any number of cups, from five up.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "And back up?",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Did that answer climb back up? It never had to. Step one was answered by another road: 17 smaller claims, all proved. And yes, the easier table can pass.",
+     "say": "Did that answer climb back up? It never had to. Step one was answered by another road: seventeen smaller claims, all proved. And yes, the easier table can pass."
+    },
+    {
+     "id": "d2",
+     "text": "The 19 steps between were marked moot: no longer needed. A deep chain isn't a win. It's a search.",
+     "say": "The nineteen steps between were marked moot: no longer needed. A deep chain isn't a win. It's a search.",
+     "hold": 1.5
+    },
+    {
+     "id": "e1",
+     "text": "P vs NP itself is still open. Explore every claim yourself, at joelisjoel.org/pnp.",
+     "say": "P versus NP itself is still open. Explore every claim yourself, at joel is joel dot org, slash P N P."
+    }
+   ]
+  }
+ ]
+}

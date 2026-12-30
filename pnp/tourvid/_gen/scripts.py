@@ -60,7 +60,7 @@ V['v0b'] = ('Is anyone winning?', [   # the Dec 30 re-cut: four fair counts over
   L('c1', 'Four fair counts, and the bigger number changes sides every time. So what\'s in a count?'),
   L('c2', 'Take this stripe. Here, 1,679 of equal\'s claims ask one small question, over and over, about different little cases. And every case went in both ways: it\'s true, and it\'s not.', say='Take this stripe. Here, sixteen hundred and seventy-nine of equal\'s claims ask one small question, over and over, about different little cases. And every case went in both ways: it\'s true, and it\'s not.'),  # F10.10
   L('c3', 'So each time the agents worked through a pair, one was proved, and the other was shown false. The count climbs either way.'),  # F10.10: 460 and 460
-  L('c4', 'That\'s honest work, but it isn\'t distance. Take out that one question, and not equal has filed more.')]),  # F10.10: 13,224 - 1,679 = 11,545, against 12,332
+  L('c4', 'That\'s honest work, but it isn\'t distance. Take out that one question, and the bigger number changes sides again.')]),  # F10.10: 13,224 - 1,679 = 11,545, against 12,332
  ('c3', 'Zero to zero', [
   L('d1', 'Only one count would settle it. For equal, one method that\'s fast on every input. For not equal, one argument that covers every method there could ever be.'),  # F1.3, F1.8
   L('d2', 'So far, that score is zero to zero.'),  # F0.1

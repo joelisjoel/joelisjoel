@@ -1,0 +1,111 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "The longest chain",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is one of the biggest open questions in math. Here, AI agents break big questions into smaller ones. This is the longest chain on the map: 22 steps.",
+     "start": 5.0,
+     "speech": 11.072,
+     "dur": 11.5
+    }
+   ],
+   "dur": 16.5
+  },
+  {
+   "id": "c1",
+   "title": "Down",
+   "start": 16.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Step one is about tables of yes and no answers. Some need huge circuits. Could an easier table pass for one of those, if you only check certain counts?",
+     "start": 16.5,
+     "speech": 8.832,
+     "dur": 9.5
+    },
+    {
+     "id": "b2",
+     "text": "That led to a smaller question, and that one to another. 19 questions, in 86 minutes.",
+     "start": 26.0,
+     "speech": 6.144,
+     "dur": 8.0
+    },
+    {
+     "id": "b3",
+     "text": "And the subject drifts. Circuits turn into graphs. Graphs turn into rings. And rings turn into a guessing game.",
+     "start": 34.0,
+     "speech": 6.656,
+     "dur": 7.0
+    }
+   ],
+   "dur": 24.5
+  },
+  {
+   "id": "c2",
+   "title": "The game at the bottom",
+   "start": 41.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Here it is, with cups. Two of the six hide a coin. Pick any two cups, and you learn if exactly one has a coin. But you'll lose one answer. How many picks do you need?",
+     "start": 41.0,
+     "speech": 8.981333333333334,
+     "dur": 9.5
+    },
+    {
+     "id": "c2",
+     "text": "Five. Go around a ring of five cups, and never touch the sixth. The agents proved the best answer for any number of cups, from five up.",
+     "start": 50.5,
+     "speech": 7.765333333333333,
+     "dur": 10.0
+    }
+   ],
+   "dur": 19.5
+  },
+  {
+   "id": "c3",
+   "title": "And back up?",
+   "start": 60.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Did that answer climb back up? It never had to. Step one was answered by another road: 17 smaller claims, all proved. And yes, the easier table can pass.",
+     "start": 60.5,
+     "speech": 9.493333333333334,
+     "dur": 10.0
+    },
+    {
+     "id": "d2",
+     "text": "The 19 steps between were marked moot: no longer needed. A deep chain isn't a win. It's a search.",
+     "start": 70.5,
+     "speech": 6.165333333333334,
+     "dur": 8.0
+    },
+    {
+     "id": "e1",
+     "text": "P vs NP itself is still open. Explore every claim yourself, at joelisjoel.org/pnp.",
+     "start": 78.5,
+     "speech": 7.637333333333333,
+     "dur": 8.0
+    }
+   ],
+   "dur": 26.0
+  }
+ ],
+ "total": 86.5,
+ "hold": 6.0
+}
