@@ -12,3 +12,6 @@ export function lights(g, on, { cam = F.HOME, a = 1, soft = null, sa = 0, dim = 
   if (soft) glow(g, soft, cam, { a: sa, r }); glow(g, on, cam, { a, r }); }
 export const RED = { x: 1130, y: 556, z: 1.2 };   // Not equal's side whole, room for a card on the left (as in the tour's chapter 5)
 export const card = (g, kicker, title, a, { x = 96, y = 250, w = 760, h = 400, col = C.neq } = {}) => { plate(g, x, y, w, h, { edge: col, a }); mono(g, kicker, x + 40, y + 48, { align: 'left', size: 30, color: col, alpha: a }); head(g, title, x + 40, y + 116, 84, { align: 'left', alpha: a }); };
+// The field from further back, whole, with its side names above it; p = 0 is the home view
+export const SMALL = { x: 960, y: 754, z: 0.64 };
+export const small = (g, p = 1) => { const y = lerp(150, 122, p), dx = 480 * lerp(1, SMALL.z, p); head(g, 'P = NP', 960 - dx, y, lerp(62, 54, p), { color: C.eq }); head(g, 'P ≠ NP', 960 + dx, y, lerp(62, 54, p), { color: C.neq }); };

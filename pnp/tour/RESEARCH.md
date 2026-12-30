@@ -770,11 +770,11 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   4. Our pull score, Dec 12: Equal 37.7, Not equal **170.2** (F9.11); 32 to 115 if every open claim with no closing date had closed.
 
   Without the withdrawn claims (3,112 and 1,033) the first count turns over too: 10,112 to 11,299.
-  **One question, 759 times.** 759 of Equal's 13,224 claims have the same sentence with other numbers: "Relation R on N classes: the 0/1 points of its hull modulo M are exactly
-  the relation", or "are not exactly the relation". They cover 380 cases, 379 of them filed both ways, and the field shows all 759 as withdrawn. Each one's own page,
-  read Dec 29, says it was never opened. The closing note on 269 of them: "one more point of a table changes no decision" ([example](https://opengoat.com/lemma#og-006d46760922)). The same question was then
-  asked again in other words and worked through: from about the 900th of Equal's claims to the 1,770th, half came back with a result and half were shown false (F10.8).
-  **Being checked page by page on Dec 30; don't quote the second batch yet.** Leaving out only the 759, Equal would still have filed more (12,465 to 12,332).
+  **One question, 1,679 times.** 1,679 of Equal's 13,224 claims ask it: are the 0/1 points of a small relation's hull, modulo M, exactly the relation? They cover
+  **438 cases, and every case was filed both ways**, as true and as not true. All 1,679 pages were read Dec 29 and 30 (`pipeline/build_counts.py` stops on any exception):
+  - 759 were never opened and were withdrawn on Dec 7 (380 cases). The closing note on 269 of them: "one more point of a table changes no decision" ([example](https://opengoat.com/lemma#og-006d46760922)).
+  - The other 920 asked all 438 cases, in slightly different words, and were worked through: **460 proved and 460 shown false, one of each in every pair**. (22 cases were asked twice.)
+  - Without this one question, Equal has filed 11,545 claims and Not equal 12,332. This is one question left out, not a rule applied to both sides: Not equal has repeated questions too, so the number says what a count is made of, not who is ahead.
 
 ## Numbers the page computes
 

@@ -39,7 +39,7 @@ Where each line of the narration comes from. Every number is worked out from the
 ## What each mark means
 
 - The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12 with statuses corrected Dec 29. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score. Every mark is explained in v9/sources.md.
-- Full light: the claims open on Dec 12, then only those still open at the pause. The rest of the record is dimmed.
+- Full light: the claims open on Dec 12, then only those still open at the pause. The rest of the record is dimmed. On the title card nothing is dimmed, and the claims still open at the pause are drawn brighter.
 - The bars: one bar = one hour of the public log, midnight Dec 27 to midnight Dec 30, Pacific. Up, blue = tasks settled for Equal. Down, red = for Not equal. Same scale both ways. Empty hours are drawn empty.
-- Amber rings: the claims the voice is on.
+- Amber rings: the claims the voice is on. On the title card: the 20 claims of the rectangle puzzle and the open claim closest to the middle, the two places the video zooms into. A line from a ring leads to the words that name it.
 - The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.

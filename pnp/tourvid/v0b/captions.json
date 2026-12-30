@@ -46,31 +46,45 @@
  "c1": [
   {
    "at": 0.0,
-   "text": "Four fair counts, and the bigger number changes sides every time. So what's in a count?"
+   "text": "Four fair counts, and the bigger number changes sides every time."
+  },
+  {
+   "at": 3.68,
+   "text": "So what's in a count?"
   }
  ],
  "c2": [
   {
    "at": 0.0,
-   "text": "Take this stripe."
+   "text": "Take this stripe. Here, 1,679 of equal's claims ask one small question,"
   },
   {
-   "at": 0.98,
-   "text": "Here, 759 of equal's claims ask one small question, over and over, about 380 little cases."
+   "at": 5.07,
+   "text": "over and over, about different little cases."
   },
   {
-   "at": 8.12,
-   "text": "Nearly all of them were filed both ways: it's true, and it's not."
+   "at": 7.6,
+   "text": "And every case went in both ways: it's true, and it's not."
   }
  ],
  "c3": [
   {
    "at": 0.0,
-   "text": "Then that line of work was put on hold, and nobody ever started on them."
+   "text": "So each time the agents worked through a pair,"
   },
   {
-   "at": 4.14,
-   "text": "Leave out every claim that was withdrawn, and not equal has more there, too."
+   "at": 2.36,
+   "text": "one was proved, and the other was shown false. The count climbs either way."
+  }
+ ],
+ "c4": [
+  {
+   "at": 0.0,
+   "text": "That's honest work, but it isn't distance."
+  },
+  {
+   "at": 2.36,
+   "text": "Take out that one question, and not equal has filed more."
   }
  ],
  "d1": [
@@ -102,7 +116,11 @@
  "e1": [
   {
    "at": 0.0,
-   "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: is finding harder than checking?"
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.65,
+   "text": "Next: is finding harder than checking?"
   }
  ]
 }

@@ -15,4 +15,4 @@ export function score(g, i, a, p = 1, { note = null, set = SETS[i], name = NAMES
   head(g, fmt(set['-1'] * p), 480, BAND0, 124, { color: C.eq, alpha: a }); head(g, fmt(set['1'] * p), 1440, BAND0, 124, { color: C.neq, alpha: a });
   say(g, n, 960, BAND0 - 20, { size: 40, weight: 700, alpha: a }); say(g, rest.replace(/^, /, '').trim(), 960, BAND0 + 28, { size: 32, color: C.muted, alpha: a }); if (note) say(g, note, 960, 852, { size: 28, color: C.muted, alpha: a }); }
 const BAND0 = 782;
-export const RESULT = new Set([...F.S['-1'], ...F.S['1']].filter(u => u.fcat === 'endzone' || u.fcat === 'stands')), OPEN = new Set([...F.S['-1'], ...F.S['1']].filter(u => u.fcat === 'field')), KEPT = new Set([...F.S['-1'], ...F.S['1']].filter(u => u.fcat !== 'withdrawn'));
+export const RESULT = new Set([...F.S['-1'], ...F.S['1']].filter(u => u.fcat === 'endzone' || u.fcat === 'stands')), OPEN = new Set([...F.S['-1'], ...F.S['1']].filter(u => u.fcat === 'field'));

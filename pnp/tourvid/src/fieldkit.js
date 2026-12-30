@@ -20,6 +20,10 @@ export function glow(g, list, cam = F.HOME, { a = 1, r = 3.1 } = {}) { if (a <= 
     for (const u of list) { if (u.s !== s || !test(u)) continue; const [x, y] = F.at(u, cam); if (sq) c.rect(x - sq * cam.z / 2, y - sq * cam.z / 2, sq * cam.z, sq * cam.z); else { c.moveTo(x + r * z, y); c.arc(x, y, r * z, 0, 7); } } c.fill(); } }); }
 // What the knot's place means, said where the knot is big: the page's own words (Quality, Dec 29).
 export const lean = (g, x, y, a = 1) => { plate(g, x - 236, y - 22, 472, 44, { fill: 'rgba(9,12,11,0.9)', a }); mono(g, 'leans by pull, not proof', x, y, { size: 28, color: C.fg, alpha: 0.9 * a }); };
+// A callout: a line from a mark on the field to the words that name it. The line stops at the ring's edge (r) and at the words' edge.
+export function leader(g, [x0, y0], [x1, y1], { r = 0, a = 1, color = C.amber } = {}) { if (a <= 0) return; const d = Math.hypot(x1 - x0, y1 - y0); g.line(x0 + (x1 - x0) * r / d, y0 + (y1 - y0) * r / d, x1, y1, { color, width: 4, glow: 0, alpha: a }); }
+export function callout(g, from, x, y, big, small, { r = 0, a = 1, to = [x, y], size = 58, w = 0 } = {}) { if (a <= 0) return; leader(g, from, to, { r, a }); const W2 = (w || Math.max(g.measure(big, { size, font: 'title', weight: 700 }), g.measure(small, { size: 28, font: 'mono', weight: 700 })) + 44) / 2;
+  plate(g, x - W2, y - 56, W2 * 2, 112, { a, fill: 'rgba(9,12,11,0.9)' }); head(g, big, x, y - 18, size, { alpha: a }); mono(g, small, x, y + 32, { size: 28, color: C.amber, alpha: a }); }
 // The title card of a tour chapter, finished on frame one: the field with this chapter's claims lit, P vs NP on the rope at its real place,
 // and the chapter's own title.
 export const chapterTitle = ({ n, title, lit = null, dim = 0.3, links = 1.8 }) => ({ draw(g, s) {

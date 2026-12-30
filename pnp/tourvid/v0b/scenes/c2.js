@@ -1,32 +1,46 @@
-// What is in a count: one question, asked about 380 cases, that fills a stripe of Equal's stands.
-import { N, F, C, W, H, SETS, NAMES, sides, plate, head, say, mono, fade, seg, lerp, easeInOut, fmt, NOTRUTH, BAND, SUB, box, KEPT, score } from './lib.js';
+// What is in a count: one question, asked about 438 cases, that fills a stripe of Equal's stands.
+import { N, F, C, W, H, SETS, NAMES, sides, plate, head, say, mono, fade, seg, lerp, easeInOut, fmt, NOTRUTH, BAND, SUB, box, score } from './lib.js';
 // c1 (voice: "changes sides" 2.2, "what's in a count" 4.2)
 function table(g, s) {
   const t = s.lt; F.draw(g, { a: { ...NOTRUTH, links: 0.3, all: 0.28 }, boost: 1.35 }); plate(g, 200, 126, 1520, 566, { a: 0.94 }); head(g, 'P = NP', 1080, 176, 52, { color: C.eq }); head(g, 'P ≠ NP', 1380, 176, 52, { color: C.neq }); mono(g, 'bigger', 1600, 178, { size: 28 });
   NAMES.forEach((n, i) => { const y = 270 + i * 112, q = fade(t, 1.7 + i * 0.28, 1.95 + i * 0.28); say(g, n, 260, y, { align: 'left', size: 40 }); g.line(260, y - 56, 1660, y - 56, { color: '#3a4540', width: 2, glow: 0 }); head(g, fmt(SETS[i]['-1']), 1080, y + 4, 80, { color: C.eq }); head(g, fmt(SETS[i]['1']), 1380, y + 4, 80, { color: C.neq }); box(g, 1600, y, 64, q, i); });
   head(g, 'THE BIGGER NUMBER KEEPS CHANGING SIDES', 960, BAND, 96, { alpha: fade(t, 1.5, 1.9) * (1 - fade(t, 3.7, 4.0)) }); head(g, 'WHAT’S IN A COUNT?', 960, BAND, 112, { color: C.amber, alpha: fade(t, 4.0, 4.4) });
 }
-// The cases run from the last to the first, so the shot ends on the plainest one. A relation's code number can be 39 digits long; a long one is cut to its first five.
-// c2 (voice: "stripe" 0.5, "759" 1.8, "one small question" 4.2, "over and over" 5.5, "380" 6.8, "both ways" 10.0, "true" 11.0, "not" 11.9)
-const EQ = F.S['-1'], CASES = N.same.cases, ALL = CASES.flatMap(c => [c[3], c[4]]).filter(k => k >= 0).map(k => EQ[k]), span = f => [Math.min(...ALL.map(f)), Math.max(...ALL.map(f))]; F.setTime(null);
-const [ax, bx] = span(u => u.x), [ay, by] = span(u => u.y), Z = Math.min(1500 / (bx - ax), 250 / (by - ay)), NEAR = { x: (ax + bx) / 2, y: (ay + by) / 2 + (H / 2 - 262) / Z, z: Z };
-if (ALL.length !== N.same.claims || CASES.length !== 380 || ALL.some(u => u.fcat !== 'withdrawn')) throw new Error('the stripe has changed');
-const squares = (g, cam, a) => { const q = 1.9 * cam.z; g.with(c => { c.globalAlpha = a; c.fillStyle = '#a9b8b1'; c.beginPath(); for (const u of ALL) { const [x, y] = F.at(u, cam); c.rect(x - q / 2, y - q / 2, q, q); } c.fill(); }); };
-const lines = ([r, n, m], no) => [`Relation ${r.length > 8 ? r.slice(0, 5) + '…' : r} on ${n} ${n === 1 ? 'class' : 'classes'}:`, `the 0/1 points of its hull modulo ${m}`, `are ${no ? 'not ' : ''}exactly the relation`];   // the statements' own words (they write "1 classes")
-function ask(g, x, cs, no, a, hot) { plate(g, x, 424, 790, 262, { a: 0.97 * a, edge: C.eq }); mono(g, no ? 'IT’S NOT' : 'IT’S TRUE', x + 40, 464, { align: 'left', size: 32, color: hot > 0.5 ? C.amber : C.muted, alpha: a }); lines(cs, no).forEach((l, i) => say(g, l, x + 40, 526 + i * 52, { align: 'left', size: 40, alpha: a })); }
+// The stripe: Equal's claims that ask one question, in their own places in the stands (the page's colors: blue = proved, white = shown false, gray = withdrawn).
+// The cases run from the last to the first, so the shot ends on the plainest one. A relation's code can be 39 digits long; a long one is cut to its first five.
+const EQ = F.S['-1'], Q = N.same, CASES = Q.cases, ALL = CASES.flatMap(c => [...c[3], ...c[4]]).map(k => EQ[k]), SAME = new Set(ALL), span = f => [Math.min(...ALL.map(f)), Math.max(...ALL.map(f))]; F.setTime(null);
+const [ax, bx] = span(u => u.x), [ay, by] = span(u => u.y), Z = Math.min(880 / (bx - ax), 540 / (by - ay)), NEAR = { x: (ax + bx) / 2 + (W / 2 - 540) / Z, y: (ay + by) / 2 + (H / 2 - 404) / Z, z: Z }, TONE = { stands: C.eq, refuted: '#ffffff', withdrawn: '#7d8a84' };
+const has = c => ALL.filter(u => u.fcat === c).length; if (ALL.length !== Q.claims || SAME.size !== 1679 || CASES.length !== 438 || has('withdrawn') !== 759 || has('stands') !== 460 || has('refuted') !== 460 || N.filed['-1'] - Q.claims !== 11545) throw new Error('the stripe has changed');
+const squares = (g, cam, a, gray = 1) => { const q = 1.9 * cam.z; for (const k in TONE) g.with(c => { c.globalAlpha = a * (k === 'withdrawn' ? gray : 1); c.fillStyle = TONE[k]; c.beginPath(); for (const u of ALL) if (u.fcat === k) { const [x, y] = F.at(u, cam); c.rect(x - q / 2, y - q / 2, q, q); } c.fill(); }); };
+const lines = ([r, n, m], no) => [`Relation ${r.length > 8 ? r.slice(0, 5) + '…' : r} on ${n} ${n === '1' ? 'class' : 'classes'}:`, `the 0/1 points of its hull modulo ${m}`, `are ${no ? 'not ' : ''}exactly the relation`];
+const won = (cs, no) => cs[no ? 4 : 3].some(k => EQ[k].fcat === 'stands');
+const X = 1040, YS = [130, 412];   // the two statements, stacked beside the stripe
+function ask(g, cs, no, a, hot, stamp = 0) { const y = YS[+no]; plate(g, X, y, 784, 262, { a: 0.97 * a, edge: C.eq }); mono(g, no ? 'IT’S NOT' : 'IT’S TRUE', X + 40, y + 44, { align: 'left', size: 34, color: hot > 0.5 ? C.amber : C.muted, alpha: a }); lines(cs, no).forEach((l, i) => say(g, l, X + 40, y + 108 + i * 54, { align: 'left', size: 40, alpha: a }));
+  if (stamp > 0) mono(g, won(cs, no) ? 'PROVED' : 'SHOWN FALSE', X + 744, y + 44, { align: 'right', size: 36, color: won(cs, no) ? C.eq : '#ffffff', alpha: a * stamp }); }
+const frames = (g, ks, cam, a) => { for (const k of ks) { const [x, y] = F.at(EQ[k], cam), r = 1.9 * cam.z / 2 + 6; g.with(q => { q.globalAlpha = a; q.strokeStyle = C.amber; q.lineWidth = 5; q.strokeRect(x - r, y - r, 2 * r, 2 * r); }); } };
+const KEY = 'one square = one claim: blue proved, white shown false, gray never opened', NOTE = 'a closing note on OpenGoat: “one more point of a table changes no decision”', LAST = CASES.length - 1;
+const cover = (g, a) => { plate(g, 0, 0, W, 100, { fill: C.bg, a }); plate(g, 1010, 0, W - 1010, H, { fill: C.bg, a }); plate(g, 0, 706, W, H - 706, { fill: C.bg, a }); };   // clears the space around the stripe
+// c2 (voice: "stripe" 0.5, "1,679" 1.6, "one small question" 4.7, "over and over" 5.8, "little cases" 7.5, "both ways" 9.4, "true" 10.3, "not" 11.1)
 function stripe(g, s) {
-  const t = s.lt, k = easeInOut(seg(t, 0.2, 1.8)), cam = F.camMix(F.HOME, NEAR, k), p = easeInOut(seg(t, 5.3, 9.4)), i = 379 - Math.min(379, Math.floor(p * 379.999)), cs = CASES[i], a = fade(t, 4.0, 4.4);
-  F.draw(g, { cam, lit: new Set(ALL), dim: lerp(1, 0.1, k), a: { ...NOTRUTH, links: 0, zones: 1 }, boost: 1.4 }); squares(g, cam, k); if (k < 1) sides(g, 1 - seg(k, 0, 0.3)); plate(g, 0, 0, W, 100, { fill: C.bg, a: k }); plate(g, 0, 406, W, H - 406, { fill: C.bg, a: seg(k, 0.6, 1) });
-  for (const c of [cs[3], cs[4]]) if (c >= 0 && a > 0) { const [x, y] = F.at(EQ[c], cam), r = 1.9 * cam.z / 2 + 7; g.with(q => { q.globalAlpha = a; q.strokeStyle = C.amber; q.lineWidth = 5; q.strokeRect(x - r, y - r, 2 * r, 2 * r); }); }
-  ask(g, 150, cs, false, a, fade(t, 10.9)); ask(g, 980, cs, true, cs[4] >= 0 ? a : 0, fade(t, 11.7));
-  head(g, '759 OF EQUAL’S CLAIMS', 960, BAND, 112, { alpha: fade(t, 1.8, 2.2) * (1 - fade(t, 5.0, 5.3)) }); head(g, 'ONE QUESTION, 380 CASES', 960, BAND, 112, { color: C.amber, alpha: fade(t, 5.5, 5.9) * (1 - fade(t, 9.4, 9.7)) }); head(g, 'FILED BOTH WAYS', 960, BAND, 112, { alpha: fade(t, 9.8, 10.2) });
-  say(g, 'one square = one claim', 960, SUB, { size: 30, color: C.muted, alpha: fade(t, 1.8, 2.2) * (1 - a) }); mono(g, `case ${i + 1} of 380`, 960, SUB, { size: 32, color: C.muted, alpha: a });
+  const t = s.lt, k = easeInOut(seg(t, 0.2, 1.6)), cam = F.camMix(F.HOME, NEAR, k), p = easeInOut(seg(t, 5.4, 9.0)), i = LAST - Math.min(LAST, Math.floor(p * (LAST + 0.999))), cs = CASES[i], a = fade(t, 4.4, 4.8);
+  F.draw(g, { cam, lit: SAME, dim: lerp(1, 0.1, k), a: { ...NOTRUTH, links: 0 }, boost: 1.4 }); squares(g, cam, k); if (k < 1) sides(g, 1 - seg(k, 0, 0.3)); cover(g, seg(k, 0.6, 1));
+  frames(g, [...cs[3], ...cs[4]], cam, a); ask(g, cs, false, a, fade(t, 10.2)); ask(g, cs, true, a, fade(t, 11.0));
+  head(g, '1,679 OF EQUAL’S CLAIMS', 960, BAND, 112, { alpha: fade(t, 1.6, 2.0) * (1 - fade(t, 4.4, 4.7)) }); head(g, 'ONE QUESTION, 438 CASES', 960, BAND, 112, { color: C.amber, alpha: fade(t, 4.8, 5.2) * (1 - fade(t, 8.7, 9.0)) }); head(g, 'EVERY CASE, BOTH WAYS', 960, BAND, 112, { alpha: fade(t, 9.1, 9.5) });
+  say(g, KEY, 960, SUB, { size: 30, color: C.muted, alpha: fade(t, 1.8, 2.2) * (1 - a) }); mono(g, `case ${i + 1} of 438`, 960, SUB, { size: 32, color: C.muted, alpha: a });
 }
-// c3 (voice: "on hold" 1.5, "nobody ever started" 2.5, "leave out" 4.4, "withdrawn" 5.8, "not equal" 6.8): the stripe, then the whole field without its withdrawn claims
+// c3 (voice: "a pair" 2.0, "one was proved" 2.7, "shown false" 4.6, "climbs either way" 6.0): the pairs that were worked through; the claims never opened fall back
+function pairs(g, s) {
+  const t = s.lt, d = fade(t, 0.8, 1.4); F.draw(g, { cam: NEAR, lit: SAME, dim: 0.1, a: { ...NOTRUTH, links: 0 }, boost: 1.4 }); squares(g, NEAR, 1, lerp(1, 0.3, d)); cover(g, 1);
+  const cs = CASES[0], w = cs[3].concat(cs[4]).filter(k => EQ[k].fcat !== 'withdrawn'); frames(g, [...cs[3], ...cs[4]], NEAR, 1 - d); frames(g, w, NEAR, d); const y = won(cs, false), at = [fade(t, 2.9, 3.2), fade(t, 4.5, 4.8)]; ask(g, cs, false, 1, 1, y ? at[0] : at[1]); ask(g, cs, true, 1, 1, y ? at[1] : at[0]);
+  const q = 1 - fade(t, 5.2, 5.5); head(g, `${Q.proved} PROVED`, 480, BAND, 112, { color: C.eq, alpha: at[0] * q }); head(g, `${Q.refuted} SHOWN FALSE`, 1440, BAND, 112, { alpha: at[1] * q }); say(g, 'one of each, every time', 960, SUB, { size: 32, color: C.muted, alpha: at[1] * q });
+  head(g, 'THE COUNT CLIMBS EITHER WAY', 960, BAND, 112, { color: C.amber, alpha: fade(t, 5.6, 6.0) }); say(g, NOTE, 960, SUB, { size: 32, color: C.muted, alpha: fade(t, 5.6, 6.0) });
+}
+// c4 (voice: "honest work" 0.3, "distance" 1.8, "take out" 2.6, "one question" 3.3, "not equal" 4.5): the whole field again, without that one question
 function without(g, s) {
-  const t = s.lt, k = easeInOut(seg(t, 4.2, 5.4)), cam = F.camMix(NEAR, F.HOME, k), out = easeInOut(seg(t, 5.5, 6.8)); F.draw(g, { cam, lit: k > 0 ? KEPT : new Set(ALL), dim: k > 0 ? 1 - out : 0.1, a: { ...NOTRUTH, links: 0 }, boost: 1.4 });
-  squares(g, cam, 1 - k); plate(g, 0, 0, W, 100, { fill: C.bg, a: 1 - k }); plate(g, 0, 406, W, H - 406, { fill: C.bg, a: 1 - seg(k, 0, 0.4) }); sides(g, seg(k, 0.6, 1));
-  const a = 1 - fade(t, 4.0, 4.3), q = fade(t, 5.4, 5.8), mix = i => lerp(N.filed[i], N.kept[i], out); head(g, 'PUT ON HOLD', 960, 540, 150, { alpha: fade(t, 1.2, 1.6) * a * (1 - fade(t, 2.2, 2.5)) }); head(g, 'NEVER STARTED', 960, 540, 150, { color: C.amber, alpha: fade(t, 2.5, 2.9) * a }); say(g, 'closed on December 7 as “never opened”', 960, 640, { size: 38, color: C.muted, alpha: fade(t, 2.9, 3.3) * a });
-  score(g, 0, q, 1, { set: { '-1': mix('-1'), '1': mix('1') }, name: out > 0.5 ? 'claims filed, less those withdrawn' : 'claims filed by Dec 12', note: 'gray = withdrawn' });
+  const t = s.lt, k = easeInOut(seg(t, 1.4, 2.6)), cam = F.camMix(NEAR, F.HOME, k), out = easeInOut(seg(t, 2.8, 4.4)); F.draw(g, { cam, a: { ...NOTRUTH, links: 0 }, boost: 1.4, ...(k < 1 ? { lit: SAME, dim: lerp(0.1, 1, k) } : { lit: REST, dim: 1 - out }) });
+  squares(g, cam, 1 - k, 0.3 + 0.7 * k); cover(g, 1 - seg(k, 0, 0.4)); sides(g, seg(k, 0.6, 1));
+  const a = 1 - fade(t, 2.2, 2.5); head(g, 'HONEST WORK, NOT DISTANCE', 960, BAND, 112, { alpha: fade(t, 0.2, 0.5) * a }); say(g, NOTE, 960, SUB, { size: 32, color: C.muted, alpha: a });
+  score(g, 0, fade(t, 2.6, 2.9), 1, { set: { '-1': N.filed['-1'] - Q.claims * out, '1': N.filed['1'] }, name: out > 0.5 ? 'claims filed, without that one question' : NAMES[0] });
 }
-export default { id: 'c2', shots: { c1: [table], c2: [stripe], c3: [without] } };
+const REST = new Set([...F.S['-1'], ...F.S['1']].filter(u => !SAME.has(u)));
+export default { id: 'c2', shots: { c1: [table], c2: [stripe], c3: [pairs], c4: [without] } };

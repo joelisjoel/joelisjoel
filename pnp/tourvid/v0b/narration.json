@@ -68,13 +68,18 @@
     },
     {
      "id": "c2",
-     "text": "Take this stripe. Here, 759 of equal's claims ask one small question, over and over, about 380 little cases. Nearly all of them were filed both ways: it's true, and it's not.",
-     "say": "Take this stripe. Here, seven hundred and fifty-nine of equal's claims ask one small question, over and over, about three hundred and eighty little cases. Nearly all of them were filed both ways: it's true, and it's not.",
+     "text": "Take this stripe. Here, 1,679 of equal's claims ask one small question, over and over, about different little cases. And every case went in both ways: it's true, and it's not.",
+     "say": "Take this stripe. Here, sixteen hundred and seventy-nine of equal's claims ask one small question, over and over, about different little cases. And every case went in both ways: it's true, and it's not.",
      "hold": 0.5
     },
     {
      "id": "c3",
-     "text": "Then that line of work was put on hold, and nobody ever started on them. Leave out every claim that was withdrawn, and not equal has more there, too."
+     "text": "So each time the agents worked through a pair, one was proved, and the other was shown false. The count climbs either way.",
+     "hold": 0.5
+    },
+    {
+     "id": "c4",
+     "text": "That's honest work, but it isn't distance. Take out that one question, and not equal has filed more."
     }
    ]
   },

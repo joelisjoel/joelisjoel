@@ -82,51 +82,58 @@
     },
     {
      "id": "c2",
-     "text": "Take this stripe. Here, 759 of equal's claims ask one small question, over and over, about 380 little cases. Nearly all of them were filed both ways: it's true, and it's not.",
+     "text": "Take this stripe. Here, 1,679 of equal's claims ask one small question, over and over, about different little cases. And every case went in both ways: it's true, and it's not.",
      "start": 48.5,
-     "speech": 12.373333333333333,
-     "dur": 13.5
+     "speech": 11.498666666666667,
+     "dur": 12.5
     },
     {
      "id": "c3",
-     "text": "Then that line of work was put on hold, and nobody ever started on them. Leave out every claim that was withdrawn, and not equal has more there, too.",
-     "start": 62.0,
-     "speech": 8.746666666666666,
-     "dur": 9.5
+     "text": "So each time the agents worked through a pair, one was proved, and the other was shown false. The count climbs either way.",
+     "start": 61.0,
+     "speech": 7.061333333333334,
+     "dur": 8.0
+    },
+    {
+     "id": "c4",
+     "text": "That's honest work, but it isn't distance. Take out that one question, and not equal has filed more.",
+     "start": 69.0,
+     "speech": 5.994666666666666,
+     "dur": 6.5
     }
    ],
-   "dur": 29.0
+   "dur": 33.0
   },
   {
    "id": "c3",
    "title": "Zero to zero",
-   "start": 71.5,
+   "start": 75.5,
    "lines": [
     {
      "id": "d1",
      "text": "Only one count would settle it. For equal, one method that's fast on every input. For not equal, one argument that covers every method there could ever be.",
-     "start": 71.5,
+     "start": 75.5,
      "speech": 9.237333333333334,
      "dur": 10.0
     },
     {
      "id": "d2",
      "text": "So far, that score is zero to zero.",
-     "start": 81.5,
+     "start": 85.5,
      "speech": 2.9013333333333335,
      "dur": 4.5
     },
     {
      "id": "d3",
      "text": "Experts do have a favorite. In a 2019 poll, 88 percent said not equal. But that's a forecast, not a score.",
-     "start": 86.0,
+     "start": 90.0,
      "speech": 7.466666666666667,
      "dur": 8.0
     },
     {
      "id": "e1",
      "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: is finding harder than checking?",
-     "start": 94.0,
+     "start": 98.0,
      "speech": 7.338666666666667,
      "dur": 8.0
     }
@@ -134,6 +141,6 @@
    "dur": 30.5
   }
  ],
- "total": 102.0,
+ "total": 106.0,
  "hold": 6.0
 }

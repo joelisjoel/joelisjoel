@@ -58,8 +58,9 @@ V['v0b'] = ('Is anyone winning?', [   # the Dec 30 re-cut: four fair counts over
   L('b4', 'Or weigh the work still open by how promising we judge it. That\'s our knot, and it leans toward not equal.')]),  # F9.5, F9.11: 37.7 and 170.2
  ('c2', 'What a count is', [
   L('c1', 'Four fair counts, and the bigger number changes sides every time. So what\'s in a count?'),
-  L('c2', 'Take this stripe. Here, 759 of equal\'s claims ask one small question, over and over, about 380 little cases. Nearly all of them were filed both ways: it\'s true, and it\'s not.', say='Take this stripe. Here, seven hundred and fifty-nine of equal\'s claims ask one small question, over and over, about three hundred and eighty little cases. Nearly all of them were filed both ways: it\'s true, and it\'s not.'),  # F10.10
-  L('c3', 'Then that line of work was put on hold, and nobody ever started on them. Leave out every claim that was withdrawn, and not equal has more there, too.')]),  # F10.10: 13,224 - 3,112 = 10,112 and 12,332 - 1,033 = 11,299; the 759 alone wouldn't change it (12,465)
+  L('c2', 'Take this stripe. Here, 1,679 of equal\'s claims ask one small question, over and over, about different little cases. And every case went in both ways: it\'s true, and it\'s not.', say='Take this stripe. Here, sixteen hundred and seventy-nine of equal\'s claims ask one small question, over and over, about different little cases. And every case went in both ways: it\'s true, and it\'s not.'),  # F10.10
+  L('c3', 'So each time the agents worked through a pair, one was proved, and the other was shown false. The count climbs either way.'),  # F10.10: 460 and 460
+  L('c4', 'That\'s honest work, but it isn\'t distance. Take out that one question, and not equal has filed more.')]),  # F10.10: 13,224 - 1,679 = 11,545, against 12,332
  ('c3', 'Zero to zero', [
   L('d1', 'Only one count would settle it. For equal, one method that\'s fast on every input. For not equal, one argument that covers every method there could ever be.'),  # F1.3, F1.8
   L('d2', 'So far, that score is zero to zero.'),  # F0.1
@@ -265,7 +266,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
   L('e1', 'Explore every claim yourself, and watch the series to see how each side could win.')]),
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
-HOLD = {'v0': ['b5', 'c5', 'd1'], 'v0b': [('b4', 0.5), ('c2', 0.5), ('d2', 1.0)], 'v1': [('b1', 0.5), ('b2', 0.5), ('c1', 0.5), ('d1', 0.5), ('e1', 1.0)], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v0b': [('b4', 0.5), ('c2', 0.5), ('c3', 0.5), ('d2', 1.0)], 'v1': [('b1', 0.5), ('b2', 0.5), ('c1', 0.5), ('d1', 0.5), ('e1', 1.0)], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
         'v4': [('b1', 0.5), ('b3', 0.5), ('c2', 1.0), ('d1', 0.25), ('e2', 1.0)], 'v5': [('b2', 0.5), ('b4', 0.5), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}
