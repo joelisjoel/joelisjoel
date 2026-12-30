@@ -126,6 +126,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       "Which new lemma holds up the most?": on this map each claim has one parent, so nothing holds up two. **Before publishing:** open step 1's and one middle step's page again; if
       "moot" or "accepted" has changed, d1 and d2 change. It names no "tomorrow": the next week's plan isn't written yet.
     - "Who settled more this week?" waits for a full week of log.
+    - **Draft questions for the week after (Jan 5 on; nothing promised on screen yet).** Each opens on the whole field and needs only the Dec 12 map. Counts are a first look over the
+      18,295 claims we can read (each cut at 180 characters); check the matches by eye before any is said or drawn:
+      - "What does each side talk about?" Light the field by topic. Subset sum: 42 claims on Equal's side, 4 on Not equal's. Random: 11 and 87. Primes: 65 and 67. Coloring: 147 and 211.
+      - "Do the two sides ever ask the same thing?" No claim on one side has the same words as a claim on the other. Look next for pairs that ask the same thing in different words.
+      - "What can't a proof look like?" The three barriers (1975, 1994, 2008) as places on the map: which claims name them, and which open claims go around them.
+      - "How long does a question wait?" From filed to closed, claim by claim, with the 19 that took 86 minutes to ask beside the ones still open.
+      - If the log moves again: the restart comes first, whatever the day.
     Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
     request, then the recut of chapters 2 to 5 (25).
 14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
@@ -258,6 +265,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 2:42am PT (between iterations).** Done: Monday's daily, "How deep does one question go?" (`tourvid/d0104/`, 1:32 in all; the video checker: 0 fails, 5 notes). The whole planned
+  week is now made. New finding, F10.15: the map's longest chain is 22 questions, 19 of them asked in 86 minutes, and the first was answered by another road; the 19 are marked moot.
+  Changed while making it: "easy" became "easier", because step 1's circuits can still be huge. Chapter 0's next cut is recast with the map in view and is rendering. The sources generator
+  no longer mixes `v0b` into `v0`. Next: check chapter 0's cut; Thursday's daily on Thursday. Waiting: site PR 120 (the guided tour in the tug page) for Quality's pass.
 - **Dec 30, 2:24am PT (between iterations).** Done: Saturday's and Sunday's dailies, both rendered and checked (0 fails each; the warnings are pronunciation notes and numbers the
   checker misread). New finding, F10.14: Equal leans on older ideas (half of its dated claims name work from 1982 or before; for Not equal it's 1992), and one of its open questions
   rests on Fermat, 1640, and on a paper of 1990 at once. Thursday to Sunday are now ready to publish, each on its own day. The tug page's guided tour (site PR 120) waits for
