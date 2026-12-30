@@ -265,8 +265,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
-- **Dec 30, 3:00am PT (between iterations).** Done: site PR 120's one open point. The tour's page now shows words for 1,550 more claims, and three stops still counted without them. They now
-  count and light every statement the page shows: Cook 62, coloring 2,096 and 90, circuits without NOT gates 94 (F10.16). All new matches were read by eye. Next: Quality's second look at
+- **Dec 30, 2:58am PT (between iterations).** Done: site PR 120's one open point. The tour's page now shows words for 1,550 more claims, and three stops still counted without them. They now
+  count and light every statement the page shows: Cook 62, coloring 2,096 and 90, circuits without NOT gates 94 (F10.16). All new matches were read by eye. For chapter 2's next cut:
+  leave out the 8 claims of its 89 on that rung that are about something else (`OFF` in `build_tug_walk.py`); "at least 89" stays true meanwhile, since 94 are right. Next: Quality's second look at
   PR 120, then Thursday's daily on Thursday. Blocked: nothing.
 - **Dec 30, 2:42am PT (between iterations).** Done: Monday's daily, "How deep does one question go?" (`tourvid/d0104/`, 1:32 in all; the video checker: 0 fails, 5 notes). The whole planned
   week is now made. New finding, F10.15: the map's longest chain is 22 questions, 19 of them asked in 86 minutes, and the first was answered by another road; the 19 are marked moot.
