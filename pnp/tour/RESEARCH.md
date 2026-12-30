@@ -763,6 +763,18 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   names a barrier too: no NP-complete problem is in coNP unless the polynomial hierarchy collapses. So primes were never thought to be among the hardest. The proof for 101:
   2^100 leaves 1 when divided by 101, 2^50 leaves 100 and 2^20 leaves 95; 2 and 5 are the primes in 100. [data, read]
 
+- F10.10 Four fair counts, and the bigger number changes sides every time (`pipeline/build_counts.py`, `tourvid/data/counts_1212.json`; the build stops if that stops being true):
+  1. Claims filed by Dec 12, on the corrected field: Equal **13,224**, Not equal 12,332.
+  2. Claims with a result (proved or answered: the end zone plus the stands; claims shown false aren't in it): Equal 9,423, Not equal **10,479**.
+  3. Tasks settled in OpenGoat's public log, Dec 27 to the pause on Dec 29: Equal **7,192**, Not equal 6,725 (F9.13).
+  4. Our pull score, Dec 12: Equal 37.7, Not equal **170.2** (F9.11); 32 to 115 if every open claim with no closing date had closed.
+
+  Without the withdrawn claims (3,112 and 1,033) the first count turns over too: 10,112 to 11,299.
+  **One question, 759 times.** 759 of Equal's 13,224 claims have the same sentence with other numbers: "Relation R on N classes: the 0/1 points of its hull modulo M are exactly
+  the relation", or "are not exactly the relation". They cover 380 cases, 379 of them filed both ways, and the field shows all 759 as withdrawn. The same question was then
+  asked again in other words and worked through: from about the 900th of Equal's claims to the 1,770th, half came back with a result and half were shown false (F10.8).
+  **Being checked page by page on Dec 30; don't quote the second batch yet.** Leaving out only the 759, Equal would still have filed more (12,465 to 12,332).
+
 ## Numbers the page computes
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:

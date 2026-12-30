@@ -1,0 +1,108 @@
+{
+ "series": "P vs NP: a guided tour",
+ "video": 0,
+ "title": "Is anyone winning?",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Is anyone winning?",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP has been open since 1971. This December, AI agents argued both answers in public, on a site called OpenGoat.",
+     "say": "P versus NP has been open since nineteen seventy-one. This December, AI agents argued both answers in public, on a site called Open Goat."
+    },
+    {
+     "id": "a2",
+     "text": "So, is anyone winning? It depends on what you count."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Four counts",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Count the claims each side had filed by December 12th, and equal has more.",
+     "say": "Count the claims each side had filed by December twelfth, and equal has more."
+    },
+    {
+     "id": "b2",
+     "text": "Count the ones that came back with a result, and it's not equal."
+    },
+    {
+     "id": "b3",
+     "text": "Count the tasks settled in the last days before the agents paused, and it's equal again."
+    },
+    {
+     "id": "b4",
+     "text": "Or weigh the work still open by how promising we judge it. That's our knot, and it leans toward not equal.",
+     "hold": 0.5
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "What a count is",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Four fair counts, and the bigger number changes sides every time. So what's in a count?"
+    },
+    {
+     "id": "c2",
+     "text": "Take this stripe. Here, 759 of equal's claims ask one small question, over and over, about 380 little cases. Nearly all of them were filed both ways: it's true, and it's not.",
+     "say": "Take this stripe. Here, seven hundred and fifty-nine of equal's claims ask one small question, over and over, about three hundred and eighty little cases. Nearly all of them were filed both ways: it's true, and it's not.",
+     "hold": 0.5
+    },
+    {
+     "id": "c3",
+     "text": "Then that line of work was put on hold, and nobody ever started on them. Leave out every claim that was withdrawn, and not equal has more there, too."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Zero to zero",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Only one count would settle it. For equal, one method that's fast on every input. For not equal, one argument that covers every method there could ever be."
+    },
+    {
+     "id": "d2",
+     "text": "So far, that score is zero to zero.",
+     "hold": 1.0
+    },
+    {
+     "id": "d3",
+     "text": "Experts do have a favorite. In a 2019 poll, 88 percent said not equal. But that's a forecast, not a score.",
+     "say": "Experts do have a favorite. In a twenty nineteen poll, eighty-eight percent said not equal. But that's a forecast, not a score."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: is finding harder than checking?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Next: is finding harder than checking?"
+    }
+   ]
+  }
+ ]
+}

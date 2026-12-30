@@ -46,6 +46,26 @@ V['v0'] = ('Where it stands', [
   L('d2', 'In this series we go deeper. Next: why the two answers need completely different kinds of proof.'),
   L('d3', 'Then the case for not equal, and the case for equal. After that: how the two styles of argument differ, the champion lines experts watch, and what would really change the picture.', speed=0.92, keyed=9.941)]),
 ])
+# v0b: chapter 0's next cut, in its own folder until its slot, because site_tour.py reads v0's length and sources for the live video
+V['v0b'] = ('Is anyone winning?', [   # the Dec 30 re-cut: four fair counts over the tug of war field, and the bigger number changes sides every time. The one count that would settle it is 0 to 0
+ ('c0', 'Is anyone winning?', [TITLE('t0'),
+  L('a1', 'P vs NP has been open since 1971. This December, AI agents argued both answers in public, on a site called OpenGoat.', say='P versus NP has been open since nineteen seventy-one. This December, AI agents argued both answers in public, on a site called Open Goat.'),  # F0.1, F1.2, F0.18, F9.1
+  L('a2', 'So, is anyone winning? It depends on what you count.')]),
+ ('c1', 'Four counts', [
+  L('b1', 'Count the claims each side had filed by December 12th, and equal has more.', say='Count the claims each side had filed by December twelfth, and equal has more.'),  # F9.1: 13,224 and 12,332
+  L('b2', 'Count the ones that came back with a result, and it\'s not equal.'),  # F10.10: end zone + stands, 9,423 and 10,479
+  L('b3', 'Count the tasks settled in the last days before the agents paused, and it\'s equal again.'),  # F9.13, the public log Dec 27 to 29: 7,192 and 6,725
+  L('b4', 'Or weigh the work still open by how promising we judge it. That\'s our knot, and it leans toward not equal.')]),  # F9.5, F9.11: 37.7 and 170.2
+ ('c2', 'What a count is', [
+  L('c1', 'Four fair counts, and the bigger number changes sides every time. So what\'s in a count?'),
+  L('c2', 'Take this stripe. Here, 759 of equal\'s claims ask one small question, over and over, about 380 little cases. Nearly all of them were filed both ways: it\'s true, and it\'s not.', say='Take this stripe. Here, seven hundred and fifty-nine of equal\'s claims ask one small question, over and over, about three hundred and eighty little cases. Nearly all of them were filed both ways: it\'s true, and it\'s not.'),  # F10.10
+  L('c3', 'Then that line of work was put on hold, and nobody ever started on them. Leave out every claim that was withdrawn, and not equal has more there, too.')]),  # F10.10: 13,224 - 3,112 = 10,112 and 12,332 - 1,033 = 11,299; the 759 alone wouldn't change it (12,465)
+ ('c3', 'Zero to zero', [
+  L('d1', 'Only one count would settle it. For equal, one method that\'s fast on every input. For not equal, one argument that covers every method there could ever be.'),  # F1.3, F1.8
+  L('d2', 'So far, that score is zero to zero.'),  # F0.1
+  L('d3', 'Experts do have a favorite. In a 2019 poll, 88 percent said not equal. But that\'s a forecast, not a score.', say='Experts do have a favorite. In a twenty nineteen poll, eighty-eight percent said not equal. But that\'s a forecast, not a score.'),  # F2.1
+  L('e1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: is finding harder than checking?', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: is finding harder than checking?')]),
+])
 V['v1'] = ('Is finding harder than checking?', [   # the Dec 29 re-cut: prime numbers, where finding caught up with checking, told by the six claims about primes on the tug of war field
  ('c0', 'Is finding harder than checking?', [TITLE('t0'),
   L('a1', 'P vs NP is unsolved, and it turns on one question. Is finding an answer harder than checking one?')]),  # F0.1, F1.1
@@ -245,7 +265,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
   L('e1', 'Explore every claim yourself, and watch the series to see how each side could win.')]),
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
-HOLD = {'v0': ['b5', 'c5', 'd1'], 'v1': [('b1', 0.5), ('b2', 0.5), ('c1', 0.5), ('d1', 0.5), ('e1', 1.0)], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v0b': [('b4', 0.5), ('c2', 0.5), ('d2', 1.0)], 'v1': [('b1', 0.5), ('b2', 0.5), ('c1', 0.5), ('d1', 0.5), ('e1', 1.0)], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
         'v4': [('b1', 0.5), ('b3', 0.5), ('c2', 1.0), ('d1', 0.25), ('e2', 1.0)], 'v5': [('b2', 0.5), ('b4', 0.5), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}

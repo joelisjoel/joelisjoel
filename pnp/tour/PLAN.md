@@ -141,7 +141,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - 4 "How the styles differ" → "Same question, opposite ways of thinking"
     - 5 "The champion lines" → "Each side's best shot": made Dec 29
     - 6 "What to watch" → "What would answer it?": made Dec 28 (site PR 59). Chapter 5's end card still names the old title until its next cut. (Not "settle": the tug of war page uses "settled" for OpenGoat's finished tasks)
-    - Chapter 0's next cut waits for the rope's first full week (Jan 3), so it can show a week instead of a day.
+    - Chapter 0's next cut waited for the rope's first full week (Jan 3). With OpenGoat paused since Dec 29 there won't be one, so the draft in `tourvid/v0b/`
+      (Dec 29) uses the days there are: "Is anyone winning?", four fair counts whose bigger number changes sides every time. It moves to `v0/` in its own slot.
     - The review, "Is OpenGoat getting closer?", is already a question.
 16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
@@ -241,6 +242,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Tue Dec 29, 11:36pm PT, iteration 35. OpenGoat is still paused: same counters and the same log, so no record refresh and no rope update.
+  - Done: Wednesday's page is ready except for the daily's final data, which needs midnight. The old lines on the project page are fixed (the pause, the corrected
+    field, the videos' lengths), its text beside the guided tour and tug 1 is under 300 words each, and its own numbers have sources. Chapter 1's page is built and tested.
+    The guided tour inside the tug of war page passes all its tests on a build of today's site.
+  - Started: chapter 0's next cut, "Is anyone winning?" (1:48, draft in `tourvid/v0b/`). Filed claims: Equal has more. Claims with a result: Not equal. Tasks settled
+    before the pause: Equal. Our pull: Not equal. The count that would settle it is 0 to 0. Its middle part, one question asked over and over (F10.10), is being
+    checked page by page before it is voiced again.
+  - Next: Wednesday's daily after midnight, then chapter 1, then Thursday's daily and the guided tour. Blocked: nothing.
 - Tue Dec 29, 5:41pm PT, iteration 34. OpenGoat is still paused: same counters and the same log as this morning, so no record refresh and no rope update.
   - Done: chapters 2, 3 and 6 are live on the corrected field (site PR 106, passed and merged 5:22pm; every live file is the passed one, checked on desktop and
     iPhone 13). The guided tour inside the tug of war page (item 26) is built and tested on both: taps, links, sharing, the replay, reduced motion, and

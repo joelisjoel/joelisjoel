@@ -1,0 +1,108 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP has been open since 1971."
+  },
+  {
+   "at": 3.63,
+   "text": "This December, AI agents argued both answers in public, on a site called OpenGoat."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "So, is anyone winning? It depends on what you count."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Count the claims each side had filed by December 12th, and equal has more."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Count the ones that came back with a result, and it's not equal."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Count the tasks settled in the last days before the agents paused, and it's equal again."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Or weigh the work still open by how promising we judge it."
+  },
+  {
+   "at": 3.44,
+   "text": "That's our knot, and it leans toward not equal."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "Four fair counts, and the bigger number changes sides every time. So what's in a count?"
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Take this stripe."
+  },
+  {
+   "at": 0.98,
+   "text": "Here, 759 of equal's claims ask one small question, over and over, about 380 little cases."
+  },
+  {
+   "at": 8.12,
+   "text": "Nearly all of them were filed both ways: it's true, and it's not."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "Then that line of work was put on hold, and nobody ever started on them."
+  },
+  {
+   "at": 4.14,
+   "text": "Leave out every claim that was withdrawn, and not equal has more there, too."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Only one count would settle it. For equal, one method that's fast on every input."
+  },
+  {
+   "at": 4.98,
+   "text": "For not equal, one argument that covers every method there could ever be."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "So far, that score is zero to zero."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Experts do have a favorite. In a 2019 poll, 88 percent said not equal."
+  },
+  {
+   "at": 4.95,
+   "text": "But that's a forecast, not a score."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: is finding harder than checking?"
+  }
+ ]
+}
