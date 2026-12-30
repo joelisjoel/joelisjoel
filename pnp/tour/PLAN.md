@@ -131,12 +131,12 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       If OpenGoat's log moves again, the restart takes the next day and the rest moves back.
       - Tue Jan 5: **What do both sides agree on?** (Stephen Cook.) One pebble puzzle, proved on both sides of the map, 16 hours apart, and the 82 works both sides name (`tourvid/d0105/`,
         1:26 + end card, `pipeline/daily_same.py`, RESEARCH.md F10.17 and F10.18). It uses only the Dec 12 map, so it doesn't wait for midnight.
-      - Wed Jan 6: **Why so much coloring?** (Richard Karp.) At least 2,096 of Equal's claims mention coloring. The puzzle in your hand is a gadget: a few dots that force the colors at their two
-        ends, so a map can act like a switch, and any logic puzzle can be turned into coloring. Found Dec 30, to check again when the script is written: 68 claims in one run ask what one small gadget
-        does to its two ends (all under `og-8ea4c5b7262d`, all in the end zone). Worked out by trying every coloring: 31 force the ends to differ, 5 force them to match, 21 allow either, 11 can't be
-        colored at all. The simplest that forces a match is the diamond, `og-9f8331f04c2a`; the switch that acts as OR is `og-507418e9b903`. Three-coloring itself is credited on the pages to
-        Stockmeyer, 1973, and coloring in general is on Karp's list of 1972: say both exactly.
-      - Thu Jan 7: **Do we already have the fastest program?** (Leonid Levin.) One program that tries every program in turn. The 147 claims on it, and why "fast" hides a huge number.
+      - Wed Jan 6: **Why so much coloring?** (`tourvid/d0106/`, 1:40 + end card, `pipeline/daily_color.py`, RESEARCH.md F10.19.) A coloring puzzle acts as a switch that says "or", so one fast way to
+        color would solve every problem in NP; the agents filed 68 of the 69 small gadgets in under six minutes. It uses only the Dec 12 map, so it doesn't wait for midnight.
+      - Thu Jan 7: **Do we already have the fastest program?** (Leonid Levin.) One program that tries every program in turn. The puzzle in your hand is the schedule: give program 1 half the steps, program 2
+        a quarter, and so on, and see how long the winner has to wait. Two claims give the exact cost, to check on their own pages first: `og-1d25ca23019d` (all phases through k take fewer than 2^(k+2)
+        steps) and `og-3b37748057eb` (a program numbered j that needs t steps is reached for less than 8 times 2^j times t). So "fast" hides 2^j: work out how big it is for a small program. The 147
+        claims lit at the tour's stop are in the stands (118) or withdrawn (29), all on Equal's side.
       - Fri Jan 8: **What would a magic helper change?** (Theodore Baker, John Gill, Robert Solovay.) Two made-up worlds with opposite answers, and the open claim that asks which steps survive both.
       - Sat Jan 9: **Could the hard cases be rare?** (Stephen Mahaney.) If a short list held every hard case, P would equal NP. Named on both sides.
       - Sun Jan 10: **What can't you do without NOT?** (Alexander Razborov.) Switches with no way to say no, and a wall that was proved. Leave out the 8 claims chapter 2 lit by mistake (F10.16).
@@ -274,6 +274,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 11:38am PT (iteration 37).** OpenGoat's record: still paused, head file unchanged since Dec 29, 2:59am PT, so no refresh. Joel's notes: nothing new since 5:18am. Done: Wednesday Jan 6's
+  daily, "Why so much coloring?" (`tourvid/d0106/`, 1:46 with its end card): checker 0 fail, no visual warnings, the map leads in 16 of 25 even samples and is on screen in the rest. Found on the way
+  (RESEARCH.md F10.19): the agents filed 68 of the 69 small coloring gadgets in 327 seconds, and all 68 answers match ours. Next: Thursday Jan 7's daily (backlog 13); after midnight, site PR 125 goes
+  live. Blocked: nothing.
 - **Dec 30, 6:02am PT (iteration 36, end).** Live: site PR 126, tour links stay on the field and stops fit small phones (checked on a 375 by 597 phone, iPhone 13 and a laptop, normal and slow
   loading). Tuesday Jan 5's daily: checker 0 fail, the map leads in 16 of 25 even samples and is on screen in the rest; "10 stones" and "16 hours later" added on screen and rendered again. Found for
   Wednesday: 68 claims that each test one coloring gadget (backlog 13). For a later pass on the tug page: let go of the field when the reader drags the scrollbar on a laptop (Quality, optional).

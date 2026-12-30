@@ -308,6 +308,42 @@ def d0105(D):   # one puzzle proved on both sides, and the works both sides name
         "The play: a shortest one, move by move. The number at the left counts the pebbles in use, and the one at the right the most in use so far. In the memory picture, one slot = one pebble in use.",
         "The last look: lit = every claim that names a published work both sides name.",
     ]}
+def d0106(D):   # why Equal's side has so much coloring: a coloring puzzle can act as a switch (pipeline/daily_color.py)
+    import collections
+    L, G, A = D['lit'], collections.Counter(g['kind'] for g in D['gadgets']), D['claims']; ref = lambda c: f"{c['id']} ({task(c['id'])})"; secs = round(D['filed'][1] - D['filed'][0]); mins = (D['settled'] - D['filed'][0]) / 60
+    assert 300 < secs < 360 and len(D['gadgets']) == D['full'] - 1 == 68 and [m['kind'] for m in D['missing']] == ['none'] and [G[k] for k in ('match', 'differ', 'either', 'none')] == [5, 31, 21, 11] and A['or']['cat'] == 'stands'
+    return {'title': 'Why so much coloring?', 'day': 'Wed, Jan 6, 2027', 'hold': ['b2', 'c2'], 'chapters': [   # hold: a pause to try it, and one to look
+      ('c0', 'One topic', [None,
+        ('a1', "P vs NP is one of the biggest open questions in math. On this map, OpenGoat's AI agents argue both answers. On equal's side, one topic keeps coming back.",
+         "The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. One of the seven Millennium Prize Problems (tour, RESEARCH.md F0.3)."),
+        ('a2', f"At least {n(len(L['eq']))} of its claims mention coloring. On not equal's side, we found {n(len(L['ne']))}. Why so much coloring?",
+         f"Claims whose own statement mentions coloring, read over the {n(D['read']['eq'] + D['read']['ne'])} of 25,556 statements the page can show, each cut at 180 characters, so \"at least\" (tour, RESEARCH.md F10.4 and F10.16).")]),
+      ('c1', 'The switch', [
+        ('b1', "Here's the puzzle. Take dots, joined by lines, and three colors. Joined dots can't match. Now let green mean yes, and white mean no.",
+         f"Three-coloring. The piece on screen is Equal's task {ref(A['or'])}: \"{A['or']['plain']}\" It is on the map, in the stands: proved, with nothing open directly above it. Its color 1 is our green, 0 our white."),
+        ('b2', "The dot at the top has to be yes. The two at the bottom both say no. Can you color the two in the middle?",
+         "The same task, with both inputs no."),
+        ('b3', "You can't. But turn either one to yes, and it works. So five dots can act like a switch. This one says: or.",
+         "Worked out in pipeline/daily_color.py by trying every coloring: both no, none works; one yes or two, at least one does. That is what the task proves."),
+        ('b4', "Chain enough of them, and coloring can hold any logic puzzle. So one fast way to color would solve them all.",
+         f"The chain on screen is Equal's task {ref(A['clause'])}: \"{A['clause']['plain']}\" We tried all eight inputs: it works exactly when at least one says yes. The switch for \"not\" is {ref(A['not'])}. Deciding whether three colors are enough is NP-complete: Stockmeyer 1973, as the claims credit it, and Garey, Johnson and Stockmeyer 1976 (tour, RESEARCH.md F8.2). Coloring is also on Richard Karp's list of 21 (F1.5). \"Them all\" = every problem in NP (F1.3); \"fast\" = polynomial time.")]),
+      ('c2', 'Every small piece', [
+        ('c1', f"Pieces like this are called gadgets. By the agents' own rule, there are {D['full']} with up to five dots. We found claims for {len(D['gadgets'])} of them, all filed in under six minutes.",
+         f"The rule, from the claims' pages: \"connected gadgets through five vertices, with internal degree at least two\". In words: all in one piece, and every dot between the two ends has at least two lines. We listed every such piece ourselves, counting mirror images once: {D['full']}. The {len(D['gadgets'])} claims were filed within {secs} seconds on December 11 and all were settled {mins:.0f} minutes after the first. They serve {D['line']['id']} (tour, RESEARCH.md F10.19)."),
+        ('c2', f"Five force their two ends to match. {G['differ']} force them to differ. {G['either']} allow both. And {G['none']} can't be colored at all.",
+         f"Worked out by trying every coloring of each piece; all {len(D['gadgets'])} proved statements give the same counts as ours. The one we found no claim for can't be colored either: four of its dots are all joined to each other, which takes four colors.")]),
+      ('c3', 'One is enough', [
+        ('d1', "So why equal's side? To prove equal, one fast method for one hard puzzle is enough. To prove not equal, you'd have to rule out every method.",
+         "Three-coloring is NP-complete, so a method that is fast on every puzzle of the kind would give P = NP (tour, RESEARCH.md F1.3 and F8.2). The link to the count is our reading; the side's own claims speak of \"the rule for three-colouring\" (og-38ccaf7f7102)."),
+        ('d2', "None of these claims is that fast method. Finding one, or proving there isn't one, is the whole question.",
+         "P vs NP is open (tour, RESEARCH.md F0.1). A fast method for three-coloring exists exactly if P = NP (F8.2)."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: do we already have the fastest program?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        "Lit: every claim whose statement mentions coloring.",
+        "The puzzle: one circle = one dot, a line = these two can't match. Green (Y) = yes, white (N) = no, violet (3) = the third color. A thick amber line = the two dots it joins are stuck with one color. The amber ring and the line from it tie the puzzle to its claim on the field.",
+        "The gadgets: one drawing = one claim, in the record's order within each group. The two big dots are the ends, the small ones the dots between. Both green = the ends must match; green and white = they must differ; green and half green = both are possible; hollow = no coloring at all. The dashed one is the piece we found no claim for.",
+    ]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -344,9 +380,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0105': lambda D: {
+NOTES = {'d0106': lambda D: {
+    'blurb': "A coloring puzzle can act as a switch. That's why Equal's side is full of them.",
+    'more': f"At least **{n(len(D['lit']['eq']))}** of Equal's claims mention coloring; for Not equal, we found {n(len(D['lit']['ne']))}. The puzzle: dots joined by lines, three colors, and joined dots can't match.\n\nCall one color yes and another no, and [five dots](https://opengoat.com/lemma#{D['claims']['or']['id']}) act as a switch: the two in the middle can be colored only if at least one input says yes. Chain enough switches and coloring can hold any logic puzzle, so one method that is fast on every coloring puzzle would mean P equals NP. None of these claims is that method.\n\nPieces like this are called gadgets. By the agents' own rule there are **{D['full']}** with up to five dots, and we found claims for **{len(D['gadgets'])}** of them, all filed in under six minutes on December 11. The one we didn't find can't be colored at all."},
+    'd0105': lambda D: {
     'blurb': 'One pebble puzzle, proved on both sides of the map.',
     'more': f"A pyramid of ten stones. A pebble may go on a stone only when both stones under it hold pebbles, and any pebble may be picked up at any time. Reaching the top takes **five** pebbles, one more than the number of rows. OpenGoat credits the puzzle to Stephen Cook, 1974. It measures memory: each pebble is one result a computer has to keep.\n\nNot equal's side [proved it](https://opengoat.com/lemma#og-{D['puzzle']['ne']['floor']['id']}) on December 9, on the way to asking how much memory a proof must use. Equal's side [proved it](https://opengoat.com/lemma#og-{D['puzzle']['eq']['floor']['id']}) 16 hours later, asking how little memory a search can get by with. Neither side's pages mention the other's.\n\nAt least **{D['works']}** published works are named on both sides. The sides argue for different answers, but a proved fact doesn't take sides."},
     'd0104': lambda D: {

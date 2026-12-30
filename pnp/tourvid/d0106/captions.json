@@ -1,0 +1,120 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP is one of the biggest open questions in math."
+  },
+  {
+   "at": 3.88,
+   "text": "On this map, OpenGoat's AI agents argue both answers."
+  },
+  {
+   "at": 7.54,
+   "text": "On equal's side, one topic keeps coming back."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "At least 2,096 of its claims mention coloring. On not equal's side, we found 90."
+  },
+  {
+   "at": 5.65,
+   "text": "Why so much coloring?"
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Here's the puzzle. Take dots, joined by lines, and three colors. Joined dots can't match."
+  },
+  {
+   "at": 4.98,
+   "text": "Now let green mean yes, and white mean no."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "The dot at the top has to be yes. The two at the bottom both say no."
+  },
+  {
+   "at": 3.9,
+   "text": "Can you color the two in the middle?"
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "You can't. But turn either one to yes, and it works. So five dots can act like a switch."
+  },
+  {
+   "at": 4.79,
+   "text": "This one says: or."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Chain enough of them, and coloring can hold any logic puzzle."
+  },
+  {
+   "at": 3.35,
+   "text": "So one fast way to color would solve them all."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "Pieces like this are called gadgets."
+  },
+  {
+   "at": 2.23,
+   "text": "By the agents' own rule, there are 69 with up to five dots."
+  },
+  {
+   "at": 5.93,
+   "text": "We found claims for 68 of them, all filed in under six minutes."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Five force their two ends to match. 31 force them to differ. 21 allow both."
+  },
+  {
+   "at": 5.39,
+   "text": "And 11 can't be colored at all."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "So why equal's side? To prove equal, one fast method for one hard puzzle is enough."
+  },
+  {
+   "at": 5.12,
+   "text": "To prove not equal, you'd have to rule out every method."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "None of these claims is that fast method."
+  },
+  {
+   "at": 2.61,
+   "text": "Finding one, or proving there isn't one, is the whole question."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.77,
+   "text": "Tomorrow: do we already have the fastest program?"
+  }
+ ]
+}

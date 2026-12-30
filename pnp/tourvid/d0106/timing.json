@@ -1,0 +1,125 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "One topic",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is one of the biggest open questions in math. On this map, OpenGoat's AI agents argue both answers. On equal's side, one topic keeps coming back.",
+     "start": 5.0,
+     "speech": 10.794666666666666,
+     "dur": 11.5
+    },
+    {
+     "id": "a2",
+     "text": "At least 2,096 of its claims mention coloring. On not equal's side, we found 90. Why so much coloring?",
+     "start": 16.5,
+     "speech": 7.445333333333333,
+     "dur": 8.0
+    }
+   ],
+   "dur": 24.5
+  },
+  {
+   "id": "c1",
+   "title": "The switch",
+   "start": 24.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here's the puzzle. Take dots, joined by lines, and three colors. Joined dots can't match. Now let green mean yes, and white mean no.",
+     "start": 24.5,
+     "speech": 7.936,
+     "dur": 8.5
+    },
+    {
+     "id": "b2",
+     "text": "The dot at the top has to be yes. The two at the bottom both say no. Can you color the two in the middle?",
+     "start": 33.0,
+     "speech": 5.952,
+     "dur": 8.0
+    },
+    {
+     "id": "b3",
+     "text": "You can't. But turn either one to yes, and it works. So five dots can act like a switch. This one says: or.",
+     "start": 41.0,
+     "speech": 6.464,
+     "dur": 7.0
+    },
+    {
+     "id": "b4",
+     "text": "Chain enough of them, and coloring can hold any logic puzzle. So one fast way to color would solve them all.",
+     "start": 48.0,
+     "speech": 6.506666666666667,
+     "dur": 7.0
+    }
+   ],
+   "dur": 30.5
+  },
+  {
+   "id": "c2",
+   "title": "Every small piece",
+   "start": 55.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Pieces like this are called gadgets. By the agents' own rule, there are 69 with up to five dots. We found claims for 68 of them, all filed in under six minutes.",
+     "start": 55.0,
+     "speech": 10.410666666666666,
+     "dur": 11.0
+    },
+    {
+     "id": "c2",
+     "text": "Five force their two ends to match. 31 force them to differ. 21 allow both. And 11 can't be colored at all.",
+     "start": 66.0,
+     "speech": 7.722666666666667,
+     "dur": 10.0
+    }
+   ],
+   "dur": 21.0
+  },
+  {
+   "id": "c3",
+   "title": "One is enough",
+   "start": 76.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So why equal's side? To prove equal, one fast method for one hard puzzle is enough. To prove not equal, you'd have to rule out every method.",
+     "start": 76.0,
+     "speech": 8.576,
+     "dur": 9.0
+    },
+    {
+     "id": "d2",
+     "text": "None of these claims is that fast method. Finding one, or proving there isn't one, is the whole question.",
+     "start": 85.0,
+     "speech": 6.357333333333333,
+     "dur": 7.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: do we already have the fastest program?",
+     "start": 92.0,
+     "speech": 7.850666666666666,
+     "dur": 8.5
+    }
+   ],
+   "dur": 24.5
+  }
+ ],
+ "total": 100.5,
+ "hold": 6.0
+}

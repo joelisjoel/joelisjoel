@@ -848,6 +848,18 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 - F10.18 Works both sides name (Dec 30, same script): surnames right before a year, over the 19,845 statements the page shows. Equal's claims name 330 works, Not equal's 356, and 82 are on both lists,
   so "at least 82". They're named by 281 of Equal's claims and 585 of Not equal's. All 82 were read by eye, two claims a side: the same work each time. Most named on both: Grigoriev 2001 (15 and 29),
   Schoenebeck 2008 (13 and 30), Cook 1974 (16 and 9), Nisan 1989 (9 and 13). This replaces a guess in the plan that the sides never ask the same thing: they do, in different words.
+- F10.19 The coloring gadgets on Equal's side (Dec 30, `pipeline/daily_color.py`, for the Jan 6 daily).
+  - A coloring puzzle can act as a switch. `og-507418e9b903`, in the stands, filed Dec 8 and proved: "inputs a, b in colours 0 or 1; two gadget vertices p, q, adjacent to each other, p to a, q to b, both to an
+    output fixed at colour 1. Such p, q exist exactly when a or b has colour 1." Checked here by trying every coloring. Two in a chain say "a or b or c" (`og-1f0168429190`, which calls it the full
+    clause gadget of Stockmeyer's 1973 reduction from 3-SAT; also checked here, all eight inputs). `og-398c1571d16c` is the switch for "not".
+  - 68 claims ask how one small piece ("gadget") ties the colors of its two ends. Their pages give the rule: "connected gadgets through five vertices, with internal degree at least two". Listed here from
+    scratch, with mirror images counted once, that rule gives 69 pieces: 1 with two dots, 2 with three, 9 with four, 57 with five. The 68 claims are 68 different ones of the 69.
+  - The one we found no claim for joins one end to three dots that are all joined to each other, and the other end to one of those. Four dots all joined need four colors, so it can't be colored. We
+    looked at every readable claim with an edge list and at all 183 claims directly under the same question, `og-8ea4c5b7262d`. So say "we found claims for 68", not "the agents missed one".
+  - What they do, by trying every coloring: 5 force the ends to match, 31 force them to differ, 21 allow both, 11 can't be colored (12 with the missing one). All 68 proved statements give our counts.
+  - Filed Dec 11, 12:15:01am to 12:20:28am Pacific, 327 seconds. 66 were accepted by 1:16:23am, 61 minutes after the first; the other two were settled in pieces, all accepted by 1:00:14am.
+  - Outside: Stockmeyer, "Planar 3-colorability is polynomial complete", SIGACT News 5(3), 19–25, 1973 [search]; Karp's 1972 list of 21 has chromatic number, the general coloring problem [search]
+    ([Karp's 21 NP-complete problems (Wikipedia)](https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems)). For three-coloring itself, F8.2.
 
 ## Numbers the page computes
 

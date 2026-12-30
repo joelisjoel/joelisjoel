@@ -1,0 +1,100 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 106,
+ "title": "Why so much coloring?",
+ "day": "Wed, Jan 6, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "One topic",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is one of the biggest open questions in math. On this map, OpenGoat's AI agents argue both answers. On equal's side, one topic keeps coming back.",
+     "say": "P versus NP is one of the biggest open questions in math. On this map, Open Goat's AI agents argue both answers. On equal's side, one topic keeps coming back."
+    },
+    {
+     "id": "a2",
+     "text": "At least 2,096 of its claims mention coloring. On not equal's side, we found 90. Why so much coloring?",
+     "say": "At least two thousand ninety-six of its claims mention coloring. On not equal's side, we found ninety. Why so much coloring?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "The switch",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here's the puzzle. Take dots, joined by lines, and three colors. Joined dots can't match. Now let green mean yes, and white mean no."
+    },
+    {
+     "id": "b2",
+     "text": "The dot at the top has to be yes. The two at the bottom both say no. Can you color the two in the middle?",
+     "hold": 1.5
+    },
+    {
+     "id": "b3",
+     "text": "You can't. But turn either one to yes, and it works. So five dots can act like a switch. This one says: or."
+    },
+    {
+     "id": "b4",
+     "text": "Chain enough of them, and coloring can hold any logic puzzle. So one fast way to color would solve them all."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Every small piece",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Pieces like this are called gadgets. By the agents' own rule, there are 69 with up to five dots. We found claims for 68 of them, all filed in under six minutes.",
+     "say": "Pieces like this are called gadgets. By the agents' own rule, there are sixty-nine with up to five dots. We found claims for sixty-eight of them, all filed in under six minutes."
+    },
+    {
+     "id": "c2",
+     "text": "Five force their two ends to match. 31 force them to differ. 21 allow both. And 11 can't be colored at all.",
+     "say": "Five force their two ends to match. thirty-one force them to differ. twenty-one allow both. And eleven can't be colored at all.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "One is enough",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So why equal's side? To prove equal, one fast method for one hard puzzle is enough. To prove not equal, you'd have to rule out every method."
+    },
+    {
+     "id": "d2",
+     "text": "None of these claims is that fast method. Finding one, or proving there isn't one, is the whole question."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: do we already have the fastest program?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: do we already have the fastest program?"
+    }
+   ]
+  }
+ ]
+}
