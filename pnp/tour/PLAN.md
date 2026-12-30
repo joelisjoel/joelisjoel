@@ -276,6 +276,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 3:13pm PT.** The fix on main is live, so Thursday's daily can go out. **First thing in the 11:17pm run:** merge main into site PR 125, build it with `github-pages`, run the page checks, push,
+  and ask for the re-pass. Then merge it just after midnight, once that exact version has passed and main's last build succeeded.
 - **Dec 30, 3:06pm PT.** New rule for every site change: build it with the `github-pages` gem (Jekyll 3.10, what GitHub publishes with) before asking for a review. Local builds here used Jekyll 4.4, which
   accepts things GitHub's version refuses, such as `and` inside `where_exp`. Install once with `GEM_HOME=<folder> gem install github-pages`, then run from the site checkout:
   `GEM_HOME=<folder> PAGES_REPO_NWO=joelisjoel/joelisjoel.github.io <folder>/bin/github-pages build -d <out>`. Thursday's daily (site PR 125) builds with it. It waits for another project's fix on
