@@ -829,6 +829,11 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
     are needed and enough, for n of at least five. Answered Dec 14, 11:10pm PT. Checked here by trying every set of questions for n = 5, 6, 7 (5, 5, 6). For six, a ring of five works
     and the sixth place is never asked about.
   - The lesson is about search, not progress: a deep chain says how far the agents looked, not how near an answer is.
+- F10.16 The tour in the tug of war page counts every statement that page can show (Dec 30, `pipeline/build_tug_walk.py`): the bulk record's 18,295 and the 1,550 read from the claims' own
+  pages (`tour/said_1212.json`), so 19,845 of 25,556. Cook 24 + 38 = 62 (F9.2 had 20 + 33); coloring 2,096 and 90 (F10.4 had 1,991 and 71); circuits without NOT gates 94 (F10.1 had 89).
+  - Every new match was read. For the circuits the words matched 105; 11 are about something else and are left out by id in the script: three on non-monotone models, two on monotone
+    chains of inputs, two on circuits with few NOT gates, two on slice functions alone, one size bound, one wire. Eight of the 11 are among chapter 2's 89, which its video calls claims that name the rung.
+  - The chapters' own counts come from the bulk record alone and are said as "at least", so they stay true. Levin (147) and Williams (2,813) are read off the map, not from words.
 
 ## Numbers the page computes
 
