@@ -265,6 +265,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 3:39am PT (between iterations).** New rule for every video: the map is the main picture for more than half of the running time, counted on 25 evenly spaced frames. An explanation
+  gets a slim row under the map (the field down to y 604) or, when it needs more, the map narrows only while it's up. Measured: Friday's 18 of 25, Saturday's 19, Monday's 17, chapter 0's
+  next cut about 20. Sunday's was 13, so it is recast: the switches and the timeline sit in one row under a taller map, and the 1980s limit plays over the whole field. Same voice and
+  timing. Thursday's daily (site PR 125) has its pass and goes out Thursday. Blocked: nothing.
 - **Dec 30, 3:22am PT (between iterations).** Done: the guided tour is live in the tug of war page (site PR 120, merged 3:10am as ec3f104dee6d, all eight stops checked live on desktop and iPhone 13).
   Thursday's daily is up as a draft pull request, to merge on Thursday. Two fixes on the way: each earlier day's What's new line now opens its own video (`site_daily.py` does it from
   now on), and the page text explains 460 answers from 438 cases (22 were asked twice). Next: Quality's look at Thursday's daily. Blocked: nothing.
