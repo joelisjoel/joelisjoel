@@ -33,7 +33,7 @@ h3{margin:0;font-size:17px;line-height:1.3;font-weight:600}
 .arg i{flex:none}.arg.r1{padding-left:22px}.arg.r2{padding-left:44px}
 .arg b{font-weight:650}.arg em{font-style:normal;color:var(--mut);font-size:14px;display:block}
 .none{margin:8px 0;font-size:14px;color:var(--emph)}
-.poll{margin:8px 0 0;font-size:13px;color:var(--mut)}.poll span{display:block;height:6px;border-radius:3px;background:rgba(238,240,255,.14);margin-top:4px;overflow:hidden}
+.poll{margin:8px 0 0;font-size:13px;color:var(--mut)}.poll a{display:inline-block;padding:4px 0}.poll span{margin-bottom:4px;display:block;height:6px;border-radius:3px;background:rgba(238,240,255,.14);margin-top:4px;overflow:hidden}
 .poll u{display:block;height:100%;background:var(--mut)}h2~.poll{margin:10px 0 0 44px;max-width:420px}
 .pick .claim h3,.pick .arg,.pick .poll,.pick small,.pick .none{opacity:.28}.pick .arg.on,.pick .claim.on h3{opacity:1}.arg.on b{color:var(--emph)}
 #lines path{fill:none;stroke:var(--main);stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(185,168,255,.7))}
@@ -42,14 +42,14 @@ dl{margin:12px 0 0 34px;display:grid;gap:14px}dt{font-weight:650}dd{margin:0;col
 @media(min-width:720px){dl{grid-template-columns:1fr 1fr;gap:18px 40px}}
 #card{position:fixed;z-index:5;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:#0b0c1c;border:1px solid var(--main);border-bottom:0;border-radius:16px 16px 0 0;padding:16px 18px 22px}
 #card p{margin:6px 0}#card .x{float:right;width:44px;height:44px;margin:-8px -10px 0 8px;font-size:22px;text-align:center}
-#card[hidden]{display:none}footer{padding-top:12px;padding-bottom:220px;color:var(--mut);font-size:14px}
+#card[hidden]{display:none}summary{cursor:pointer;padding:12px 0;color:var(--main)}#sources ul{margin:0;padding-left:20px}#sources li{padding:5px 0}footer{padding-top:12px;padding-bottom:220px;color:var(--mut);font-size:14px}
 </style></head><body>
 <header><p class="top"><a href="https://joelisjoel.org/projects/consciousness/">#HistoryOfConsciousness</a> · <time id="stamp"></time> · draft</p><h1>The machine consciousness debate</h1>
 <p id="lead"></p>
 <p class="key"><span><i class="d"></i>argues for</span><span><i class="d ag"></i>argues against</span><span><i class="d re"></i>replies</span></p></header>
 <nav id="who" aria-label="Thinkers"><div></div></nav>
 <main id="tree"><svg id="lines" aria-hidden="true"></svg></main>
-<footer id="foot"></footer>
+<footer><details id="sources"><summary>Sources</summary><ul></ul></details><p id="foot"></p></footer>
 <aside id="card" aria-live="polite" hidden></aside>
 <script>{
 const M=/*DATA*/;
@@ -61,7 +61,7 @@ const replies=id=>M.arguments.filter(a=>a.replies_to.includes(id));
 const row=(a,k,d)=>`<button class="arg r${Math.min(d,2)}" data-a="${a.id}" data-p="${a.authors.join(' ')}"><i class="d ${k}"></i><span><b>${esc(name(a))}</b> ${a.year}<em>${d?'Reply: ':''}${esc(a.name)}</em></span></button>`;
 const shown=new Set();
 const thread=(a,k,d=0)=>{const again=shown.has(a.id);shown.add(a.id);return row(a,k,d)+(again?'':replies(a.id).map(r=>thread(r,'re',d+1)).join(''))};
-const poll=id=>M.opinion.filter(o=>o.about===id).map(o=>`<p class="poll">${o.kind==='expert-survey'?'Experts':'Public'}, ${o.year}: ${esc(o.measure)}: ${esc(o.value)}<span><u style="width:${parseInt(o.value.replace(/\D/g,''))}%"></u></span></p>`).join('');
+const poll=id=>M.opinion.filter(o=>o.about===id).map(o=>`<p class="poll">${o.kind==='expert-survey'?'Experts':'Public'}, ${o.year}: ${esc(o.measure)}: ${esc(o.value)}<span><u style="width:${parseInt(o.value.replace(/\D/g,''))}%"></u></span>${o.note?`${esc(o.note)}. `:''}${o.n?`${o.n} people. `:''}Source: <a href="${esc(M.sources[o.source].url)}" target="_blank" rel="noopener">${esc(M.sources[o.source].cite)}</a></p>`).join('');
 const claim=c=>{const own=k=>M.arguments.filter(a=>a[k].includes(c.id)&&!a.replies_to.some(r=>A[r].supports.concat(A[r].attacks).includes(c.id)));
  const f=own('supports'),g=own('attacks');
  return `<div class="claim" data-n="${f.length+g.length}"><div><h3>${esc(c.text)}</h3>${c.rests_on.map(r=>`<small>Rests on: ${esc(C[r].text)}</small>`).join('')}${poll(c.id)}</div><div class="args">${f.length?'':'<p class="none">Nobody on this map argues for this directly yet.</p>'}${f.map(a=>thread(a,'')).join('')}${g.map(a=>thread(a,'ag')).join('')}</div></div>`};
@@ -71,8 +71,9 @@ main.insertAdjacentHTML('beforeend',M.questions.map(q=>{const cs=M.claims.filter
  return `<section><h2>${esc(q.text)}</h2>${poll(q.id)}${cs.map(claim).join('')}</section>`}).join('')
  +`<section><h2>The roots</h2><div class="claim" data-n="1"><div><h3>Where the argument starts</h3></div><div class="args">${M.arguments.filter(a=>!a.supports.length&&!a.attacks.length&&!a.replies_to.length).map(a=>row(a,'re',0)).join('')}</div></div><dl>${M.definitions.map(d=>`<div><dt>${esc(d.term)}</dt><dd>${esc(d.meaning)}</dd></div>`).join('')}</dl></section>`);
 $('#lead').textContent=`${M.arguments.length} arguments, from Descartes to today. The trunk is the questions, the branches are the claims, and the tips are the people. Tap a name to follow one thinker, or an argument to read it.`;
+$('#sources ul').innerHTML=Object.values(M.sources).map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.cite)}</a></li>`).join('');
 $('#stamp').textContent=M.as_of;
-$('#foot').textContent=`Draft, as of ${M.as_of}. The summaries are ours, and most sources were checked from excerpts, not full texts. Thicker branches have more arguments. Sources are named on each argument · art by @joelisjoel + Claude`;
+$('#foot').textContent=`Draft, as of ${M.as_of}. The summaries are ours, and most sources were checked from excerpts, not full texts. Thicker branches have more arguments. Each argument and each poll names its source · art by @joelisjoel + Claude`;
 const count={};M.arguments.forEach(a=>a.authors.forEach(p=>count[p]=(count[p]||0)+1));
 $('#who div').innerHTML=Object.keys(count).sort((x,y)=>count[y]-count[x]).map(p=>`<button data-w="${p}" aria-pressed="false">${esc(M.people[p])}<b>${count[p]}</b></button>`).join('');
 const draw=()=>{const b=main.getBoundingClientRect(),x0=28;let s='',end=0;
