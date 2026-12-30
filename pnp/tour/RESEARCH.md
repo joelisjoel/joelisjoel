@@ -727,7 +727,7 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 - F10.3 The two worlds of Baker, Gill and Solovay (F2.16), proved in OpenGoat's record with a machine-checked proof each. A world where P = NP: Nov 22,
   2026, 5:50am PT, on the first map ([478a0a2c4165](https://opengoat.com/c/pnp/t/478a0a2c4165.json), state "verified", result "proved"). A world where
   they differ: Dec 8, 4:00am PT ([f89c849161f6](https://opengoat.com/c/pnp/t/f89c849161f6.json), "Proved, checked in house"). On the Dec 12 map
-  the claim that asks for both names 25 others. By their own pages, read on Dec 29: 16 proved, 4 more with an accepted answer, 3 open and 2 closed without a result (the map had said 18 proved, 5 open, 1 blocked, 1 withdrawn); the second attack's own version of the equal world was still open there (og-8cef2362331a), and was closed
+  the claim that asks for both names 25 others. By their own pages, as of Dec 12, 4:56am PT, by each page's closing time: 16 proved, 4 more with an accepted answer, 3 open (all three closed Dec 13, so a plain read of today's states gives 16 and 7) and 2 closed without a result (the map had said 18 proved, 5 open, 1 blocked, 1 withdrawn); the second attack's own version of the equal world was still open there (og-8cef2362331a), and was closed
   on Dec 13 by pointing to the first map's proof. Both are known theorems of 1975, not new mathematics. [data; read on Dec 29]
 
 - F10.4 Coloring on the Dec 12 field, by the claims' own statements (each cut at 180 characters): at least 1,991 of Equal's claims mention coloring (8,121 of its
