@@ -4,6 +4,7 @@ function rule(g, s) { const t = s.lt, pr = fade(t, 6.2, 6.5), up = fade(t, 7.0, 
   stage(g, { tie: fade(t, 0.3, 1.5) }); small(g);
   pyramid(g, { show: t - 1.3, hot: (r, c) => r === 1 && c === 1 ? fade(t, 4.5, 4.9) * (1 - z) : r === 0 ? (c === 1 || c === 2 ? fade(t, 5.6, 6.0) * (1 - z) : 0) + low : 0, pebbles: (r, c) => (r === 0 && (c === 1 || c === 2) ? pr : r === 1 && c === 1 ? up : 0) * (1 - z) });
   head(g, 'THE SAME PUZZLE', 960, 700, 110, { color: C.amber, alpha: fade(t, 0.2, 0.5) * (1 - fade(t, 1.0, 1.25)) });
+  head(g, `${D.stones} STONES`, 420, 700, 84, { alpha: fade(t, 2.9, 3.3) * (1 - fade(t, 4.0, 4.3)) });
   const a = fade(t, 4.4, 4.8) * (1 - z); head(g, 'BOTH STONES UNDER IT', 420, 690, 62, { alpha: a }); mono(g, 'must hold pebbles', 420, 750, { size: 30, color: C.amber, alpha: a });
   head(g, 'BOTTOM ROW:', 1510, 672, 62, { alpha: low }); head(g, 'ALWAYS FREE', 1510, 734, 62, { alpha: low }); }
 // b2 (voice: "how few" 2.1, silence from 4.1): the question, and time to think

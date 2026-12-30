@@ -8,5 +8,6 @@ function ne(g, s) { const t = s.lt, p = easeInOut(seg(t, 0, 1.6)), cam = F.camMi
 function eq(g, s) { const t = s.lt, k = seg(t, 0, 1.9), o = easeInOut(seg(t, 5.9, 7.3)), mid = F.HOME, cam = o > 0 ? F.camMix(NEAREQ, F.HOME, o) : k < 0.5 ? F.camMix(NEARNE, mid, easeInOut(k * 2) ) : F.camMix(mid, NEAREQ, easeInOut(k * 2 - 1)), f = 1 - o, a = fade(t, 1.6, 2.0) * (1 - fade(t, 5.7, 6.0)), b = fade(t, 3.2, 3.6) * (1 - fade(t, 5.7, 6.0)), q = fade(t, 6.9, 7.3);
   F.draw(g, { cam, a: { ...NOTRUTH, links: lerp(0.8, 1.6, o) }, boost: 1.45 }); floor(g, f); top(g, f); sides(g, q); ring(g, EQ, cam, { r: lerp(38, 26, o) }); ring(g, NE, cam, { r: lerp(38, 26, o) });
   head(g, `EQUAL: PROVED ${at(D.puzzle.eq.floor.proved)}`, 960, BAND, 92, { color: C.eq, alpha: a }); say(g, 'Its question: how little memory can a search get by with?', 960, SUB, { size: 38, alpha: b });
+  say(g, `${Math.round((D.puzzle.eq.floor.proved - D.puzzle.ne.floor.proved) / 3600)} hours later`, 960, SUB, { size: 38, alpha: fade(t, 1.6, 1.9) * (1 - fade(t, 2.85, 3.1)) });
   head(g, 'NEITHER SIDE’S PAGES MENTION THE OTHER’S', 960, BAND, 88, { color: C.amber, alpha: q }); }
 export default { id: 'c2', shots: { c1: [ne], c2: [eq] } };

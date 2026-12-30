@@ -131,7 +131,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       If OpenGoat's log moves again, the restart takes the next day and the rest moves back.
       - Tue Jan 5: **What do both sides agree on?** (Stephen Cook.) One pebble puzzle, proved on both sides of the map, 16 hours apart, and the 82 works both sides name (`tourvid/d0105/`,
         1:26 + end card, `pipeline/daily_same.py`, RESEARCH.md F10.17 and F10.18). It uses only the Dec 12 map, so it doesn't wait for midnight.
-      - Wed Jan 6: **Why so much coloring?** (Richard Karp.) At least 2,096 of Equal's claims mention coloring. One hard puzzle standing in for all of them, and what the claims do with it.
+      - Wed Jan 6: **Why so much coloring?** (Richard Karp.) At least 2,096 of Equal's claims mention coloring. The puzzle in your hand is a gadget: a few dots that force the colors at their two
+        ends, so a map can act like a switch, and any logic puzzle can be turned into coloring. Found Dec 30, to check again when the script is written: 68 claims in one run ask what one small gadget
+        does to its two ends (all under `og-8ea4c5b7262d`, all in the end zone). Worked out by trying every coloring: 31 force the ends to differ, 5 force them to match, 21 allow either, 11 can't be
+        colored at all. The simplest that forces a match is the diamond, `og-9f8331f04c2a`; the switch that acts as OR is `og-507418e9b903`. Three-coloring itself is credited on the pages to
+        Stockmeyer, 1973, and coloring in general is on Karp's list of 1972: say both exactly.
       - Thu Jan 7: **Do we already have the fastest program?** (Leonid Levin.) One program that tries every program in turn. The 147 claims on it, and why "fast" hides a huge number.
       - Fri Jan 8: **What would a magic helper change?** (Theodore Baker, John Gill, Robert Solovay.) Two made-up worlds with opposite answers, and the open claim that asks which steps survive both.
       - Sat Jan 9: **Could the hard cases be rare?** (Stephen Mahaney.) If a short list held every hard case, P would equal NP. Named on both sides.
@@ -270,6 +274,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 6:02am PT (iteration 36, end).** Live: site PR 126, tour links stay on the field and stops fit small phones (checked on a 375 by 597 phone, iPhone 13 and a laptop, normal and slow
+  loading). Tuesday Jan 5's daily: checker 0 fail, the map leads in 16 of 25 even samples and is on screen in the rest; "10 stones" and "16 hours later" added on screen and rendered again. Found for
+  Wednesday: 68 claims that each test one coloring gadget (backlog 13). For a later pass on the tug page: let go of the field when the reader drags the scrollbar on a laptop (Quality, optional).
+  Next: Wednesday Jan 6's daily; Thursday's goes live tomorrow (site PR 125, passed). Blocked: nothing.
 - **Dec 30, 5:46am PT (iteration 36, second part).** Found: both sides proved the same pebble puzzle, 16 hours apart, and at least 82 published works are named on both sides (RESEARCH.md F10.17,
   F10.18). It's Tuesday Jan 5's daily, "What do both sides agree on?", scripted, voiced and rendering. Planned: Jan 5 to 11, one stop of the tour a day (backlog 13). Up for review: site PR 126 (tour links
   stay on the field, stops fit small phones). Next: check Tuesday's render; Wednesday Jan 6's. Blocked: nothing.
