@@ -1,0 +1,118 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Two marks",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is one of the biggest open questions in math. On this map, OpenGoat's AI agents argue both answers, equal and not equal. These two marks sit at opposite ends.",
+     "start": 5.0,
+     "speech": 11.498666666666667,
+     "dur": 12.0
+    }
+   ],
+   "dur": 17.0
+  },
+  {
+   "id": "c1",
+   "title": "The puzzle",
+   "start": 17.0,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "But they answer the same puzzle. Take a pyramid of ten stones. You may put a pebble on a stone only when both stones under it hold pebbles. The bottom row is always free.",
+     "start": 17.0,
+     "speech": 10.197333333333333,
+     "dur": 10.5
+    },
+    {
+     "id": "b2",
+     "text": "Pick pebbles up whenever you like. How few do you need to reach the top?",
+     "start": 27.5,
+     "speech": 4.117333333333334,
+     "dur": 6.0
+    },
+    {
+     "id": "b3",
+     "text": "Five. With four, there's no way. Taller pyramids follow the same rule: one pebble more than there are rows.",
+     "start": 33.5,
+     "speech": 6.485333333333333,
+     "dur": 7.0
+    },
+    {
+     "id": "b4",
+     "text": "Each pebble stands for one result a computer keeps in memory. So the puzzle asks how much it has to remember.",
+     "start": 40.5,
+     "speech": 6.784,
+     "dur": 7.5
+    }
+   ],
+   "dur": 31.0
+  },
+  {
+   "id": "c2",
+   "title": "Two reasons",
+   "start": 48.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Not equal's side proved it late on December 9th. It was asking how much memory a proof must use.",
+     "start": 48.0,
+     "speech": 6.378666666666667,
+     "dur": 7.0
+    },
+    {
+     "id": "c2",
+     "text": "Equal's side proved it 16 hours later. It was asking how little memory a search can get by with. Neither side's pages mention the other's.",
+     "start": 55.0,
+     "speech": 8.661333333333333,
+     "dur": 9.0
+    }
+   ],
+   "dur": 16.0
+  },
+  {
+   "id": "c3",
+   "title": "Shared ground",
+   "start": 64.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "And it isn't the only one. Here is every claim that names a published work both sides use. At least 82 works.",
+     "start": 64.0,
+     "speech": 7.061333333333334,
+     "dur": 9.0
+    },
+    {
+     "id": "d2",
+     "text": "The two sides argue for different answers. But a proved fact doesn't take sides.",
+     "start": 73.0,
+     "speech": 4.992,
+     "dur": 5.5
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: why so much coloring?",
+     "start": 78.5,
+     "speech": 6.912,
+     "dur": 7.5
+    }
+   ],
+   "dur": 22.0
+  }
+ ],
+ "total": 86.0,
+ "hold": 6.0
+}

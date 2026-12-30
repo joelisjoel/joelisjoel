@@ -124,15 +124,20 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - Mon Jan 4: **How deep does one question go?** Ready (`tourvid/d0104/`, 1:21 + end card, `pipeline/daily_deep.py`, RESEARCH.md F10.15). The longest chain on the map, 22 steps,
       drawn on the whole field, then followed down: 19 questions in 86 minutes, a puzzle about cups at the bottom, and step 1 answered by another road of 17 claims. It replaces
       "Which new lemma holds up the most?": on this map each claim has one parent, so nothing holds up two. **Before publishing:** open step 1's and one middle step's page again; if
-      "moot" or "accepted" has changed, d1 and d2 change. It names no "tomorrow": the next week's plan isn't written yet.
+      "moot" or "accepted" has changed, d1 and d2 change. It names no "tomorrow": it was made before the next week's plan.
     - "Who settled more this week?" waits for a full week of log.
-    - **Draft questions for the week after (Jan 5 on; nothing promised on screen yet).** Each opens on the whole field and needs only the Dec 12 map. Counts are a first look over the
-      18,295 claims we can read (each cut at 180 characters); check the matches by eye before any is said or drawn:
-      - "What does each side talk about?" Light the field by topic. Subset sum: 42 claims on Equal's side, 4 on Not equal's. Random: 11 and 87. Primes: 65 and 67. Coloring: 147 and 211.
-      - "Do the two sides ever ask the same thing?" No claim on one side has the same words as a claim on the other. Look next for pairs that ask the same thing in different words.
-      - "What can't a proof look like?" The three barriers (1975, 1994, 2008) as places on the map: which claims name them, and which open claims go around them.
-      - "How long does a question wait?" From filed to closed, claim by claim, with the 19 that took 86 minutes to ask beside the ones still open.
-      - If the log moves again: the restart comes first, whatever the day.
+    - **The week of Jan 5 to 11: one stop of the tour a day, each with a puzzle you can hold in your hand.** The tour inside the tug of war page has eight stops, one idea each. This
+      week gives the first seven a video of their own, in the tour's order, so a stop can link to it. Each opens on the whole field, names the person, shows one real claim, and ends on the page.
+      If OpenGoat's log moves again, the restart takes the next day and the rest moves back.
+      - Tue Jan 5: **What do both sides agree on?** (Stephen Cook.) One pebble puzzle, proved on both sides of the map, 16 hours apart, and the 82 works both sides name (`tourvid/d0105/`,
+        1:26 + end card, `pipeline/daily_same.py`, RESEARCH.md F10.17 and F10.18). It uses only the Dec 12 map, so it doesn't wait for midnight.
+      - Wed Jan 6: **Why so much coloring?** (Richard Karp.) At least 2,096 of Equal's claims mention coloring. One hard puzzle standing in for all of them, and what the claims do with it.
+      - Thu Jan 7: **Do we already have the fastest program?** (Leonid Levin.) One program that tries every program in turn. The 147 claims on it, and why "fast" hides a huge number.
+      - Fri Jan 8: **What would a magic helper change?** (Theodore Baker, John Gill, Robert Solovay.) Two made-up worlds with opposite answers, and the open claim that asks which steps survive both.
+      - Sat Jan 9: **Could the hard cases be rare?** (Stephen Mahaney.) If a short list held every hard case, P would equal NP. Named on both sides.
+      - Sun Jan 10: **What can't you do without NOT?** (Alexander Razborov.) Switches with no way to say no, and a wall that was proved. Leave out the 8 claims chapter 2 lit by mistake (F10.16).
+      - Mon Jan 11: **How can a faster program prove a limit?** (Ryan Williams.) The road with the most claims on Not equal's side.
+      Names follow `tourvid/_gen/NAMES.md`: a name without a published reading goes on screen, not in the voice. Kept for later: "What does each side talk about?" and "How long does a question wait?"
     Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
     request, then the recut of chapters 2 to 5 (25).
 14. What each rope is made of (chapter 0, below the rope): each side's pull split into its biggest line and the rest,
@@ -265,6 +270,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 5:46am PT (iteration 36, second part).** Found: both sides proved the same pebble puzzle, 16 hours apart, and at least 82 published works are named on both sides (RESEARCH.md F10.17,
+  F10.18). It's Tuesday Jan 5's daily, "What do both sides agree on?", scripted, voiced and rendering. Planned: Jan 5 to 11, one stop of the tour a day (backlog 13). Up for review: site PR 126 (tour links
+  stay on the field, stops fit small phones). Next: check Tuesday's render; Wednesday Jan 6's. Blocked: nothing.
 - **Dec 30, 5:37am PT (iteration 36, first part).** OpenGoat's record: still paused, head file unchanged since Dec 29, 2:59am PT, so no refresh. Fixed on the tug of war page: a link to a tour stop
   could land above the field when the live count arrived after the map (371 px off on a phone); it now stays on the field until the reader moves. On small phones (iPhone SE,
   SE 3, 12 mini) every stop now fits on one screen. A claim with one to six parts now fills the picture on a phone. Next: the site pull request, then the plan for Jan 5 on. Blocked: nothing.

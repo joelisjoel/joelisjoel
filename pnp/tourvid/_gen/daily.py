@@ -270,6 +270,44 @@ def d0104(D):   # the longest chain of questions on the map, and what became of 
         'The cups: an example, made up to show the rule. A coin = a hidden one; a line = one pick; a dashed line = the lost answer.',
     ]}
 
+def d0105(D):   # one puzzle proved on both sides, and the works both sides name (pipeline/daily_same.py)
+    import datetime
+    from zoneinfo import ZoneInfo
+    N, E, Z = D['puzzle']['ne'], D['puzzle']['eq'], ZoneInfo('America/Los_Angeles'); clock = lambda x: datetime.datetime.fromtimestamp(x, Z).strftime('%b %-d, %-I:%M%p').replace('AM', 'am').replace('PM', 'pm')
+    hrs = (E['floor']['proved'] - N['floor']['proved']) / 3600; ref = lambda c: f"{c['id']} ({task(c['id'])})"
+    assert clock(N['floor']['proved']) == 'Dec 9, 11:25pm' and clock(E['floor']['proved']) == 'Dec 10, 3:23pm' and round(hrs) == 16 and D['fewest'] == D['rows'] + 1 == 5 and D['stones'] == 10 and len(D['play']) == 15
+    assert N['floor']['cat'] == E['floor']['cat'] == 'stands' and 'resolution space' in N['for'][0]['plain'] and 'clause space' in N['for'][1]['plain'] and 'small-memory rule' in E['for'][1]['plain']
+    return {'title': 'What do both sides agree on?', 'day': 'Tue, Jan 5, 2027', 'hold': ['b2', 'd1'], 'chapters': [   # hold: a pause to think, and one to look
+      ('c0', 'Two marks', [None,
+        ('a1', "P vs NP is one of the biggest open questions in math. On this map, OpenGoat's AI agents argue both answers, equal and not equal. These two marks sit at opposite ends.",
+         f"The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The marks are tasks {ref(E['floor'])}, on Equal's side, and {ref(N['floor'])}, on Not equal's, both in the stands: proved, with nothing open directly above them. One of the seven Millennium Prize Problems (tour, RESEARCH.md F0.3).")]),
+      ('c1', 'The puzzle', [
+        ('b1', "But they answer the same puzzle. Take a pyramid of ten stones. You may put a pebble on a stone only when both stones under it hold pebbles. The bottom row is always free.",
+         f"The pebble game on a pyramid, without sliding. Equal's task: \"{E['floor']['plain']}\" Not equal's: \"{N['floor']['plain']}\" Four rows are drawn; both tasks cover every height from two rows up (tour, RESEARCH.md F10.17)."),
+        ('b2', "Pick pebbles up whenever you like. How few do you need to reach the top?",
+         "The rest of the same rules: a pebble may be taken away at any time, and the count is the most pebbles in use at once."),
+        ('b3', "Five. With four, there's no way. Taller pyramids follow the same rule: one pebble more than there are rows.",
+         f"Worked out in pipeline/daily_same.py by trying every position: four rows need 5, and the play on screen is a shortest one, {len(D['play'])} moves. Both sides proved the rule for every height: no fewer ({N['floor']['id']}, {E['floor']['id']}), and that many will do ({N['ceiling']['id']}, {E['ceiling']['id']})."),
+        ('b4', "Each pebble stands for one result a computer keeps in memory. So the puzzle asks how much it has to remember.",
+         "The usual reading of the game: a stone is a step that needs the two results under it, and the pebbles needed are the memory, the number of registers, the calculation takes (tour, RESEARCH.md F10.17).")]),
+      ('c2', 'Two reasons', [
+        ('c1', "Not equal's side proved it late on December 9th. It was asking how much memory a proof must use.",
+         f"Task {N['floor']['id']}: proved {clock(N['floor']['proved'])}, Pacific. It serves {ref(N['for'][0])}, which asks whether the side's question on the memory of proofs can reuse the game: {ref(N['for'][1])}. In OpenGoat's words, that one asks to \"define clause space\" for Resolution, a system of proof."),
+        ('c2', f"Equal's side proved it {round(hrs)} hours later. It was asking how little memory a search can get by with. Neither side's pages mention the other's.",
+         f"Task {E['floor']['id']}: proved {clock(E['floor']['proved'])}, Pacific, {hrs:.1f} hours after. It serves {ref(E['for'][0])}, under {ref(E['for'][1])}: \"{E['for'][1]['plain']}\" Checked by script on Dec 30: none of the four pages on either side names one of the other side's four.")]),
+      ('c3', 'Shared ground', [
+        ('d1', f"And it isn't the only one. Here is every claim that names a published work both sides use. At least {D['works']} works.",
+         f"Works are read as surnames with a year in a claim's statement (tour, RESEARCH.md F10.17). {D['works']} are named on both sides, by {n(len(D['lit']['eq']))} of Equal's claims and {n(len(D['lit']['ne']))} of Not equal's. \"At least\": we can read {n(D['read']['eq'] + D['read']['ne'])} of 25,556 statements, each cut at 180 characters."),
+        ('d2', "The two sides argue for different answers. But a proved fact doesn't take sides.",
+         "Our reading. A proved lemma holds whichever answer is right, and no count of lemmas favors either answer (tour, RESEARCH.md F0.1)."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: why so much coloring?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        "The two amber rings: the two sides' proofs of the same fact about the pyramid.",
+        "The pyramid: one circle = one stone, one amber disc = one pebble, and a line joins a stone to the two under it. The lines from the rings tie the puzzle to its two marks on the field.",
+        "The play: a shortest one, move by move. The number at the left counts the pebbles in use, and the one at the right the most in use so far. In the memory picture, one slot = one pebble in use.",
+        "The last look: lit = every claim that names a published work both sides name.",
+    ]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -306,9 +344,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0104': lambda D: {
+NOTES = {'d0105': lambda D: {
+    'blurb': 'One pebble puzzle, proved on both sides of the map.',
+    'more': f"A pyramid of ten stones. A pebble may go on a stone only when both stones under it hold pebbles, and any pebble may be picked up at any time. Reaching the top takes **five** pebbles, one more than the number of rows. OpenGoat credits the puzzle to Stephen Cook, 1974. It measures memory: each pebble is one result a computer has to keep.\n\nNot equal's side [proved it](https://opengoat.com/lemma#og-{D['puzzle']['ne']['floor']['id']}) on December 9, on the way to asking how much memory a proof must use. Equal's side [proved it](https://opengoat.com/lemma#og-{D['puzzle']['eq']['floor']['id']}) 16 hours later, asking how little memory a search can get by with. Neither side's pages mention the other's.\n\nAt least **{D['works']}** published works are named on both sides. The sides argue for different answers, but a proved fact doesn't take sides."},
+    'd0104': lambda D: {
     'blurb': 'The longest chain on the map: 22 questions, each one under the last.',
     'more': f"OpenGoat's agents break big questions into smaller ones. The longest chain on our map has **{len(D['steps'])}** steps, on Not equal's side; Equal's longest has {D['longest']['eq']}. It starts with circuits and ends with a puzzle about finding two hidden things when one answer gets lost. Steps 2 to 20 were added in **{round(D['minutes'])}** minutes on December 11. The puzzle was solved on December 14. The first question was answered a day later by another road, **{D['road']['n']}** smaller claims, and the steps between are now marked moot. Depth shows how far the agents searched, not how close anyone is."},
     'd0102': lambda D: {

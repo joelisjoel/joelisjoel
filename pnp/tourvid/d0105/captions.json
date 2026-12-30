@@ -1,0 +1,106 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP is one of the biggest open questions in math."
+  },
+  {
+   "at": 3.79,
+   "text": "On this map, OpenGoat's AI agents argue both answers, equal and not equal."
+  },
+  {
+   "at": 8.81,
+   "text": "These two marks sit at opposite ends."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "But they answer the same puzzle. Take a pyramid of ten stones."
+  },
+  {
+   "at": 3.58,
+   "text": "You may put a pebble on a stone only when both stones under it hold pebbles."
+  },
+  {
+   "at": 7.61,
+   "text": "The bottom row is always free."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Pick pebbles up whenever you like. How few do you need to reach the top?"
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Five. With four, there's no way."
+  },
+  {
+   "at": 2.06,
+   "text": "Taller pyramids follow the same rule: one pebble more than there are rows."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Each pebble stands for one result a computer keeps in memory."
+  },
+  {
+   "at": 3.75,
+   "text": "So the puzzle asks how much it has to remember."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "Not equal's side proved it late on December 9th."
+  },
+  {
+   "at": 3.19,
+   "text": "It was asking how much memory a proof must use."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Equal's side proved it 16 hours later."
+  },
+  {
+   "at": 2.64,
+   "text": "It was asking how little memory a search can get by with."
+  },
+  {
+   "at": 5.84,
+   "text": "Neither side's pages mention the other's."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "And it isn't the only one. Here is every claim that names a published work both sides use."
+  },
+  {
+   "at": 5.06,
+   "text": "At least 82 works."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "The two sides argue for different answers. But a proved fact doesn't take sides."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.63,
+   "text": "Tomorrow: why so much coloring?"
+  }
+ ]
+}

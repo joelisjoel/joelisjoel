@@ -834,6 +834,20 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - Every new match was read. For the circuits the words matched 105; 11 are about something else and are left out by id in the script: three on non-monotone models, two on monotone
     chains of inputs, two on circuits with few NOT gates, two on slice functions alone, one size bound, one wire. Eight of the 11 are among chapter 2's 89, which its video calls claims that name the rung.
   - The chapters' own counts come from the bulk record alone and are said as "at least", so they stay true. Levin (147) and Williams (2,813) are read off the map, not from words.
+- F10.17 Both sides of the map proved the same fact (Dec 30, `pipeline/daily_same.py`, for the Jan 5 daily). The fact: the pebble game on a pyramid. A pebble may go on a stone when both stones under
+  it hold pebbles, any pebble may be taken away, no sliding. A pyramid with R rows needs R + 1 pebbles, for every R from 2 up. OpenGoat's pages credit it to Cook, 1974 ("as reported").
+  - Not equal's side: no fewer, `og-760d1b4d534c`, proved Dec 9, 11:25pm Pacific; that many will do, `og-b201e51fdb5d`, Dec 9, 7:39am (it also shows a floor one lower). The first serves
+    `og-5f027b26f53a`, which asks whether the question `og-095bb6f46721` ("define clause space" for resolution, a system of proof) can reuse the game: how much memory a proof must use.
+  - Equal's side: no fewer, `og-f3f177251986`, proved Dec 10, 3:23pm; that many will do, `og-2b073f54d3f1`, 3:28pm. Both serve `og-a5b5493f6fa2`, under `og-af35f1f0b758`, on what a recursive search
+    costs in stored vertices ("Settles what a small-memory rule can decide"): how little memory a search can get by with. The two floors are 16.0 hours apart.
+  - None of the four pages on either side names one of the other side's four. We don't say whether the agents knew. Other versions were proved too: with sliding on Equal's side, and a floor one lower on Not equal's.
+  - Checked here by trying every position: 2, 3, 4 and 5 rows need 3, 4, 5 and 6 pebbles. The play on screen, 15 moves for four rows, is a shortest one.
+  - The game as a model of memory: "the memory space, or number of registers, required to perform the deterministic computation described by G" (Ben-Sasson and Nordström, "On the Relative Strength of
+    Pebbling and Resolution", arxiv.org/abs/1003.3047, as quoted in a search result Dec 30 [search]). Cook, "An observation on time-storage trade off", J. Comput. Syst. Sci. 9(3), 308–316, 1974
+    [search]. We didn't find Cook's own pebble count, so the page and the video credit the puzzle through OpenGoat, and the numbers are our own check.
+- F10.18 Works both sides name (Dec 30, same script): surnames right before a year, over the 19,845 statements the page shows. Equal's claims name 330 works, Not equal's 356, and 82 are on both lists,
+  so "at least 82". They're named by 281 of Equal's claims and 585 of Not equal's. All 82 were read by eye, two claims a side: the same work each time. Most named on both: Grigoriev 2001 (15 and 29),
+  Schoenebeck 2008 (13 and 30), Cook 1974 (16 and 9), Nisan 1989 (9 and 13). This replaces a guess in the plan that the sides never ask the same thing: they do, in different words.
 
 ## Numbers the page computes
 
