@@ -219,6 +219,8 @@ Sources: [2002 poll, SIGACT News Complexity Theory Column 36](https://www.cs.umd
   where P ≠ NP. So no argument that works the same in every such world can settle the question.
   [search] [SIAM listing](https://www.scilit.net/publications/465bd6e25769de9154ce750a4b3bb6ba);
   [MIT lecture notes](https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf)
+- F2.39 The three authors are Theodore Baker, John Gill and Robert Solovay (F2.16; the paper, December 1975).
+  [search] [the paper](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P=NP%20Question%20(Original).pdf)
 - F2.17 **Natural proofs** (Razborov, Rudich, "Natural proofs," STOC 1994, pp. 204–213; JCSS 55(1):24–35,
   1997; Gödel Prize 2007): if strong pseudorandom functions exist, as cryptographers believe, then no
   proof that works by finding an easy-to-test property shared by most functions can show that NP lacks
@@ -260,6 +262,10 @@ ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs
   Boppana (1987) made it exponential. These bounds do not carry over to ordinary circuits. [search]
   [Math-Net.Ru](https://www.mathnet.ru/eng/dan9192);
   [Alon–Boppana](https://web.math.princeton.edu/~nalon/PDFS/Publications/The%20monotone%20circuit%20complexity%20of%20Boolean%20functions.pdf)
+- F2.40 **Mahaney's theorem** (Stephen R. Mahaney, "Sparse complete sets for NP: solution of a conjecture of Berman and Hartmanis,"
+  J. Comput. Syst. Sci. 25(2):130–143, October 1982): if an NP-hard set is sparse, P = NP. Sparse means that few of its inputs have a yes
+  answer: at most a fixed power of n among those of length up to n. The theorem holds for NP-hard sets, not only NP-complete ones.
+  [search] [Wikipedia](https://en.wikipedia.org/wiki/Mahaney%27s_theorem); [Grochow's short proof, arXiv 1610.05825](https://arxiv.org/abs/1610.05825)
 - F2.23 **AC0[p] (proved).** Add counting-mod-p gates for a prime p. Razborov (1987): majority needs
   exponential size with mod-2 gates; Smolensky (STOC 1987, pp. 77–82): counting mod q needs exponential
   size with mod-p gates, for different primes p, q. [read]
@@ -772,6 +778,21 @@ For the tour page. It is words and video players, and it draws no data of its ow
 - Player pictures: the opening frame of each chapter's video.
 - The videos: cut before the rule of Dec 27, and not yet faithful to it. Every chapter and the review place some dots at random. Each is
   fixed at its next cut (PLAN, item 23).
+
+For the tug of war page (`pages/tug_v2.html`), with its guided tour. The page's own key says the same in fewer words.
+
+- One mark is one claim. Blue is Equal, red is Not equal, pale or amber is Truth, which supports neither.
+- Across: a claim's zone is its state (open on the field, a result still in service in the end zone, retired or closed in the stands). On the field, nearer the
+  middle is stronger. Down: the order the claims were filed. Size and glow on the field: strength, our own score.
+- Thin lines: an open claim to the ones it rests on.
+- The rope's knot: each side's share of the pull. It leans by pull, not by proof.
+- **On the tour**, a stop lights the claims it is about and dims the rest. A lit claim keeps its place, its shape and its color; the smallest are drawn
+  larger (at least 1.7 px in radius, 3 px when a stop has fewer than 200), so there size isn't strength. The rope is left out until the last stop.
+- **Up close**, a tapped claim's neighbors leave their places. Above: the one claim it serves. Below: the claims it rests on, in rows, each from the left,
+  in the order they were filed. Place means nothing else there, and the key says so. Marks keep their meaning: white is open, a white square is refuted,
+  a gray one closed without a result, and the side's color has a result. The amber ring is the claim being looked at.
+- The strip of years: 1971 to 2026 at true scale, a mark for each stop, the amber one for this stop.
+- Dates on the stops are the years of the papers. The counts are of the Dec 12 field.
 
 ## Context for OpenGoat items (outside facts only)
 

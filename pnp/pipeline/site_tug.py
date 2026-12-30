@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Write the site copy of the v2 tug of war: joelisjoel.org/projects/pnp/tug/.
 
-    site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/projects/pnp/tug [<tug_hist.json>]
+    site_tug.py <pages/tug_v2.html> <tug_v2.json> <site repo>/projects/pnp/tug [<tug_hist.json> [<walk.json>]]
+
+walk.json (pipeline/build_tug_walk.py) carries the tour's stops and each claim's parent; pages/viewlink.js, the studio's view addresses and
+Share menu, goes beside it.
 
 The live rope's data is a file of its own, so new readings don't touch the page:
 
@@ -19,6 +22,7 @@ import hashlib, os, re, shutil, sys
 
 src, data, out = sys.argv[1:4]
 hist = sys.argv[4] if len(sys.argv) > 4 else None   # tug_hist.json (pipeline/build_tug_history.py), for the replay
+walk = sys.argv[5] if len(sys.argv) > 5 else None   # walk.json (pipeline/build_tug_walk.py), for the tour
 page = open(src, encoding='utf-8').read()
 page = re.sub(r'<meta charset="utf-8">\s*', '', page)
 title = re.search(r'<title>(.*?)</title>', page).group(1)
@@ -80,4 +84,9 @@ if hist:   # the page needs no ids (they match tug_v2.json's, checked here), so 
         assert H['sides'][k]['ids'] == V['sides'][k]['ids'], f'replay ids differ from the record on side {k}'
         H['sides'][k].pop('ids')
     with open(os.path.join(out, 'tug_hist.json'), 'w') as f: json.dump(H, f, separators=(',', ':'))
+if walk:
+    import json
+    K, V = json.load(open(walk)), json.load(open(data))
+    assert K['record'] == V['generated_at'] and all(len(K['up'][s]) == len(V['sides'][s]['ids']) for s in ('-1', '1')), 'walk.json belongs to another record'
+    shutil.copyfile(walk, os.path.join(out, 'walk.json')); shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(src)), 'viewlink.js'), os.path.join(out, 'viewlink.js'))
 print('site tug:', os.path.join(out, 'index.html'), f'+ tug.js?v={ver},', 'Tag Manager', gtm + ',', os.path.getsize(data), 'bytes of data')

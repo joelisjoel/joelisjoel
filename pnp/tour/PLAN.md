@@ -232,8 +232,21 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     Agreed with the studio Dec 28: one Quality pass for the four; the gentler mix only with an explicit OK by render time; replace the site's files, add no
     copies, and report the size added. The new wording and voicing can start tonight; the site change goes up after the rope's.
 
+26. **A guided tour inside the tug of war page** (built Dec 29 at Joel's request; needs its own site PR, Thursday if a slot is free). Eight stops, Cook 1971 to
+    the agents 2026: each lights the claims that build on one person's idea, in 300 words for all eight. Tap any dot to see the claim it serves and the ones
+    it rests on, and tap on from there. Every stop and claim has its own address. `pipeline/build_tug_walk.py` makes the data, `pages/tug_v2.html` the page,
+    `site_tug.py` publishes both. Before the PR: build `tour/said_1212.json` again when the last statements are in, and add a What's new line.
+    A re-cut of chapter 2, 3 or 5 moves the "watch this" times, so build `walk.json` again after one.
+
 ## Log (newest first)
 
+- Tue Dec 29, 5:41pm PT, iteration 34. OpenGoat is still paused: same counters and the same log as this morning, so no record refresh and no rope update.
+  - Done: chapters 2, 3 and 6 are live on the corrected field (site PR 106, passed and merged 5:22pm; every live file is the passed one, checked on desktop and
+    iPhone 13). The guided tour inside the tug of war page (item 26) is built and tested on both: taps, links, sharing, the replay, reduced motion, and
+    the page without the tour's data. `?t=46#eq` on the tour page opens a chapter's video at that second. Mahaney's theorem added to RESEARCH.md (F2.40),
+    with a written map of the page's marks.
+  - Running: statements for 742 more claims, read from OpenGoat's own pages one at a time. Its bulk record leaves them out.
+  - Next: Wednesday's daily after midnight, then chapter 1's new cut, then the guided tour. Blocked: nothing.
 - Tue Dec 29, 11:59am PT: the redrawn field, its replay, chapters 4 and 5 and the two-minute video are live (site PR 104, passed and merged 11:55am). Every live
   file is the passed one; checked on desktop and iPhone 13.
   - Small thing for the next replay build: its last Not equal key is 8 claims off the field (6,234 and 4,245 against 6,242 and 4,237). Nobody sees it, because the
