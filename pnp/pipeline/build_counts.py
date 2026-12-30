@@ -4,9 +4,9 @@
 import datetime, json, os, re, sys, zoneinfo
 from collections import Counter, defaultdict
 D, PAGES, LOG, OUT = json.load(open(sys.argv[1])), sys.argv[2], json.load(open(sys.argv[3])), sys.argv[4]
-def day(t):   # a page gives its times as text or as seconds
+def day(t):   # a page gives its times as text, or as milliseconds
     if t is None: return None
-    d = datetime.datetime.fromtimestamp(t, datetime.timezone.utc) if isinstance(t, (int, float)) else datetime.datetime.fromisoformat(t.replace('Z', '+00:00'))
+    d = datetime.datetime.fromtimestamp(t / 1000, datetime.timezone.utc) if isinstance(t, (int, float)) else datetime.datetime.fromisoformat(t.replace('Z', '+00:00'))
     return d.astimezone(zoneinfo.ZoneInfo('America/Los_Angeles')).date().isoformat()
 cat = {s: Counter(D['cats'][r[0]] for r in D['sides'][s]['rows']) for s in ('-1', '1')}
 filed = {s: sum(cat[s].values()) for s in cat}; result = {s: cat[s]['endzone'] + cat[s]['stands'] for s in cat}; kept = {s: filed[s] - cat[s]['withdrawn'] for s in cat}
