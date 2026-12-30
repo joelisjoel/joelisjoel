@@ -107,6 +107,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - Wed Dec 30: **The P vs NP agents hit pause.** What OpenGoat's agents left open when they paused on Dec 29, lit up on the field
       (`tourvid/d1230/`, `pipeline/daily_pause.py`, 90 s + end card). To finish, after midnight Tuesday: `settled_log.py` and `side_live.py` again; if the
       log hasn't moved, `daily_pause.py` without `--draft`, `daily.sh d1230 all`, `site_daily.py`. If it has moved, rewrite b1, b2 and the title first.
+    - **From Dec 30 on, every daily opens on the whole tug of war** (at Joel's request): the full field at full brightness on frame one, with one to three things
+      called out (`callout()` in `tourvid/src/fieldkit.js`), then a zoom into each. A chart never covers the field: the camera steps back and the chart goes under it
+      (d1230 `c1.js`, `SMALL`). Still to do this way: d1229 (recast, below), d1231, d0101, d0102, d0103.
     - Thu Dec 31: What happens when an idea is wrong? Every step shown false since Dec 13, by side.
     - Fri Jan 1: What did 2026 add up to? The whole log since Nov 22, day by day.
     - Sat Jan 2: **Which ideas get the most work?** Every task settled since Dec 27, boxed by the question it serves (`tourvid/d0102/`,
