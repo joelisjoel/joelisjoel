@@ -106,6 +106,13 @@ def above(side):   # results with any open claim above them, near or far
 OLD = {'-1': (619, 3617), '1': (1092, 6267)}   # what the two-minute video's cut of Dec 29 drew: open claims, end zone
 start_say = (f"<b>Correction, Dec 29.</b> The video {'used to say' if RECUT else 'says'} 1,711 claims were open (0:46) and the pull was 265 to 168 (1:52). It was {n(_ce['field'] + _cn['field'])}, and {pn} to {pe}. {HOW} "
              f"The 3,617 and 6,267 proofs “holding up open claims” (0:53) {'were' if RECUT else 'are'} only those near a strong one. Counting every result with an open claim above it, it's {n(above('-1'))} and {n(above('1'))}. {'The video here now is the corrected one.' if RECUT else SOON}")
+# chapters 2, 3 and 6: the knot on their pictures (tour/AUDIT.md). Same words and sound, a corrected picture.
+kt = lambda e, q: round(100 * (q - e) / (q + e)); assert (kt(167.9, 265.0), kt(FD['sides']['-1']['pull'], FD['sides']['1']['pull'])) == (22, 64), 'the notes say 22% and 64%'
+KNOT = "with the knot (our own pull score) 22% of the way toward Not equal. It's 64%"
+neq_fix = (f"<b>Correction, Dec 29.</b> This video's cover and pictures used to show an older version of our field of Dec 12, {KNOT}. {LAG}. {HOW} "
+           "At 1:33 it also called 18 claims proved: 16 were, and two had an accepted answer. The video here now is the corrected one.")
+eq_fix = (f"<b>Correction, Dec 29.</b> This video's cover and pictures used to show an older version of our field, {KNOT}. {LAG}. {HOW} The video here now is the corrected one.")
+watch_fix = (f"<b>Correction, Dec 29.</b> The closing shot (2:53) used to show an older version of our field of Dec 12, {KNOT}. {LAG}. {HOW} The video here now is the corrected one.")
 # chapter 3: Equal's claims about coloring (pipeline/tug_equal.py, RESEARCH.md F10.4)
 EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
 _c = EQ3['groups']['coloring']
@@ -170,7 +177,7 @@ assert len(secs) == 7 and 'data-t=' not in body
 WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine']
 t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
-                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'pull_say': pull_say, 'fix_say': fix_say, 'layer_say': layer_say, 'open_say': open_say, 'status_sha': status_sha, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
+                 'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'pull_say': pull_say, 'fix_say': fix_say, 'layer_say': layer_say, 'open_say': open_say, 'neq_fix': neq_fix, 'eq_fix': eq_fix, 'watch_fix': watch_fix, 'status_sha': status_sha, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'

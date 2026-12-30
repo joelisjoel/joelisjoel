@@ -73,10 +73,14 @@ the moment a claim closed: for a moot claim it is only when the claim was filed.
 | Chapter 4, 0:42 | "nearly 7,000 of its results" and "about 3,300", in place of "over 7,000 of its proofs" and "about 3,700" |
 | Chapter 5, 0:31 to 1:55 | "about seven in ten", "over a third" and "none", in place of "more than four in five", "at least six in ten" and "almost none" |
 | Chapter 0, 2:26 | "757 to 636" is the pull on the map of Dec 13, which ran behind in the same way. Dated note now, a new line at its next cut |
-| Chapters 1, 2 and 3, and the dailies from Dec 30 | The field is the backdrop: which marks are bright, and where the knot sits. No count of open claims is said or shown. They pick up the corrected field at their next render |
-| Chapter 6 | The field is behind its closing shot and its end card, dimmed, with no count and no knot. Next render |
+| Chapters 2 and 3 | No count of open claims is said or shown, but the field is in every shot and the knot on the title card, the first shot and the closing shots. It sat 22% of the way toward Not equal and is 64%. Re-rendered the same evening, with a dated note |
+| Chapter 2, 1:32 | "red = proved", on 18 of the 25 lines. By the claims' own pages 16 were proved and two had an accepted answer. Now "red = has a result", on 20 |
+| Chapter 6 | The field is its closing shot (2:53), knot included, and stands dimmed behind its end card. Re-rendered with chapters 2 and 3 |
+| Chapter 1's new cut and the dailies from Dec 30 | Rendered from the corrected field |
 | The review | Doesn't draw the field. It counts proved steps on the map of Dec 13 (about 3,500 and 2,800); a map that ran behind can only make those too low |
 | The daily of Dec 29 | Counted from OpenGoat's log, not from this map |
 | Project page | "265 to 168" is now "170 to 38", dated |
 
-**The rule from now on.** A status read from OpenGoat's map is checked against the claims' own pages before it is said or drawn, at the moment the map shows, not the one on its stamp.
+**What this table first got wrong.** Until the evening of Dec 29 it filed chapters 2 and 3 as a backdrop that could wait for their next render, and said chapter 6 showed no knot. The knot is a statement about the two sides, whether or not a number stands beside it, and chapter 6 shows it. A question about posting those chapters led to a second look, at frames of the live videos instead of the scene code.
+
+**The rule from now on.** A status read from OpenGoat's map is checked against the claims' own pages before it is said or drawn, at the moment the map shows, not the one on its stamp. And when the field changes, every live video that draws it is checked by its frames.

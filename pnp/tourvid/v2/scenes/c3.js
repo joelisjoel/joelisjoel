@@ -16,7 +16,7 @@ const worlds = (first) => (g, s) => {
   const t = s.lt, cam = first ? F.camMix(RED, NEAR, easeInOut(seg(t, 0.2, 1.8))) : NEAR; F.draw(g, { cam, lit: new Set([WORLDS, ...RESTS]), dim: 0.12, a: { ...NOTRUTH, links: 0.3 }, side: { '-1': 0.4 }, boost: 1.4 }); fan(g, cam, first ? easeInOut(seg(t, 1.6, 3.2)) : 1); floor(g);
   const a = first ? fade(t, 5.6) : 1, b = first ? fade(t, 7.5) : 1;
   world(g, 96, 160, C.neq, 'ONE WORLD WITH A MAGIC HELPER', 'P ≠ NP', 'proved in OpenGoat’s record, Dec 8', a, first ? 0 : fade(t, 5.9)); world(g, 96, 420, C.eq, 'ANOTHER', 'P = NP', 'proved in OpenGoat’s record, Nov 22', b, first ? 0 : fade(t, 4.3));
-  if (first) { head(g, 'ONE ARGUMENT CAN’T FIT BOTH', 960, BAND, 104, { color: C.amber, alpha: fade(t, 8.9) }); say(g, 'one claim asks for both worlds; its lines run to the 25 others it names (red = proved)', 960, SUB, { color: C.muted, alpha: fade(t, 2.0) }); }
+  if (first) { head(g, 'ONE ARGUMENT CAN’T FIT BOTH', 960, BAND, 104, { color: C.amber, alpha: fade(t, 8.9) }); say(g, 'one claim asks for both worlds; its lines run to the 25 others it names (red = has a result)', 960, SUB, { color: C.muted, alpha: fade(t, 2.0) }); }
   else { head(g, 'BOTH WORLDS, PROVED', 960, BAND, 104, { color: C.amber, alpha: fade(t, 1.0) }); say(g, 'known since 1975, now checked by machine', 960, SUB, { color: C.muted, alpha: fade(t, 1.4) }); }
 };
 // d4 (voice: "the second barrier" 0.3, "should get past it" 3.7): the claims that name natural proofs

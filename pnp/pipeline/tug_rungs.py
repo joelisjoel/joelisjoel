@@ -7,7 +7,8 @@
 - The rungs, weakest first (tour/RESEARCH.md 2d): shallow (AC0, constant depth), no NOT gates (monotone), counting gates (AC0[p], ACC0), majority or
   threshold gates (TC0), formulas (NC1), ordinary circuits (P/poly, circuit size, fan-in two).
 - The barriers (2c): relativization (Baker, Gill, Solovay), natural proofs (Razborov, Rudich), algebrization (Aaronson, Wigderson).
-- Output: for each, the claims' places in the page's field (the order of field_1212.json), and how many are in play.
+- Output: for each, the claims' places in the page's field (the order of field_1212.json), and how many are in play, counted plainly: open, or a
+  result with any open claim above it, near or far (tour/AUDIT.md).
 """
 import json, re, sys
 A, F = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])); ids = A['sides']['1']['ids']; rows = F['sides']['1']['rows']; assert len(ids) == len(rows)
@@ -30,12 +31,12 @@ BARRIERS = {
 NOT_SHALLOW = re.compile(r'(?i)arithmetic circuit|sigma-pi|\blinear circuit|homogeneous depth')
 WEAK = re.compile(r'(?i)\bmonotone|\bNOT[- ]?free\b|AND/OR(?!/NOT)|\{and, or\}|\bAND and OR gates only')
 OUTRIGHT = re.compile(r'\bP/poly\b|(?<![-\w])SIZE\b|(?i:\bgate elimination\b)|(?i:\bgeneral circuits?\b)')
-LIVE = {'field', 'endzone', 'parked'}
+live = lambda j: F['cats'][rows[j][0]] == 'field' or F['cats'][rows[j][0]] in ('endzone', 'stands') and rows[j][2] > 0
 def keep(name, t): return not (name == 'shallow' and NOT_SHALLOW.search(t)) and not (name == 'ordinary' and WEAK.search(t) and not OUTRIGHT.search(t))
 def pick(name, rx): R = re.compile(rx); return [k for k, i in enumerate(ids) if R.search(t := A['titles'].get(i, '')) and keep(name, t)]
 out = {'record': A['generated_at'], 'read': sum(i in A['titles'] for i in ids), 'of': len(ids)}
 for name, G in (('rungs', RUNGS), ('barriers', BARRIERS)):
-    out[name] = {k: {'at': (u := pick(k, rx)), 'n': len(u), 'play': sum(F['cats'][rows[j][0]] in LIVE for j in u)} for k, rx in G.items()}
+    out[name] = {k: {'at': (u := pick(k, rx)), 'n': len(u), 'play': sum(live(j) for j in u)} for k, rx in G.items()}
 json.dump(out, open(sys.argv[3], 'w'), separators=(',', ':'))
 for name in ('rungs', 'barriers'):
     for k, v in out[name].items():

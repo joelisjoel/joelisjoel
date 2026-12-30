@@ -34,7 +34,7 @@ MARKS = {'v1': [
     'Barcodes (2:34): one box = one function of four yes-or-no inputs, its 16 answers in counting order, a bar = yes. 21 are arbitrary (a fixed seed). The three locked ones come from circuits of three or four gates: ab+cd, ac+bd+a and ad+bc+b, where + is exclusive or. The test shown is real: 5 to 11 bars. 60,502 of all 65,536 such functions pass it (92%).',
     'Red squares near the end: one square = 1% of settled steps on Not equal; the crossed one = shown false.'],
  'v3': [
-    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
+    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Corrected Dec 29: the cut before this one drew the field from OpenGoat\'s map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).',
     'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page\'s zones: an end zone holds proofs whose service score is 0.12 or more).',
     'The small map (0:14): Nevada\'s 16 counties and Carson City, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.',
     'Coloring (0:14 to 0:31): claims whose own statement mentions coloring, at least: 1,991 for Equal (8,121 of 13,224 statements read) and 71 for Not equal (10,174 of 12,332 read), each cut at 180 characters (F10.4).',
@@ -51,7 +51,7 @@ MARKS = {'v1': [
     'The arrow (1:25): Williams\' theorem, from a faster program to a limit (F2.28). The cards stand on the side whose kind of work they name.',
     'Bright marks (1:29): the 2,813 claims that follow Williams\' method (F9.7), lit in the record\'s order. "The most of any line we traced": the next are the direct attack (2,746) and faster algorithms (2,398).'],
  'v2': [
-    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed.',
+    'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed. Corrected Dec 29: the cut before this one drew the field from OpenGoat\'s map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).',
     'Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page\'s zones: an end zone holds proofs whose service score is 0.12 or more).',
     'Dots of the poll (0:11): one dot = one of 124 answers: 109 not equal, 15 equal.',
     'The long search (0:20): 2,398 claims on Equal\'s side that follow the line "a faster algorithm" (F9.7), lit in the record\'s order.',
@@ -59,7 +59,7 @@ MARKS = {'v1': [
     'Line of three points (0:41): Scott Aaronson\'s own stated confidence, on a scale from 90% to 100% (F2.15).',
     'The ladder (0:55 to 1:26): each row = one kind of circuit, weakest at the bottom; its number = Not equal\'s claims that name it, at least: 10,174 of its 12,332 statements could be read, each cut at 180 characters. Shallow 78, no NOT gates 89, circuits that count 42, majority gates 76, formulas 261, ordinary circuits 130 (F10.1). "Open" = no such limit is proved for a problem in NP.',
     'The barriers (1:26, 1:53): claims that name each one, at least (same reading): relativization 33, natural proofs 23, algebrization 3 (F10.2).',
-    'Lines from one claim (1:33): to the 25 claims it names. Red = proved, amber = not (F10.3).'],
+    'Lines from one claim (1:33): to the 25 claims it names. Red = has a result (16 proved, 4 with an accepted answer), amber = 3 open and 2 closed without a result, by their own pages (F10.3). Corrected Dec 29: the cut before this one drew 18 in red and called them proved; 16 were.'],
  'v5': [
     'The field, in every shot: the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.',
     'Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page\'s zones). In play is counted plainly, not by zone: open, or a result with any open claim above it, near or far (F9.7). When the counts split in play from out of play, only the claims in play stay lit. Corrected Dec 29: the cut before this one counted by zone and said nothing open rests on the claims in the stands; each claim\'s status now comes from its own page (F9.11). The bright lines tie an open claim to what it rests on.',
@@ -107,7 +107,7 @@ MARKS = {'v1': [
     '3-SAT line (1:50): in order only, not to scale, and marked so on screen.',
     'Twenty rings (2:25): the saved copies of the record, each at its own time from Nov 25 to Dec 28. Hollow = the breakthrough field was empty.',
     'Squares (2:33): one square = one task settled since midnight PT on Dec 27, counted from OpenGoat\'s public log up to Dec 28, 11:14am PT.',
-    'The field (2:53, and behind the end card): the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal; the knot = each side\'s share of the pull. Its marks are explained in v9/sources.md.',
+    'The field (2:53, and behind the end card): the tug of war page\'s own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal; the knot = each side\'s share of the pull. Its marks are explained in v9/sources.md. Corrected Dec 29: the cut before this one drew the field from OpenGoat\'s map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).',
 ]}
 
 facts, cur = {}, None

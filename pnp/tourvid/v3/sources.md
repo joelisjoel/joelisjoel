@@ -16,7 +16,7 @@ by hand.
 - **0:14** `b1` First, one puzzle is enough. Color a map with three colors, so that no neighbors match. Find a way that is fast on every map, and P = NP.
   - F8.2 (search): Deciding whether **three** colors are enough for a flat map is NP-complete, even when no place has more than four neighbors: Garey, Johnson and Stockmeyer, "Some simplified NP-complete graph problems," Theoretical Computer Science 1, 237–267, 1976. So a method… [Three-Coloring Problem (MathWorld)](https://mathworld.wolfram.com/Three-ColoringProblem.html) [the 1976 paper](https://www.academia.edu/10034375/Some_Simplified_NP_Complete_Graph_Problems)
 - **0:23** `b2` Equal's side leans on that puzzle. Nearly two thousand of its claims mention coloring. For not equal, we found 71.
-  - F10.4 (data): Coloring on the Dec 12 field, by the claims' own statements (each cut at 180 characters): at least 1,991 of Equal's claims mention coloring (8,121 of its 13,224 statements can be read), 948 of them in play; for Not equal, at least 71 (10,174 of 12,332 read), 3…
+  - F10.4 (data): Coloring on the Dec 12 field, by the claims' own statements (each cut at 180 characters): at least 1,991 of Equal's claims mention coloring (8,121 of its 13,224 statements can be read), 1,223 of them in play (the plain count of F9.7, on the corrected field); f…
 
 ## 0:31 Surprises
 
@@ -47,7 +47,7 @@ by hand.
 
 - **1:37** `e1` Now the catch. Equal's side has over 13,000 claims, and none of them gives a fast method for that puzzle.
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
-  - F10.4 (data): Coloring on the Dec 12 field, by the claims' own statements (each cut at 180 characters): at least 1,991 of Equal's claims mention coloring (8,121 of its 13,224 statements can be read), 948 of them in play; for Not equal, at least 71 (10,174 of 12,332 read), 3…
+  - F10.4 (data): Coloring on the Dec 12 field, by the claims' own statements (each cut at 180 characters): at least 1,991 of Equal's claims mention coloring (8,121 of its 13,224 statements can be read), 1,223 of them in play (the plain count of F9.7, on the corrected field); f…
 - **1:45** `e2` And one popular route is closed. Linear programs are fast to solve, so many tried to write the traveling salesman problem as a small one. In 2012, that was proved impossible.
   - F3.3 (search): Linear programming: Khachiyan's ellipsoid method put it in polynomial time ("A polynomial algorithm in linear programming," Doklady AN SSSR 244:1093–1096, February 1979). It is slow in practice.. Unconfirmed: front-page New York Times coverage in 1979 (a CWI d… [Waterloo survey](https://math.uwaterloo.ca/~cswamy/courses/co759/approx-material/ellipsoid-survey.pdf)
   - F3.16 (search): A whole family of P = NP attempts is ruled out: no polynomial-size linear program describes the travelling-salesman polytope (Yannakakis 1988/1991 for symmetric programs; Fiorini, Massar, Pokutta, Tiwary, de Wolf, STOC 2012, J. ACM 62(2), 2015 for all). Many c… [arXiv 1111.0837](https://arxiv.org/abs/1111.0837) [Woeginger's page](https://www.win.tue.nl/~gwoegi/P-versus-NP.htm)
@@ -60,7 +60,7 @@ by hand.
 
 ## What each mark means
 
-- The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.
+- The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Corrected Dec 29: the cut before this one drew the field from OpenGoat's map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).
 - Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones: an end zone holds proofs whose service score is 0.12 or more).
 - The small map (0:14): Nevada's 16 counties and Carson City, US Census Bureau shapes (2017), colored by our solver so that no two that share a border match. Which color a county gets means nothing; they fill in from north to south.
 - Coloring (0:14 to 0:31): claims whose own statement mentions coloring, at least: 1,991 for Equal (8,121 of 13,224 statements read) and 71 for Not equal (10,174 of 12,332 read), each cut at 180 characters (F10.4).

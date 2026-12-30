@@ -67,7 +67,7 @@ export function rope(g, { y = 540, x0 = 160, x1 = 1760, lean = 0, p = 1, width =
   g.dot(kx, y, 14 * e, { color: C.amber, alpha });
 }
 
-// Title cards: hero.js (chapter 0) and covers.js (chapters 1 to 6).
+// Title cards: hero.js (chapter 0) and fieldkit.js (chapters 1 to 5), covers.js (chapter 6).
 
 // End card, held after the last line: what this was, what's next, and the credits. `record`: the day of the record this
 // video's numbers come from, where that isn't tour.json's; `pull: false` for a video that never shows our pull score.

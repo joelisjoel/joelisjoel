@@ -27,7 +27,7 @@ by hand.
 ## 0:53 The ladder
 
 - **0:53** `c1` But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.
-  - F10.1 (data): Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 41 in play (here and below by the page's zones, not the plain count of F9.7); circuits with no NOT gates 89, 21 in play; circuits that count (AC0[p]…
+  - F10.1 (data): Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 63 in play (here and below the plain count of F9.7, on the corrected field, F9.11); circuits with no NOT gates 89, 63 in play; circuits that count (…
   - 2d
 - **1:03** `c2` The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.
   - F2.21 (see dossier): **AC0 (proved).** Constant depth, unlimited fan-in. Parity (is the number of 1s odd?) needs more than polynomial size: Furst, Saxe, Sipser (FOCS 1981; Math. Systems Theory 17:13–27, 1984) and independently Ajtai (Annals of Pure and Applied Logic 24:1–48, 1983)… [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf) [Springer, FSS](https://link.springer.com/doi/10.1007/BF01744431) [Håstad's paper](https://people.kth.se/~johanh/largesmalldepth.pdf)
@@ -60,7 +60,7 @@ by hand.
 
 ## What each mark means
 
-- The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed.
+- The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed. Corrected Dec 29: the cut before this one drew the field from OpenGoat's map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).
 - Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones: an end zone holds proofs whose service score is 0.12 or more).
 - Dots of the poll (0:11): one dot = one of 124 answers: 109 not equal, 15 equal.
 - The long search (0:20): 2,398 claims on Equal's side that follow the line "a faster algorithm" (F9.7), lit in the record's order.
@@ -68,7 +68,7 @@ by hand.
 - Line of three points (0:41): Scott Aaronson's own stated confidence, on a scale from 90% to 100% (F2.15).
 - The ladder (0:55 to 1:26): each row = one kind of circuit, weakest at the bottom; its number = Not equal's claims that name it, at least: 10,174 of its 12,332 statements could be read, each cut at 180 characters. Shallow 78, no NOT gates 89, circuits that count 42, majority gates 76, formulas 261, ordinary circuits 130 (F10.1). "Open" = no such limit is proved for a problem in NP.
 - The barriers (1:26, 1:53): claims that name each one, at least (same reading): relativization 33, natural proofs 23, algebrization 3 (F10.2).
-- Lines from one claim (1:33): to the 25 claims it names. Red = proved, amber = not (F10.3).
+- Lines from one claim (1:33): to the 25 claims it names. Red = has a result (16 proved, 4 with an accepted answer), amber = 3 open and 2 closed without a result, by their own pages (F10.3). Corrected Dec 29: the cut before this one drew 18 in red and called them proved; 16 were.
 
 ## Lines with no source note
 

@@ -11,11 +11,12 @@
              or its two results (Yannakakis 1991; Fiorini, Massar, Pokutta, Tiwary, de Wolf 2012)
 - levin      Equal: the claims under Levin's search and existence without construction (field_1212.json `ideas.exist`)
 - marked     single claims the video points at, by id
-Output: each claim's place in the page's field (the order of field_1212.json), and how many are in play.
+Output: each claim's place in the page's field (the order of field_1212.json), and how many are in play, counted plainly: open, or a result with any open claim above it, near or far (tour/AUDIT.md).
 """
 import json, re, sys
-A, F = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])); LIVE = {'field', 'endzone', 'parked'}
+A, F = json.load(open(sys.argv[1])), json.load(open(sys.argv[2]))
 ids = {s: A['sides'][s]['ids'] for s in ('-1', '1')}; rows = {s: F['sides'][s]['rows'] for s in ids}; cat = lambda s, k: F['cats'][rows[s][k][0]]
+live = lambda s, k: cat(s, k) == 'field' or cat(s, k) in ('endzone', 'stands') and rows[s][k][2] > 0
 for s in ids: assert len(ids[s]) == len(rows[s])
 def pick(s, rx): R = re.compile(rx); return [k for k, i in enumerate(ids[s]) if R.search(A['titles'].get(i, ''))]
 COLOR = r'(?i)\b3-?col\b|threeCol|colou?r(?:ing|able|ability|ings)\b|\bcolou?rs?\b(?! refinement)|\bcolou?red\b'
@@ -25,7 +26,7 @@ G = {'coloring': {s: pick(s, COLOR) for s in ids},
      'sat': {'-1': pick('-1', r'\b3?-?SAT\b|(?i:satisfiab)')}, 'primes': {'-1': pick('-1', r'\bAKS\b|Agrawal|(?i:\bpratt\b)|(?i:primality)')},
      'lp': {'-1': sorted(set(pick('-1', r'\bE05\b|Fiorini|(?<!Schaffer-)Yannakakis 1991|(?i:extension complexity)')) | set(rows['-1'][marked['lp']][4]))}, 'levin': {'-1': F['ideas']['exist']}}
 out = {'record': A['generated_at'], 'read': {s: sum(i in A['titles'] for i in ids[s]) for s in ids}, 'of': {s: len(ids[s]) for s in ids}, 'marked': marked,
-       'groups': {n: {s: {'at': u, 'n': len(u), 'play': sum(cat(s, k) in LIVE for k in u)} for s, u in g.items()} for n, g in G.items()}}
+       'groups': {n: {s: {'at': u, 'n': len(u), 'play': sum(live(s, k) for k in u)} for s, u in g.items()} for n, g in G.items()}}
 json.dump(out, open(sys.argv[3], 'w'), separators=(',', ':'))
 print('read', out['read'], 'of', out['of'])
 for n, g in out['groups'].items(): print(n.ljust(10), {('equal' if s == '-1' else 'not equal'): (v['n'], 'in play', v['play']) for s, v in g.items()})
