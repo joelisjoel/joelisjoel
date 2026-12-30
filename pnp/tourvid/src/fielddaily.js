@@ -25,9 +25,9 @@ export function rope(g, s, { days, last = null, at = 99 } = {}) {
   if (last) head(g, last, 960, BAND, 92, { color: C.amber, alpha: q }); say(g, 'the knot sits at each side’s share of the count', 960, SUB, { color: C.muted, size: 30 });
 }
 // The closing shot: the whole field, where to find it, and tomorrow's question.
-export const go = (tomorrow, when) => (g, s) => { const t = s.lt;
+export const go = (tomorrow, when, word = 'TOMORROW') => (g, s) => { const t = s.lt;
   F.draw(g, { a: { ...NOTRUTH, links: 1.6 }, boost: 1.4, ropeAlpha: 1 }); sides(g);
   const q = fade(t, when, when + 0.4), a = fade(t, 0.2, 0.6) * (1 - fade(t, when - 0.4, when));
-  head(g, 'EXPLORE EVERY CLAIM', 960, BAND - 4, 104, { alpha: a }); if (q > 0) { const T = `TOMORROW: ${tomorrow.toUpperCase()}`; head(g, T, 960, BAND - 4, fit(g, T, 92, 1640), { alpha: q }); }
+  head(g, 'EXPLORE EVERY CLAIM', 960, BAND - 4, 104, { alpha: a }); if (q > 0) { const T = `${word}: ${tomorrow.toUpperCase()}`; head(g, T, 960, BAND - 4, fit(g, T, 92, 1640), { alpha: q }); }
   mono(g, 'joelisjoel.org/pnp', 960, SUB, { size: 46, color: C.amber, alpha: fade(t, 1.4, 1.8) }); };
-export const end = tomorrow => fieldEnd({ kicker: `P vs NP daily · ${N.day}`, title: N.title, next: `Tomorrow: ${tomorrow}`, record: pt(D.to - 1, { month: 'short', day: 'numeric', year: 'numeric' }) });
+export const end = (tomorrow, word = 'Tomorrow') => fieldEnd({ kicker: `P vs NP daily · ${N.day}`, title: N.title, next: `${word}: ${tomorrow}`, record: pt(D.to - 1, { month: 'short', day: 'numeric', year: 'numeric' }) });

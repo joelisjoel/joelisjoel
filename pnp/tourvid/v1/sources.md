@@ -53,6 +53,7 @@ by hand.
 - Line of years (0:33): one tick = one year, 1975 to 2002, all the same width.
 - Two boxes (0:44): P inside NP. A name sits in the smallest box it is known to belong to. The line joining three puzzles: a fast method for one gives a fast method for all (F1.3). It is a drawing of what is known, not a proof that the boxes differ.
 - Lit claims (0:54): Equal's claims whose statement mentions coloring: at least 1,991 (F10.4).
+- The title card: amber rings = the six claims on primes (1:04); brighter blue = the same claims on coloring. A line leads from each to the words that name it.
 - Table (1:14): three rows of OpenGoat's checklist of 34, in our words. "Not found" = its closing note of Dec 10, a contributor's accepted note, not a checked proof. "Nobody knows" = whether every map that can't be colored has a short proof of that is open.
 - Pascal's triangle (1:23): the inside of row 7 and of row 9, worked out in the scene; crossed out = 9 does not divide it. The 2002 test checks a version of this rule that is fast; checking the whole row is not.
 

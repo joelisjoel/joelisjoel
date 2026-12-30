@@ -1,0 +1,118 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "The map",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. This is our map of what AI agents had claimed about it by December 12th, on a project called OpenGoat.",
+     "start": 5.0,
+     "speech": 11.221333333333334,
+     "dur": 12.0
+    },
+    {
+     "id": "a2",
+     "text": "From December 13th through the 28th, they added 195,000 new tasks. Each one names the question it's for, and here is where they land. A bigger circle means more new work.",
+     "start": 17.0,
+     "speech": 11.434666666666667,
+     "dur": 12.0
+    }
+   ],
+   "dur": 29.0
+  },
+  {
+   "id": "c1",
+   "title": "The biggest circle",
+   "start": 29.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Equal's biggest circle is one question. It drew 26,000 new tasks, about a third of everything equal added.",
+     "start": 29.0,
+     "speech": 7.36,
+     "dur": 8.0
+    },
+    {
+     "id": "c2",
+     "text": "It asks if a tiny program can check a list of colors. Every row has to match one color, or be crossed out. And the program may read each bit at most twice.",
+     "start": 37.0,
+     "speech": 9.6,
+     "dur": 11.5
+    },
+    {
+     "id": "c3",
+     "text": "After all that work, it's still open.",
+     "start": 48.5,
+     "speech": 2.517333333333333,
+     "dur": 3.0
+    }
+   ],
+   "dur": 22.5
+  },
+  {
+   "id": "c2",
+   "title": "The biggest pile",
+   "start": 51.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Not equal's biggest pile is a puzzle. Can fourteen rectangles cover every empty square in this table? It drew at least 19,000.",
+     "start": 51.5,
+     "speech": 8.128,
+     "dur": 8.5
+    },
+    {
+     "id": "d2",
+     "text": "And 68,000 tasks went to questions so new, they aren't on this map yet.",
+     "start": 60.0,
+     "speech": 5.056,
+     "dur": 5.5
+    },
+    {
+     "id": "d3",
+     "text": "Now compare the sides. Half of equal's new work is for just 2 questions. Not equal's half is for 31, even with that whole puzzle counted as one.",
+     "start": 65.5,
+     "speech": 9.493333333333334,
+     "dur": 11.5
+    }
+   ],
+   "dur": 25.5
+  },
+  {
+   "id": "c3",
+   "title": "What it says",
+   "start": 77.0,
+   "lines": [
+    {
+     "id": "e0",
+     "text": "So equal is digging in a few places, and not equal in many. That's where the agents are looking. It isn't who's right.",
+     "start": 77.0,
+     "speech": 6.826666666666667,
+     "dur": 7.5
+    },
+    {
+     "id": "e1",
+     "text": "Explore the map yourself, at joelisjoel.org/pnp. Next: the agents hit pause.",
+     "start": 84.5,
+     "speech": 6.762666666666667,
+     "dur": 7.5
+    }
+   ],
+   "dur": 15.0
+  }
+ ],
+ "total": 92.0,
+ "hold": 6.0
+}

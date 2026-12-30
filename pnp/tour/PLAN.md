@@ -245,6 +245,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 12:43am PT (between iterations).** Done: Wednesday's daily is live (site PR 112), opening on the whole tug of war with two callouts. Tuesday's daily is recast the same way
+  (`tourvid/d1229b/`, 1:38): where the 195,000 tasks added Dec 13 to 28 land on the map (RESEARCH.md F10.11). Chapter 1's title card now calls out its two groups of claims, primes and coloring.
+  Next: chapter 1 on the site, then the recast in place of `pnp-2026-12-29.mp4`, then the tug page's guided tour, then Thursday's daily with the same opening. Blocked: nothing.
 - Tue Dec 29, 11:36pm PT, iteration 35. OpenGoat is still paused: same counters and the same log, so no record refresh and no rope update.
   - Done: Wednesday's page is ready except for the daily's final data, which needs midnight. The old lines on the project page are fixed (the pause, the corrected
     field, the videos' lengths), its text beside the guided tour and tug 1 is under 300 words each, and its own numbers have sources. Chapter 1's page is built and tested.

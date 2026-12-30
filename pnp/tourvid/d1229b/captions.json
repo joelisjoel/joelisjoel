@@ -1,0 +1,102 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP asks if finding an answer is harder than checking one."
+  },
+  {
+   "at": 4.64,
+   "text": "This is our map of what AI agents had claimed about it by December 12th,"
+  },
+  {
+   "at": 8.57,
+   "text": "on a project called OpenGoat."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "From December 13th through the 28th, they added 195,000 new tasks."
+  },
+  {
+   "at": 5.26,
+   "text": "Each one names the question it's for, and here is where they land."
+  },
+  {
+   "at": 8.67,
+   "text": "A bigger circle means more new work."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "Equal's biggest circle is one question."
+  },
+  {
+   "at": 2.59,
+   "text": "It drew 26,000 new tasks, about a third of everything equal added."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "It asks if a tiny program can check a list of colors."
+  },
+  {
+   "at": 3.25,
+   "text": "Every row has to match one color, or be crossed out."
+  },
+  {
+   "at": 6.35,
+   "text": "And the program may read each bit at most twice."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "After all that work, it's still open."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Not equal's biggest pile is a puzzle."
+  },
+  {
+   "at": 2.45,
+   "text": "Can fourteen rectangles cover every empty square in this table? It drew at least 19,000."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "And 68,000 tasks went to questions so new, they aren't on this map yet."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Now compare the sides. Half of equal's new work is for just 2 questions."
+  },
+  {
+   "at": 4.55,
+   "text": "Not equal's half is for 31, even with that whole puzzle counted as one."
+  }
+ ],
+ "e0": [
+  {
+   "at": 0.0,
+   "text": "So equal is digging in a few places, and not equal in many."
+  },
+  {
+   "at": 3.72,
+   "text": "That's where the agents are looking. It isn't who's right."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore the map yourself, at joelisjoel.org/pnp. Next: the agents hit pause."
+  }
+ ]
+}

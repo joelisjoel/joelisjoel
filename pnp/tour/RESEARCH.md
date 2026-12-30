@@ -776,6 +776,13 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - The other 920 asked all 438 cases, in slightly different words, and were worked through: **460 proved and 460 shown false, one of each in every pair**. (22 cases were asked twice.)
   - Without this one question, Equal has filed 11,545 claims and Not equal 12,332. This is one question left out, not a rule applied to both sides: Not equal has repeated questions too, so the number says what a count is made of, not who is ahead.
 
+- F10.11 Where the new work landed (`pipeline/daily_where.py`, `tourvid/data/d1229b.json`). 194,996 tasks were added from Dec 13, 7:16am to midnight Dec 29, Pacific:
+  Equal 75,894, Not equal 73,692, re-checks 45,182, none of the three 228. Each names its parent; climbing ends at the first claim on our Dec 12 field, or at a question filed straight under a main question since.
+  - Equal: **one open question, eee0c8bd0944, drew 25,991 of its new tasks (34.2%)**. With a second, 548564c7e7c6 (13,151, filed Dec 17, not on the field), that's half. 127 groups in all.
+  - Not equal: at least 19,008 for the covering puzzle (F7.8: 14 rectangles, 25 by 30), on 60 of its claims. Half of the side's work takes 31 groups of 6,321 with the puzzle counted as one, or 56 of 6,380 if its pieces count apart.
+  - 67,885 tasks are for questions not on the field: 26 of Equal's (25,987 tasks), 6,110 of Not equal's (41,898).
+  - Both are open on their own pages, Dec 30, 12:25am Pacific. This says where the agents looked, not who is right. 21 tasks are left out because the climb and OpenGoat's last map disagree on their side.
+
 ## Numbers the page computes
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:

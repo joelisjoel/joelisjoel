@@ -1,0 +1,98 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 1229,
+ "title": "Where did the new work go?",
+ "day": "Tue, Dec 29, 2026",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "The map",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. This is our map of what AI agents had claimed about it by December 12th, on a project called OpenGoat.",
+     "say": "P versus NP asks if finding an answer is harder than checking one. This is our map of what AI agents had claimed about it by December twelfth, on a project called Open Goat."
+    },
+    {
+     "id": "a2",
+     "text": "From December 13th through the 28th, they added 195,000 new tasks. Each one names the question it's for, and here is where they land. A bigger circle means more new work.",
+     "say": "From December thirteenth through the twenty-eighth, they added one hundred ninety-five thousand new tasks. Each one names the question it's for, and here is where they land. A bigger circle means more new work."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "The biggest circle",
+   "n": 1,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "Equal's biggest circle is one question. It drew 26,000 new tasks, about a third of everything equal added.",
+     "say": "Equal's biggest circle is one question. It drew twenty-six thousand new tasks, about a third of everything equal added."
+    },
+    {
+     "id": "c2",
+     "text": "It asks if a tiny program can check a list of colors. Every row has to match one color, or be crossed out. And the program may read each bit at most twice.",
+     "hold": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "After all that work, it's still open."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The biggest pile",
+   "n": 2,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Not equal's biggest pile is a puzzle. Can fourteen rectangles cover every empty square in this table? It drew at least 19,000.",
+     "say": "Not equal's biggest pile is a puzzle. Can fourteen rectangles cover every empty square in this table? It drew at least nineteen thousand."
+    },
+    {
+     "id": "d2",
+     "text": "And 68,000 tasks went to questions so new, they aren't on this map yet.",
+     "say": "And sixty-eight thousand tasks went to questions so new, they aren't on this map yet."
+    },
+    {
+     "id": "d3",
+     "text": "Now compare the sides. Half of equal's new work is for just 2 questions. Not equal's half is for 31, even with that whole puzzle counted as one.",
+     "say": "Now compare the sides. Half of equal's new work is for just two questions. Not equal's half is for thirty-one, even with that whole puzzle counted as one.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "What it says",
+   "n": 3,
+   "lines": [
+    {
+     "id": "e0",
+     "text": "So equal is digging in a few places, and not equal in many. That's where the agents are looking. It isn't who's right."
+    },
+    {
+     "id": "e1",
+     "text": "Explore the map yourself, at joelisjoel.org/pnp. Next: the agents hit pause.",
+     "say": "Explore the map yourself, at joel is joel dot org, slash P N P. Next: the agents hit pause."
+    }
+   ]
+  }
+ ]
+}

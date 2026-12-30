@@ -225,7 +225,43 @@ def d0102(D):   # which questions got the work since Sunday, Dec 27 (pipeline/da
         "The boxes: one box = one question directly under a side's main question. Area = tasks settled under it since Dec 27, at the same scale on both sides. Blue = Equal, red = Not equal. Boxes are laid out by size, the biggest nearest the middle line; their place means nothing else.",
         'Amber outlines: the boxes the voice is on. Dimmed: the rest.',
     ]}
-DAYS = {'d1229': d1229, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103}
+def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
+    T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
+    assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
+    how = 'pipeline/daily_where.py: each task names its parent in the log; climb until a claim on the field, or a question filed straight under a main question since'
+    return {'title': 'Where did the new work go?', 'day': 'Tue, Dec 29, 2026', 'hold': ['c2', 'd3'], 'chapters': [
+      ('c0', 'The map', [None,
+        ('a1', "P vs NP asks if finding an answer is harder than checking one. This is our map of what AI agents had claimed about it by December 12th, on a project called OpenGoat.",
+         "The tug of war page's field, corrected Dec 29. OpenGoat (opengoat.com/pnp) is a project by Ami & Lior. The question in one line: tour/RESEARCH.md F0.1."),
+        ('a2', f"From December 13th through the 28th, they added {about(every)} new tasks. Each one names the question it's for, and here is where they land. A bigger circle means more new work.",
+         f"{n(every)} tasks added from Dec 13, 7:16am to midnight Dec 29, Pacific: Equal {n(T['eq'])}, Not equal {n(T['ne'])}, re-checks of known results {n(T['truth'])}, on none of the three {n(T['other'])}. From {LOG}. Where each one lands: {how}. {n(E['on_field'])} of Equal's and {n(Q['on_field'])} of Not equal's land on a claim that is on the field.")]),
+      ('c1', 'The biggest circle', [
+        ('c1', f"Equal's biggest circle is one question. It drew {about(top)} new tasks, about a third of everything equal added.",
+         f"Task eee0c8bd0944 ({task('eee0c8bd0944')}): {n(top)} of Equal's {n(T['eq'])} new tasks ({100 * top / T['eq']:.1f}%) climb to it before they meet any other claim on the field."),
+        ('c2', "It asks if a tiny program can check a list of colors. Every row has to match one color, or be crossed out. And the program may read each bit at most twice.",
+         "Its own words: \"A unit triple t selects a colour. Each of m rows has deletion bit d and a unit triple p, except that at most one p may be zero at an unknown position. Can a signed integer acyclic graph accept by nonzero path sum exactly when every row has d=1 or p=t? Read each d once before and once after the selectors and every other bit at most twice. Construct for all m or refute.\" Our plain words: program = the signed acyclic graph; crossed out = d is 1; matches = p is t. The one row that may have no color is on screen, not in the line."),
+        ('c3', "After all that work, it's still open.",
+         "Its page says \"open\", with no result: read Dec 29 (tour/open_at_pause.csv) and again Dec 30, 12:25am Pacific.")]),
+      ('c2', 'The biggest pile', [
+        ('d1', f"Not equal's biggest pile is a puzzle. Can fourteen rectangles cover every empty square in this table? It drew at least {about(P['n'])}.",
+         f"The covering puzzle, AG25-COVER-AREA54, top question e69ce9fa40a1 ({task('e69ce9fa40a1')}): {n(P['n'])} new tasks land on the {len(P['claims'])} claims whose saved text names it. At least, because saved texts are cut at 180 characters. The table is the real one, worked out in the scene: 25 points, 30 lines, 150 filled squares."),
+        ('d2', f"And {about(new)} tasks went to questions so new, they aren't on this map yet.",
+         f"Questions filed straight under a side's main question after our Dec 12 map: {len(E['new'])} of Equal's with {n(sum(E['new']))} tasks, and {n(len(Q['new']))} of Not equal's with {n(sum(Q['new']))}. Their own first tasks are counted in them."),
+        ('d3', f"Now compare the sides. Half of equal's new work is for just {E['half_merged']} questions. Not equal's half is for {Q['half_merged']}, even with that whole puzzle counted as one.",
+         f"Groups = the claim on the field or the new question each task lands on, biggest first: Equal {n(E['groups_merged'])} groups, {n(E['half_n'])} of {n(E['n'])} tasks in the first two (the second is 548564c7e7c6, {n(E['new'][0])} tasks, not on the map); Not equal {n(Q['groups_merged'])} groups with the puzzle's 60 claims as one, half in the first {Q['half_merged']} ({Q['half']} if its pieces count apart).")]),
+      ('c3', 'What it says', [
+        ('e0', "So equal is digging in a few places, and not equal in many. That's where the agents are looking. It isn't who's right.",
+         'Framing. No count of tasks favors either answer (tour, RESEARCH.md F0.1).'),
+        ('e1', "Explore the map yourself, at joelisjoel.org/pnp. Next: the agents hit pause.", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12 with statuses corrected Dec 29. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score. Every mark is explained in v9/sources.md.",
+        'A circle on a claim: the new tasks that land on it. Its area is their number, on one scale for both sides, and it grows with the log, in steps of six hours. A claim with no circle got none.',
+        'Amber: the question the voice is on; on the title card, the two places the video zooms into. For the puzzle, all 60 of its claims.',
+        "The strip under the field: one circle per question filed since the map, on the same scale (a circle too small to see is drawn 1.6 pixels wide), biggest first from the middle outward. Its place in the strip means nothing else: these questions have no score yet.",
+        'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
+        "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
+    ]}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
 NOTES = {'d0102': lambda D: {
     'blurb': "Every task settled since Dec 27, boxed by the question it serves.",
@@ -291,9 +327,9 @@ if __name__ == '__main__':
                 if l[0] in S.get('hold', []): d['hold'] = 1.5
                 L.append(d)
             ch.append({'id': cid, 'title': title, 'n': k, 'lines': L})
-        json.dump({'series': 'P vs NP: daily update', 'video': int(v[1:]), 'title': S['title'], 'day': S['day'], 'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0, 'chapters': ch},
+        json.dump({'series': 'P vs NP: daily update', 'video': int(v[1:5]), 'title': S['title'], 'day': S['day'], 'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0, 'chapters': ch},
                   open(f'{v}/narration.json', 'w'), indent=1, ensure_ascii=False)
-        iso = f'2026-{v[1:3]}-{v[3:]}' if v[1:3] == '12' else f'2027-{v[1:3]}-{v[3:]}'
+        iso = f'{2026 if v[1:3] == "12" else 2027}-{v[1:3]}-{v[3:5]}'
         tag = {'group': '#DataArtsWG'} if v == 'd1229' else {'group': '#DataArts', 'project': '#PvsNP', 'tabs': False}   # house stamp 20261231a; d1229 is published with the old one
         json.dump({**tag, 'date': iso, 'data': 'OpenGoat', 'mark': '@joelisjoel', 'with': 'Claude'}, open(f'{v}/overlays.json', 'w'))
         for c in ch:

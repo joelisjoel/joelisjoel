@@ -25,13 +25,13 @@ export function leader(g, [x0, y0], [x1, y1], { r = 0, a = 1, color = C.amber } 
 export function callout(g, from, x, y, big, small, { r = 0, a = 1, to = [x, y], size = 58, w = 0 } = {}) { if (a <= 0) return; leader(g, from, to, { r, a }); const W2 = (w || Math.max(g.measure(big, { size, font: 'title', weight: 700 }), g.measure(small, { size: 28, font: 'mono', weight: 700 })) + 44) / 2;
   plate(g, x - W2, y - 56, W2 * 2, 112, { a, fill: 'rgba(9,12,11,0.9)' }); head(g, big, x, y - 18, size, { alpha: a }); mono(g, small, x, y + 32, { size: 28, color: C.amber, alpha: a }); }
 // The title card of a tour chapter, finished on frame one: the field with this chapter's claims lit, P vs NP on the rope at its real place,
-// and the chapter's own title.
-export const chapterTitle = ({ n, title, lit = null, dim = 0.3, links = 1.8 }) => ({ draw(g, s) {
+// and the chapter's own title. `extra` draws the callouts: the places on the field this chapter zooms into.
+export const chapterTitle = ({ n, title, lit = null, dim = 0.3, links = 1.8, extra = () => {} }) => ({ draw(g, s) {
   const x = F.knotX(), y = F.ROPE.y, hw = 236, hh = 74, T = title.toUpperCase();
   F.draw(g, { lit, dim, a: { ...NOTRUTH, links }, boost: 1.45 }); if (lit) glow(g, lit, F.HOME, { r: 2.4 }); sides(g);
   g.line(F.ROPE.x0, y, F.ROPE.x1, y, { color: C.amber, width: 6, glow: 0 });
   g.with(c => { c.fillStyle = 'rgba(9,12,11,0.97)'; c.strokeStyle = C.amber; c.lineWidth = 6; c.beginPath(); c.roundRect(x - hw, y - hh, hw * 2, hh * 2, hh); c.fill(); c.stroke(); });
-  head(g, 'P VS NP', x, y + 8, 132, { spacing: 3 }); lean(g, x, y + hh + 34);
+  head(g, 'P VS NP', x, y + 8, 132, { spacing: 3 }); lean(g, x, y + hh + 34); extra(g, s);
   head(g, T, 960, 812, fit(g, T, 150, 1700)); mono(g, `A GUIDED TOUR  ·  CHAPTER ${n} OF 6`, 960, 914, { size: 36, color: C.amber, spacing: 3 });
 } });
 // A chapter's closing shot: the whole field, where to find it, and the next chapter.
