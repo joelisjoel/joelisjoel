@@ -1,20 +1,24 @@
-// The year on one line, January to December, with what moved next door.
-import { D, C, AX, EV, day, back, board, head, say, mono, fade, seg, easeInOut, lerp, BAND, SUB } from './lib.js';
-const MON = 'JFMAMJJASOND'.split(''), MX = MON.map((m, i) => [m, day(`2026-${String(i + 1).padStart(2, '0')}-01`)]);
-// k: how far the line is drawn; on: which event is lit; shown: how many are up
-export function year(g, { k = 1, shown = 4, on = -1, a = 1 } = {}) {
-  board(g, a); const xe = lerp(AX.x0, AX.x1, k); g.line(AX.x0, AX.y, xe, AX.y, { color: C.fg, width: 5, glow: 0, alpha: a });
-  MX.forEach(([m, x], i) => { if (x > xe) return; g.line(x, AX.y - 10, x, AX.y + 10, { color: '#7b8a84', width: 2, glow: 0, alpha: a }); mono(g, m, (x + (MX[i + 1]?.[1] ?? AX.x1)) / 2, AX.y + 38, { size: 26, alpha: a }); });
-  EV.forEach((e, i) => { if (i >= shown || i === 2 && on !== 2) return; const h = i === on, c = h ? C.amber : '#7b8a84'; g.line(e.x, AX.y - 44, e.x, AX.y + 6, { color: c, width: h ? 7 : 4, glow: 0, alpha: a }); g.dot(e.x, AX.y - 50, h ? 13 : 8, { color: c, glow: 0, alpha: a }); });
-}
-const card = (g, i, when, big, small, a) => { const x = 230; mono(g, when, x, 286, { align: 'left', size: 34, color: C.amber, alpha: a }); head(g, big, x, 362, 84, { align: 'left', alpha: a }); small.forEach((q, j) => say(g, q, x, 440 + j * 50, { align: 'left', size: 38, alpha: a })); };
-// b1 (voice: "the year" 0.4, "October" 1.2, "two old records" 2.0, "sped up" 6.6, "half a century" 8.6)
-function oct(g, s) { const t = s.lt, a = fade(t, 1.9, 2.3); back(g); year(g, { k: easeInOut(seg(t, 0.1, 1.2)), shown: t > 1.2 ? 1 : 0, on: 0 }); card(g, 0, 'OCTOBER 5', 'TWO OLD RECORDS FALL', ['Virginia Vassilevska Williams and Josh Alman,', 'with a key idea from an Anthropic model'], a);
-  head(g, 'STOOD STILL FOR HALF A CENTURY', 960, BAND, 104, { color: C.amber, alpha: fade(t, 7.6, 8.0) }); say(g, 'shortest paths between all pairs, and three numbers that add to zero', 960, SUB, { color: C.muted, alpha: fade(t, 6.6, 7.0) }); }
-// b2 (voice: "two AI labs claimed" 1.2, "SAT" 3.6, "faster than many experts" 6.7, "nowhere near fast enough" 9.5)
-function sat(g, s) { const t = s.lt, a = fade(t, 1.0, 1.4); back(g); year(g, { shown: t > 0.4 ? 2 : 1, on: t > 0.4 ? 1 : 0 }); card(g, 1, 'LATE OCTOBER', 'CLAIMED: A FASTER WAY TO SOLVE SAT', ['OpenAI and Anthropic, each in a preprint'], a);
-  head(g, 'NOWHERE NEAR FAST ENOUGH', 960, BAND, 104, { color: C.amber, alpha: fade(t, 9.4, 9.8) }); say(g, 'to settle P vs NP it would have to be fast on every input', 960, SUB, { color: C.muted, alpha: fade(t, 9.4, 9.8) }); }
-// b3 (voice: "November" 0.4, "claimed" 2.1, "a cousin" 3.3, "even if it holds" 6.2, "stays open" 8.3)
-function vp(g, s) { const t = s.lt, a = fade(t, 1.3, 1.7); back(g); year(g, { shown: t > 0.5 ? 4 : 2, on: t > 0.5 ? 3 : 1 }); card(g, 3, 'NOVEMBER 23', 'CLAIMED: VP IS NOT VNP', ['P vs NP’s cousin, about formulas', 'no word yet that experts have finished checking'], a);
-  head(g, 'P VS NP STAYS OPEN', 960, BAND, 112, { color: C.amber, alpha: fade(t, 7.6, 8.0) }); }
-export default { id: 'c1', shots: { b1: [oct], b2: [sat], b3: [vp] } };
+// October: one piece of news, two roads on the map. Both are marks on the field, a hand's width apart.
+import { D, F, C, glow, SMALL, small, ROAD, STEP, OTHER, GROAD, GOTHER, CR, OCT, NOV, ALG, year, news, tag, zoomTo, ring, leader, floor, top, head, say, fade, seg, easeInOut, lerp, NOTRUTH, BAND, SUB } from './lib.js';
+const LEAN = 'OpenGoat’s map of December 12', at = u => F.at(u, CR), BOTH = new Set([...GROAD, ...GOTHER]);
+const field = (g, cam, lit, links = 1.8, a = 1) => { F.draw(g, { cam, lit, dim: 0.34, a: { ...NOTRUTH, links }, boost: 1.7 }); if (lit) glow(g, [...lit], cam, { a: 0.9 * a, r: 2.6 }); };
+// how far the main step is lit: from the question to the claim that carries it
+const step = (g, k, a) => { const [x0, y0] = at(ROAD), [x1, y1] = at(STEP), xe = lerp(x0, x1, k), ye = lerp(y0, y1, k); if (k > 0) g.line(x0 + 34, y0, Math.min(xe, x1 - 26), ye, { color: C.amber, width: 5, glow: 0, alpha: a }); if (k >= 1) ring(g, STEP, CR, { r: 24, a }); };
+const believe = (g, a, sub = 'the belief this road starts from') => tag(g, 330, 590, 'IF SAT IS VERY SLOW…', sub, { a }), then = (g, a) => tag(g, 1500, 590, '…THEN P ≠ NP', 'checked in Lean, December 11', { a, align: 'center' });
+// b1 (voice: "October" 0.7, "two AI labs" 1.6, "faster way" 2.9, "most experts" 5.1, "very slow" 6.9, "one of not equal's roads" 7.8, "that belief" 10.0)
+function claim(g, s) { const t = s.lt, p = easeInOut(seg(t, 1.0, 2.8)), cam = zoomTo(SMALL, CR, p, [ROAD.x, ROAD.y]), q = 1 - seg(p, 0, 0.25);
+  field(g, cam, p > 0.6 ? GROAD : null, lerp(0.6, 1.8, p), seg(p, 0.6, 1)); if (q > 0) g.with(c => { c.globalAlpha *= q; small(g); }); floor(g, seg(p, 0, 0.3)); top(g, seg(p, 0.1, 0.4)); if (q > 0) { year(g, { a: q }); news(g, OCT, ROAD, cam, 'SAT', { a: q, left: true }); news(g, NOV, ALG, cam, 'VP AND VNP', { a: q * (1 - fade(t, 0.5, 0.9)) }); }
+  ring(g, ROAD, cam, { r: lerp(20, 34, p) }); believe(g, fade(t, 9.4, 9.8));
+  const a = fade(t, 2.6, 3.0) * (1 - fade(t, 7.3, 7.6)), b = fade(t, 7.8, 8.2); head(g, 'CLAIMED: A FASTER WAY TO SOLVE SAT', 960, BAND, 100, { alpha: a }); say(g, 'OpenAI and Anthropic, October 26', 960, SUB, { color: C.muted, alpha: a * (1 - fade(t, 4.4, 4.7)) }); say(g, 'SAT: can a list of yes-or-no rules all be met? The new way is still far from fast', 960, SUB, { color: C.muted, alpha: fade(t, 4.7, 5.1) * (1 - fade(t, 7.3, 7.6)) });
+  head(g, 'ONE ROAD STARTS FROM THE OLD BELIEF', 960, BAND, 100, { alpha: b }); say(g, `one question, ${D.road.deps.length} claims directly under it. ${LEAN}`, 960, SUB, { color: C.muted, alpha: b }); }
+// b2 (voice: "December" 0.2, "where it leads" 2.1, "if SAT is that slow" 3.1, "then P is not NP" 4.4, "labs are right" 6.2, "isn't that slow" 7.4, "closed" 9.4)
+function leads(g, s) { const t = s.lt, k = easeInOut(seg(t, 1.8, 4.2)), off = fade(t, 8.6, 9.2); field(g, CR, GROAD, lerp(1.8, 0.6, off), 1 - 0.6 * off); floor(g); top(g); ring(g, ROAD, CR, { r: 34, a: 1 - 0.6 * off }); step(g, k, 1 - 0.7 * off);
+  believe(g, 1 - 0.25 * off, off > 0.5 ? 'not so, if the labs are right' : 'the belief this road starts from'); then(g, fade(t, 4.2, 4.6) * (1 - 0.3 * off));
+  const a = fade(t, 4.4, 4.8) * (1 - fade(t, 8.1, 8.4)); head(g, 'A CHECKED STEP, RESTING ON A BELIEF', 960, BAND, 100, { alpha: a }); say(g, 'known since 2001; the step stays true either way', 960, SUB, { color: C.muted, alpha: a });
+  head(g, 'IF THE LABS ARE RIGHT, IT’S CLOSED', 960, BAND, 100, { color: C.amber, alpha: fade(t, 8.6, 9.0) }); say(g, 'Not equal has other roads', 960, SUB, { color: C.muted, alpha: fade(t, 8.6, 9.0) }); }
+// b3 (voice: "right beside it" 0.1, "needs the opposite" 1.8, "faster way" 3.1, "same news" 5.0, "close one road" 5.7, "open another" 7.1, "smaller goal" 8.8)
+function other(g, s) { const t = s.lt, a = fade(t, 0.2, 0.6); field(g, CR, a > 0.5 ? GOTHER : GROAD, lerp(0.6, 1.8, a), a > 0.5 ? seg(a, 0.5, 1) : 0.4); floor(g); top(g); ring(g, ROAD, CR, { r: 34, a: 0.4 }); believe(g, 0.75, 'not so, if the labs are right'); ring(g, OTHER, CR, { r: 34, a });
+  const [x, y] = at(OTHER); tag(g, x + 62, y - 60, 'IF SAT HAS A FASTER WAY…', 'marked “premise NOT known to hold”', { a: fade(t, 1.6, 2.0) });
+  const b = fade(t, 2.0, 2.4) * (1 - fade(t, 5.0, 5.3)), c = fade(t, 5.4, 5.8); head(g, 'THIS ONE NEEDS THE OPPOSITE', 960, BAND, 104, { alpha: b }); say(g, LEAN, 960, SUB, { color: C.muted, alpha: b });
+  head(g, t < 7.0 ? 'ONE ROAD CLOSES…' : 'ONE ROAD CLOSES, ANOTHER OPENS', 960, BAND, 104, { color: C.amber, alpha: c }); say(g, 'if October’s claim holds. The second road’s goal: a limit on small circuits, not P vs NP', 960, SUB, { color: C.muted, alpha: fade(t, 7.0, 7.4) }); }
+export default { id: 'c1', shots: { b1: [claim], b2: [leads], b3: [other] } };

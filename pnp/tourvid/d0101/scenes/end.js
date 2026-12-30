@@ -1,2 +1,2 @@
 import { end } from './lib.js';
-export default end('which ideas get the most work?');
+export default end('whose ideas are on this map?');

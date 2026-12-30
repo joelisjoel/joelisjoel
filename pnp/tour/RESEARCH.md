@@ -110,6 +110,14 @@ it.
   them from the record (build_tour_data.py, strands); the covering puzzle's own statement says "linear programs
   fail on it, so it may park for a certified cut". Covering a table's zeros with all-zero rectangles is a
   communication-complexity question (C1). [read, record] [OpenGoat's plan, data.pequalnp.com/data/plan_v2.95b8a1e85377.json](https://data.pequalnp.com/data/plan_v2.95b8a1e85377.json)
+- F0.22 What October's result would do for lower bounds, and where its review stands (looked up Dec 30, 2026). Quanta, Dec 21: "On October 26, OpenAI and
+  Anthropic separately presented 3SAT algorithms that run in subexponential time." OpenAI said the work would be "verified and shepherded" by Russell
+  Impagliazzo, Ramamohan Paturi and Ryan Williams; I found no report that this review is finished. Later preprints treat the result as true ("ETH is Dead,
+  Long Live SH", "After ETH"). OpenAI's preprint applies it to Williams' Theorem 6.1: if ETH is false, E^NP has no linear-size circuits; it says it
+  doesn't claim a superpolynomial bound for NP. [search]
+  [Quanta](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/);
+  [OpenAI's preprint, Oct 25](https://files.mathhelm.org/files/733/The-Exponential-Time-Hypothesis-is-False-October-25-2026.pdf);
+  [arXiv 2611.02650](https://arxiv.org/pdf/2611.02650); [arXiv 2612.03668](https://arxiv.org/pdf/2612.03668)
 
 ---
 
@@ -786,6 +794,17 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 - F10.12 Where the white marks come from (`pipeline/daily_slip.py`, `tourvid/data/d1231.json`). 604 claims on the Dec 12 field are refuted, 521 of Equal's and 83 of Not equal's.
   **460 of them (76%) are one half of a pair**: F10.10's repeated question, filed as "exactly" and as "not exactly" for every case, so one of the two had to be false. The other half, 460 claims, is proved.
   The build checks each pair claim by claim. So the number of refuted claims says little about how often an idea fails, and the two sides aren't compared by it.
+
+- F10.13 Where the year's news touches the Dec 12 field (`pipeline/daily_year.py`, `tourvid/data/d0101.json`; the claims' own pages read Dec 30). All of it on Not equal's side.
+  **October (F0.7, F0.22).** One road starts from the Exponential Time Hypothesis: [56fe520bb8cc](https://opengoat.com/lemma#og-56fe520bb8cc), "ETH against our target", 26 claims directly under it.
+  Its main step, [d2582ed96c67](https://opengoat.com/lemma#og-d2582ed96c67), "ETH implies P ≠ NP", was checked Dec 11, 7:04am PT; OpenGoat's note on a twin says "conditional on ETH, which nobody
+  has proved". If ETH is false the step stays true and says nothing. Another claim, [8e0debb94c30](https://opengoat.com/lemma#og-8e0debb94c30), starts from the opposite: "3-SAT in time 2^(eps m) for
+  every eps > 0", marked "premise NOT known to hold" (Williams 2010, Theorem 6.1). That premise is what October's preprints claim. It was open on Dec 12; OpenGoat closed it on Dec 13 for a longer
+  outline of the same theorem, which it says "does not certify the conditional theorem".
+  **November (F0.10).** [ecc34277ca1d](https://opengoat.com/lemma#og-ecc34277ca1d), "Direction: the algebraic route", asks "(VP versus VNP)?" 33 claims directly under it; still open at the pause.
+  **Not on the map, as far as we can read it:** 3SUM and shortest paths (F0.9): no match in the 18,295 readable statements.
+  **Milestones (section 6).** Two have a broad open question of their own: proof complexity (1e446bfdea06) and the minimum circuit size problem (da3fc8edc664). NEXP and P/poly has tasks too (45b8128cc4bc,
+  a route map, still open). None is reached in the record.
 
 ## Numbers the page computes
 

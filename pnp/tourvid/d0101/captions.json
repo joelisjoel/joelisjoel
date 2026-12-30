@@ -1,0 +1,100 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP began 2026 unsolved, and it ends 2026 unsolved."
+  },
+  {
+   "at": 5.73,
+   "text": "But the year's biggest news lands right on our map. Let's see where."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Start with October. Two AI labs claimed a faster way to solve SAT,"
+  },
+  {
+   "at": 4.59,
+   "text": "a puzzle most experts believed must be very slow."
+  },
+  {
+   "at": 7.72,
+   "text": "One of not equal's roads starts from that belief."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "In December, the agents checked where it leads. If SAT is that slow, then P is not NP."
+  },
+  {
+   "at": 5.55,
+   "text": "But if the labs are right, SAT isn't that slow, and this road is closed."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Right beside it is a claim that needs the opposite: a faster way to solve SAT."
+  },
+  {
+   "at": 4.98,
+   "text": "So the same news would close one road, and open another, toward a smaller goal."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "In November, the same labs claimed to settle a cousin of P vs NP, about arithmetic."
+  },
+  {
+   "at": 5.32,
+   "text": "One of not equal's broad questions asks exactly that. If they're right, the answer is yes."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "None of this settles P vs NP. But it moved one expert."
+  },
+  {
+   "at": 3.8,
+   "text": "Scott Aaronson was 97 percent sure of not equal. After October he said 95."
+  },
+  {
+   "at": 8.96,
+   "text": "After November, 96."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat's agents checked about 304 thousand claims before they paused on December 29th."
+  },
+  {
+   "at": 6.01,
+   "text": "But more isn't the same as closer."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "Experts name milestones on the way. Here are open questions about two of them."
+  },
+  {
+   "at": 4.71,
+   "text": "We've found none of the milestones reached in the record."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.72,
+   "text": "Tomorrow: whose ideas are on this map?"
+  }
+ ]
+}

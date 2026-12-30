@@ -1,0 +1,92 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 101,
+ "title": "What did 2026 add up to?",
+ "day": "Fri, Jan 1, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Still unsolved",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP began 2026 unsolved, and it ends 2026 unsolved. But the year's biggest news lands right on our map. Let's see where.",
+     "say": "P versus NP began twenty twenty-six unsolved, and it ends twenty twenty-six unsolved. But the year's biggest news lands right on our map. Let's see where."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "October",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Start with October. Two AI labs claimed a faster way to solve SAT, a puzzle most experts believed must be very slow. One of not equal's roads starts from that belief."
+    },
+    {
+     "id": "b2",
+     "text": "In December, the agents checked where it leads. If SAT is that slow, then P is not NP. But if the labs are right, SAT isn't that slow, and this road is closed."
+    },
+    {
+     "id": "b3",
+     "text": "Right beside it is a claim that needs the opposite: a faster way to solve SAT. So the same news would close one road, and open another, toward a smaller goal.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "November",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "In November, the same labs claimed to settle a cousin of P vs NP, about arithmetic. One of not equal's broad questions asks exactly that. If they're right, the answer is yes.",
+     "say": "In November, the same labs claimed to settle a cousin of P versus NP, about arithmetic. One of not equal's broad questions asks exactly that. If they're right, the answer is yes."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "What it moved",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "None of this settles P vs NP. But it moved one expert. Scott Aaronson was 97 percent sure of not equal. After October he said 95. After November, 96.",
+     "say": "None of this settles P versus NP. But it moved one expert. Scott [Aaronson](/ˈɛɹənsən/) was ninety-seven percent sure of not equal. After October he said ninety-five. After November, ninety-six."
+    },
+    {
+     "id": "d2",
+     "text": "OpenGoat's agents checked about 304 thousand claims before they paused on December 29th. But more isn't the same as closer.",
+     "say": "Open Goat's agents checked about three hundred four thousand claims before they paused on December twenty-ninth. But more isn't the same as closer.",
+     "hold": 1.5
+    },
+    {
+     "id": "d3",
+     "text": "Experts name milestones on the way. Here are open questions about two of them. We've found none of the milestones reached in the record."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: whose ideas are on this map?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: whose ideas are on this map?"
+    }
+   ]
+  }
+ ]
+}

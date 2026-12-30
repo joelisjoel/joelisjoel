@@ -130,37 +130,39 @@ def d1231(D):   # one refuted claim whose idea is right: a missing pair of brack
         'Lit marks (d3): every refuted claim on the map, then the ones from the question filed both ways. The two framed marks are one pair, the statement on the card and its opposite, in their own places in the stands. The card uses their own words.',
         'The title card: amber = the claim this video follows, and the block of white marks that come from the question filed both ways.',
     ]}
-def d0101(D):   # the year around P vs NP, and OpenGoat's first weeks (pipeline/daily_year.py)
-    first, last = D['series'][0], D['series'][-1]; k = round(last[1] / 1000); assert 290 < k < 340 and D['events'][2][0] == '2026-11-22'
-    return {'title': 'What did 2026 add up to?', 'day': 'Fri, Jan 1, 2027', 'hold': ['b3', 'd1'], 'chapters': [
+def d0101(D):   # where the year's news touches the map (pipeline/daily_year.py)
+    og = lambda m: f"[og-{m['id']}](https://opengoat.com/lemma#og-{m['id']})"
+    last = D['series'][-1]; k = round(last[1] / 1000); assert k == 304 and len(D['road']['deps']) == 26 and D['road']['cat'] == D['other']['cat'] == D['alg']['cat'] == 'field'
+    return {'title': 'What did 2026 add up to?', 'day': 'Fri, Jan 1, 2027', 'hold': ['b3', 'd2'], 'chapters': [
       ('c0', 'Still unsolved', [None,
-        ('a1', "P vs NP began 2026 unsolved, and it ends 2026 unsolved. Nobody has shown that finding an answer is as easy as checking one, or that it isn't. But a lot moved around it.",
-         'tour/RESEARCH.md F0.1: no accepted proof either way; looked at again on Dec 29 and before publishing.')]),
-      ('c1', 'The year next door', [
-        ('b1', "Here is the year. In October, two old records fell. Two researchers, with a key idea from an AI model, sped up puzzles that had stood still for half a century.",
-         'F0.9: Virginia Vassilevska Williams and Josh Alman, Oct 5: 3SUM in O(n^1.9992) and all-pairs shortest paths in O(n^2.9995). "Both broke half-century-old conjectures" (Aaronson, Oct 7).'),
-        ('b2', "The same month, two AI labs claimed a faster way to solve SAT, a puzzle that could settle P vs NP. Faster than many experts thought possible, but nowhere near fast enough to settle it.",
-         'F0.7: preprints by OpenAI and Anthropic, late October, claiming to refute the Exponential Time Hypothesis: 3-SAT in 2^O(n log log n / √log n). Still far from polynomial time.'),
-        ('b3', "And in November, the same two labs claimed to have settled a cousin of P vs NP, about formulas. Even if it holds, the big question stays open.",
-         'F0.10, F0.11 and F0.13: VP ≠ VNP, Nov 23, with Lean proofs; no human check was reported by Nov 24. VP ≠ VNP is not known to imply P ≠ NP. The date of the last look is on screen.')]),
-      ('c2', 'The record next to it', [
-        ('c1', "That same week, OpenGoat's public record began. Its AI agents argue both answers, one small claim at a time. Here are six days of December on our map, filling up.",
-         "The record's first articles are from Nov 22 (F7.11). The replay is the tug of war page's own, Dec 7 to Dec 12, from OpenGoat's record."),
-        ('c2', f"By its own count, OpenGoat has now checked about {k} thousand claims, up from {round(first[1] / 1000)} thousand in late November.",
-         f"OpenGoat's own totals, one point for each of our {len(D['series'])} readings: {n(first[1])} checked on Nov 25, Pacific, and {n(last[1])} at the last reading. The total counts every program, and it includes claims that repeat one another."),
-        ('c3', "But more isn't the same as closer. Experts name milestones on the way to an answer. We looked for them in OpenGoat's articles, and found none.",
-         "F7.11 and section 6: NEXP not in P/poly, NP not in ACC0, strong lower bounds for Frege proofs, and whether MCSP is NP-hard. Looked for in the titles and summaries of the record's articles; looked at again before publishing.")]),
-      ('c3', 'How near?', [
-        ('d1', "So is an answer near? Experts don't agree. One now feels a proof is not far. Another always gives the same answer: fifty years.",
-         'F5.2: Scott Aaronson, Nov 25, 2026: "I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far." F5.3: Lance Fortnow, 2019 poll: "It\'s a Poisson distribution so I\'ll always say 50 years in the future."'),
-        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which ideas get the most work?", 'Where to find it.')]),
+        ('a1', "P vs NP began 2026 unsolved, and it ends 2026 unsolved. But the year's biggest news lands right on our map. Let's see where.",
+         'tour/RESEARCH.md F0.1: no accepted proof either way; looked at again before publishing. The two pieces of news: F0.7 (October) and F0.10 (November). The map: OpenGoat\'s record of Dec 12.')]),
+      ('c1', 'October', [
+        ('b1', "Start with October. Two AI labs claimed a faster way to solve SAT, a puzzle most experts believed must be very slow. One of not equal's roads starts from that belief.",
+         f"F0.7: OpenAI and Anthropic, preprints of late October, both presented Oct 26: 3-SAT in 2^O(n log log n / √log n), which would refute the Exponential Time Hypothesis (ETH). Most experts believed ETH; it was never proved. The road (F10.13): {og(D['road'])}, the question \"ETH against our target\", with {len(D['road']['deps'])} claims directly under it on the map."),
+        ('b2', "In December, the agents checked where it leads. If SAT is that slow, then P is not NP. But if the labs are right, SAT isn't that slow, and this road is closed.",
+         f"{og(D['step'])}, checked in Lean on Dec 11: ETH implies P ≠ NP. The step is classical (Impagliazzo and Paturi, 2001) and stays true; OpenGoat's own note calls it conditional on ETH, \"which nobody has proved\". If ETH is false, the step says nothing about P vs NP. Not equal has other roads."),
+        ('b3', "Right beside it is a claim that needs the opposite: a faster way to solve SAT. So the same news would close one road, and open another, toward a smaller goal.",
+         f"{og(D['other'])}, open on the map of Dec 12: \"3-SAT in time 2^(eps m) for every eps > 0 puts a language of E with an NP oracle outside linear circuit size\", from Williams (2010), Theorem 6.1, \"premise NOT known to hold\". OpenAI's preprint uses its result as that premise (F0.22). The goal is smaller: it's about a larger class than NP, and small circuits only. On Dec 13 OpenGoat replaced this claim with a longer outline.")]),
+      ('c2', 'November', [
+        ('c1', "In November, the same labs claimed to settle a cousin of P vs NP, about arithmetic. One of not equal's broad questions asks exactly that. If they're right, the answer is yes.",
+         f"F0.10: both labs posted proofs of VP ≠ VNP on Nov 23, checked in Lean; F0.11: no human check was reported. {og(D['alg'])} asks: \"Does the permanent need superpolynomial arithmetic circuits or determinant size (VP versus VNP)?\" It was still open at the pause.")]),
+      ('c3', 'What it moved', [
+        ('d1', "None of this settles P vs NP. But it moved one expert. Scott Aaronson was 97 percent sure of not equal. After October he said 95. After November, 96.",
+         "F2.15, read on his blog, Nov 24, 2026: his confidence in P ≠ NP, \"which I'd lowered from 97% to 95%\" after the October result; after November's, \"I'm now back up to 96%.\" F0.13: VP ≠ VNP isn't known to imply P ≠ NP."),
+        ('d2', f"OpenGoat's agents checked about {k} thousand claims before they paused on December 29th. But more isn't the same as closer.",
+         f"OpenGoat's own total, one point for each of our {len(D['series'])} readings: {n(D['series'][0][1])} on Nov 25, Pacific, and {n(last[1])} at the pause. The total counts every program, and it includes claims that repeat one another."),
+        ('d3', "Experts name milestones on the way. Here are open questions about two of them. We've found none of the milestones reached in the record.",
+         f"Section 6 and F7.11: NEXP not in P/poly, NP not in ACC0, long Frege proofs, and whether MCSP is NP-hard. The two on the map: {og(D['frege'])} (proof complexity) and {og(D['mcsp'])} (the minimum circuit size problem), both still open at the pause. We looked in the titles and summaries of the record's articles, and look again before publishing."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: whose ideas are on this map?", 'Where to find it.')]),
     ], 'marks': [
-        "The field: the tug of war page's own, OpenGoat's record of Dec 12; in the replay, Dec 7 to Dec 12. One mark = one claim; blue = Equal, red = Not equal. Every mark is explained in v9/sources.md.",
-        'The year: one line, January to December, to scale. A tick = an outside result on the day it was posted (late October for SAT, drawn at the end of the month). Amber = the one the voice is on.',
-        "The curve: OpenGoat's own total of checked claims, one dot for each reading we saved; straight lines between them.",
-        'The milestones: four results experts name as steps on the way. Hollow = not in the record.',
-        'Two quotes, with their speakers and dates.',
+        "The field: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Every mark is explained in v9/sources.md.",
+        'The year line: January to December, to scale. A tick = an event on its day. An amber line joins a piece of news to the claim it touches.',
+        'A lit group: a question and the claims directly under it on the map. Amber rings: the claims the voice is on.',
+        "The curve: OpenGoat's own total of checked claims, one dot for each reading we saved, with straight lines between them.",
+        "The three percentages: one person's confidence that P is not NP, in his own words. Not our score, and not a poll.",
     ]}
+
 def d1230(D):   # OpenGoat paused on Dec 29: what it left open, on the field (pipeline/daily_pause.py)
     o, l, c = D['open'], D['left'], D['closed']; O, L = len(o['-1']) + len(o['1']), len(l['-1']) + len(l['1']); w = D['waiting']
     assert (O, L, len(l['-1']), len(l['1'])) == (905, 70, 10, 60) and (len(D['directions']), len(D['puzzle'])) == (17, 20) and D['stop'] == 1798541502 and sum(c.values()) == O - L
@@ -245,7 +247,7 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
          "Its page says \"open\", with no result: read Dec 29 (tour/open_at_pause.csv) and again Dec 30, 12:25am Pacific.")]),
       ('c2', 'The biggest pile', [
         ('d1', f"Not equal's biggest pile is a puzzle. Can fourteen rectangles cover every empty square in this table? It drew at least {about(P['n'])}.",
-         f"The covering puzzle, AG25-COVER-AREA54, top question e69ce9fa40a1 ({task('e69ce9fa40a1')}): {n(P['n'])} new tasks land on the {len(P['claims'])} claims whose saved text names it. At least, because saved texts are cut at 180 characters. The table is the real one, worked out in the scene: 25 points, 30 lines, 150 filled squares."),
+         f"The covering puzzle, AG25-COVER-AREA54, top question e69ce9fa40a1 ({task('e69ce9fa40a1')}): {n(P['n'])} new tasks land on the {len(P['claims'])} claims whose saved text names it. At least, because saved texts are cut at 180 characters. The table is the real one, worked out in the scene: 25 points, 30 lines, 150 filled squares. The claim's own words: 'on the 25 by 30 non-incidence table of the order-five affine plane, show fourteen maximal all-zero rectangles, one or more of them of area exactly 54, never cover every zero entry.' So it is one case of the covering question: the one where a rectangle has area 54."),
         ('d2', f"And {about(new)} tasks went to questions so new, they aren't on this map yet.",
          f"Questions filed straight under a side's main question after our Dec 12 map: {len(E['new'])} of Equal's with {n(sum(E['new']))} tasks, and {n(len(Q['new']))} of Not equal's with {n(sum(Q['new']))}. Their own first tasks are counted in them."),
         ('d3', f"Now compare the sides. Half of equal's new work is for just {E['half_merged']} questions. Not equal's half is for {Q['half_merged']}, even with that whole puzzle counted as one.",
@@ -280,8 +282,8 @@ NOTES = {'d0102': lambda D: {
     'blurb': 'A claim about coloring a ring, refuted because of one missing pair of brackets.',
     'more': f"The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **{len(D['rings'])}** ways to ban two of the colors on rings of three, five and seven dots, and the idea held every time. [Lean](https://lean-lang.org/), the program that checks the proofs, still refuted it in under eight minutes, because it was typed without one pair of brackets. A sister claim about the same rings was proved nine minutes later. At least **{len(D['known'])}** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them.\n\nMost refuted claims aren't slips. **{len(D['same']['pairs'])}** of the map's **{D['white']}** come from one question, asked about {D['same']['cases']} cases and filed both ways each time. One of the two answers had to be false."},
     'd0101': lambda D: {
-    'blurb': 'The year around P vs NP on one line, and the first weeks of OpenGoat\'s record.',
-    'more': f"P vs NP began 2026 unsolved and ends it unsolved. In October, [two half-century-old records fell](https://scottaaronson.blog/?p=10169), and two AI labs claimed a faster way to solve SAT, still far from fast enough to settle the question. In November both claimed a proof that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP; we have found no word that experts have finished checking. OpenGoat's public record began the same week. By its own count it has checked **{n(D['series'][-1][1])}** claims, up from {n(D['series'][0][1])} on November 25. None of the milestones experts name has turned up in its articles so far."}}
+    'blurb': "The year's biggest news, and the claims on our map that it touches.",
+    'more': f"P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. In October, two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/), still far from fast enough to settle the question. One of Not equal's roads, a question with **{len(D['road']['deps'])}** claims directly under it, starts from the belief that no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. We have found no word that experts have finished checking either result.\n\nBy its own count, OpenGoat has checked **{n(D['series'][-1][1])}** claims. We have found none of the milestones experts name among them."}}
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()

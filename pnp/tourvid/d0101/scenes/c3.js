@@ -1,7 +1,23 @@
-import { back, board, go, head, say, mono, fade, C, BAND, SUB } from './lib.js';
-// d1 (voice: "don't agree" 1.9, "one now feels" 2.9, "not far" 4.2, "another" 4.9, "fifty years" 7.1)
-function near(g, s) { const t = s.lt, a = fade(t, 2.7, 3.1), b = fade(t, 4.8, 5.2); back(g); board(g);
-  mono(g, 'SCOTT AARONSON, NOVEMBER 25, 2026', 230, 286, { align: 'left', size: 30, color: C.amber, alpha: a }); say(g, '“I now feel in my bones, for the first time ever,', 230, 344, { align: 'left', size: 42, weight: 700, alpha: a }); say(g, 'that a proof of P ≠ NP is not far.”', 230, 398, { align: 'left', size: 42, weight: 700, alpha: a });
-  mono(g, 'LANCE FORTNOW, 2019', 230, 500, { align: 'left', size: 30, color: C.amber, alpha: b }); say(g, '“It’s a Poisson distribution so I’ll always say', 230, 558, { align: 'left', size: 42, weight: 700, alpha: b }); say(g, '50 years in the future.”', 230, 612, { align: 'left', size: 42, weight: 700, alpha: b });
-  head(g, 'IS AN ANSWER NEAR?', 960, BAND, 112, { alpha: fade(t, 0.2, 0.6) * (1 - fade(t, 7.0, 7.3)) }); head(g, 'EXPERTS DON’T AGREE', 960, BAND, 112, { color: C.amber, alpha: fade(t, 7.4, 7.8) }); }
-export default { id: 'c3', shots: { d1: [near], e1: [go('which ideas get the most work?', 4.7)] } };
+// What it moved: one expert's confidence, OpenGoat's own count, and the milestones nobody has reached.
+import { D, F, C, glow, SMALL, small, far, CA, CM, FREGE, MCSP, GMS, AX, tag, go, ring, leader, floor, top, plate, head, say, mono, fade, seg, clamp, easeInOut, lerp, fmt, NOTRUTH, BAND, SUB } from './lib.js';
+// d1 (voice: "none of this settles" 0.1, "moved one expert" 2.5, "97" 4.7, "October" 7.5, "95" 8.3, "November" 9.7, "96" 10.6)
+const ODDS = [['97%', 'before October', 4.4], ['95%', 'after October’s news', 7.9], ['96%', 'after November’s news', 10.3]];
+function moved(g, s) { const t = s.lt, p = easeInOut(seg(t, 0, 1.5)), cam = F.camMix(CA, SMALL, p); F.draw(g, { cam, a: { ...NOTRUTH, links: lerp(1.4, 0.6, p) }, boost: 1.4 }); floor(g, 1 - p); top(g, 1 - p); if (p > 0.5) g.with(c => { c.globalAlpha *= seg(p, 0.5, 1); small(g); });
+  head(g, 'P VS NP: STILL UNSOLVED', 960, 660, 104, { alpha: fade(t, 1.0, 1.4) * (1 - fade(t, 3.1, 3.4)) }); mono(g, 'SCOTT AARONSON’S CONFIDENCE THAT P ≠ NP', 960, 556, { size: 34, color: C.amber, alpha: fade(t, 3.5, 3.9) });
+  ODDS.forEach(([n, w, at], i) => { const x = 440 + i * 520, a = fade(t, at, at + 0.4); head(g, n, x, 668, 170, { alpha: a }); say(g, w, x, 766, { size: 36, alpha: a }); if (i) { g.line(x - 316, 664, x - 206, 664, { color: '#7b8a84', width: 5, glow: 0, alpha: a }); for (const q of [-1, 1]) g.line(x - 228, 664 + q * 18, x - 204, 664, { color: '#7b8a84', width: 5, glow: 0, alpha: a }); } });
+  say(g, 'one expert, in his own words, November 24. Not a poll, and not a proof', 960, 838, { size: 32, color: C.muted, alpha: fade(t, 4.4, 4.8) }); }
+// d2 (voice: "about 304 thousand" 1.7, "paused" 4.4, "more isn't" 6.4, "closer" 7.7): every reading we saved, straight lines between
+const R = D.series, X0 = 830, X1 = 1690, YB = 716, YT = 546, TOP = 320000, T0 = R[0][0], T1 = Date.UTC(2027, 0, 1, 8) / 1000, px = t => lerp(X0, X1, (t - T0) / (T1 - T0)), py = v => lerp(YB, YT, v / TOP), last = R.at(-1);
+const md = t => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' }).format(t * 1000);
+function count(g, s) { const t = s.lt, xe = lerp(X0, X1, easeInOut(seg(t, 0.3, 3.4))), a = fade(t, 0, 0.4), q = fade(t, 4.2, 4.6); far(g); 
+  head(g, `${fmt(Math.round(last[1] / 1000))},000`, 230, 598, 140, { align: 'left', alpha: fade(t, 1.6, 2.0) }); say(g, 'claims checked, by', 230, 682, { align: 'left', size: 36, alpha: a }); say(g, 'OpenGoat’s own count', 230, 724, { align: 'left', size: 36, alpha: a });
+  for (const v of [0, 100000, 200000, 300000]) { g.line(X0, py(v), X1, py(v), { color: '#33403a', width: 2, glow: 0, alpha: a }); say(g, v ? `${v / 1000}K` : '0', X0 - 18, py(v), { align: 'right', size: 26, color: C.muted, alpha: a }); }
+  g.with(c => { c.beginPath(); c.rect(0, 0, xe + 10, 1080); c.clip(); c.strokeStyle = C.fg; c.lineWidth = 5; c.beginPath(); R.forEach((r, i) => c[i ? 'lineTo' : 'moveTo'](px(r[0]), py(r[1]))); c.stroke(); R.forEach(r => { c.beginPath(); c.arc(px(r[0]), py(r[1]), 6, 0, 7); c.fillStyle = C.fg; c.fill(); }); });
+  for (const x of [T0, Date.UTC(2026, 11, 10, 8) / 1000]) say(g, md(x), px(x), YB + 28, { size: 26, color: C.muted, alpha: a }); g.dot(px(last[0]), py(last[1]), 11, { color: C.amber, glow: 0, alpha: q }); say(g, 'Dec 29: paused', px(last[0]), YB + 28, { size: 28, weight: 700, color: C.amber, alpha: q });
+  head(g, 'MORE ISN’T THE SAME AS CLOSER', 960, 814, 84, { color: C.amber, alpha: fade(t, 6.3, 6.7) }); }
+// d3 (voice: "milestones" 0.8, "open questions" 2.7, "two of them" 4.1, "none" 5.4, "reached" 6.6)
+function miles(g, s) { const t = s.lt, p = easeInOut(seg(t, 0, 1.8)), cam = F.camMix(SMALL, CM, p), q = 1 - seg(p, 0, 0.3); F.draw(g, { cam, lit: p > 0.6 ? GMS : null, dim: 0.34, a: { ...NOTRUTH, links: lerp(0.6, 1.6, p) }, boost: 1.7 }); if (p > 0.6) glow(g, [...GMS], cam, { a: 0.9 * seg(p, 0.6, 1), r: 2.6 }); if (q > 0) g.with(c => { c.globalAlpha *= q; small(g); }); floor(g, seg(p, 0, 0.3)); top(g, seg(p, 0.1, 0.4));
+  const a = fade(t, 2.3, 2.7), b = fade(t, 2.9, 3.3); if (p > 0.95) { const f = ring(g, FREGE, cam, { r: 30, a }), m = ring(g, MCSP, cam, { r: 30, a: b }); leader(g, f, [560, 352], { r: 30, a }); leader(g, m, [1360, 352], { r: 30, a: b }); }
+  tag(g, 500, 396, 'DO SOME FACTS HAVE NO SHORT PROOF?', 'proof complexity, open', { a, align: 'center', size: 46 }); tag(g, 1420, 396, 'IS FINDING SMALL CIRCUITS HARD?', 'the hardness of hardness, open', { a: b, align: 'center', size: 46 });
+  head(g, 'NONE REACHED IN THE RECORD', 960, BAND, 104, { color: C.amber, alpha: fade(t, 5.0, 5.4) }); say(g, 'nor the other two experts name: NEXP outside P/poly, and NP outside ACC0', 960, SUB, { color: C.muted, alpha: fade(t, 5.0, 5.4) }); }
+export default { id: 'c3', shots: { d1: [moved], d2: [count], d3: [miles], e1: [go('whose ideas are on this map?', 4.7)] } };

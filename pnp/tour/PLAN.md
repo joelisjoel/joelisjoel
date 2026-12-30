@@ -112,13 +112,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       (d1230 `c1.js`, `SMALL`). Done: d1230, d1229 (recast as `d1229b`), d1231, and chapter 1. Still to do this way: d0101, d0102, d0103, and chapter 0's next cut (`v0b`).
     - Thu Dec 31: **What happens when an idea is wrong?** One claim, refuted over a missing pair of brackets; then where most white marks come from (`tourvid/d1231/`,
       1:58 + end card, RESEARCH.md F10.12). It uses only the Dec 12 map, so it doesn't wait for midnight. To publish on Thursday: `site_daily.py <site> d1231`.
-    - Fri Jan 1: What did 2026 add up to? (`tourvid/d0101/`). **To recast so the map leads.** The year's news has places on it: open "Direction" claims of Not equal's
-      for VP vs VNP (ecc34277ca1d), proof complexity (1e446bfdea06, the Frege milestone), finding small circuits (da3fc8edc664, the MCSP milestone) and threshold
-      circuits (5469fbf2eeba). Title card: the whole field with two or three of them called out. The year line, the count and the milestones go under a stepped-back field
-      (`SMALL` in `fielddaily.js`), with a leader from each to its mark. Nothing on the map is about 3SUM or shortest paths (checked in the readable titles). Say OpenGoat paused.
-    - Sat Jan 2: **Which ideas get the most work?** Every task settled since Dec 27, boxed by the question it serves (`tourvid/d0102/`,
-      `pipeline/daily_branches.py`, 92 s + end card). To finish, after midnight Friday: `settled_log.py`, `daily_branches.py <log cache> 2027-01-02
-      tourvid/data/d0102.json`, `daily.sh d0102 all`, `site_daily.py`.
+    - Fri Jan 1: **What did 2026 add up to?** The year's news, placed on the map (`tourvid/d0101/`, 1:39 + end card, `pipeline/daily_year.py`, RESEARCH.md F10.13).
+      October's faster SAT method would close one of Not equal's roads and open another; November's VP vs VNP claim would answer an open question. It uses the Dec 12 map and
+      the count at the pause, so it doesn't wait for midnight. **Before publishing: look again for news** on both claims' review, on P vs NP, and on the four milestones, and
+      update "December 30" in `c2.js`. To publish: `site_daily.py <site> d0101`.
+    - Sat Jan 2: **Whose ideas are on this map?** (new; the old "Which ideas get the most work?" told the recast's story, so `d0102` as drafted is dropped.) Claims name their
+      sources, "known: Williams 2010": 2,335 readable ones carry a year, from the 1730s to 2026, 903 of Equal's and 1,432 of Not equal's. Light the field by decade, call out
+      three people by the claims that use their idea, and zoom into each. "At least" counts (statements are cut at 180 characters). Check every match by eye; a name is
+      only ever a published author, never a contributor; names the voice can't source go on screen.
     - Sun Jan 3: How does one lemma get proved? One real mark on the field, from filed to proved (`tourvid/d0103/`, moved from Dec 30; its line on the
       week's count, d1, needs the day's numbers and its rope label new dates).
     - Mon Jan 4: Which new lemma holds up the most? What rests on what, one task page per proved lemma.
@@ -249,6 +250,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 1:27am PT (between iterations).** Done: the recast of Tuesday's daily is live (site PR 118, merged 1:38am as 9b75131b1549, checked on desktop and iPhone 13). Friday's daily is recast so the map leads, rendered and checked (0 fails, 6 warnings, all about pronunciation).
+  New finding, F10.13: the year's two big claims both land on Not equal's side of the map. October's would close one road (it starts from the belief that SAT is very slow) and
+  open another (it needs a faster SAT). Next: the tug page's guided tour, then Saturday's daily (new question). Blocked: nothing.
 - **Dec 30, 1:11am PT (between iterations).** Done: chapter 1's new cut is live (site PR 117). Thursday's daily is finished a day early (`tourvid/d1231/`): it opens on the whole
   tug of war, and its new ending shows that 460 of the map's 604 refuted claims come from one question filed both ways (RESEARCH.md F10.12). It no longer needs the paused log.
   Next: the recast of Tuesday's daily on the site, then the tug page's guided tour, then Friday's daily recast (design above). Blocked: nothing.

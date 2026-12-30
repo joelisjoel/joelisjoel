@@ -21,7 +21,7 @@ Where each line of the narration comes from. Every number is worked out from the
 ## The biggest pile
 
 - **0:51** `d1` Not equal's biggest pile is a puzzle. Can fourteen rectangles cover every empty square in this table? It drew at least 19,000.
-  - The covering puzzle, AG25-COVER-AREA54, top question e69ce9fa40a1 (https://opengoat.com/c/pnp/t/e69ce9fa40a1.json): 19,008 new tasks land on the 60 claims whose saved text names it. At least, because saved texts are cut at 180 characters. The table is the real one, worked out in the scene: 25 points, 30 lines, 150 filled squares.
+  - The covering puzzle, AG25-COVER-AREA54, top question e69ce9fa40a1 (https://opengoat.com/c/pnp/t/e69ce9fa40a1.json): 19,008 new tasks land on the 60 claims whose saved text names it. At least, because saved texts are cut at 180 characters. The table is the real one, worked out in the scene: 25 points, 30 lines, 150 filled squares. The claim's own words: 'on the 25 by 30 non-incidence table of the order-five affine plane, show fourteen maximal all-zero rectangles, one or more of them of area exactly 54, never cover every zero entry.' So it is one case of the covering question: the one where a rectangle has area 54.
 - **1:00** `d2` And 68,000 tasks went to questions so new, they aren't on this map yet.
   - Questions filed straight under a side's main question after our Dec 12 map: 26 of Equal's with 25,987 tasks, and 6,110 of Not equal's with 41,898. Their own first tasks are counted in them.
 - **1:05** `d3` Now compare the sides. Half of equal's new work is for just 2 questions. Not equal's half is for 31, even with that whole puzzle counted as one.
