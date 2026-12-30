@@ -1,0 +1,100 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 1231,
+ "title": "What happens when an idea is wrong?",
+ "day": "Thu, Dec 31, 2026",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "One white mark",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is unsolved, and OpenGoat's AI agents argue both answers, one small claim at a time. White marks are claims shown false. Let's see what happened to this one.",
+     "say": "P versus NP is unsolved, and Open Goat's AI agents argue both answers, one small claim at a time. White marks are claims shown false. Let's see what happened to this one."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "The idea",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It's about coloring a ring. You have three colors, and neighbors can't match. And at each dot, one color is banned: green or white."
+    },
+    {
+     "id": "b2",
+     "text": "Ban green everywhere, and two colors are left. Go around three dots, and two neighbors clash. But mix the bans, and it works. That's the claim, for any odd ring."
+    },
+    {
+     "id": "b3",
+     "text": "We tried every way to ban green or white on rings of three, five and seven dots. All 168 fit the claim. The idea looks right.",
+     "say": "We tried every way to ban green or white on rings of three, five and seven dots. All one hundred sixty-eight fit the claim. The idea looks right.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The slip",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But in under eight minutes, it was refuted, because of how it was typed. Here is what it meant. And here is what it says, with one pair of brackets missing."
+    },
+    {
+     "id": "c2",
+     "text": "So Lean, the program that checks the proofs, read it another way. Now try banning violet everywhere. The rule only speaks about green and white, and in logic, a rule that never applies counts as true."
+    },
+    {
+     "id": "c3",
+     "text": "But the bans aren't mixed. One side is true, the other is false, and they had to match. One case is enough. The claim is out.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "What happens next",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "It happens to famous results, too. At least 13 refuted claims on our map restate published ones. Even a marriage theorem from 1935 failed as typed: it forgot the case with nobody to marry.",
+     "say": "It happens to famous results, too. At least thirteen refuted claims on our map restate published ones. Even a marriage theorem from nineteen thirty-five failed as typed: it forgot the case with nobody to marry."
+    },
+    {
+     "id": "d2",
+     "text": "Nine minutes later, a sister claim about the same rings was proved. Soon after midnight, the question behind them both had an answer."
+    },
+    {
+     "id": "d3",
+     "text": "And most white marks aren't slips at all. 460 of the 604 come from one small question, asked case by case. The agents filed both answers every time, so one of the two had to be false.",
+     "say": "And most white marks aren't slips at all. four hundred sixty of the six hundred four come from one small question, asked case by case. The agents filed both answers every time, so one of the two had to be false."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what did 2026 add up to?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: what did twenty twenty-six add up to?"
+    }
+   ]
+  }
+ ]
+}

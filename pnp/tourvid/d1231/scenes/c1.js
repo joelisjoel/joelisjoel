@@ -1,6 +1,6 @@
 // The idea: coloring a ring with one color banned at each dot.
-import { D, F, C, U, NEAR, PX, PW, INK, LET, NAME, panel, dot, banned, ring3, spot, works, ring, floor, head, say, mono, fade, seg, easeOut, easeInOut, lerp, fmt, NOTRUTH, BAND, SUB } from './lib.js';
-export const near = g => { F.draw(g, { cam: NEAR, a: { ...NOTRUTH, links: 0.4, all: 0.6 }, boost: 1.4 }); floor(g); const [x, y] = F.at(U, NEAR); g.line(x + 40, y, PX, y, { color: C.amber, width: 3, glow: 0 }); ring(g, U, NEAR, { r: 40 }); };
+import { top, D, F, C, U, NEAR, PX, PW, INK, LET, NAME, panel, dot, banned, ring3, spot, works, ring, floor, head, say, mono, fade, seg, easeOut, easeInOut, lerp, fmt, NOTRUTH, BAND, SUB } from './lib.js';
+export const near = g => { F.draw(g, { cam: NEAR, a: { ...NOTRUTH, links: 0.4, all: 0.6 }, boost: 1.4 }); floor(g); top(g); const [x, y] = F.at(U, NEAR); g.line(x + 40, y, PX, y, { color: C.amber, width: 3, glow: 0 }); ring(g, U, NEAR, { r: 40 }); };
 const CX = PX + 300, CY = 506, R = 112, X2 = PX + 620;
 const key = (g, y, a, only = [0, 1, 2]) => only.forEach((c, i) => { dot(g, X2 + 26, y + i * 74, 26, c, a); say(g, NAME[c], X2 + 72, y + 2 + i * 74, { align: 'left', size: 40, weight: 700, alpha: a }); });
 // b1 (voice: "ring" 1.2, "three colors" 2.0, "neighbors" 3.0, "one color is banned" 5.3, "green or white" 6.5)

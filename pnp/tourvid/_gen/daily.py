@@ -92,7 +92,7 @@ def d0103(D):   # the daily follows one real mark on the tug of war field (DAWG 
 def d1231(D):   # one refuted claim whose idea is right: a missing pair of brackets (pipeline/daily_slip.py)
     import datetime
     from zoneinfo import ZoneInfo
-    C, B, Q, H, W2 = D['claim'], D['sister'], D['question'], D['hall'], D['how']; clock = lambda x: datetime.datetime.fromtimestamp(x, ZoneInfo('America/Los_Angeles')).strftime('%b %-d, %-I:%M:%S%p').replace('AM', 'am').replace('PM', 'pm')
+    C, B, Q, H, P = D['claim'], D['sister'], D['question'], D['hall'], len(D['same']['pairs']); clock = lambda x: datetime.datetime.fromtimestamp(x, ZoneInfo('America/Los_Angeles')).strftime('%b %-d, %-I:%M:%S%p').replace('AM', 'am').replace('PM', 'pm')
     k = len(D['known']); assert k == 13 and len(D['rings']) == 168 and 7 < (C['settled'] - C['filed']) / 60 < 8 and round((B['settled'] - C['settled']) / 60) == 9 and clock(Q['closed']).startswith('Dec 12, 12:15')
     return {'title': 'What happens when an idea is wrong?', 'day': 'Thu, Dec 31, 2026', 'hold': ['b3', 'c3'], 'chapters': [
       ('c0', 'One white mark', [None,
@@ -106,7 +106,7 @@ def d1231(D):   # one refuted claim whose idea is right: a missing pair of brack
         ('b3', f"We tried every way to ban green or white on rings of three, five and seven dots. All {len(D['rings'])} fit the claim. The idea looks right.",
          f"Tried in full by pipeline/daily_slip.py: 2^3 + 2^5 + 2^7 = 168 patterns; 162 can be colored, and the 6 that can't are the ones with every ban the same. This checks three sizes, not every ring.")]),
       ('c2', 'The slip', [
-        ('c1', "But less than eight minutes after it was filed, it was refuted. Because of how it was typed. Here is what it meant. And here is what it says, with one pair of brackets missing.",
+        ('c1', "But in under eight minutes, it was refuted, because of how it was typed. Here is what it meant. And here is what it says, with one pair of brackets missing.",
          f"Filed {clock(C['filed'])}, refuted {clock(C['settled'])}, Pacific: {(C['settled'] - C['filed']) / 60:.1f} minutes. The formal statement, in Lean: \"{C['lean']}\" In Lean, an arrow binds tighter than \"if and only if\", so \"A → B ↔ M\" is read as \"(A → B) ↔ M\"."),
         ('c2', "So Lean, the program that checks the proofs, read it another way. Now try banning violet everywhere. The rule only speaks about green and white, and in logic, a rule that never applies counts as true.",
          "Lean's grouping, tried on every pattern of three bans on rings of 3, 5 and 7 dots (2,457 in all): it fails on exactly one pattern of each size, violet everywhere. An implication with a false premise is true."),
@@ -115,10 +115,10 @@ def d1231(D):   # one refuted claim whose idea is right: a missing pair of brack
       ('c3', 'What happens next', [
         ('d1', f"It happens to famous results, too. At least {k} refuted claims on our map restate published ones. Even a marriage theorem from 1935 failed as typed: it forgot the case with nobody to marry.",
          f"Refuted claims of the Dec 12 field whose own descriptions name the published result they restate, read one by one: {', '.join(i for i, _, _ in D['known'])}. Philip Hall's theorem is task {H['id']} ({task(H['id'])}): \"{H['plain']}\" Tried in full for up to three people and two partners: as typed it fails only when there are people and no partners at all, because it still asks for a partner's name for each."),
-        ('d2', "And the question behind our claim went on. Nine minutes later, a sister claim about the same rings was proved. Soon after midnight, the question had an answer.",
+        ('d2', "Nine minutes later, a sister claim about the same rings was proved. Soon after midnight, the question behind them both had an answer.",
          f"Both claims were filed under task {Q['id']} ({task(Q['id'])}). Sister claim {B['id']} ({task(B['id'])}), proved {clock(B['settled'])}: \"{B['plain']}\" The question was closed {clock(Q['closed'])}: \"{Q['line']}\""),
-        ('d3', f"Since Sunday, OpenGoat has proved about {about(W2['proof'])} claims, and refuted about {about(W2['refutation'])}. A refuted claim isn't wasted. It shows which sentence to fix.",
-         f"Counted by this project from {LOG}: {n(W2['proof'])} tasks settled by a proof and {n(W2['refutation'])} by a refutation, in all three programs, from midnight Dec 27 to midnight Dec 31, Pacific (pipeline/settled_log.py)."),
+        ('d3', f"And most white marks aren't slips at all. {P} of the {D['white']} come from one small question, asked case by case. The agents filed both answers every time, so one of the two had to be false.",
+         f"On the Dec 12 field {D['white']} claims are refuted, both sides together. {P} of them, all on Equal's side, answer one question: is a relation exactly the 0/1 points of its hull modulo a number? It was asked about {D['same']['cases']} cases, and every case was filed both ways, as \"exactly\" and as \"not exactly\". Each of the {P} pairs that were worked through gave one claim proved and one refuted (all of their pages read: pipeline/build_counts.py, tour/RESEARCH.md F10.10)."),
         ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what did 2026 add up to?", 'Where to find it.')]),
     ], 'marks': [
         "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal, white = shown false. The amber ring marks the claim this video follows. Every mark is explained in v9/sources.md.",
@@ -127,7 +127,8 @@ def d1231(D):   # one refuted claim whose idea is right: a missing pair of brack
         'The brackets: amber = the pair that was missing, and the pair Lean puts in its place.',
         'Lit marks (d1): the 13 refuted claims that restate a published result.',
         'Lines (d2): from the question to the claims filed under it. Times are the tasks\' own, Pacific.',
-        'Two bars: one length scale, tasks settled by a proof and by a refutation since Sunday.',
+        'Lit marks (d3): every refuted claim on the map, then the ones from the question filed both ways. The two framed marks are one pair, the statement on the card and its opposite, in their own places in the stands. The card uses their own words.',
+        'The title card: amber = the claim this video follows, and the block of white marks that come from the question filed both ways.',
     ]}
 def d0101(D):   # the year around P vs NP, and OpenGoat's first weeks (pipeline/daily_year.py)
     first, last = D['series'][0], D['series'][-1]; k = round(last[1] / 1000); assert 290 < k < 340 and D['events'][2][0] == '2026-11-22'
@@ -277,7 +278,7 @@ NOTES = {'d0102': lambda D: {
     'more': f"The lemma: count the switches that are on, and flipping any one of them turns odd into even, or even into odd. It was filed on the morning of December 11, put back twice, and proved 22 minutes after filing, with a program called [Lean](https://lean-lang.org/) checking every step. It joins **{len(D['question']['deps']) - 1}** other proved lemmas under one open question on Not equal's side. The fact was known mathematics, and it has a consequence you can count: with two layers of gates, seven switches need **{D['gates'][6]}** gates, and sixty need more than half a quintillion."},
     'd1231': lambda D: {
     'blurb': 'A claim about coloring a ring, refuted because of one missing pair of brackets.',
-    'more': f"The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **{len(D['rings'])}** ways to ban two of the colors on rings of three, five and seven dots, and the idea held every time. [Lean](https://lean-lang.org/), the program that checks the proofs, still refuted it in under eight minutes, because it was typed without one pair of brackets. A sister claim about the same rings was proved nine minutes later. At least **{len(D['known'])}** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them."},
+    'more': f"The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **{len(D['rings'])}** ways to ban two of the colors on rings of three, five and seven dots, and the idea held every time. [Lean](https://lean-lang.org/), the program that checks the proofs, still refuted it in under eight minutes, because it was typed without one pair of brackets. A sister claim about the same rings was proved nine minutes later. At least **{len(D['known'])}** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them.\n\nMost refuted claims aren't slips. **{len(D['same']['pairs'])}** of the map's **{D['white']}** come from one question, asked about {D['same']['cases']} cases and filed both ways each time. One of the two answers had to be false."},
     'd0101': lambda D: {
     'blurb': 'The year around P vs NP on one line, and the first weeks of OpenGoat\'s record.',
     'more': f"P vs NP began 2026 unsolved and ends it unsolved. In October, [two half-century-old records fell](https://scottaaronson.blog/?p=10169), and two AI labs claimed a faster way to solve SAT, still far from fast enough to settle the question. In November both claimed a proof that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP; we have found no word that experts have finished checking. OpenGoat's public record began the same week. By its own count it has checked **{n(D['series'][-1][1])}** claims, up from {n(D['series'][0][1])} on November 25. None of the milestones experts name has turned up in its articles so far."}}

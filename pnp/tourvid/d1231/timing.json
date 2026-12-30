@@ -1,0 +1,125 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "One white mark",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is unsolved, and OpenGoat's AI agents argue both answers, one small claim at a time. White marks are claims shown false. Let's see what happened to this one.",
+     "start": 5.0,
+     "speech": 11.008,
+     "dur": 11.5
+    }
+   ],
+   "dur": 16.5
+  },
+  {
+   "id": "c1",
+   "title": "The idea",
+   "start": 16.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It's about coloring a ring. You have three colors, and neighbors can't match. And at each dot, one color is banned: green or white.",
+     "start": 16.5,
+     "speech": 7.338666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "b2",
+     "text": "Ban green everywhere, and two colors are left. Go around three dots, and two neighbors clash. But mix the bans, and it works. That's the claim, for any odd ring.",
+     "start": 24.5,
+     "speech": 8.96,
+     "dur": 9.5
+    },
+    {
+     "id": "b3",
+     "text": "We tried every way to ban green or white on rings of three, five and seven dots. All 168 fit the claim. The idea looks right.",
+     "start": 34.0,
+     "speech": 8.853333333333333,
+     "dur": 11.0
+    }
+   ],
+   "dur": 28.5
+  },
+  {
+   "id": "c2",
+   "title": "The slip",
+   "start": 45.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "But in under eight minutes, it was refuted, because of how it was typed. Here is what it meant. And here is what it says, with one pair of brackets missing.",
+     "start": 45.0,
+     "speech": 8.085333333333333,
+     "dur": 8.5
+    },
+    {
+     "id": "c2",
+     "text": "So Lean, the program that checks the proofs, read it another way. Now try banning violet everywhere. The rule only speaks about green and white, and in logic, a rule that never applies counts as true.",
+     "start": 53.5,
+     "speech": 11.541333333333334,
+     "dur": 12.0
+    },
+    {
+     "id": "c3",
+     "text": "But the bans aren't mixed. One side is true, the other is false, and they had to match. One case is enough. The claim is out.",
+     "start": 65.5,
+     "speech": 7.168,
+     "dur": 9.0
+    }
+   ],
+   "dur": 29.5
+  },
+  {
+   "id": "c3",
+   "title": "What happens next",
+   "start": 74.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "It happens to famous results, too. At least 13 refuted claims on our map restate published ones. Even a marriage theorem from 1935 failed as typed: it forgot the case with nobody to marry.",
+     "start": 74.5,
+     "speech": 12.394666666666666,
+     "dur": 13.0
+    },
+    {
+     "id": "d2",
+     "text": "Nine minutes later, a sister claim about the same rings was proved. Soon after midnight, the question behind them both had an answer.",
+     "start": 87.5,
+     "speech": 7.808,
+     "dur": 8.5
+    },
+    {
+     "id": "d3",
+     "text": "And most white marks aren't slips at all. 460 of the 604 come from one small question, asked case by case. The agents filed both answers every time, so one of the two had to be false.",
+     "start": 96.0,
+     "speech": 12.352,
+     "dur": 13.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what did 2026 add up to?",
+     "start": 109.0,
+     "speech": 7.850666666666666,
+     "dur": 8.5
+    }
+   ],
+   "dur": 43.0
+  }
+ ],
+ "total": 117.5,
+ "hold": 6.0
+}

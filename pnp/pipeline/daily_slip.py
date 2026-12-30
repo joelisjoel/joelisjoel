@@ -1,12 +1,11 @@
 # One refuted claim, and why: tourvid/data/<day>.json for the daily of Dec 31.
-# Usage: daily_slip.py <folder with the saved task pages> <site's projects/pnp/tug folder> <up to, YYYY-MM-DD, midnight Pacific> <out.json> [--draft]
+# Usage: daily_slip.py <folder with the saved task pages> <site's projects/pnp/tug folder> <the video's date, YYYY-MM-DD> <out.json>
 # Kept: ids, each task's own one-line description, the formal statement, what happened when, places on the field. Never who: names in the
-# pages are not read. --draft takes the settled log as it stands, for previews before the day closes.
-import csv, datetime, itertools, json, os, sys
+# pages are not read. Everything is on the map of Dec 12, so nothing waits for the day to close.
+import datetime, itertools, json, os, sys
 from zoneinfo import ZoneInfo
-draft = '--draft' in sys.argv; W, TUG, DAY, OUT = [a for a in sys.argv[1:] if a != '--draft']
-HERE = os.path.dirname(os.path.abspath(__file__)); PT = ZoneInfo('America/Los_Angeles'); START = 1798358400   # Dec 27, 2026, 00:00 PST
-end = int(datetime.datetime.fromisoformat(DAY).replace(tzinfo=PT).timestamp())
+W, TUG, DAY, OUT = sys.argv[1:]
+HERE = os.path.dirname(os.path.abspath(__file__)); PT = ZoneInfo('America/Los_Angeles')
 CLAIM, SISTER, QUESTION, HALL = '036e8472afd6', '37865ddd8e0d', '8c4575600fe8', '67f28b324449'
 R = json.load(open(f'{TUG}/tug_v2.json')); cats = R['cats']
 def at(i):
@@ -49,10 +48,13 @@ KNOWN = ['2f9d6c5340a1', '67f28b324449', '40dea0ac756d', 'a392a67baa0e', 'f41f90
          'ff8d70742d05', '2279c7768a7f', 'aef732d8c1ea', 'b65ccd9a4298', '15105666610f', '01c0625b58bc', '9361a541f527']
 known = [at(i) for i in KNOWN]; assert all(c == 'refuted' for _, _, c in known)
 
-log = list(csv.reader(open(f'{HERE}/../snapshots/settled_log.csv')))[1:]; last = max(int(r[1]) for r in log)
-if last < end - 900 and not draft: sys.exit(f'STOP: the settled log ends {datetime.datetime.fromtimestamp(last, PT):%b %d %H:%M}, before midnight {DAY}')
-new = [r for r in log if START <= int(r[1]) < end]; rope = {s: sum(r[2] == s for r in new) for s in ('eq', 'ne')}; how = {h: sum(r[3] == h for r in new) for h in ('proof', 'refutation', 'answer')}
-json.dump({'day': DAY, 'from': START, 'to': end, 'draft': draft, 'rope': rope, 'how': how, 'record': R['generated_at'], 'claim': C, 'sister': B, 'question': Q, 'hall': H,
-           'rings': rings, 'cases': cases, 'typed_fails': typed, 'known': [[i, s, k] for i, (s, k, _) in zip(KNOWN, known)]}, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+# The map's white marks: every refuted claim on the field, and the ones that come from a single question filed both ways, case by case (RESEARCH.md F10.10;
+# build_counts.py read every page of it, and stops unless each pair that was worked through gave one proved and one refuted).
+SAME = json.load(open(f'{HERE}/../tourvid/data/counts_1212.json'))['same']; E = R['sides']['-1']['rows']; cat = lambda k: cats[E[k][0]]; pairs = []
+for case in SAME['cases']:
+    done = [[k for k in ks if cat(k) != 'withdrawn'] for ks in case[3:]]; assert case[3] and case[4] and len(done[0]) == len(done[1]) and all({cat(a), cat(b)} == {'stands', 'refuted'} for a, b in zip(*done)); pairs += [[*case[:3], a, b] for a, b in zip(*done)]
+white = sum(cats[r[0]] == 'refuted' for s in ('-1', '1') for r in R['sides'][s]['rows']); assert len(pairs) == SAME['proved'] == SAME['refuted'] and not {k for p in pairs for k in p[3:]} & {k for s, k, _ in known + [at(CLAIM)] if s == '-1'}
+json.dump({'day': DAY, 'record': R['generated_at'], 'claim': C, 'sister': B, 'question': Q, 'hall': H, 'rings': rings, 'cases': cases, 'typed_fails': typed, 'known': [[i, s, k] for i, (s, k, _) in zip(KNOWN, known)],
+           'white': white, 'same': {'cases': len(SAME['cases']), 'pairs': pairs}}, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))   # a pair: the case's three numbers, then the claim that says yes and the one that says no
 t = lambda x: datetime.datetime.fromtimestamp(x, PT).strftime('%b %d %H:%M:%S')
-print('draft' if draft else '', rope, how, '| filed', t(C['filed']), 'refuted', t(C['settled']), 'sister', t(B['settled']), 'question closed', t(Q['closed']), '| rows', C['k'], B['k'], Q['k'], Q['cat'])
+print(white, 'refuted on the map,', len(pairs), 'of them from one question,', len(SAME['cases']), 'cases | filed', t(C['filed']), 'refuted', t(C['settled']), 'sister', t(B['settled']), 'question closed', t(Q['closed']), '| rows', C['k'], B['k'], Q['k'], Q['cat'])

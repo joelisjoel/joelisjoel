@@ -29,17 +29,14 @@ if '\n          - id: daily\n' not in item:
             videos:
             more: ""
             source:
-              - repo: joelisjoel/joelisjoel
-                commit: ""
-                path: ""
-                note: the source of every line
 ''', 1)
 a = item.index('\n          - id: daily\n'); b = item.index('\n          - id: ', a + 5); blk = item[a:b]
 blk = re.sub(r'\n            dates: .*', f'\n            dates: {nice}', blk, count=1)
 blk = re.sub(r'\n            blurb: .*', lambda m: f'\n            blurb: {q(said + " " + note["blurb"])}', blk, count=1)
 blk = blk.replace('\n            videos:\n', f'\n            videos:\n              - file: /projects/pnp/videos/pnp-{day}.mp4\n                date: {nice}\n                note: {q(f"{said} {mins}.")}\n                share: false\n', 1)
 blk = re.sub(r'\n            more: .*', lambda m: f'\n            more: {q(note["more"])}', blk, count=1)
-blk = re.sub(r'\n                commit: .*\n                path: .*', f'\n                commit: {sha}\n                path: pnp/tourvid/{v}/sources.md', blk, count=1)
+blk = re.sub(r'\n                note: the source of every line(?=\n|$)', '\n                note: every line of an earlier day', blk)   # each day keeps its own sources; the newest comes first
+blk = blk.replace('\n            source:\n', f'\n            source:\n              - repo: joelisjoel/joelisjoel\n                commit: {sha}\n                path: pnp/tourvid/{v}/sources.md\n                note: {q(f"every line of {short}")}\n', 1)
 item = item[:a] + blk + item[b:]
 item = re.sub(r'(\n        updated: )\d{4}-\d\d-\d\d', r'\g<1>' + day, item, count=1); n = item.count('\n          - id: ')
 item = re.sub(r'(\n        meta: Visualization · )\d+ versions', rf'\g<1>{n} versions', item, count=1); t = t[:i] + item + t[j:]

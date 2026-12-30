@@ -6,15 +6,15 @@ const hhmm = x => new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Ange
 // One line of the statement, drawn piece by piece so the brackets can carry the amber
 function line(g, parts, x, y, a, size = 46) { let q = x; for (const [str, c = C.fg, w = 700] of parts) { say(g, str, q, y, { align: 'left', size, weight: w, color: c, alpha: a }); q += g.measure(str, { size, font: 'sans', weight: w }); } return q; }
 const A = C.amber, RULE = 'if bans are green or white', DO = 'it can be colored', MIX = 'the bans are mixed';
-// c1 (voice: "less than eight minutes" 0.3, "refuted" 2.7, "how it was typed" 3.8, "what it meant" 5.3, "what it says" 6.6, "one pair of brackets" 7.7)
+// c1 (voice: "under eight minutes" 0.4, "refuted" 1.8, "how it was typed" 3.0, "what it meant" 4.4, "what it says" 5.7, "one pair of brackets" 6.7)
 function typed(g, s) {
-  const t = s.lt, one = 1 - fade(t, 4.6, 4.9), m = fade(t, 4.9, 5.3), w = fade(t, 6.4, 6.8), b = fade(t, 7.7, 8.0); near(g); panel(g);
-  if (one > 0) { mono(g, 'OPENGOAT’S RECORD', X, 246, { align: 'left', size: 32, color: A, alpha: one }); say(g, `filed ${hhmm(D.claim.filed)}`, X, 356, { align: 'left', size: 50, weight: 700, alpha: one }); say(g, `refuted ${hhmm(D.claim.settled)}`, X, 436, { align: 'left', size: 50, weight: 700, alpha: one * fade(t, 2.5, 2.9) }); say(g, 'Pacific time', X, 506, { align: 'left', size: 34, color: C.muted, alpha: one }); }
+  const t = s.lt, one = 1 - fade(t, 3.7, 4.0), m = fade(t, 4.0, 4.4), w = fade(t, 5.4, 5.8), b = fade(t, 6.6, 6.9); near(g); panel(g);
+  if (one > 0) { mono(g, 'OPENGOAT’S RECORD', X, 246, { align: 'left', size: 32, color: A, alpha: one }); say(g, `filed ${hhmm(D.claim.filed)}`, X, 356, { align: 'left', size: 50, weight: 700, alpha: one }); say(g, `refuted ${hhmm(D.claim.settled)}`, X, 436, { align: 'left', size: 50, weight: 700, alpha: one * fade(t, 1.6, 2.0) }); say(g, 'Pacific time', X, 506, { align: 'left', size: 34, color: C.muted, alpha: one }); }
   mono(g, 'WHAT IT MEANT', X, 250, { align: 'left', size: 32, color: A, alpha: m });
   line(g, [[RULE + ', then']], X, 312, m, 44); line(g, [['( ', A], [DO + ' exactly when ' + MIX], [' )', A]], X, 372, m, 40);
   mono(g, 'WHAT IT SAYS', X, 478, { align: 'left', size: 32, color: A, alpha: w });
   line(g, [[RULE + ', then']], X, 540, w, 44); line(g, [['   ' + DO + ' exactly when ' + MIX]], X, 600, w, 40);
-  head(g, 'REFUTED IN UNDER 8 MINUTES', 960, BAND, 104, { alpha: fade(t, 2.5, 2.9) * one }); head(g, 'ONE PAIR OF BRACKETS IS MISSING', 960, BAND, 104, { color: A, alpha: b }); say(g, 'our plain words for the formal statement', 960, SUB, { color: C.muted, alpha: m });
+  head(g, 'REFUTED IN UNDER 8 MINUTES', 960, BAND, 104, { alpha: fade(t, 1.6, 2.0) * one }); head(g, 'ONE PAIR OF BRACKETS IS MISSING', 960, BAND, 104, { color: A, alpha: b }); say(g, 'our plain words for the formal statement', 960, SUB, { color: C.muted, alpha: m });
 }
 // How Lean groups it: two halves that must match. Each half gets its value when the voice reaches it
 const VX = PX + 190, VY = 566, Y1 = 316, Y2 = 432;

@@ -783,6 +783,10 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - 67,885 tasks are for questions not on the field: 26 of Equal's (25,987 tasks), 6,110 of Not equal's (41,898).
   - Both are open on their own pages, Dec 30, 12:25am Pacific. This says where the agents looked, not who is right. 21 tasks are left out because the climb and OpenGoat's last map disagree on their side.
 
+- F10.12 Where the white marks come from (`pipeline/daily_slip.py`, `tourvid/data/d1231.json`). 604 claims on the Dec 12 field are refuted, 521 of Equal's and 83 of Not equal's.
+  **460 of them (76%) are one half of a pair**: F10.10's repeated question, filed as "exactly" and as "not exactly" for every case, so one of the two had to be false. The other half, 460 claims, is proved.
+  The build checks each pair claim by claim. So the number of refuted claims says little about how often an idea fails, and the two sides aren't compared by it.
+
 ## Numbers the page computes
 
 From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), worked out in `pipeline/site_tour.py`:

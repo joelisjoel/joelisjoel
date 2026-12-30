@@ -12,6 +12,7 @@ export const mono = (g, s, x, y, o = {}) => g.text(s, x, y, { size: 28, font: 'm
 export const fit = (g, s, size, w) => Math.min(size, size * w / g.measure(s, { size, font: 'title', weight: 700 }));   // the largest size up to `size` that keeps s within w
 export const plate = (g, x, y, w, h, { a = 1, edge = null, fill = 'rgba(9,12,11,0.92)' } = {}) => { if (a > 0) g.with(c => { c.globalAlpha = a; c.fillStyle = fill; c.fillRect(x, y, w, h); if (edge) { c.fillStyle = edge; c.fillRect(x, y, 6, h); } }); };
 export const floor = (g, a = 1) => plate(g, 0, CUT, W, H - CUT, { fill: C.bg, a });   // under a zoomed field
+export const top = (g, a = 1) => plate(g, 0, 0, W, 100, { fill: C.bg, a });   // over a zoomed field, so its marks don't run behind the corner stamp
 export function sides(g, a = 1, { y = 150, eq = 1, ne = 1 } = {}) { head(g, 'P = NP', 480, y, 62, { color: C.eq, alpha: a * eq }); head(g, 'P ≠ NP', 1440, y, 62, { color: C.neq, alpha: a * ne }); }
 export function ring(g, u, cam, { r = 26, a = 1, width = 5, color = C.amber } = {}) { const [x, y] = F.at(u, cam); if (a > 0) g.with(c => { c.globalAlpha = a; c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); }); return [x, y]; }
 // Claims picked out in full light, each the same size; where they crowd, the light adds up. Dots on the field, squares in the stands, as on the page.
@@ -39,3 +40,5 @@ export const closing = (next, when, big = 'EXPLORE EVERY LINE') => (g, s) => { c
   F.draw(g, { a: { ...NOTRUTH, links: 1.6 }, boost: 1.4, ropeAlpha: 1 }); sides(g);
   head(g, big, 960, BAND - 4, 104, { alpha: a }); if (q > 0) head(g, T, 960, BAND - 4, fit(g, T, 100, 1640), { alpha: q });
   mono(g, 'joelisjoel.org/pnp', 960, SUB, { size: 46, color: C.amber, alpha: fade(t, 1.4, 1.8) }); };
+// A camera on its way from one view to another that keeps a point [x, y] of the field in sight: the point crosses the screen in a straight line
+export const zoomTo = (from, to, k, [x, y]) => { const z = Math.exp(lerp(Math.log(from.z), Math.log(to.z), k)), on = c => [(x - c.x) * c.z, (y - c.y) * c.z], a = on(from), b = on(to); return { x: x - lerp(a[0], b[0], k) / z, y: y - lerp(a[1], b[1], k) / z, z }; };

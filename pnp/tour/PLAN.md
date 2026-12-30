@@ -109,9 +109,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       log hasn't moved, `daily_pause.py` without `--draft`, `daily.sh d1230 all`, `site_daily.py`. If it has moved, rewrite b1, b2 and the title first.
     - **From Dec 30 on, every daily opens on the whole tug of war** (at Joel's request): the full field at full brightness on frame one, with one to three things
       called out (`callout()` in `tourvid/src/fieldkit.js`), then a zoom into each. A chart never covers the field: the camera steps back and the chart goes under it
-      (d1230 `c1.js`, `SMALL`). Still to do this way: d1229 (recast, below), d1231, d0101, d0102, d0103.
-    - Thu Dec 31: What happens when an idea is wrong? Every step shown false since Dec 13, by side.
-    - Fri Jan 1: What did 2026 add up to? The whole log since Nov 22, day by day.
+      (d1230 `c1.js`, `SMALL`). Done: d1230, d1229 (recast as `d1229b`), d1231, and chapter 1. Still to do this way: d0101, d0102, d0103, and chapter 0's next cut (`v0b`).
+    - Thu Dec 31: **What happens when an idea is wrong?** One claim, refuted over a missing pair of brackets; then where most white marks come from (`tourvid/d1231/`,
+      1:58 + end card, RESEARCH.md F10.12). It uses only the Dec 12 map, so it doesn't wait for midnight. To publish on Thursday: `site_daily.py <site> d1231`.
+    - Fri Jan 1: What did 2026 add up to? (`tourvid/d0101/`). **To recast so the map leads.** The year's news has places on it: open "Direction" claims of Not equal's
+      for VP vs VNP (ecc34277ca1d), proof complexity (1e446bfdea06, the Frege milestone), finding small circuits (da3fc8edc664, the MCSP milestone) and threshold
+      circuits (5469fbf2eeba). Title card: the whole field with two or three of them called out. The year line, the count and the milestones go under a stepped-back field
+      (`SMALL` in `fielddaily.js`), with a leader from each to its mark. Nothing on the map is about 3SUM or shortest paths (checked in the readable titles). Say OpenGoat paused.
     - Sat Jan 2: **Which ideas get the most work?** Every task settled since Dec 27, boxed by the question it serves (`tourvid/d0102/`,
       `pipeline/daily_branches.py`, 92 s + end card). To finish, after midnight Friday: `settled_log.py`, `daily_branches.py <log cache> 2027-01-02
       tourvid/data/d0102.json`, `daily.sh d0102 all`, `site_daily.py`.
@@ -245,6 +249,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 1:11am PT (between iterations).** Done: chapter 1's new cut is live (site PR 117). Thursday's daily is finished a day early (`tourvid/d1231/`): it opens on the whole
+  tug of war, and its new ending shows that 460 of the map's 604 refuted claims come from one question filed both ways (RESEARCH.md F10.12). It no longer needs the paused log.
+  Next: the recast of Tuesday's daily on the site, then the tug page's guided tour, then Friday's daily recast (design above). Blocked: nothing.
+  Chapter 1, notes for its next cut (none blocking): a source of its own for 1975 (Pratt); say in the sources that "sure" means no coin flips (Adleman and Huang, 1992, were
+  never wrong and fast on average); "like the hardest puzzles in one way"; names on screen for Pratt and for Agrawal, Kayal and Saxena; `tour.js`'s comment.
 - **Dec 30, 12:43am PT (between iterations).** Done: Wednesday's daily is live (site PR 112), opening on the whole tug of war with two callouts. Tuesday's daily is recast the same way
   (`tourvid/d1229b/`, 1:38): where the 195,000 tasks added Dec 13 to 28 land on the map (RESEARCH.md F10.11). Chapter 1's title card now calls out its two groups of claims, primes and coloring.
   Next: chapter 1 on the site, then the recast in place of `pnp-2026-12-29.mp4`, then the tug page's guided tour, then Thursday's daily with the same opening. Blocked: nothing.

@@ -1,0 +1,128 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP is unsolved, and OpenGoat's AI agents argue both answers, one small claim at a time."
+  },
+  {
+   "at": 6.77,
+   "text": "White marks are claims shown false. Let's see what happened to this one."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "It's about coloring a ring. You have three colors, and neighbors can't match."
+  },
+  {
+   "at": 3.85,
+   "text": "And at each dot, one color is banned: green or white."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Ban green everywhere, and two colors are left."
+  },
+  {
+   "at": 2.44,
+   "text": "Go around three dots, and two neighbors clash. But mix the bans, and it works."
+  },
+  {
+   "at": 6.58,
+   "text": "That's the claim, for any odd ring."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "We tried every way to ban green or white on rings of three, five and seven dots."
+  },
+  {
+   "at": 4.95,
+   "text": "All 168 fit the claim. The idea looks right."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "But in under eight minutes, it was refuted, because of how it was typed."
+  },
+  {
+   "at": 3.48,
+   "text": "Here is what it meant. And here is what it says, with one pair of brackets missing."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "So Lean, the program that checks the proofs, read it another way."
+  },
+  {
+   "at": 3.35,
+   "text": "Now try banning violet everywhere. The rule only speaks about green and white,"
+  },
+  {
+   "at": 7.68,
+   "text": "and in logic, a rule that never applies counts as true."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "But the bans aren't mixed. One side is true, the other is false, and they had to match."
+  },
+  {
+   "at": 4.48,
+   "text": "One case is enough. The claim is out."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "It happens to famous results, too."
+  },
+  {
+   "at": 2.21,
+   "text": "At least 13 refuted claims on our map restate published ones."
+  },
+  {
+   "at": 6.04,
+   "text": "Even a marriage theorem from 1935 failed as typed: it forgot the case with nobody to marry."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "Nine minutes later, a sister claim about the same rings was proved."
+  },
+  {
+   "at": 3.83,
+   "text": "Soon after midnight, the question behind them both had an answer."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "And most white marks aren't slips at all."
+  },
+  {
+   "at": 2.37,
+   "text": "460 of the 604 come from one small question, asked case by case."
+  },
+  {
+   "at": 7.44,
+   "text": "The agents filed both answers every time, so one of the two had to be false."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.8,
+   "text": "Tomorrow: what did 2026 add up to?"
+  }
+ ]
+}
