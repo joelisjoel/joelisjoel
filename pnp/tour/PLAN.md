@@ -267,8 +267,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 - **Dec 30, 2:42am PT (between iterations).** Done: Monday's daily, "How deep does one question go?" (`tourvid/d0104/`, 1:32 in all; the video checker: 0 fails, 5 notes). The whole planned
   week is now made. New finding, F10.15: the map's longest chain is 22 questions, 19 of them asked in 86 minutes, and the first was answered by another road; the 19 are marked moot.
-  Changed while making it: "easy" became "easier", because step 1's circuits can still be huge. Chapter 0's next cut is recast with the map in view and is rendering. The sources generator
-  no longer mixes `v0b` into `v0`. Next: check chapter 0's cut; Thursday's daily on Thursday. Waiting: site PR 120 (the guided tour in the tug page) for Quality's pass.
+  Changed while making it: "easy" became "easier", because step 1's circuits can still be huge. Chapter 0's next cut, "Is anyone winning?", is recast with the map in view, rendered and checked (1:52 in all; 0 fails, 2 notes); it goes out Jan 1 or later, steps in 16. The sources generator
+  no longer mixes `v0b` into `v0`. Next: Thursday's daily on Thursday. Waiting: site PR 120 (the guided tour in the tug page) for Quality's pass.
 - **Dec 30, 2:24am PT (between iterations).** Done: Saturday's and Sunday's dailies, both rendered and checked (0 fails each; the warnings are pronunciation notes and numbers the
   checker misread). New finding, F10.14: Equal leans on older ideas (half of its dated claims name work from 1982 or before; for Not equal it's 1992), and one of its open questions
   rests on Fermat, 1640, and on a paper of 1990 at once. Thursday to Sunday are now ready to publish, each on its own day. The tug page's guided tour (site PR 120) waits for
