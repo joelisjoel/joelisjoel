@@ -1,0 +1,102 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP is one of the biggest open questions in math."
+  },
+  {
+   "at": 3.95,
+   "text": "Every mark here is one claim in the argument. Let's follow this one, from filed to proved."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "It's about a row of switches. Count the ones that are on. Is that number odd, or even?"
+  },
+  {
+   "at": 4.74,
+   "text": "The lemma says: flip any switch at all, and the answer changes."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "It's filed on December 11th, a little after seven in the morning. It's picked up, and put back."
+  },
+  {
+   "at": 5.32,
+   "text": "Picked up again, and put back again."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "On the third try, a proof comes in, 22 minutes after it was filed."
+  },
+  {
+   "at": 3.91,
+   "text": "A program called Lean checks every step. Proved."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "It joins 51 other proved lemmas, all holding up one open question on not equal's side."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "And this small fact has teeth. Say you may use only two layers of gates."
+  },
+  {
+   "at": 4.05,
+   "text": "Because every flip matters, each odd pattern needs a gate of its own."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Seven switches, 64 gates. Sixty switches: more than half a quintillion."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "In the 1980s, mathematicians proved a blowup like that for any fixed number of layers."
+  },
+  {
+   "at": 5.12,
+   "text": "That limit is real."
+  },
+  {
+   "at": 5.96,
+   "text": "To show not equal, you could prove one with no cap on layers, for a problem like SAT."
+  },
+  {
+   "at": 10.69,
+   "text": "Nobody has."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Now light up every claim on this map that has a result. About 20,000, on both sides."
+  },
+  {
+   "at": 5.07,
+   "text": "Each one is a small fact. No number of them answers the question."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.7,
+   "text": "Tomorrow: how deep does one question go?"
+  }
+ ]
+}

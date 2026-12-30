@@ -1,10 +1,16 @@
-// Jan 3: one claim on the field, from filed to proved. data/d0103.json (pipeline/daily_claim.py).
-import { D, F, C, W, clamp, lerp } from '../../src/fielddaily.js';
+// Jan 3: one claim on the field, from filed to proved. data/d0103.json (pipeline/daily_claim.py). The field stays in view: whatever explains it sits under it.
+import { D, F, C, W, H, plate, ring, top, clamp, lerp } from '../../src/fielddaily.js';
 export * from '../../src/fielddaily.js';
 const S = F.S[D.side]; export const U = S[D.claim.k], Q = S[D.question.k], DEPS = D.question.deps.map(k => S[k]);
 if (U.fcat !== 'endzone' || Q.fcat !== 'field' || !DEPS.includes(U)) throw new Error('the field and the task page disagree');
-export const NEAR = { x: 1408, y: 463, z: 2.6 };                        // the claim, on the right third of the frame
-export const WEB = { x: 1330, y: 400, z: 2.2 };                         // the open question and the proved claims it rests on
+export const DONE = new Set(['-1', '1'].flatMap(s => F.S[s].filter(u => u.fcat === 'endzone' || u.fcat === 'stands')));
+if (DONE.size !== D.results.eq + D.results.ne) throw new Error('the field and the count of results disagree');
+const view = (u, sx, sy, z) => ({ x: u.x - (sx - W / 2) / z, y: u.y - (sy - H / 2) / z, z });   // the camera that puts a claim at a point on screen
+export const NEAR = view(U, 960, 430, 2.7);                              // the claim in the middle of a full-height field
+export const STRIP = view(U, 960, 300, 2.7), EDGE = 500;                 // the same, higher: the field above EDGE, its explanation under it
+export const WEB = view(Q, 560, 330, 2.0);                               // the open question on the left, the claims it rests on at the right
+export const under = (g, y, a = 1) => plate(g, 0, y, W, H - y, { fill: C.bg, a });
+export const tie = (g, a = 1, r = 40) => { const [x, y] = ring(g, U, STRIP, { r }); g.line(x, y + r, x, EDGE + 26, { color: C.amber, width: 3, glow: 0, alpha: a }); };   // from the claim down to what explains it
 export const odd = p => p.reduce((a, b) => a + b, 0) % 2 === 1;
 export function sw(g, x, y, w, on, { a = 1 } = {}) {                    // one switch, w wide; on 0..1 while it moves
   const h = w * 0.54, k = clamp(on), kx = lerp(x - w / 2 + h / 2, x + w / 2 - h / 2, k);

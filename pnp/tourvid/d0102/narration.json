@@ -1,0 +1,101 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 102,
+ "title": "Whose ideas are on this map?",
+ "day": "Sat, Jan 2, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Names on the map",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "In the P vs NP tug of war, AI agents file the claims. But many of them name the human idea behind them: about 2,300 give a name and a year.",
+     "say": "In the P versus NP tug of war, AI agents file the claims. But many of them name the human idea behind them: about two thousand three hundred give a name and a year."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "By age",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Light those up by age. The oldest idea is from 1640. Then, a long quiet. From the 1960s on they pour in, and the newest are from 2026.",
+     "say": "Light those up by age. The oldest idea is from sixteen forty. Then, a long quiet. From the nineteen sixties on they pour in, and the newest are from twenty twenty-six.",
+     "hold": 1.5
+    },
+    {
+     "id": "b2",
+     "text": "Equal leans on older ideas. Half of its dated claims name work from 1982 or before. For not equal, the halfway year is 1992.",
+     "say": "Equal leans on older ideas. Half of its dated claims name work from nineteen eighty-two or before. For not equal, the halfway year is nineteen ninety-two."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Three hundred and fifty years",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So who's here from 1640? Pierre de Fermat. He found a pattern in prime numbers, and wrote it in a letter. The proof, he said, was too long to send.",
+     "say": "So who's here from sixteen forty? Pierre de [Fermat](/fɚmˈɑː/). He found a pattern in prime numbers, and wrote it in a letter. The proof, he said, was too long to send."
+    },
+    {
+     "id": "c2",
+     "text": "In December, an agent filed that idea here. 76 seconds later, a computer had checked a proof. And twenty more claims use it to count three-colorings.",
+     "say": "In December, an agent filed that idea here. seventy-six seconds later, a computer had checked a proof. And twenty more claims use it to count three-colorings."
+    },
+    {
+     "id": "c3",
+     "text": "Beside them, thirty-nine claims name a paper from 1990. That's one open question, resting on ideas 350 years apart.",
+     "say": "Beside them, thirty-nine claims name a paper from nineteen ninety. That's one open question, resting on ideas three hundred fifty years apart.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Both sides",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Not equal's most named work is from 1997. It proved that one style of proof needs to be enormous for some facts. Sixty-two claims name it.",
+     "say": "Not equal's most named work is from nineteen ninety-seven. It proved that one style of proof needs to be enormous for some facts. Sixty-two claims name it."
+    },
+    {
+     "id": "d2",
+     "text": "And one researcher turns up more than anyone else, on both sides: in 66 of equal's claims, and 128 of not equal's.",
+     "say": "And one researcher turns up more than anyone else, on both sides: in sixty-six of equal's claims, and one hundred twenty-eight of not equal's.",
+     "hold": 1.5
+    },
+    {
+     "id": "d3",
+     "text": "An idea doesn't pick a side. It's a tool, and both teams reach for it."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how does one lemma get proved?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: how does one lemma get proved?"
+    }
+   ]
+  }
+ ]
+}

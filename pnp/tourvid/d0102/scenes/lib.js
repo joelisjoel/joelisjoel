@@ -1,24 +1,28 @@
-// Jan 2: every task settled since Sunday, boxed by the question it serves. data/d0102.json (pipeline/daily_branches.py).
-import { D, F, C, sides, plate, NOTRUTH, lerp } from '../../src/fielddaily.js';
+// Jan 2: whose ideas are on this map? The published work the claims name, by year. data/d0102.json (pipeline/daily_ideas.py); outside facts from tour/RESEARCH.md F10.14.
+import { D, F, C, W, H, plate, head, mono, say, fit, small, SMALL, NOTRUTH, ring, leader, glow, lerp, clamp, seg, easeInOut, fmt } from '../../src/fielddaily.js';
 export * from '../../src/fielddaily.js';
-export const E = D.sides.eq, Q = D.sides.ne;
-const X0 = 48, X1 = 1872, Y0 = 196, HH = 506, GAP = 26, per = (X1 - X0 - GAP) * HH / (E.n + Q.n);   // px² a task, the same on both sides
-export const TASK = per;
-// Squarified boxes: sizes biggest first, laid from the corner nearest the middle line; `flip` mirrors them for Equal
-function boxes(sizes, w, x0, flip) { let x = 0, y = 0, W = w, H = HH, i = 0; const out = [];
-  while (i < sizes.length) { const wide = W >= H, side = wide ? H : W; let row = [], sum = 0, worst = Infinity;
-    for (;;) { const v = sizes[i + row.length]; if (v === undefined) break; const s2 = (sum + v) * per, r = [...row, v], big = r[0] * per, small = v * per, q = Math.max(side * side * big / (s2 * s2), s2 * s2 / (side * side * small)); if (row.length && q > worst) break; row = r; sum += v; worst = q; }
-    const th = sum * per / side; let at = 0;
-    for (const v of row) { const len = v * per / th; out.push(wide ? [x, y + at, th, len, v] : [x + at, y, len, th, v]); at += len; }
-    if (wide) { x += th; W -= th; } else { y += th; H -= th; } i += row.length; }
-  return out.map(([a, b, c, d, v]) => [flip ? x0 + w - a - c : x0 + a, Y0 + b, c, d, v]); }
-const wE = E.n * per / HH, wQ = Q.n * per / HH;
-export const BE = boxes(E.sizes, wE, X0, true), BQ = boxes(Q.sizes, wQ, X1 - wQ, false);
-const area = b => b.reduce((a, o) => a + o[2] * o[3], 0);
-for (const [b, o, x0, x1] of [[BE, E, X0, X0 + wE], [BQ, Q, X1 - wQ, X1]]) if (b.length !== o.groups || Math.abs(area(b) / per - o.n) > 1 || b.some(q => q[0] < x0 - 1 || q[0] + q[2] > x1 + 1 || q[1] + q[3] > Y0 + HH + 1)) throw new Error('the boxes do not add up');
-// The boxes, both sides; grow 0..1 brings them in by size; onE, onQ = how many of each side's biggest stay in full light, or [from, to] by size; k = how far the rest has dimmed
-export function map(g, { a = 1, grow = 1, onE = E.groups, onQ = Q.groups, k = 0, ring = 0 } = {}) {
-  g.with(c => { for (const [b, col, on] of [[BE, C.eq, onE], [BQ, C.neq, onQ]]) { const n = Math.ceil(b.length * grow), [from, to] = Array.isArray(on) ? on : [0, on];
-    for (const lit of [1, 0]) { c.fillStyle = col; c.globalAlpha = a * (lit ? 0.92 : lerp(0.92, 0.2, k)); c.beginPath(); for (let i = 0; i < n; i++) { if ((i >= from && i < to) !== !!lit) continue; const [x, y, w, h] = b[i], m = Math.min(1.4, w * 0.1, h * 0.1); c.rect(x + m, y + m, w - 2 * m, h - 2 * m); } c.fill(); } } });
-  if (ring > 0) g.with(c => { c.globalAlpha = ring; c.strokeStyle = C.amber; c.lineWidth = 5; for (const [b, on] of [[BE, onE], [BQ, onQ]]) if (on <= 5) for (let i = 0; i < on; i++) c.strokeRect(b[i][0] + 2.5, b[i][1] + 2.5, b[i][2] - 5, b[i][3] - 5); }); }
-export const ground = (g, a = 1) => { F.draw(g, { a: { ...NOTRUTH, links: 1.6 * a, all: a }, boost: 1.4, ropeAlpha: a }); };
+const E = F.S['-1'], N = F.S['1'], S = { eq: E, ne: N };
+const at = (s, m) => { const u = S[s][m.k]; if (u.fcat !== m.cat) throw new Error('the field and the data disagree: ' + m.id); return u; };
+export const CITE = ['eq', 'ne'].flatMap(s => D.cite[s].map(([k, y]) => ({ u: S[s][k], y, s }))), ALL = new Set(CITE.map(c => c.u));   // every claim that names a work with its year
+export const SUMQ = at('eq', D.sum), UNDER = D.sum.deps.map(k => E[k]), FER = D.fermat.under.map(k => E[k]), LFKN = D.lfkn.map(k => E[k]), F0 = at('eq', D.fermat);
+export const PUD = D.pudlak.at.map(k => N[k]), CUTQ = at('ne', D.pudlak.q), NIS = [...D.nisan.eq.map(k => E[k]), ...D.nisan.ne.map(k => N[k])];
+export const OLD = new Set([F0, ...FER]);   // everything that names Fermat, 1640
+// cameras: Equal's column of claims with Fermat's own claim beside it; the question they serve; Not equal's 62
+export const CC = { x: 278, y: 417, z: 7 }, CQ = { x: 515, y: 466, z: 2.7 }, CP = { x: 1520, y: 400, z: 2.85 };
+export const stage = (g, cam, lit, { dim = 0.3, links = 1.5, hot = null, a = 0.9, r = 2.6 } = {}) => { F.draw(g, { cam, lit, dim, a: { ...NOTRUTH, links }, boost: 1.6 }); if (hot) glow(g, hot, cam, { a, r }); };
+// The decades under the field when it stands back: Equal's claims up, Not equal's down, one scale. `r` = the years the axis shows
+export const AX = { x0: 230, x1: 1690, y0: 616, y1: 646, k: 0.42 }, WIDE = [1640, 2030], NEAR = [1930, 2030];
+export const xy = (y, r = WIDE) => lerp(AX.x0, AX.x1, (y - r[0]) / (r[1] - r[0]));
+const BINS = {}; for (const c of CITE) { const d = Math.floor(c.y / 10) * 10; (BINS[d] ??= { eq: 0, ne: 0 })[c.s]++; }
+export const bin = BINS;
+export function decades(g, { to = 2030, r = WIDE, a = 1, ticks = [1640, 1700, 1800, 1900, 2000] } = {}) {
+  g.with(c => { c.beginPath(); c.rect(AX.x0 - 1, 0, AX.x1 - AX.x0 + 2, H); c.clip(); c.globalAlpha = a;
+    for (const [d, n] of Object.entries(BINS)) { const p = clamp((to - d) / 10, 0, 1), x = xy(+d, r), w = xy(+d + 10, r) - x - 3; if (p <= 0) continue; c.fillStyle = C.eq; c.fillRect(x + 1.5, AX.y0 - n.eq * AX.k * p, w, n.eq * AX.k * p); c.fillStyle = C.neq; c.fillRect(x + 1.5, AX.y1, w, n.ne * AX.k * p); } });
+  g.line(AX.x0, AX.y0, AX.x1, AX.y0, { color: '#4a5a53', width: 2, glow: 0, alpha: a }); g.line(AX.x0, AX.y1, AX.x1, AX.y1, { color: '#4a5a53', width: 2, glow: 0, alpha: a });
+  for (const y of ticks) { const x = xy(y, r); if (x >= AX.x0 - 1 && x <= AX.x1 - 30) mono(g, String(y), x + 4, (AX.y0 + AX.y1) / 2 + 1, { size: 26, align: 'left', alpha: a, color: C.fg }); } }
+// The field from further back, with its side names
+export const far = (g, lit, o = {}) => { F.draw(g, { cam: SMALL, lit, dim: 0.22, a: { ...NOTRUTH, links: 0.35 }, boost: 1.5, ...o }); small(g); };
+// One dot for each claim, in an even column, joined to its own place in the crowded one
+export function pulled(g, list, cam, x, y0, dy, { p = 1, a = 1, r = 6 } = {}) { list.forEach((u, i) => { const [ux, uy] = F.at(u, cam), X = lerp(ux, x, p), Y = lerp(uy, y0 + i * dy, p); g.line(ux, uy, X, Y, { color: C.eq, width: 1.6, glow: 0, alpha: 0.5 * a * p }); g.dot(X, Y, r, { color: C.eq, glow: 0, alpha: a }); }); }
+export const tag = (g, x, y, big, sub, { a = 1, size = 50, align = 'left', color = C.fg } = {}) => { if (a <= 0) return; const w = Math.max(g.measure(big, { size, font: 'title', weight: 700 }), g.measure(sub, { size: 28, font: 'mono', weight: 700 })) + 40, x0 = align === 'left' ? x - 20 : align === 'right' ? x - w + 20 : x - w / 2;
+  plate(g, x0, y - 40, w, 108, { a, fill: 'rgba(9,12,11,0.9)' }); head(g, big, x, y, size, { align, alpha: a, color }); mono(g, sub, x, y + 44, { size: 28, align, color: C.amber, alpha: a }); };

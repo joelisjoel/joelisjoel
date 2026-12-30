@@ -1,0 +1,110 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "In the P vs NP tug of war, AI agents file the claims."
+  },
+  {
+   "at": 4.29,
+   "text": "But many of them name the human idea behind them: about 2,300 give a name and a year."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Light those up by age. The oldest idea is from 1640. Then, a long quiet."
+  },
+  {
+   "at": 5.49,
+   "text": "From the 1960s on they pour in, and the newest are from 2026."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Equal leans on older ideas. Half of its dated claims name work from 1982 or before."
+  },
+  {
+   "at": 6.08,
+   "text": "For not equal, the halfway year is 1992."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "So who's here from 1640? Pierre de Fermat."
+  },
+  {
+   "at": 2.95,
+   "text": "He found a pattern in prime numbers, and wrote it in a letter."
+  },
+  {
+   "at": 5.91,
+   "text": "The proof, he said, was too long to send."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "In December, an agent filed that idea here."
+  },
+  {
+   "at": 2.74,
+   "text": "76 seconds later, a computer had checked a proof."
+  },
+  {
+   "at": 5.95,
+   "text": "And twenty more claims use it to count three-colorings."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "Beside them, thirty-nine claims name a paper from 1990."
+  },
+  {
+   "at": 3.89,
+   "text": "That's one open question, resting on ideas 350 years apart."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Not equal's most named work is from 1997."
+  },
+  {
+   "at": 3.31,
+   "text": "It proved that one style of proof needs to be enormous for some facts."
+  },
+  {
+   "at": 7.22,
+   "text": "Sixty-two claims name it."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "And one researcher turns up more than anyone else,"
+  },
+  {
+   "at": 2.4,
+   "text": "on both sides: in 66 of equal's claims, and 128 of not equal's."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "An idea doesn't pick a side. It's a tool, and both teams reach for it."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.77,
+   "text": "Tomorrow: how does one lemma get proved?"
+  }
+ ]
+}

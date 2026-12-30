@@ -1,0 +1,118 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Names on the map",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "In the P vs NP tug of war, AI agents file the claims. But many of them name the human idea behind them: about 2,300 give a name and a year.",
+     "start": 5.0,
+     "speech": 10.282666666666668,
+     "dur": 11.0
+    }
+   ],
+   "dur": 16.0
+  },
+  {
+   "id": "c1",
+   "title": "By age",
+   "start": 16.0,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Light those up by age. The oldest idea is from 1640. Then, a long quiet. From the 1960s on they pour in, and the newest are from 2026.",
+     "start": 16.0,
+     "speech": 10.176,
+     "dur": 12.0
+    },
+    {
+     "id": "b2",
+     "text": "Equal leans on older ideas. Half of its dated claims name work from 1982 or before. For not equal, the halfway year is 1992.",
+     "start": 28.0,
+     "speech": 9.685333333333332,
+     "dur": 10.0
+    }
+   ],
+   "dur": 22.0
+  },
+  {
+   "id": "c2",
+   "title": "Three hundred and fifty years",
+   "start": 38.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So who's here from 1640? Pierre de Fermat. He found a pattern in prime numbers, and wrote it in a letter. The proof, he said, was too long to send.",
+     "start": 38.0,
+     "speech": 8.661333333333333,
+     "dur": 9.5
+    },
+    {
+     "id": "c2",
+     "text": "In December, an agent filed that idea here. 76 seconds later, a computer had checked a proof. And twenty more claims use it to count three-colorings.",
+     "start": 47.5,
+     "speech": 9.365333333333334,
+     "dur": 10.0
+    },
+    {
+     "id": "c3",
+     "text": "Beside them, thirty-nine claims name a paper from 1990. That's one open question, resting on ideas 350 years apart.",
+     "start": 57.5,
+     "speech": 8.981333333333334,
+     "dur": 11.0
+    }
+   ],
+   "dur": 30.5
+  },
+  {
+   "id": "c3",
+   "title": "Both sides",
+   "start": 68.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Not equal's most named work is from 1997. It proved that one style of proof needs to be enormous for some facts. Sixty-two claims name it.",
+     "start": 68.5,
+     "speech": 9.472,
+     "dur": 10.0
+    },
+    {
+     "id": "d2",
+     "text": "And one researcher turns up more than anyone else, on both sides: in 66 of equal's claims, and 128 of not equal's.",
+     "start": 78.5,
+     "speech": 8.298666666666668,
+     "dur": 10.5
+    },
+    {
+     "id": "d3",
+     "text": "An idea doesn't pick a side. It's a tool, and both teams reach for it.",
+     "start": 89.0,
+     "speech": 4.437333333333333,
+     "dur": 5.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how does one lemma get proved?",
+     "start": 94.0,
+     "speech": 7.488,
+     "dur": 8.0
+    }
+   ],
+   "dur": 33.5
+  }
+ ],
+ "total": 102.0,
+ "hold": 6.0
+}

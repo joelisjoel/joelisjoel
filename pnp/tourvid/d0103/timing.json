@@ -1,0 +1,118 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "One mark",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is one of the biggest open questions in math. Every mark here is one claim in the argument. Let's follow this one, from filed to proved.",
+     "start": 5.0,
+     "speech": 9.877333333333333,
+     "dur": 10.5
+    }
+   ],
+   "dur": 15.5
+  },
+  {
+   "id": "c1",
+   "title": "Its story",
+   "start": 15.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It's about a row of switches. Count the ones that are on. Is that number odd, or even? The lemma says: flip any switch at all, and the answer changes.",
+     "start": 15.5,
+     "speech": 8.533333333333333,
+     "dur": 9.0
+    },
+    {
+     "id": "b2",
+     "text": "It's filed on December 11th, a little after seven in the morning. It's picked up, and put back. Picked up again, and put back again.",
+     "start": 24.5,
+     "speech": 7.594666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "b3",
+     "text": "On the third try, a proof comes in, 22 minutes after it was filed. A program called Lean checks every step. Proved.",
+     "start": 32.5,
+     "speech": 7.445333333333333,
+     "dur": 8.0
+    },
+    {
+     "id": "b4",
+     "text": "It joins 51 other proved lemmas, all holding up one open question on not equal's side.",
+     "start": 40.5,
+     "speech": 6.314666666666667,
+     "dur": 8.5
+    }
+   ],
+   "dur": 33.5
+  },
+  {
+   "id": "c2",
+   "title": "What it is good for",
+   "start": 49.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And this small fact has teeth. Say you may use only two layers of gates. Because every flip matters, each odd pattern needs a gate of its own.",
+     "start": 49.0,
+     "speech": 8.192,
+     "dur": 8.5
+    },
+    {
+     "id": "c2",
+     "text": "Seven switches, 64 gates. Sixty switches: more than half a quintillion.",
+     "start": 57.5,
+     "speech": 5.077333333333334,
+     "dur": 7.0
+    },
+    {
+     "id": "c3",
+     "text": "In the 1980s, mathematicians proved a blowup like that for any fixed number of layers. That limit is real. To show not equal, you could prove one with no cap on layers, for a problem like SAT. Nobody has.",
+     "start": 64.5,
+     "speech": 12.544,
+     "dur": 13.0
+    }
+   ],
+   "dur": 28.5
+  },
+  {
+   "id": "c3",
+   "title": "One of many",
+   "start": 77.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now light up every claim on this map that has a result. About 20,000, on both sides. Each one is a small fact. No number of them answers the question.",
+     "start": 77.5,
+     "speech": 9.130666666666666,
+     "dur": 9.5
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?",
+     "start": 87.0,
+     "speech": 7.573333333333333,
+     "dur": 8.0
+    }
+   ],
+   "dur": 17.5
+  }
+ ],
+ "total": 95.0,
+ "hold": 6.0
+}

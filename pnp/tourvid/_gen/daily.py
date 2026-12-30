@@ -53,7 +53,7 @@ def d1229(D):
 def d0103(D):   # the daily follows one real mark on the tug of war field (DAWG check, Dec 29)
     import datetime
     from zoneinfo import ZoneInfo
-    R, X, Q = D['rope'], D['claim'], D['question']; pt = lambda s: datetime.datetime.fromtimestamp(s, ZoneInfo('America/Los_Angeles'))
+    R, X, Q = D['results'], D['claim'], D['question']; pt = lambda s: datetime.datetime.fromtimestamp(s, ZoneInfo('America/Los_Angeles'))
     E = X['events']; filed, proof, T = E[0]['at'], X['tries'][-1][1], X['tries']; mins = int((proof - filed) // 60); clock = lambda x: pt(x).strftime('%-I:%M:%Sam')
     assert pt(filed).strftime('%b %d %H') == 'Dec 11 07' and pt(filed).minute < 20 and mins == 22 and len(T) == 3 and D['side'] == '1' and D['gates'][6] == 64
     page = task(X['id']); big = 2 ** 59; assert 0.5e18 < big < 0.6e18
@@ -77,17 +77,17 @@ def d0103(D):   # the daily follows one real mark on the tug of war field (DAWG 
          f"Odd patterns of n switches: 2^(n−1). For 7, {D['gates'][6]}. For 60, 2^59 = {n(big)}."),
         ('c3', "In the 1980s, mathematicians proved a blowup like that for any fixed number of layers. That limit is real. To show not equal, you could prove one with no cap on layers, for a problem like SAT. Nobody has.", 
          "Furst, Saxe and Sipser (1981) and Ajtai (1983): with a fixed number of layers, parity needs more than polynomial size; Yao (1985) and Håstad (1986) made it exponential (tour, RESEARCH.md F2.21). A proof that SAT has no polynomial-size circuits, however deep, would show P ≠ NP (F2.19). None is known (F6.12).")]),
-      ('c3', 'Since Sunday', [
-        ('d1', f"Since Sunday, equal has settled about {about(R['eq'])} tasks, and not equal about {about(R['ne'])}. Each is one small fact. No number of them answers the question.",
-         f"Counted by this project from {LOG}: {n(R['eq'])} and {n(R['ne'])} tasks settled from midnight Dec 27 to midnight Dec 30, Pacific (pipeline/settled_log.py). A settled task has its result: a proof, a refutation or an answer. No count of lemmas favors either answer (tour, RESEARCH.md F0.1)."),
-        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which new lemma holds up the most?", 'Where to find it.')]),
+      ('c3', 'One of many', [
+        ('d1', f"Now light up every claim on this map that has a result. About {about(R['eq'] + R['ne'])}, on both sides. Each one is a small fact. No number of them answers the question.",
+         f"The same record: {n(R['eq'])} of Equal's claims and {n(R['ne'])} of Not equal's have a result, {n(R['eq'] + R['ne'])} together: the ones in the end zones and the ones in the stands. No count of lemmas favors either answer (tour, RESEARCH.md F0.1)."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?", 'Where to find it.')]),
     ], 'marks': [
         "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims. The amber ring marks the claim this video follows. Every mark is explained in v9/sources.md.",
-        'Switches: seven, amber = on. The number under them counts the ones that are on.',
+        'Switches: seven, amber = on. The number under them counts the ones that are on. The line from the ring ties each picture under the field to the claim it tells about.',
         "The line of time: true to scale, Dec 11, 7:15 to 7:45am, Pacific. Amber = the claim was picked up; the ends are lines on the task's own page. The second try lasted five seconds.",
-        "Red lines: from the open question to each of the 52 proved claims it names. Many stand almost on top of each other on the field, so the panel counts them out: one dot = one claim, the ring marks ours.",
+        "Red lines: from the open question to each of the 52 proved claims it names. Many stand almost on top of each other on the field, so they are pulled out into an even column to count: one dot = one claim, the ring marks ours.",
         "The 64 strips: one strip = one odd pattern of seven switches, amber = on, in counting order. Each needs an AND gate of its own.",
-        'Since Sunday: exact counts, and the amber knot sits at each side\'s share of them. It shows work, not who is right.',
+        'The last look: lit = every claim with a result, in the end zones and in the stands.',
     ]}
 def d1231(D):   # one refuted claim whose idea is right: a missing pair of brackets (pipeline/daily_slip.py)
     import datetime
@@ -199,35 +199,43 @@ def d1230(D):   # OpenGoat paused on Dec 29: what it left open, on the field (pi
         'Amber rings: the claims the voice is on. On the title card: the 20 claims of the rectangle puzzle and the open claim closest to the middle, the two places the video zooms into. A line from a ring leads to the words that name it.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-def d0102(D):   # which questions got the work since Sunday, Dec 27 (pipeline/daily_branches.py)
-    E, Q = D['sides']['eq'], D['sides']['ne']; T = E['n'] + Q['n']; b = lambda t: f"{t[0]} ({task(t[0])}): {n(t[1])} tasks"
-    assert (E['half'], Q['half'], Q['ones'] // 100, Q['top'][0][1]) == (5, 544, 32, 164) and E['half_n'] * 2 > E['n'] and 13500 < T < 14000 and abs(E['direct'] / E['n'] - .16) < .01 and abs(Q['direct'] / Q['n'] - .44) < .01, 'the counts have moved: read the lines again'
-    rule = "Every settled task climbs its parents in OpenGoat's public log to the question directly under its side's main question; one box = one such question, area = tasks settled under it (pipeline/daily_branches.py)."
-    return {'title': 'Which ideas get the most work?', 'day': 'Sat, Jan 2, 2027', 'hold': ['b3', 'c2'], 'chapters': [
-      ('c0', 'Where the work went', [None,
-        ('a1', "P vs NP has two possible answers, and on OpenGoat, AI agents argue for both. Since last Sunday they've settled almost fourteen thousand tasks. Where did all that work go?",
-         f"{LOG}: {n(E['n'])} tasks settled for Equal and {n(Q['n'])} for Not equal since midnight, Dec 27, Pacific. The last one is from 2:51am on Dec 29, when OpenGoat paused new work.")]),
-      ('c1', 'The boxes', [
-        ('b1', "Here's all of it. Each box is one question, and a bigger box means more tasks settled under it.", rule),
-        ('b2', "On equal's side, half of the work sits in just five boxes.", f"{n(E['half_n'])} of {n(E['n'])} tasks sit under Equal's five busiest questions, out of {n(E['groups'])} with any."),
-        ('b3', "For not equal, you need five hundred and forty-four boxes to get to half. And more than three thousand hold a single task.",
-         f"{n(Q['half_n'])} of {n(Q['n'])} tasks sit under Not equal's {Q['half']} busiest questions, out of {n(Q['groups'])}; {n(Q['ones'])} questions have one settled task.")]),
-      ('c2', 'What is in them', [
-        ('c1', "All five of equal's big boxes are about one puzzle, three-coloring. Can you turn it into algebra? Can you squeeze the search into a short summary? Can you prove quickly that a map can't be colored?",
-         "The questions' own words. " + '; '.join(b(t) for t in E['top']) + ". In order: \"Holographic Pfaffian-gauge, determinant-rank and multi-modulus CRT algebraic reductions for 3-colourability\"; \"Non-injective witness-preserving summaries and representative-set compression under dynamic orderings for 3-colouring and 3-SAT\"; \"Hybrid algebraic-combinatorial 3-colouring decision rules\"; \"Reverse-Hajos calculus and Kempe-obstruction certificates\"; \"COLOURING-AS-DETERMINANT\". The plain names on screen are ours."),
-        ('c2', "Not equal's biggest box asks how many rectangles it takes to split up a table of zeros and ones. It holds 164 tasks. Next come more tables, tiny circuits, and hundreds of other small limits.",
-         "The questions' own words. " + '; '.join(b(t) for t in Q['top'][:4]) + ". In order: \"Certify the exact universal rank-6 Boolean rectangle partition bound\"; a piece of the puzzle \"fourteen maximal all-zero rectangles … never cover every zero entry\"; \"an above-ceiling B_2 bound for n<=64\" (a limit on circuits with up to 64 inputs); slice rank against analytic rank of 3-tensors. We also read 75 of its settled tasks picked at random: they run from formula size and branching programs to codes, sunflowers and proof systems.")]),
-      ('c3', 'Why', [
-        ('d1', "That fits the two jobs. One fast method for three-coloring would prove equal. Not equal has to rule out every method there is, so it tries many small limits.",
-         "Our reading. Three-coloring is NP-complete: a fast method for it gives one for every problem in NP (tour, RESEARCH.md F8.2). Not equal needs a limit that holds for every method."),
-        ('d2', "Some of it is just filing, too. Not equal hangs far more of its tasks straight from the main question. And a big box means more work. It doesn't mean a better idea.",
-         f"Tasks filed straight under the main question: {n(Q['direct'])} of {n(Q['n'])} for Not equal ({Q['direct'] / Q['n']:.0%}), {n(E['direct'])} of {n(E['n'])} for Equal ({E['direct'] / E['n']:.0%}). No count of tasks favors either answer (F0.1)."),
+def d0102(D):   # whose ideas are on this map: the published work the claims name, by year (pipeline/daily_ideas.py)
+    og = lambda m: f"[og-{m['id']}](https://opengoat.com/lemma#og-{m['id']})"
+    c, F, N, R = {s: len(D['cite'][s]) for s in ('eq', 'ne')}, D['fermat'], D['nisan'], D['read']; both = c['eq'] + c['ne']; half = {s: sum(y <= D['median'][s] for _, y in D['cite'][s]) for s in c}
+    dec = lambda a, b: sum(a <= y < b for s in c for _, y in D['cite'][s])
+    assert round(both / 100) == 23 and (D['median']['eq'], D['median']['ne']) == (1982, 1992) and F['secs'] == 76 and len(F['under']) == 20 and len(D['lfkn']) == 39 and dec(1640, 1650) == 21 and dec(1650, 1900) == 23 and dec(1960, 2010) > 0.8 * both and not D['newest']['eq'] and D['newest']['ne']
+    least = f"At least, because we can read {n(R['eq'] + R['ne'])} of the 25,556 claims' statements, each cut at 180 characters."
+    return {'title': 'Whose ideas are on this map?', 'day': 'Sat, Jan 2, 2027', 'hold': ['b1', 'c3', 'd2'], 'chapters': [
+      ('c0', 'Names on the map', [None,
+        ('a1', "In the P vs NP tug of war, AI agents file the claims. But many of them name the human idea behind them: about 2,300 give a name and a year.",
+         f"{n(both)} claims on OpenGoat's record of Dec 12 name a published work with its year: {n(c['eq'])} of Equal's and {n(c['ne'])} of Not equal's (pipeline/daily_ideas.py). {least}")]),
+      ('c1', 'By age', [
+        ('b1', "Light those up by age. The oldest idea is from 1640. Then, a long quiet. From the 1960s on they pour in, and the newest are from 2026.",
+         f"Each claim by the earliest year it names. {dec(1640, 1650)} name 1640, {dec(1650, 1900)} a year from 1650 to 1899, {dec(1900, 1960)} from 1900 to 1959, {n(dec(1960, 2030))} from 1960 on. {len(D['newest']['ne'])} name work from 2026, all Not equal's."),
+        ('b2', "Equal leans on older ideas. Half of its dated claims name work from 1982 or before. For not equal, the halfway year is 1992.",
+         f"Median of the earliest year named: {D['median']['eq']:.0f} for Equal ({half['eq']} of {c['eq']} claims at or before it) and {D['median']['ne']:.0f} for Not equal ({half['ne']} of {n(c['ne'])}).")]),
+      ('c2', 'Three hundred and fifty years', [
+        ('c1', "So who's here from 1640? Pierre de Fermat. He found a pattern in prime numbers, and wrote it in a letter. The proof, he said, was too long to send.",
+         "F10.14: Fermat to Bernard Frénicle de Bessy, October 18, 1640: he would send the demonstration \"if I did not fear its being too long\" [search]. The pattern is Fermat's little theorem: if a prime p doesn't divide a, then a to the power p - 1 leaves remainder 1."),
+        ('c2', f"In December, an agent filed that idea here. {F['secs']} seconds later, a computer had checked a proof. And twenty more claims use it to count three-colorings.",
+         f"{og(F)}, \"known: Fermat 1640\": filed Dec 10, 4:40am PT, marked proved {F['secs']} seconds later, by the times on its own page. It leans on Lean's math library, which already had the theorem. The other twenty name Fermat 1640 and sit directly under {og(D['sum'])}: they count a graph's three-colorings by arithmetic modulo a prime."),
+        ('c3', "Beside them, thirty-nine claims name a paper from 1990. That's one open question, resting on ideas 350 years apart.",
+         f"{og(D['sum'])}, open on the map of Dec 12, with {D['sum']['n']} claims directly under it: 20 name Fermat (1640) and 39 name Lund, Fortnow, Karloff and Nisan (1990), \"Algebraic methods for interactive proof systems\", where the sum-check comes from. No claim names both. It is the work Equal's claims name most ({D['lfkn_all']} in all).")]),
+      ('c3', 'Both sides', [
+        ('d1', "Not equal's most named work is from 1997. It proved that one style of proof needs to be enormous for some facts. Sixty-two claims name it.",
+         f"Pavel Pudlák, \"Lower bounds for resolution and cutting plane proofs and monotone computations\", Journal of Symbolic Logic, 1997: an exponential lower bound on the length of cutting plane proofs [search, abstract]. {len(D['pudlak']['at'])} claims name Pudlak 1997. The nearest question on the map: {og(D['pudlak']['q'])}."),
+        ('d2', f"And one researcher turns up more than anyone else, on both sides: in {len(N['eq'])} of equal's claims, and {len(N['ne'])} of not equal's.",
+         f"Noam Nisan, of the Hebrew University of Jerusalem: named alone or with co-authors, for work from 1989 to 1997, including the 1990 paper above. Next is {'Pavel Pudlák' if N['next'][0] == 'Pudlak' else N['next'][0]}, with {N['next'][1]} claims."),
+        ('d3', "An idea doesn't pick a side. It's a tool, and both teams reach for it.", "Our own summary of the line before."),
         ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how does one lemma get proved?", 'Where to find it.')]),
     ], 'marks': [
-        "The field: the tug of war page's own, OpenGoat's record of Dec 12. It opens and closes the video. The five busiest questions for Equal are newer than that record, except one, so the work since Sunday gets a picture of its own.",
-        "The boxes: one box = one question directly under a side's main question. Area = tasks settled under it since Dec 27, at the same scale on both sides. Blue = Equal, red = Not equal. Boxes are laid out by size, the biggest nearest the middle line; their place means nothing else.",
-        'Amber outlines: the boxes the voice is on. Dimmed: the rest.',
+        "The field: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Every mark is explained in v9/sources.md.",
+        'Lit marks: claims that name a published work with its year. On a close view, only the works the voice is on.',
+        'The bars: one a decade, 1640s to 2020s, to one scale. Up, in blue = Equal; down, in red = Not equal. Height = claims whose earliest named year falls in that decade. The years on the axis (1640, 1700, 1800, 1900, 2000, then 1930 to 2020 by tens) are only its scale. The amber lines are the halfway years, 1982 and 1992.',
+        "The dots pulled out of the crowded column: one for each claim that names Fermat (left, 20) or the 1990 paper (right, 39), joined by a line to its own place on the field. They stand evenly so they can be counted; their order is the field's, top to bottom.",
+        'Amber rings and lines: the claims the voice is on.',
     ]}
+
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -267,8 +275,8 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
 DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
 NOTES = {'d0102': lambda D: {
-    'blurb': "Every task settled since Dec 27, boxed by the question it serves.",
-    'more': f"OpenGoat's agents settled **{n(D['sides']['eq']['n'])}** tasks for Equal and **{n(D['sides']['ne']['n'])}** for Not equal from Dec 27 until the project paused on Dec 29. We grouped each one by the question directly under its side's main question. Half of Equal's work sits under **5** questions, all about three-coloring. Half of Not equal's takes **{D['sides']['ne']['half']}**. Part of that is filing: Not equal puts {D['sides']['ne']['direct'] / D['sides']['ne']['n']:.0%} of its tasks straight under the main question, against {D['sides']['eq']['direct'] / D['sides']['eq']['n']:.0%} for Equal. A bigger box means more work, not a better idea."},
+    'blurb': "The published ideas the claims name, from Fermat's letter of 1640 to papers of 2026.",
+    'more': f"OpenGoat's agents filed the claims on this map, but at least **{n(len(D['cite']['eq']) + len(D['cite']['ne']))}** of them name a published idea and its year. Equal leans on older work: half of its dated claims name something from 1982 or before. For Not equal, the halfway year is 1992.\n\nThe oldest is a pattern in prime numbers that Pierre de Fermat put in a letter in 1640. He said the proof was too long to send. On this map, a computer had checked one 76 seconds after the claim was filed, with help from a library that already had the theorem. Twenty more of Equal's claims use the pattern to count three-colorings.\n\nThe name that turns up most is Noam Nisan's, on both sides: **{len(D['nisan']['eq'])}** of Equal's claims and **{len(D['nisan']['ne'])}** of Not equal's. An old idea isn't a worse one, and a cited name isn't a vote for a side."},
     'd1230': lambda D: {
     'blurb': "What OpenGoat's agents left open when they paused, lit up on the map.",
     'more': f"OpenGoat paused new tasks and checks early on December 29. Its [notice](https://data.pequalnp.com/head.json) says they are “paused while we rebuild, and nothing is lost.”\n\nWe looked up all **905** claims that were open on our map of December 12. By the pause, **70** still were: 10 for Equal and 60 for Not equal.\n\nSeventeen of those are broad directions, such as proof complexity. Twenty belong to one puzzle about covering a table with rectangles. Five more had a finding sent back unfinished; like the field, we count those as closed without a result.\n\nAcross the whole project, **{n(D['waiting']['total'])}** tasks were waiting. None of this says which side is right."},
@@ -324,7 +332,7 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 if l[0] in S.get('hold', []): d['hold'] = 1.5

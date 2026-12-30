@@ -27,6 +27,8 @@ Still to do: Alpöge (chapter 0) and Mulmuley in the review video (8 b2).
 | Lane Hemaspaandra, John Hopcroft | 3 a3 | **Not said** since the Dec 29 cut: no published reading found (web searches, the CMU dictionary, the shared list). The voice says "One computer scientist passes on this advice"; both names on screen |
 | Milind Sohoni | 5 b4 | **Not said**: no source. Goes with Mulmuley's line |
 | Levin, Leonid, Lipton, Gerhard, Karp, Williams, Valiant | all | The voice's own reading; each is in the CMU dictionary |
+| Pierre de Fermat | Jan 2 daily, c1 | fer-MAH (a soft first vowel: the checker hears it right through the voice effect), the reading Dictionary.com lists for American English (it also gives fer-MA) |
+| Noam Nisan, Pavel Pudlák, Lund, Karloff | Jan 2 daily | **Not said**: on screen only; the voice says "one researcher", "a paper from 1990", "work from 1997" |
 
 What would bring back a name marked "not said": a recording of the person saying it, or of a host introducing them, with the link and the time.
 Talks that may have it for Mulmuley, none playable from here: Institute for Advanced Study 2009 and 2018, the FOCS 2010 tutorial.

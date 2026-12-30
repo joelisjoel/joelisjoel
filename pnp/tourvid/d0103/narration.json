@@ -1,0 +1,99 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 103,
+ "title": "How does one lemma get proved?",
+ "day": "Sun, Jan 3, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "One mark",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is one of the biggest open questions in math. Every mark here is one claim in the argument. Let's follow this one, from filed to proved.",
+     "say": "P versus NP is one of the biggest open questions in math. Every mark here is one claim in the argument. Let's follow this one, from filed to proved."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Its story",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It's about a row of switches. Count the ones that are on. Is that number odd, or even? The lemma says: flip any switch at all, and the answer changes."
+    },
+    {
+     "id": "b2",
+     "text": "It's filed on December 11th, a little after seven in the morning. It's picked up, and put back. Picked up again, and put back again.",
+     "say": "It's filed on December eleventh, a little after seven in the morning. It's picked up, and put back. Picked up again, and put back again."
+    },
+    {
+     "id": "b3",
+     "text": "On the third try, a proof comes in, 22 minutes after it was filed. A program called Lean checks every step. Proved.",
+     "say": "On the third try, a proof comes in, twenty-two minutes after it was filed. A program called Lean checks every step. Proved."
+    },
+    {
+     "id": "b4",
+     "text": "It joins 51 other proved lemmas, all holding up one open question on not equal's side.",
+     "say": "It joins fifty-one other proved lemmas, all holding up one open question on not equal's side.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "What it is good for",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "And this small fact has teeth. Say you may use only two layers of gates. Because every flip matters, each odd pattern needs a gate of its own."
+    },
+    {
+     "id": "c2",
+     "text": "Seven switches, 64 gates. Sixty switches: more than half a quintillion.",
+     "say": "Seven switches, sixty-four gates. Sixty switches: more than half a quintillion.",
+     "hold": 1.5
+    },
+    {
+     "id": "c3",
+     "text": "In the 1980s, mathematicians proved a blowup like that for any fixed number of layers. That limit is real. To show not equal, you could prove one with no cap on layers, for a problem like SAT. Nobody has.",
+     "say": "In the nineteen eighties, mathematicians proved a blowup like that for any fixed number of layers. That limit is real. To show not equal, you could prove one with no cap on layers, for a problem like SAT. Nobody has."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "One of many",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now light up every claim on this map that has a result. About 20,000, on both sides. Each one is a small fact. No number of them answers the question.",
+     "say": "Now light up every claim on this map that has a result. About twenty thousand, on both sides. Each one is a small fact. No number of them answers the question."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: how deep does one question go?"
+    }
+   ]
+  }
+ ]
+}

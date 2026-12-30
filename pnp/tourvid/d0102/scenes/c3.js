@@ -1,11 +1,16 @@
-import { map, C, E, Q, sides, head, say, plate, fade, go, lerp, fmt, BAND, SUB } from './lib.js';
-const pct = o => `${Math.round(100 * o.direct / o.n)}%`;
-// d1 (voice: "two jobs" 0.7, "One fast method" 1.6, "rule out every method" 5.7, "many small limits" 8.3)
-function jobs(g, s) { const t = s.lt, a = fade(t, 1.4, 1.8), b = fade(t, 5.4, 5.8); map(g, { onE: 0, onQ: 0, k: lerp(0.4, 1, fade(t, 0, 0.6)) }); sides(g);
-  head(g, 'FIND ONE FAST METHOD', 480, 400, 84, { alpha: a }); say(g, 'one hard puzzle solved fast is enough', 480, 474, { size: 34, alpha: a }); head(g, 'RULE OUT EVERY METHOD', 1440, 400, 84, { alpha: b }); say(g, 'so far, it has many small limits', 1440, 474, { size: 34, alpha: fade(t, 7.9, 8.3) });
-  head(g, 'TWO DIFFERENT JOBS', 960, BAND, 112, { color: C.amber, alpha: fade(t, 0.5, 0.9) }); say(g, 'our reading of the boxes', 960, SUB, { color: C.muted, alpha: fade(t, 1.4, 1.8) }); }
-// d2 (voice: "filing" 1.0, "straight from the main question" 4.1, "big box" 6.4, "a better idea" 8.6)
-function filing(g, s) { const t = s.lt, q = 6.2, a = fade(t, 0.8, 1.2) * (1 - fade(t, q - 0.4, q)), z = fade(t, q, q + 0.4); map(g, { onE: 0, onQ: 0, k: lerp(1, 0, z) }); sides(g);
-  head(g, pct(E), 480, 420, 190, { color: C.eq, alpha: a }); head(g, pct(Q), 1440, 420, 190, { color: C.neq, alpha: a }); head(g, 'SOME OF IT IS FILING', 960, BAND, 112, { color: C.amber, alpha: a }); say(g, 'share of tasks that hang straight from the main question', 960, SUB, { color: C.muted, alpha: a });
-  head(g, 'BIG BOX = MORE WORK, NOT A BETTER IDEA', 960, BAND, 96, { alpha: z }); say(g, 'no count of tasks answers P vs NP', 960, SUB, { color: C.muted, alpha: z }); }
-export default { id: 'c3', shots: { d1: [jobs], d2: [filing], e1: [go('how does one lemma get proved?', 4.4)] } };
+// The work Not equal names most, the person named most on both sides, and the closing shot.
+import { D, F, C, CQ, CP, PUD, CUTQ, NIS, ALL, SUMQ, UNDER, stage, tag, go, ring, glow, floor, top, sides, head, say, mono, fade, seg, easeInOut, lerp, NOTRUTH, BAND, SUB } from './lib.js';
+const P = new Set([...PUD, CUTQ]), K = new Set([...UNDER, SUMQ]), M = new Set(NIS);
+// d1 (voice: "most named" 0.7, "1997" 2.0, "one style of proof" 4.7, "enormous" 6.3, "sixty-two" 7.8)
+function pudlak(g, s) { const t = s.lt, p = easeInOut(seg(t, 0, 2.2)), cam = F.camMix(CQ, CP, p); stage(g, cam, p > 0.5 ? P : K, { links: 1.5, hot: p > 0.5 ? PUD : null, a: 0.9 * seg(p, 0.5, 1) }); floor(g); top(g);
+  if (p > 0.97) { const [x, y] = ring(g, CUTQ, cam, { r: 30, a: fade(t, 2.4, 2.8) }); tag(g, x + 54, y + 150, 'THE NEAREST OPEN QUESTION', 'about cutting planes, a style of proof', { a: fade(t, 4.4, 4.8), size: 44 }); }
+  const a = fade(t, 1.9, 2.3) * (1 - fade(t, 7.3, 7.6)), b = fade(t, 7.7, 8.1); head(g, 'NOT EQUAL’S MOST NAMED WORK: 1997', 960, BAND, 104, { alpha: a }); say(g, 'Pavel Pudlák: for some facts, every cutting planes proof is enormous', 960, SUB, { color: C.muted, alpha: a });
+  head(g, `${PUD.length} CLAIMS NAME IT`, 960, BAND, 112, { color: C.amber, alpha: b }); say(g, 'lit: every claim that names Pudlák, 1997', 960, SUB, { color: C.muted, alpha: b }); }
+// d2 (voice: "one researcher" 0.3, "more than anyone" 1.4, "both sides" 2.8, "66" 3.9, "128" 6.0)
+function nisan(g, s) { const t = s.lt, p = easeInOut(seg(t, 0, 1.8)), cam = F.camMix(CP, F.HOME, p); F.draw(g, { cam, lit: p > 0.5 ? M : P, dim: 0.24, a: { ...NOTRUTH, links: lerp(1.5, 0.4, p) }, boost: 1.6 }); if (p > 0.5) glow(g, NIS, cam, { a: 0.95 * seg(p, 0.5, 1), r: 3.4 }); if (p < 1) { floor(g, 1 - p); top(g, 1 - p); } sides(g, fade(t, 1.8, 2.2));
+  head(g, 'NOAM NISAN', 960, BAND, 116, { alpha: fade(t, 1.2, 1.6) }); say(g, 'of the Hebrew University of Jerusalem. Named for work from 1989 to 1997', 960, SUB, { color: C.muted, alpha: fade(t, 1.6, 2.0) });
+  tag(g, 640, 300, `${D.nisan.eq.length} CLAIMS`, 'of Equal’s', { a: fade(t, 3.7, 4.1), size: 64, align: 'center', color: C.eq }); tag(g, 1080, 300, `${D.nisan.ne.length} CLAIMS`, 'of Not equal’s', { a: fade(t, 5.9, 6.3), size: 64, align: 'center', color: C.neq }); }
+// d3 (voice: "an idea" 0.1, "pick a side" 1.0, "a tool" 2.1, "both teams" 3.0)
+function tool(g, s) { const t = s.lt, q = fade(t, 0.2, 1.4); F.draw(g, { lit: q > 0.5 ? ALL : M, dim: 0.24, a: { ...NOTRUTH, links: 0.4 }, boost: 1.6 }); glow(g, NIS, F.HOME, { a: 0.95 * (1 - q), r: 3.4 }); glow(g, [...ALL], F.HOME, { a: 0.75 * q, r: 2.2 }); sides(g);
+  head(g, 'AN IDEA DOESN’T PICK A SIDE', 960, BAND, 112, { color: C.amber, alpha: fade(t, 0.3, 0.7) }); say(g, 'lit: every claim that names a published idea and its year', 960, SUB, { color: C.muted, alpha: fade(t, 1.9, 2.3) }); }
+export default { id: 'c3', shots: { d1: [pudlak], d2: [nisan], d3: [tool], e1: [go('how does one lemma get proved?', 4.7)] } };

@@ -805,6 +805,19 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   **Not on the map, as far as we can read it:** 3SUM and shortest paths (F0.9): no match in the 18,295 readable statements.
   **Milestones (section 6).** Two have a broad open question of their own: proof complexity (1e446bfdea06) and the minimum circuit size problem (da3fc8edc664). NEXP and P/poly has tasks too (45b8128cc4bc,
   a route map, still open). None is reached in the record.
+- F10.14 Whose ideas the claims name, by year (`pipeline/daily_ideas.py`, the page's record of Dec 12). At least 2,313 claims name a published work with its year
+  (917 of Equal's, 1,396 of Not equal's; 18,295 of 25,556 statements readable, each cut at 180 characters). By the earliest year a claim names, the halfway year is
+  1982 for Equal and 1992 for Not equal. Oldest: Fermat 1640, in 21 of Equal's claims. Newest: 2026, in 7 of Not equal's.
+  - Fermat stated his little theorem to Bernard Frénicle de Bessy on October 18, 1640, and said he would send the demonstration "if I did not fear its being too long"
+    [search: PrimePages quoting Burton; Pengelley, arXiv 2502.11165; Euler published the first proof in 1736]. The letter's wording is broader than the modern form.
+  - `og-91e79140143a` (E32-FERMAT-TEST, "known: Fermat 1640"): opened Dec 10, 4:40:35am PT, marked proved 76 seconds later, accepted within six minutes, by its own page.
+    Lean's library already had the theorem (`ZMod.pow_card_sub_one_eq_one`) [search], so this is a check of known mathematics, not a discovery.
+  - `og-cbab6e50ea30` (LINE-E40 SUM-CHECK, Equal, open on Dec 12) has 416 claims directly under it, more than any other question here. 20 name Fermat 1640 and 39 name
+    Lund, Fortnow, Karloff and Nisan 1990 ("Algebraic methods for interactive proof systems") [search]; none names both. They count a graph's three-colorings modulo a prime.
+  - The work each side names most: that 1990 paper for Equal (40 claims), and for Not equal Pavel Pudlák's "Lower bounds for resolution and cutting plane proofs and
+    monotone computations" (Journal of Symbolic Logic 62(3), 1997) (62 claims): an exponential lower bound on the length of cutting plane proofs [search, abstract].
+  - The surname in most claims: Nisan, 194 (66 Equal, 128 Not equal), all Noam Nisan, checked by eye. Next: Pudlák 152, Wigderson 148. Surnames can hide different people:
+    at least three Cooks and three Blums are on the map.
 
 ## Numbers the page computes
 

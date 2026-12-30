@@ -116,13 +116,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       October's faster SAT method would close one of Not equal's roads and open another; November's VP vs VNP claim would answer an open question. It uses the Dec 12 map and
       the count at the pause, so it doesn't wait for midnight. **Before publishing: look again for news** on both claims' review, on P vs NP, and on the four milestones, and
       update "December 30" in `c2.js`. To publish: `site_daily.py <site> d0101`.
-    - Sat Jan 2: **Whose ideas are on this map?** (new; the old "Which ideas get the most work?" told the recast's story, so `d0102` as drafted is dropped.) Claims name their
-      sources, "known: Williams 2010": 2,335 readable ones carry a year, from the 1730s to 2026, 903 of Equal's and 1,432 of Not equal's. Light the field by decade, call out
-      three people by the claims that use their idea, and zoom into each. "At least" counts (statements are cut at 180 characters). Check every match by eye; a name is
-      only ever a published author, never a contributor; names the voice can't source go on screen.
-    - Sun Jan 3: How does one lemma get proved? One real mark on the field, from filed to proved (`tourvid/d0103/`, moved from Dec 30; its line on the
-      week's count, d1, needs the day's numbers and its rope label new dates).
-    - Mon Jan 4: Which new lemma holds up the most? What rests on what, one task page per proved lemma.
+    - Sat Jan 2: **Whose ideas are on this map?** Ready (`tourvid/d0102/`, 1:42 + end card, `pipeline/daily_ideas.py`, RESEARCH.md F10.14). The field lights up by the year of the
+      work each claim names, from Fermat's letter of 1640 to 2026; then in to the open question that rests on ideas 350 years apart, and out to the one researcher named most on
+      both sides. Names the voice can't source are on screen only.
+    - Sun Jan 3: **How does one lemma get proved?** Ready (`tourvid/d0103/`, 1:35 + end card, `pipeline/daily_claim.py`). One real mark, from filed to proved. The field is never covered:
+      the switches, the clock and the gates sit under it. Its week's count is gone (OpenGoat is paused); it ends on every claim with a result.
+    - Mon Jan 4: **How deep does one question go?** To build. It replaces "Which new lemma holds up the most?": on this map each claim has one parent, so nothing holds up two. The
+      longest chain has 22 steps, all Not equal's, from a question about circuit tables down to a puzzle about finding something hidden when one answer is lost; 21 of the 22 are open.
+      Equal's longest is 7. Follow it down the field, one zoom a step, and say plainly what a chain does and doesn't buy.
     - "Who settled more this week?" waits for a full week of log.
     Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
     request, then the recut of chapters 2 to 5 (25).
@@ -250,6 +251,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 2:24am PT (between iterations).** Done: Saturday's and Sunday's dailies, both rendered and checked (0 fails each; the warnings are pronunciation notes and numbers the
+  checker misread). New finding, F10.14: Equal leans on older ideas (half of its dated claims name work from 1982 or before; for Not equal it's 1992), and one of its open questions
+  rests on Fermat, 1640, and on a paper of 1990 at once. Thursday to Sunday are now ready to publish, each on its own day. The tug page's guided tour (site PR 120) waits for
+  Quality. Next: Monday's daily, then chapter 0's next cut. Blocked: nothing.
 - **Dec 30, 1:27am PT (between iterations).** Done: the recast of Tuesday's daily is live (site PR 118, merged 1:38am as 9b75131b1549, checked on desktop and iPhone 13). Friday's daily is recast so the map leads, rendered and checked (0 fails, 6 warnings, all about pronunciation).
   New finding, F10.13: the year's two big claims both land on Not equal's side of the map. October's would close one road (it starts from the belief that SAT is very slow) and
   open another (it needs a faster SAT). Next: the tug page's guided tour, then Saturday's daily (new question). Blocked: nothing.

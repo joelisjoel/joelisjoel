@@ -1,2 +1,2 @@
 import { end } from './lib.js';
-export default end('which new lemma holds up the most?');
+export default end('how deep does one question go?');
