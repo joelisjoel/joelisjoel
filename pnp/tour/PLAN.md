@@ -276,6 +276,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 3:06pm PT.** New rule for every site change: build it with the `github-pages` gem (Jekyll 3.10, what GitHub publishes with) before asking for a review. Local builds here used Jekyll 4.4, which
+  accepts things GitHub's version refuses, such as `and` inside `where_exp`. Install once with `GEM_HOME=<folder> gem install github-pages`, then run from the site checkout:
+  `GEM_HOME=<folder> PAGES_REPO_NWO=joelisjoel/joelisjoel.github.io <folder>/bin/github-pages build -d <out>`. Thursday's daily (site PR 125) builds with it. It waits for another project's fix on
+  main, then takes one more merge of main and a re-pass before it goes live.
 - **Dec 30, 11:38am PT (iteration 37).** OpenGoat's record: still paused, head file unchanged since Dec 29, 2:59am PT, so no refresh. Joel's notes: nothing new since 5:18am. Done: Wednesday Jan 6's
   daily, "Why so much coloring?" (`tourvid/d0106/`, 1:46 with its end card): checker 0 fail, no visual warnings, the map leads in 16 of 25 even samples and is on screen in the rest. Found on the way
   (RESEARCH.md F10.19): the agents filed 68 of the 69 small coloring gadgets in 327 seconds, and all 68 answers match ours. Next: Thursday Jan 7's daily (backlog 13); after midnight, site PR 125 goes
