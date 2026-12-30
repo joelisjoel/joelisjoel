@@ -771,7 +771,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
   Without the withdrawn claims (3,112 and 1,033) the first count turns over too: 10,112 to 11,299.
   **One question, 759 times.** 759 of Equal's 13,224 claims have the same sentence with other numbers: "Relation R on N classes: the 0/1 points of its hull modulo M are exactly
-  the relation", or "are not exactly the relation". They cover 380 cases, 379 of them filed both ways, and the field shows all 759 as withdrawn. The same question was then
+  the relation", or "are not exactly the relation". They cover 380 cases, 379 of them filed both ways, and the field shows all 759 as withdrawn. Each one's own page,
+  read Dec 29, says it was never opened. The closing note on 269 of them: "one more point of a table changes no decision" ([example](https://opengoat.com/lemma#og-006d46760922)). The same question was then
   asked again in other words and worked through: from about the 900th of Equal's claims to the 1,770th, half came back with a result and half were shown false (F10.8).
   **Being checked page by page on Dec 30; don't quote the second batch yet.** Leaving out only the 759, Equal would still have filed more (12,465 to 12,332).
 
