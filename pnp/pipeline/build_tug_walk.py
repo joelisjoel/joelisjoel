@@ -69,7 +69,7 @@ pe, pn = A['sides']['-1']['pull'], A['sides']['1']['pull']; total = sum(len(ids[
 CH = {'v2': ('neq', 2), 'v3': ('eq', 3), 'v5': ('champs', 5)}   # the chapters' anchors in pages/tour.html
 def watch(v, line):
     t = next(l['start'] for c in J('tourvid', v, 'timing.json')['chapters'] for l in c['lines'] if l['id'] == line); sec = int(t)
-    return {'href': f'/projects/pnp/tour/?t={sec}#{CH[v][0]}', 'label': f'Watch this in chapter {CH[v][1]}, at {sec // 60}:{sec % 60:02d}'}
+    return {'href': f'/projects/pnp/tour/?t={sec}#{CH[v][0]}', 'label': f'Watch chapter {CH[v][1]} at {sec // 60}:{sec % 60:02d}'}
 W = [
     {'key': 'cook-1971', 'year': 1971, 'who': 'Stephen Cook', 'title': 'One puzzle holds the key',
      'text': f"Cook showed that a fast way to solve one logic puzzle, SAT, would solve everything in NP. At least {len(cook['eq']) + len(cook['ne'])} claims here cite Cook: {len(cook['eq'])} for Equal, {len(cook['ne'])} for Not equal.",
@@ -98,6 +98,11 @@ W = [
 ]
 assert [w['year'] for w in W] == sorted(w['year'] for w in W)
 words = {w['key']: len(w['text'].split()) for w in W}; assert sum(words.values()) <= 300, words
+# what each person is credited with, at its source (tour/RESEARCH.md F1.2, F1.5, F1.4, F2.39, F2.40, F2.22, F2.28)
+SOURCE = {'cook-1971': 'https://www.cs.umd.edu/~gasarch/COURSES/452/F14/cookpaper.pdf', 'karp-1972': 'https://link.springer.com/doi/10.1007/978-1-4684-2001-2_9',
+          'levin-1973': 'https://www.mathnet.ru/eng/ppi914', 'worlds-1975': 'https://doi.org/10.1137/0204037', 'mahaney-1982': 'https://doi.org/10.1016/0022-0000(82)90002-2',
+          'razborov-1985': 'https://www.mathnet.ru/eng/dan9192', 'williams-2010': 'https://people.csail.mit.edu/rrw/improved-algs-lbs2.pdf', 'agents-2026': 'https://opengoat.com/pnp'}
+for w in W: w['source'] = {'href': SOURCE[w['key']], 'label': "OpenGoat's record" if w['year'] == 2026 else f"The {w['year']} paper"}
 SAID = J('tour', 'said_1212.json'); assert not set(SAID) & set(A['titles']) and set(SAID) <= {i for s in S for i in ids[s]}
 json.dump({'record': A['generated_at'], 'up': up, 'stops': W, 'said': SAID}, open(OUT, 'w'), separators=(',', ':'), ensure_ascii=False)
 for w in W: print(w['year'], w['who'], '·', w['title'], '\n    ', w['text'], '\n    ', w['legend'], '|', w.get('watch', {}).get('label'), w.get('watch', {}).get('href'), {k: len(v) for k, v in w.get('lit', {}).items()})

@@ -583,7 +583,8 @@ function panel() {
   WALK.stops.forEach((o, i) => { const m = el('i', i === VIEW.stop ? 'on' : ''); m.style.left = `${(o.year - y0) / (y1 - y0) * 100}%`; yrs.append(m); });
   const who = el('div'), words = el('div', 'words'); body.append(who, words);
   who.append(yrs, el('p', 'wkick', `${w.year} · ${w.who}`), el('h3', '', w.title)); words.append(el('p', '', w.text.replace(/P ([=≠]) NP/g, 'P\u00a0$1\u00a0NP')), el('p', 'k', `Stop ${VIEW.stop + 1} of ${WALK.stops.length}. ${w.legend}.`));
-  if (w.watch) { const p = el('p', 'wl'), a = el('a', '', `${w.watch.label} ›`); a.href = w.watch.href; p.append(a); words.append(p); }
+  const p = el('p', 'wl'), go1 = (o, mark) => { const a = el('a', '', `${o.label} ${mark}`); a.href = o.href; p.append(a); return a; };
+  if (w.watch) go1(w.watch, '›'); { const a = go1(w.source, '↗'); a.target = '_blank'; a.rel = 'noopener noreferrer'; } words.append(p);
 }
 function claim(u) {
   const side = u.s < 0 ? 'Equal' : u.s > 0 ? 'Not equal' : 'Truth', t = said(u), kinds = {}; for (const q of u.parts) kinds[plain(q)] = (kinds[plain(q)] || 0) + 1;

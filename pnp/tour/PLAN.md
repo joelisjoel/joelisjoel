@@ -236,6 +236,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     the agents 2026: each lights the claims that build on one person's idea, in 300 words for all eight. Tap any dot to see the claim it serves and the ones
     it rests on, and tap on from there. Every stop and claim has its own address. `pipeline/build_tug_walk.py` makes the data, `pages/tug_v2.html` the page,
     `site_tug.py` publishes both. Before the PR: build `tour/said_1212.json` again when the last statements are in, and add a What's new line.
+    Each stop links to its source paper (RESEARCH.md F1.2, F1.4, F1.5, F2.22, F2.28, F2.39, F2.40). The PR's text states the net MB. Slot: Thursday.
     A re-cut of chapter 2, 3 or 5 moves the "watch this" times, so build `walk.json` again after one.
 
 ## Log (newest first)
