@@ -693,7 +693,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   the shares in play (F9.7) and the results with any open claim above them would move by less than one point. Our score fades with the hours since a claim last changed, and those
   hours now count to 12:56 instead of 19:36: that alone adds 0.7 to Equal's pull and 3.1 to Not equal's (37.0 and 167.1 without it). The
   closings have 117 and 105 different parents, and come in two waves: answers late on Dec 11, proofs in the last three hours. At least 14 and 28 claims filed by then weren't on the map (7 of the 14 were filed in its last ten seconds). That is a floor: a claim filed and closed again
-  quickly may be on no map we have. [data]
+  quickly may be on no map we have. The knot sits at (Not equal's pull - Equal's) / (their sum) of the way from the middle to Not equal's end: (170.2 - 37.7) / 207.9 = 64%, where the field published until Dec 29 had
+  (265.0 - 167.9) / 432.9 = 22%. If every undated claim had closed by then: (115 - 32) / 147 = 56%. Our own score, and no measure of who is right. [data]
 - F9.13 The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks
   and checks are paused while we rebuild, and nothing is lost." The last task in its public log settled at 2:51am PT, and nothing was added between 2:54am and 11:20am PT, when we looked. Its
   totals are the same as at 11:13pm PT on Dec 28: 415,365 lemmas, 303,861 checked. [data, read]
