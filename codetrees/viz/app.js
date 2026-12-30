@@ -1,6 +1,7 @@
 // Code Trees: draws model.js on a 2D canvas with a small 3D camera.
 // Text from the data goes in with textContent or fillText, never as HTML.
-import { History, KNOBS } from './model.js';
+import { History } from './model.js';
+import { readView, keepAddress, followAddress, viewsMenu, sharePanel } from './viewlink.js';
 
 const $ = (id) => document.getElementById(id);
 const cv = $('cv'), g = cv.getContext('2d');
@@ -11,6 +12,7 @@ const H = new History(data);
 const HOME = { yaw: 0.6, pitch: 0.42, dist: 4.6, x: 0, y: 1.12, z: 0 };
 const cam = { ...HOME };
 let t = H.last, playing = false, who = true, sel = null, dirty = true, fly = null, idle = performance.now();
+let until = null;            // where a short replay stops
 let W = 0, Ht = 0, DPR = 1, F = 1, cx = 0, cy = 0, hits = [];
 const RATE = 3.4;                       // steps a second while playing: about a minute in all
 
@@ -192,17 +194,17 @@ const lift = (e) => {
   if (e.type !== 'pointerup' || moved > 8 || fingers.size) return;
   const got = pick(e.clientX, e.clientY), now = performance.now();
   if (now - tapAt < 320) { clearTimeout(tapTimer); tapAt = 0; if (got?.kind === 'node') flyTo(H.layout(Math.round(t)).get(got.id) ?? { id: 0 }); else flyTo({ id: 0 }); return; }
-  tapAt = now; sel = got; popover(); dirty = true;
+  tapAt = now; sel = got; document.body.classList.remove('walk'); popover(); dirty = true;
 };
 cv.addEventListener('pointerup', lift); cv.addEventListener('pointercancel', lift);
 cv.addEventListener('wheel', (e) => { e.preventDefault(); idle = performance.now(); zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
 
-const setPlay = (on) => { if (on && t >= H.last) t = 0; playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); if (!on) { t = Math.round(t); popover(); } dirty = true; };
+const setPlay = (on) => { until = null; if (on && t >= H.last) t = 0; playing = on; $('play').textContent = on ? '❚❚' : '▶'; $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); if (!on) { t = Math.round(t); popover(); } dirty = true; };
 $('play').onclick = () => setPlay(!playing);
 $('scrub').max = H.last;
 $('scrub').oninput = (e) => { if (playing) setPlay(false); t = +e.target.value; dirty = true; };
 $('scrub').onchange = () => { t = Math.round(t); popover(); dirty = true; };
-$('reset').onclick = () => { sel = null; popover(); flyTo({ id: 0 }); };
+$('reset').onclick = () => go({ view: 'whole' });
 $('popx').onclick = () => { sel = null; popover(); dirty = true; };
 addEventListener('keydown', (e) => {
   if (/^(INPUT|BUTTON|SUMMARY)$/.test(e.target.tagName) && e.key !== 'Escape') return;
@@ -226,12 +228,70 @@ H.snaps.forEach((S, n) => {
   H.maxFiles = Math.max(H.maxFiles, f); H.maxLoc = Math.max(H.maxLoc, l);
 });
 $('repo').textContent = data.name; $('stamp').textContent = `#DataArtsWG · ${data.to}`;
+
+// Every view has an address: #view=<name>&at=x,y,z,distance,yaw,pitch&sel=<thing>&step=<n>.
+// Names never change. A thing is n<node>, t-<team> or c<change>.
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const find = (path) => { let id = 0; for (const p of path) { id = [...H.snaps[H.last].values()].find((n) => n.parent === id && n.name === p)?.id; if (id === undefined) return null; } return id; };
+const node = (...path) => { const id = find(path); return id === null ? null : { kind: 'node', id }; };
+const topTeam = () => { const m = data.changes.reduce((q, c) => { if (data.authors[c.a].kind === 'agents') q[c.a] = (q[c.a] ?? 0) + 1; return q; }, {}); return { kind: 'author', id: +Object.keys(m).sort((x, y) => m[y] - m[x])[0] }; };
+const VIEWS = {
+  whole: { title: 'The whole tree', line: 'Today, with everyone who worked on it' },
+  'walk-1': { title: '1 · A folder', line: 'projects, the thickest branch', who: false, sel: () => node('projects'), note: 'Each branch is a folder. This one, projects, is the thickest because it holds the most files.' },
+  'walk-2': { title: '2 · A file', line: 'index.html, the home page', who: false, sel: () => node('index.html'), note: 'Each dot at a tip is a file. This one is the home page.' },
+  'walk-3': { title: '3 · A team', line: 'The team with the most changes', sel: topTeam, note: 'Each named blue dot is a team of agents. The small dots around it are its changes, and threads run from each change to the files it touched.' },
+  'walk-4': { title: '4 · The whole chain', line: 'Joel, teams, changes, files', note: 'Joel directs the teams, the teams make the changes, and the changes shape the files. Press play to watch it grow.' },
+  'first-day': { title: 'The first day', line: 'Oct 11: 26 files or so, from one team', step: 0 },
+  'branch-falls': { title: 'A branch falls', line: '77 files and folders leave at once', step: 119, play: 121 },
+  'folder-moves': { title: 'Files move house', line: 'Ten files glide to a new folder', step: 176, play: 178 },
+};
+let view = 'whole', home = null;
+const code = (s) => s && (s.kind === 'node' ? `n${s.id}` : s.kind === 'change' ? `c${s.id}` : `t-${slug(data.authors[s.id].name)}`);
+function thing(v) {
+  if (/^n\d+$/.test(v) && H.born.has(+v.slice(1))) return { kind: 'node', id: +v.slice(1) };
+  if (/^c\d+$/.test(v) && data.changes[+v.slice(1)]) return { kind: 'change', id: +v.slice(1) };
+  const id = data.authors.findIndex((a) => `t-${slug(a.name)}` === v);
+  return id < 0 ? null : { kind: 'author', id };
+}
+const spec = { views: Object.keys(VIEWS), at: [[-3, 3], [-3, 3], [-3, 3], [0.03, 14], [-1e4, 1e4], [-0.3, 1.5]], sel: (v) => thing(v) !== null, keys: { step: { min: 0, max: H.last } } };
+const getState = () => {
+  const c = ['x', 'y', 'z', 'dist', 'yaw', 'pitch'].map((k) => cam[k]), s = { view, keys: { step: Math.round(t) } };
+  if (home && c.some((v, i) => Math.abs(v - home[i]) > 0.01)) s.at = c;
+  if (sel) s.sel = code(sel);
+  return s;
+};
+const sync = keepAddress(getState);
+function go(s) {
+  const v = VIEWS[s.view]; view = s.view; setPlay(false); until = null; fly = null;
+  t = Math.round(s.keys?.step ?? v.step ?? H.last); who = v.who ?? true; $('who').checked = who;
+  Object.assign(cam, HOME); home = ['x', 'y', 'z', 'dist', 'yaw', 'pitch'].map((k) => cam[k]);
+  if (s.at) [cam.x, cam.y, cam.z, cam.dist, cam.yaw, cam.pitch] = s.at;
+  sel = s.sel ? thing(s.sel) : v.sel ? v.sel() : null;
+  if (sel?.kind === 'node' && !H.snaps[Math.round(t)].has(sel.id)) sel = null;
+  if (v.play && !s.at && !s.keys) { setPlay(true); until = v.play; }
+  $('note').hidden = !v.note; document.body.classList.toggle('walk', !!v.note); $('newto').hidden = !!v.note; $('notet').textContent = v.note ?? ''; $('back').disabled = view === 'walk-1'; $('next').textContent = view === 'walk-4' ? 'Done' : 'Next';
+  popover(); idle = performance.now(); dirty = true; sync();
+}
+const hop = (d) => { const n = +view.slice(5) + d; go({ view: n > 4 ? 'whole' : `walk-${n}` }); };
+$('newto').onclick = () => go({ view: 'walk-1' }); $('back').onclick = () => hop(-1); $('next').onclick = () => hop(1);
+const entry = (name) => ({ name, title: VIEWS[name].title, line: VIEWS[name].line });
+{ const S = H.snaps[0]; VIEWS['first-day'].line = `${data.steps[0].d}: ${[...S.values()].filter((n) => n.lines !== null).length} files, one change`; }
+viewsMenu($('views'), { getState, groups: [
+  { label: 'How to read this tree', views: ['walk-1', 'walk-2', 'walk-3', 'walk-4'].map(entry) },
+  { label: 'Moments', views: ['whole', 'first-day', 'branch-falls', 'folder-moves'].map(entry) }] });
+const nameOf = (s) => (s.kind === 'node' ? [...H.snaps].reverse().find((q) => q.has(s.id)).get(s.id).name : s.kind === 'author' ? data.authors[s.id].name : 'one change');
+sharePanel($('share'), { piece: 'codetrees-viz', title: 'Code Trees', text: `How ${data.name} grew, as a 3D tree.`, getState,
+  describe: (s) => `${VIEWS[s.view].title} · ${data.steps[s.keys.step].d}${s.sel ? ` · ${nameOf(thing(s.sel))} selected` : ''}` });
+if (!/(^|\.)joelisjoel\.org$|^127\.|^localhost$/.test(location.hostname)) $('share').hidden = true;   // a private preview has no link worth sharing
+followAddress(spec, go);
 knobs(); resize(); addEventListener('resize', resize); $('load').hidden = true;
+go(readView(location.hash, spec));
+cv.addEventListener('pointerup', sync); cv.addEventListener('wheel', sync); $('scrub').addEventListener('change', sync);
 
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (playing) { t = Math.min(H.last, t + dt * RATE); dirty = true; if (t >= H.last) setPlay(false); }
+  if (playing) { t = Math.min(H.last, t + dt * (until === null ? RATE : 0.6)); dirty = true; if (until !== null && t >= until) { t = until; until = null; setPlay(false); sync(); } else if (t >= H.last) { setPlay(false); sync(); } }
   if (fly) {
     const f = still ? 1 : Math.min(1, (now - fly.t0) / 900), k = f * f * (3 - 2 * f);
     for (const q of ['x', 'y', 'z', 'yaw', 'pitch']) cam[q] = fly.from[q] + (fly.to[q] - fly.from[q]) * k;

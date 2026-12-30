@@ -1,4 +1,4 @@
-/* copy of style/viz/20261229b/viz-kit.css (house style), pinned */
+/* copy of style/viz/20261229b/viz-kit.css (house style), pinned; comments cite requests by date */
 /* Viz kit · 20261229b (as 20261229a: the review-state colours for phone/; otherwise as 20261228a, the one Share menu). Shared frame for full-screen visualizations:
    HUD panel, breadcrumb, control bar, hint line, popover, loading box,
    (20261213a) the Views menu and Share panel that viewlink.js opens, and
@@ -65,7 +65,7 @@ a { color: var(--vz-main); text-underline-offset: 2px; }
 /* 20261226a: quiet corner credits, as in the videos (video 20261227a).
    Small monospace at half strength: there to be found, never to compete with
    the picture. Three layouts share these rules (README, Corners):
-     two  (the house layout; Joel, Dec 27: "let's try B for now")
+     two  (the house layout; at Joel's request, Dec 27)
           .vz-stamp upper left: "#DataArtsWG · 2026-12-27";
           .vz-credits lower right: "data by … · art by …", two lines on phones.
      four .vz-tag, .vz-date, .vz-data, .vz-mark, one per corner.

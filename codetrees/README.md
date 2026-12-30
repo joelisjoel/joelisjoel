@@ -6,10 +6,12 @@ site, [joelisjoel.org](https://github.com/joelisjoel/joelisjoel.github.io).
 - `viz/`: the page. `model.js` is the data and geometry (no drawing), `app.js`
   draws it and handles touch. `site.json` is the data. No libraries.
 - `tools/extract.py`: a git history in, one `tree-history-1` file out.
+- `tools/check_page.cjs`: drives the page on a desktop and two phones.
 - `tools/check.py`: the file's shape and privacy. Run it before every commit
   of new data.
 
-Style: `viz/20261229b`. `viz-kit.css` is a pinned copy.
+Style: `viz/20261229b`. `viz-kit.css` and `viewlink.js` are pinned copies. Not done yet: the
+house phone view, one level at a time.
 
 ## What each mark shows
 
