@@ -10,8 +10,9 @@ site, [joelisjoel.org](https://github.com/joelisjoel/joelisjoel.github.io).
 - `tools/check.py`: the file's shape and privacy. Run it before every commit
   of new data.
 
-Style: `viz/20261229b`. `viz-kit.css` and `viewlink.js` are pinned copies. Not done yet: the
-house phone view, one level at a time.
+Style: `viz/20261229b`. `viz-kit.css` and `viewlink.js` are pinned copies. Known difference:
+phones get the whole tree too, as the Tree of Math does, in place of the one-level view. The pop-up's
+path and rows reach every folder and file by name.
 
 ## What each mark shows
 
@@ -20,7 +21,7 @@ house phone view, one level at a time.
 | Trunk | The whole project |
 | Branch | A folder |
 | Dot at a tip | A file |
-| Branch thickness | Files below it: width grows with the square root, so four times the files is twice as wide. A knob switches to lines of text. Lines in binary files count as none |
+| Branch thickness | Files below it: width grows with the square root, so four times the files is twice as wide. A knob switches to lines of text. Lines in binary files count as none. Close in, every branch is drawn thinner by the same factor |
 | Place around a branch | Names in alphabetical order, from 0° round, evenly spaced |
 | Amber | Files changed in the step on screen, and the change itself |
 | Blue dot with a name | An agent team, over the average place of the files its changes touched |

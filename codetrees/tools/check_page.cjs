@@ -25,6 +25,12 @@ const srv = http.createServer((q, r) => { const f = path.join(root, q.url === '/
     const link = await p.evaluate('location.hash'); ok(/sel=t-/.test(link), `${who}: the address holds the team: ${link}`);
     await press('#share'); ok(/selected/.test(await text('.vz-share')), `${who}: share says what is shared`); await shot('share'); await p.keyboard.press('Escape');
     await open(link); ok((await text('#pop')).includes('Agent team'), `${who}: a link opens its view`);
+    const id = await p.evaluate(() => codetree.H.layout(codetree.H.last).get(0).kids.find((k) => k.name === 'projects').id);
+    await open('#view=whole&sel=n' + id);        // walk the tree by its names alone: down two, up one
+    const seen = [];
+    for (let i = 0; i < 2; i++) { const r = p.locator('.rows button').first(); ok((await r.boundingBox()).height >= 44, `${who}: a row is small`); await r.scrollIntoViewIfNeeded(); await (opt.hasTouch ? r.tap() : r.click()); seen.push(await text('#pop h2')); }
+    await p.waitForTimeout(1000); await shot('inside');
+    const up = p.locator('.way button').last(); await (opt.hasTouch ? up.tap() : up.click()); ok(new Set(seen).size === 2 && (await text('#pop h2')) === seen[0], `${who}: down and back up: ${seen}`);
     await press('#views'); await shot('views'); await press('a[href="#view=first-day"]'); await p.waitForTimeout(500);
     ok((await text('#date')) === '2026-10-11' && (await text('#nf')) !== total, `${who}: the first day`);
     await open('#view=folder-moves'); await shot('moving'); await p.waitForFunction(() => /play/i.test(document.getElementById('play').ariaLabel), null, { timeout: 9000 }); ok(+(await p.inputValue('#scrub')) === 178, `${who}: a replay stops where it should`);

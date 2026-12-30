@@ -40,7 +40,8 @@ function draw() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.fillStyle = '#000103'; g.fillRect(0, 0, W, Ht); g.lineCap = 'round';
   const step = Math.round(t), nodes = H.treeAt(t), at = new Map(nodes.map((n) => [n.id, n]));
   const loc = H.knobs.by === 'lines', most = loc ? H.maxLoc : H.maxFiles;
-  const wide = (n) => 0.075 * Math.sqrt((loc ? n.loc : n.files) / most);
+  const thin = Math.min(1, Math.sqrt(cam.dist / HOME.dist));   // close in, every branch is thinner by the same share
+  const wide = (n) => 0.075 * thin * Math.sqrt((loc ? n.loc : n.files) / most);
   const hot = new Set();
   for (const i of H.changesAt[step]) for (const f of data.changes[i].f) hot.add(f);
   hits = [];
@@ -126,6 +127,11 @@ function draw() {
 }
 
 const plural = (n, one, many = one + 's') => `${n.toLocaleString('en')} ${n === 1 ? one : many}`;
+function step1(n) {                             // a button that picks a node and flies to it
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = n.name;
+  b.onclick = () => { sel = { kind: 'node', id: n.id }; flyTo(n); popover(); sync(); };
+  return b;
+}
 function popover() {
   const box = $('popb'); box.replaceChildren(); $('pop').hidden = !sel;
   if (!sel) return;
@@ -136,7 +142,10 @@ function popover() {
     const L = H.layout(step), n = L.get(sel.id);
     if (!n) { sel = null; $('pop').hidden = true; return; }
     put('p', n.id ? (n.dir ? 'Folder' : 'File') : 'The whole project', 'kind'); put('h2', n.name);
-    if (n.depth > 1) put('p', H.path(step, n.id).slice(1).join(' / '));
+    if (n.id) {                                   // the way back to the trunk, a button for each level
+      const way = put('nav', '', 'way'); way.setAttribute('aria-label', 'Path');
+      for (let q = L.get(n.parent), list = []; ; q = L.get(q.parent)) { list.unshift(q); if (!q.id) { for (const s of list) way.append(step1(s)); break; } }
+    }
     if (n.dir) { put('p', `${plural(n.files, 'file')} · ${plural(n.loc, 'line')} of text`); }
     else put('p', n.lines < 0 ? 'A picture, video or other binary file' : plural(n.lines, 'line'));
     const inside = new Set(); (function walk(q) { if (q.dir) q.kids.forEach(walk); else inside.add(q.id); })(n);
@@ -144,6 +153,11 @@ function popover() {
     put('p', `Here since ${data.steps[H.born.get(n.id)].d} · ${plural(hit.length, 'change')}`);
     if (hit.length) put('p', tally(hit));
     const b = put('button', 'Fly here', 'vz-act'); b.onclick = () => flyTo(n);
+    if (n.dir) {                                  // everything inside, folders and most files first
+      const rows = put('div', '', 'rows');
+      for (const k of [...n.kids].sort((p, q) => q.dir - p.dir || q.files - p.files || (p.name < q.name ? -1 : 1))) { const r = step1(k); const c = document.createElement('span'); c.textContent = k.dir ? plural(k.files, 'file') : ''; r.append(c); rows.append(r); }
+    }
+    $('pop').scrollTop = 0;
   } else if (sel.kind === 'author') {
     const a = data.authors[sel.id], mine = past.filter((c) => c.a === sel.id), files = new Set(mine.flatMap((c) => c.f));
     put('p', a.kind === 'human' ? 'Person' : 'Agent team', 'kind'); put('h2', a.name);
@@ -162,7 +176,7 @@ function flyTo(n) {
   dirty = true;
 }
 function pick(x, y) {
-  let best = null, score = 18;
+  let best = null, score = 22;
   for (const h of hits) {
     const q = Math.hypot(h.x - x, h.y - y) + (h.kind === 'author' ? -8 : 0);
     if (q < score) { score = q; best = h; }

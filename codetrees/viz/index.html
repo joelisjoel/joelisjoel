@@ -28,6 +28,13 @@
   #pop h2 { margin: 2px 26px 2px 0; font: 700 17px/1.25 var(--vz-sans); }
   #pop p { margin: 4px 0 0; font-size: 13.5px; }
   #pop .kind { margin-right: 26px; font-size: 12px; color: var(--vz-emph); }
+  #pop { max-height: calc(100vh - 150px); overflow: auto; background: rgba(4, 6, 16, 0.9); }
+  .vz-hud { background: rgba(4, 6, 16, 0.85); }
+  .way { display: flex; flex-wrap: wrap; margin-left: -6px; } .way button, .rows button { min-height: 44px; border: 0; background: none; color: var(--vz-main); font: 14px var(--vz-sans); cursor: pointer; }
+  .way button { min-width: 44px; padding: 0 6px; } .way button::after { content: " ›"; color: var(--vz-dim); }
+  .rows { margin-top: 8px; border-top: 1px solid var(--vz-rule); }
+  .rows button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 0; text-align: left; } .rows span { flex: none; color: var(--vz-muted); font-size: 13px; }
+  .way button:focus-visible, .rows button:focus-visible { outline: 2px solid var(--vz-emph); }
   #pop .vz-x { width: 44px; height: 44px; top: 0; right: 0; }
   #date { flex: none; font: 600 13px/1 var(--vz-mono); font-variant-numeric: tabular-nums; }
   #newto { margin: 6px 0 0; min-height: 32px; }
