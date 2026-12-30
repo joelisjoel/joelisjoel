@@ -1,12 +1,17 @@
 # History of Consciousness
 
 The debate about machine consciousness, as a tree: what people claim, what each
-claim rests on, who argued it, and who answered. A prototype; nothing is drawn yet.
+claim rests on, who argued it, and who answered. A prototype.
 
 - [`OUTLINE.md`](OUTLINE.md): the map, readable. Made from the data.
 - `data/map.json`: the map (format `argument-map-1`). Made by `tools/build.py`.
 - `tools/build.py`: where to edit. Then run `tools/check.py` (links, loops,
   sources) and `tools/outline.py`.
+
+- `viz/`: the first drawing. Edit `template.html`, then run `tools/page.py`, which
+  puts the data in and writes `index.html`. It turns the Riemann knowledge tree on
+  its side so names stay readable on a phone: questions are the trunk, claims the
+  branches, thinkers the tips.
 
 ## The format
 
