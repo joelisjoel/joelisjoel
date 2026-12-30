@@ -241,7 +241,7 @@ H.snaps.forEach((S, n) => {
   let f = 0, l = 0; for (const q of S.values()) if (q.lines !== null) { f++; l += Math.max(0, q.lines); }
   H.maxFiles = Math.max(H.maxFiles, f); H.maxLoc = Math.max(H.maxLoc, l);
 });
-$('repo').textContent = data.name; $('stamp').textContent = `#DataArts · ${data.to}`;
+$('repo').textContent = data.name; $('stamp').textContent = `#DataArts > #CodeTrees · ${data.to}`;
 
 // Every view has an address: #view=<name>&at=x,y,z,distance,yaw,pitch&sel=<thing>&step=<n>.
 // Names never change. A thing is n<node>, t-<team> or c<change>.
