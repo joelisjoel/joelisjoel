@@ -9,7 +9,8 @@ claim rests on, who argued it, and who answered. A prototype.
   sources) and `tools/outline.py`.
 
 - `viz/`: the first drawing. Edit `template.html`, then run `tools/page.py`, which
-  puts the data in and writes `index.html`. It turns the Riemann knowledge tree on
+  puts the data in and writes `index.html`; `tools/export_site.py <site repo>` writes
+  the copy for joelisjoel.org. It turns the Riemann knowledge tree on
   its side so names stay readable on a phone: questions are the trunk, claims the
   branches, thinkers the tips.
 
@@ -26,6 +27,21 @@ claim rests on, who argued it, and who answered. A prototype.
 | Votes | Empty for now. Any combined score is worked out from positions, opinion and votes, never stored |
 
 Authors lead to arguments, and arguments to claims, all dated by year, so the tree can be grown over time.
+
+## What each mark shows
+
+| Mark | What it shows |
+|---|---|
+| Trunk | The questions, in the map's order |
+| Branch | A claim, placed under the first question it answers |
+| Branch thickness | The arguments for and against the claim, replies left out |
+| Green dot, red ring, violet dot | An argument for, an argument against, a reply |
+| Thread | An argument to the claim it bears on. An argument that bears on several claims shows under each |
+| Bar | A poll or expert survey figure, out of 100% |
+| Number beside a name | How many of the map's arguments that person wrote or co-wrote |
+| Amber | The thinker picked, and everything they argued |
+
+Layout only: curves, spacing, glow, and the indent that puts a reply under what it answers.
 
 ## Not done yet
 

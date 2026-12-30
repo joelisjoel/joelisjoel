@@ -11,7 +11,7 @@ a{color:var(--main)}button{font:inherit;color:inherit;background:none;border:0;t
 :focus-visible{outline:2px solid var(--emph);outline-offset:2px}
 header,#tree,footer{max-width:900px;margin:0 auto;padding:0 16px}
 header{padding-top:32px}h1{font-size:clamp(32px,8vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
-header p{margin:0 0 12px;max-width:62ch;color:var(--mut)}
+.top{font-size:14px}header p{margin:0 0 12px;max-width:62ch;color:var(--mut)}
 .key span{white-space:nowrap;margin-right:14px;color:var(--fg);font-size:14px}
 i.d{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--for);border:2px solid var(--for)}
 i.d.ag{background:var(--bg);border-color:var(--ag)}i.d.re{background:var(--main);border-color:var(--main);width:9px;height:9px;vertical-align:1px}
@@ -44,7 +44,7 @@ dl{margin:12px 0 0 34px;display:grid;gap:14px}dt{font-weight:650}dd{margin:0;col
 #card p{margin:6px 0}#card .x{float:right;width:44px;height:44px;margin:-8px -10px 0 8px;font-size:22px;text-align:center}
 #card[hidden]{display:none}footer{padding-top:12px;padding-bottom:220px;color:var(--mut);font-size:14px}
 </style></head><body>
-<header><h1>The machine consciousness debate</h1>
+<header><p class="top"><a href="https://joelisjoel.org/projects/consciousness/">#HistoryOfConsciousness</a> · <time id="stamp"></time> · draft</p><h1>The machine consciousness debate</h1>
 <p id="lead"></p>
 <p class="key"><span><i class="d"></i>argues for</span><span><i class="d ag"></i>argues against</span><span><i class="d re"></i>replies</span></p></header>
 <nav id="who" aria-label="Thinkers"><div></div></nav>
@@ -71,7 +71,8 @@ main.insertAdjacentHTML('beforeend',M.questions.map(q=>{const cs=M.claims.filter
  return `<section><h2>${esc(q.text)}</h2>${poll(q.id)}${cs.map(claim).join('')}</section>`}).join('')
  +`<section><h2>The roots</h2><div class="claim" data-n="1"><div><h3>Where the argument starts</h3></div><div class="args">${M.arguments.filter(a=>!a.supports.length&&!a.attacks.length&&!a.replies_to.length).map(a=>row(a,'re',0)).join('')}</div></div><dl>${M.definitions.map(d=>`<div><dt>${esc(d.term)}</dt><dd>${esc(d.meaning)}</dd></div>`).join('')}</dl></section>`);
 $('#lead').textContent=`${M.arguments.length} arguments, from Descartes to today. The trunk is the questions, the branches are the claims, and the tips are the people. Tap a name to follow one thinker, or an argument to read it.`;
-$('#foot').textContent=`First draft, as of ${M.as_of}. Most sources were checked from excerpts, not full texts. Thicker branches have more arguments.`;
+$('#stamp').textContent=M.as_of;
+$('#foot').textContent=`Draft, as of ${M.as_of}. The summaries are ours, and most sources were checked from excerpts, not full texts. Thicker branches have more arguments. Sources are named on each argument · art by @joelisjoel + Claude`;
 const count={};M.arguments.forEach(a=>a.authors.forEach(p=>count[p]=(count[p]||0)+1));
 $('#who div').innerHTML=Object.keys(count).sort((x,y)=>count[y]-count[x]).map(p=>`<button data-w="${p}" aria-pressed="false">${esc(M.people[p])}<b>${count[p]}</b></button>`).join('');
 const draw=()=>{const b=main.getBoundingClientRect(),x0=28;let s='',end=0;
