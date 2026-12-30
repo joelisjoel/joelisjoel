@@ -116,6 +116,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       October's faster SAT method would close one of Not equal's roads and open another; November's VP vs VNP claim would answer an open question. It uses the Dec 12 map and
       the count at the pause, so it doesn't wait for midnight. **Before publishing: look again for news** on both claims' review, on P vs NP, and on the four milestones, and
       update "December 30" in `c2.js`. To publish: `site_daily.py <site> d0101`.
+      In the same site PR, add `hashtag: PvsNP` to the `pnp` item in `_data/home.yml` (Joel, Dec 30), so the project card carries the tag like the other Data Arts cards. Only the card and the
+      `project` layout read it; our page still uses `item`.
     - Sat Jan 2: **Whose ideas are on this map?** Ready (`tourvid/d0102/`, 1:42 + end card, `pipeline/daily_ideas.py`, RESEARCH.md F10.14). The field lights up by the year of the
       work each claim names, from Fermat's letter of 1640 to 2026; then in to the open question that rests on ideas 350 years apart, and out to the one researcher named most on
       both sides. Names the voice can't source are on screen only.
