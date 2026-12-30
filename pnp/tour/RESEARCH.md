@@ -770,6 +770,14 @@ From `tour/data/tour.json`, by the last side map (Dec 13, 2026, 15:16 UTC), work
 - Not used any more (Dec 29): the rates of steps shown false (Equal 1,131 of 15,283, Not equal 181 of 14,974). Many of Equal's are one automatic sweep of small
   checks (460 of the 521 on the Dec 12 field; the Dec 13 steps weren't read one by one), so the gap says nothing about the two styles (F10.8). The page now carries a correction, and chapter 4's next cut drops the line.
 
+The project page's own numbers (`/projects/pnp/`, Dec 30):
+
+- **13,917** tasks settled by the two sides from Dec 27 until OpenGoat paused new work: Equal 7,192 + Not equal 6,725, from `projects/pnp/tug/live.json`, counted from
+  OpenGoat's public log (last settled task Dec 29, 2:51am PT).
+- **144,691** lemmas checked by Lean and **40,425** attempts refuted, Nov 22 to Dec 6: the statuses in `projects/pnp/tug1/data.json`, the record of Dec 6, frozen. The
+  daily clips beside it run from November 28 to December 8.
+- Past **50,000** lemmas on Nov 30: 51,185 checked at 12:46 UTC, OpenGoat's own counter in `snapshots/2026-11-30T1246Z.json`.
+
 ## What each mark shows
 
 For the tour page. It is words and video players, and it draws no data of its own.
