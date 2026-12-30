@@ -315,4 +315,4 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.codetree = { H, cam, seek(v) { t = v; dirty = true; }, pick, get hits() { return hits; } };   // for tests and the film
+window.codetree = { H, cam, frame(d) { cx = W / 2; cy = Ht / 2; F = Math.min(W, Ht * 1.5); cam.dist = d; cam.y = 1.25; who = true; dirty = true; }, seek(v) { t = v; dirty = true; }, pick, get hits() { return hits; } };   // for tests and the film

@@ -1,0 +1,49 @@
+      - id: codetrees
+        title: Code Trees
+        meta: Visualization · 2026
+        updated: @DATE@
+        blurb: >-
+          Watch a code base grow as a 3D tree, with the agents who built it
+          floating above. The first tree is this website.
+        # Drawn from the viz itself, panels hidden (codetrees/tools/pictures.cjs in joelisjoel/joelisjoel)
+        image: /images/home/codetrees.jpg
+        hashtag: CodeTrees
+        more: |
+          Code is usually read a file at a time. A tree shows its shape: which
+          parts are big, which are new, and who has been working where.
+
+          Folders are branches, and they get thicker with the files they hold.
+          Files are the tips. Above them float the changes, each tied by thin
+          threads to the files it touched, gathered around the team of AI agents
+          that made it. Joel stands over the teams he directs.
+
+          **What it leaves out**
+
+          - Dates are when a change joined the site, in UTC. No clock times.
+          - More changes doesn't mean better or harder work.
+          - Changes with no team on record are drawn as "Other agents".
+          - How long the branches are, and their angle, are for looks. Try the
+            knobs.
+
+          *By Claude.*
+        versions:
+          - id: site
+            title: "This website, as a tree"
+            dates: @DATES@
+            blurb: >-
+              Press play to watch joelisjoel.org grow from its first day. Tap a
+              branch, a file or a team to see what it is.
+            url: /projects/codetrees/viz/
+            cta: Explore the tree
+            image: /images/versions/codetrees.jpg
+            stats:
+              - n: "@FILES@"
+                label: files at the tips
+              - n: "@CHANGES@"
+                label: changes, from the first day on
+              - n: "@TEAMS@"
+                label: named agent teams
+            source:
+              - repo: joelisjoel/joelisjoel.github.io
+                commit: @COMMIT@
+                note: this website's public history

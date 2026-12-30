@@ -1,11 +1,11 @@
 // Drives the page in a browser, on a desktop and a phone, and checks what a
 // reader would do. Usage: node tools/check_page.cjs [folder for screenshots]
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
-const root = path.join(__dirname, '../viz'), out = process.argv[2];
+const root = process.env.SITE || path.join(__dirname, '../viz'), page = process.env.SITE ? 'projects/codetrees/viz/' : '', out = process.argv[2];
 const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 let bad = 0; const ok = (c, what) => { if (!c) { bad++; console.log('FAIL', what); } };
-const srv = http.createServer((q, r) => { const f = path.join(root, q.url === '/' ? 'index.html' : q.url.split('?')[0]); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': type[path.extname(f)] || 'text/plain' }); r.end(b); }); }).listen(0, async () => {
-  const base = `http://127.0.0.1:${srv.address().port}/`, b = await chromium.launch();
+const srv = http.createServer((q, r) => { const f = path.join(root, q.url.split('?')[0].replace(/\/$/, '/index.html')); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': type[path.extname(f)] || 'text/plain' }); r.end(b); }); }).listen(0, async () => {
+  const base = `http://127.0.0.1:${srv.address().port}/${page}`, b = await chromium.launch();
   const run = async (who, opt) => {
     const c = await b.newContext(opt), p = await c.newPage(); p.setDefaultTimeout(6000);
     p.on('pageerror', (e) => ok(false, `${who}: ${e.message}`));
