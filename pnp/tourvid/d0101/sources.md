@@ -39,5 +39,5 @@ Where each line of the narration comes from. Every number is worked out from the
 - The field: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Every mark is explained in v9/sources.md.
 - The year line: January to December, to scale. A tick = an event on its day. An amber line joins a piece of news to the claim it touches.
 - A lit group: a question and the claims directly under it on the map. Amber rings: the claims the voice is on.
-- The curve: OpenGoat's own total of checked claims, one dot for each reading we saved, with straight lines between them.
+- The curve: OpenGoat's own total of checked claims, one dot for each reading we saved, with straight lines between them. Dashed = Dec 6 to 23, when we saved none.
 - The three percentages: one person's confidence that P is not NP, in his own words. Not our score, and not a poll.
