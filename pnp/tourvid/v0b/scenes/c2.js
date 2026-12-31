@@ -1,11 +1,11 @@
 // What is in a count: one question, asked about 438 cases, that fills a stripe of Equal's stands.
-import { N, F, C, W, H, SETS, NAMES, sides, plate, head, say, mono, fade, seg, lerp, easeInOut, fmt, NOTRUTH, BAND, SUB, box, score, back, zoomTo, floor, top } from './lib.js';
+import { N, F, C, W, H, SETS, NAMES, shown, sides, plate, head, say, mono, fade, seg, lerp, easeInOut, fmt, NOTRUTH, BAND, SUB, box, score, back, zoomTo, floor, top } from './lib.js';
 // c1 (voice: "changes sides" 2.2, "what's in a count" 4.2)
-const SHORT = ['filed by Dec 12', 'with a result', 'settled Dec 27 to 29', 'our pull score'];
+const SHORT = ['filed by Dec 12', 'with a result, about', 'settled Dec 27 to 29', 'our pull score'];
 function table(g, s) {
   const t = s.lt; back(g, easeInOut(seg(t, 0, 1.0)));
   SHORT.forEach((n, i) => { const x = 330 + i * 420, a = fade(t, 0.5 + i * 0.1, 0.9 + i * 0.1), q = fade(t, 1.7 + i * 0.28, 1.95 + i * 0.28); if (i) g.line(x - 210, 536, x - 210, 700, { color: '#3a4540', width: 2, glow: 0, alpha: a }); say(g, n, x, 548, { size: 32, color: C.muted, alpha: a });
-    head(g, fmt(SETS[i]['-1']), x - 92, 604, 62, { color: C.eq, alpha: a }); head(g, fmt(SETS[i]['1']), x + 92, 604, 62, { color: C.neq, alpha: a }); if (a > 0.99) box(g, x, 672, 52, q, i); });
+    head(g, fmt(shown(i)['-1']), x - 92, 604, 62, { color: C.eq, alpha: a }); head(g, fmt(shown(i)['1']), x + 92, 604, 62, { color: C.neq, alpha: a }); if (a > 0.99) box(g, x, 672, 52, q, i); });
   head(g, 'THE BIGGER NUMBER KEEPS CHANGING SIDES', 960, BAND + 8, 96, { alpha: fade(t, 1.5, 1.9) * (1 - fade(t, 3.7, 4.0)) }); head(g, 'WHAT’S IN A COUNT?', 960, BAND + 8, 112, { color: C.amber, alpha: fade(t, 4.0, 4.4) });
 }
 // The stripe: Equal's claims that ask one question, in their own places in the stands (the page's colors: blue = proved, white = shown false, gray = withdrawn).

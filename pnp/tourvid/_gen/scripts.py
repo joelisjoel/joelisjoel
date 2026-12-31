@@ -53,7 +53,7 @@ V['v0b'] = ('Is anyone winning?', [   # the Dec 30 re-cut: four fair counts over
   L('a2', 'So, is anyone winning? It depends on what you count.')]),
  ('c1', 'Four counts', [
   L('b1', 'Count the claims each side had filed by December 12th, and equal has more.', say='Count the claims each side had filed by December twelfth, and equal has more.'),  # F9.1: 13,224 and 12,332
-  L('b2', 'Count the ones that came back with a result, and it\'s not equal.'),  # F10.10: end zone + stands, 9,423 and 10,479
+  L('b2', 'Count the ones that came back with a result, and it\'s not equal.'),  # F10.10: end zone + stands, 9,423 and 10,479, shown to the nearest hundred (F9.14)
   L('b3', 'Count the tasks settled in the last days before the agents paused, and it\'s equal again.'),  # F9.13, the public log Dec 27 to 29: 7,192 and 6,725
   L('b4', 'Or weigh the work still open by how promising we judge it. That\'s our knot, and it leans toward not equal.')]),  # F9.5, F9.11: 37.7 and 170.2
  ('c2', 'What a count is', [

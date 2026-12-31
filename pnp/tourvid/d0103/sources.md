@@ -30,7 +30,7 @@ Where each line of the narration comes from. Every number is worked out from the
 ## One of many
 
 - **1:17** `d1` Now light up every claim on this map that has a result. About 20,000, on both sides. Each one is a small fact. No number of them answers the question.
-  - The same record: 9,423 of Equal's claims and 10,479 of Not equal's have a result, 19,902 together: the ones in the end zones and the ones in the stands. No count of lemmas favors either answer (tour, RESEARCH.md F0.1).
+  - The same record: 9,423 of Equal's claims and 10,479 of Not equal's have a result, 19,902 together: the ones in the end zones and the ones in the stands. By their own pages, 21 of those marks don't belong there, 2 of Equal's and 19 of Not equal's (F9.14), so "about". No count of lemmas favors either answer (tour, RESEARCH.md F0.1).
 - **1:27** `e1` Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?
   - Where to find it.
 

@@ -84,3 +84,19 @@ the moment a claim closed: for a moot claim it is only when the claim was filed.
 **What this table first got wrong.** Until the evening of Dec 29 it filed chapters 2 and 3 as a backdrop that could wait for their next render, and said chapter 6 showed no knot. The knot is a statement about the two sides, whether or not a number stands beside it, and chapter 6 shows it. A question about posting those chapters led to a second look, at frames of the live videos instead of the scene code.
 
 **The rule from now on.** A status read from OpenGoat's map is checked against the claims' own pages before it is said or drawn, at the moment the map shows, not the one on its stamp. And when the field changes, every live video that draws it is checked by its frames.
+
+## Dec 30: the claims the map called proved
+
+The rule above was still missing one group: the 19,110 claims the Dec 12 map called proved. It came up while checking the 147 claims behind the daily of Jan 7: one drawn as a result had been closed as
+"superseded". That one does carry a proof, but looking for others like it found 21 that are drawn wrong (RESEARCH.md F9.14, `tour/results_odd_1212.csv`): 17 were still open that day, and 4 had been shown false.
+
+| Where | What changes |
+|---|---|
+| Tug of war page | A dated line under "What we corrected on Dec 29", with the list. The 21 marks are redrawn at the field's next rebuild |
+| Tour page | Its note of Dec 29 says "It was 905" and links to that line |
+| Daily of Dec 30 | Says "905 claims were open"; at least 922 were. Named in the same line |
+| Chapter 0's next cut | Shows the result counts to the nearest hundred, 9,400 and 10,500, before it goes out |
+| Daily of Jan 3 | "About 20,000" holds. Its sources name the 21 |
+| Tour stops and every other daily | None of the 21 is singled out |
+
+**Added to the rule.** Look up what the map calls proved as well as what it calls open, starting with the claims that were split.

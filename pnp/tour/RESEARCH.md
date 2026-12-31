@@ -709,6 +709,14 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   closings have 117 and 105 different parents, and come in two waves: answers late on Dec 11, proofs in the last three hours. At least 14 and 28 claims filed by then weren't on the map (7 of the 14 were filed in its last ten seconds). That is a floor: a claim filed and closed again
   quickly may be on no map we have. The knot sits at (Not equal's pull - Equal's) / (their sum) of the way from the middle to Not equal's end: (170.2 - 37.7) / 207.9 = 64%, where the field published until Dec 29 had
   (265.0 - 167.9) / 432.9 = 22%. If every undated claim had closed by then: (115 - 32) / 147 = 56%. Our own score, and no measure of who is right. [data]
+- F9.14 The other half of F9.11, checked Dec 30. The Dec 29 correction looked up the claims the Dec 12 map called open or blocked, and took its word for the 19,110 it called proved. Those are now
+  checked too, by the same dating rule (`pipeline/check_results.py`; the ones that don't match are in `tour/results_odd_1212.csv`). Read so far: 2,768, among them all 1,445 that were split into smaller
+  claims, where a map can go wrong, because it calls a claim proved once its parts are. 17 were still open at that moment (16 of Not equal's, 1 of Equal's): 9 were answered later, and 8 were closed on
+  Dec 24 without a result, after many failed tries to join the parts. 4 had been shown false hours before (3 and 1). 53 split claims give no date. Of the 1,323 read that weren't split, 5 of
+  the 21 turned up; in a random 300 of the rest, none did (so probably under 1 in 100).
+  - What moves: at least 922 claims were open, not 905 (753 and 169). Claims with a result: 10,460 and 9,421, from 10,479 and 9,423. The pull would be about 174 and 38, from 170 and 38; the knot stays at 64%.
+  - No spoken line changes but one: the daily of Dec 30 says "905 claims were open" (0:32). The 70 still open at the pause are the same 70. The field's marks change at its next rebuild.
+  - Give the result counts to the nearest hundred: 9,400 and 10,500 hold either way. [data]
 - F9.13 The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks
   and checks are paused while we rebuild, and nothing is lost." The last task in its public log settled at 2:51am PT, and nothing was added between 2:54am and 11:20am PT, when we looked. Its
   totals are the same as at 11:13pm PT on Dec 28: 415,365 lemmas, 303,861 checked. [data, read]
@@ -773,7 +781,7 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 
 - F10.10 Four fair counts, and the bigger number changes sides every time (`pipeline/build_counts.py`, `tourvid/data/counts_1212.json`; the build stops if that stops being true):
   1. Claims filed by Dec 12, on the corrected field: Equal **13,224**, Not equal 12,332.
-  2. Claims with a result (proved or answered: the end zone plus the stands; claims shown false aren't in it): Equal 9,423, Not equal **10,479**.
+  2. Claims with a result (proved or answered: the end zone plus the stands; claims shown false aren't in it): Equal 9,423, Not equal **10,479**. Show them to the nearest hundred: 21 of these marks don't match their own pages (F9.14).
   3. Tasks settled in OpenGoat's public log, Dec 27 to the pause on Dec 29: Equal **7,192**, Not equal 6,725 (F9.13).
   4. Our pull score, Dec 12: Equal 37.7, Not equal **170.2** (F9.11); 32 to 115 if every open claim with no closing date had closed.
 

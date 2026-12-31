@@ -79,7 +79,7 @@ def d0103(D):   # the daily follows one real mark on the tug of war field (DAWG 
          "Furst, Saxe and Sipser (1981) and Ajtai (1983): with a fixed number of layers, parity needs more than polynomial size; Yao (1985) and Håstad (1986) made it exponential (tour, RESEARCH.md F2.21). A proof that SAT has no polynomial-size circuits, however deep, would show P ≠ NP (F2.19). None is known (F6.12).")]),
       ('c3', 'One of many', [
         ('d1', f"Now light up every claim on this map that has a result. About {about(R['eq'] + R['ne'])}, on both sides. Each one is a small fact. No number of them answers the question.",
-         f"The same record: {n(R['eq'])} of Equal's claims and {n(R['ne'])} of Not equal's have a result, {n(R['eq'] + R['ne'])} together: the ones in the end zones and the ones in the stands. No count of lemmas favors either answer (tour, RESEARCH.md F0.1)."),
+         f"The same record: {n(R['eq'])} of Equal's claims and {n(R['ne'])} of Not equal's have a result, {n(R['eq'] + R['ne'])} together: the ones in the end zones and the ones in the stands. By their own pages, 21 of those marks don't belong there, 2 of Equal's and 19 of Not equal's (F9.14), so \"about\". No count of lemmas favors either answer (tour, RESEARCH.md F0.1)."),
         ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?", 'Where to find it.')]),
     ], 'marks': [
         "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims. The amber ring marks the claim this video follows. Every mark is explained in v9/sources.md.",

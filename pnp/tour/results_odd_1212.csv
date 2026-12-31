@@ -1,0 +1,75 @@
+id,side,drawn,cut,by_its_page,closed_utc,kind,state_now
+f38673e37178,Equal,stands,split,"answered, later",2026-12-25T09:39:03Z,prove,accepted
+e36ae9176e67,Equal,endzone,whole,refuted,2026-12-12T10:51:05Z,prove,accepted
+250adfa58a66,Not equal,endzone,split,"answered, later",2026-12-14T08:23:05Z,prove,accepted
+2fa1e3970d17,Not equal,endzone,split,"answered, later",2026-12-14T21:51:26Z,prove,accepted
+38127b3c8e98,Not equal,endzone,split,"answered, later",2026-12-14T21:51:25Z,prove,accepted
+4b4ad19b09b9,Not equal,endzone,split,"answered, later",2026-12-14T08:22:57Z,prove,accepted
+a1877a7e0c56,Not equal,endzone,split,"answered, later",2026-12-14T21:51:23Z,prove,accepted
+a4a1e74f5df9,Not equal,endzone,split,"answered, later",2026-12-14T21:51:22Z,prove,accepted
+b4d62db8f7dd,Not equal,stands,whole,"answered, later",2026-12-14T21:54:48Z,prove,accepted
+fa3ac8f6513d,Not equal,endzone,split,"answered, later",2026-12-14T21:51:18Z,prove,accepted
+15266c591f40,Not equal,endzone,split,"closed without a result, later",2026-12-24T14:32:06Z,prove,dead
+38c82cf11640,Not equal,endzone,split,"closed without a result, later",2026-12-24T14:32:39Z,prove,dead
+65340e4ec206,Not equal,endzone,split,"closed without a result, later",2026-12-24T14:37:24Z,prove,dead
+6ac37a5fa90c,Not equal,stands,split,"closed without a result, later",2026-12-24T14:38:13Z,prove,dead
+88a527ad6d41,Not equal,stands,split,"closed without a result, later",2026-12-24T14:40:10Z,prove,dead
+98c9c1d1ce48,Not equal,endzone,split,"closed without a result, later",2026-12-24T14:58:28Z,prove,dead
+9fed356e79d4,Not equal,endzone,split,"closed without a result, later",2026-12-24T14:58:28Z,prove,dead
+b9b9332375be,Not equal,stands,split,"closed without a result, later",2026-12-24T14:39:08Z,prove,dead
+36c9f4874690,Not equal,endzone,whole,refuted,2026-12-12T10:52:54Z,prove,accepted
+712e6983a63e,Not equal,endzone,whole,refuted,2026-12-12T12:43:59Z,prove,accepted
+750f7f53335b,Not equal,endzone,whole,refuted,2026-12-12T12:50:51Z,prove,accepted
+01e8a62c6b43,Equal,stands,split,no date (settled),,prove,settled
+078b64e02863,Equal,endzone,split,no date (settled),,prove,settled
+0c48a7ce4129,Equal,endzone,split,no date (settled),,prove,settled
+16c81360e552,Equal,endzone,split,no date (settled),,prove,settled
+23c885c085fd,Equal,stands,split,no date (settled),,prove,settled
+5e068a06bc3e,Equal,endzone,split,no date (settled),,prove,settled
+6d85628887ab,Equal,endzone,split,no date (settled),,prove,settled
+72fe657f0cf1,Equal,stands,split,no date (settled),,prove,settled
+8a6e8c41e5b1,Equal,endzone,split,no date (settled),,prove,settled
+8dbe20392acf,Equal,endzone,split,no date (settled),,prove,settled
+933b5b56f5b1,Equal,endzone,split,no date (settled),,prove,settled
+97a28bd89921,Equal,endzone,split,no date (settled),,prove,settled
+a143dbeef2d8,Equal,stands,split,no date (settled),,prove,settled
+a59011bde617,Equal,endzone,split,no date (settled),,prove,settled
+a5fcb327924d,Equal,endzone,split,no date (settled),,prove,settled
+aae3ec92a35b,Equal,stands,split,no date (settled),,prove,settled
+bc511f37f1bd,Equal,stands,split,no date (settled),,prove,settled
+c1324560a12b,Equal,endzone,split,no date (settled),,prove,settled
+cd142fccc1fb,Equal,endzone,split,no date (settled),,prove,settled
+e5cb86f67d58,Equal,stands,split,no date (settled),,prove,settled
+f07a4bc4a8ec,Equal,stands,split,no date (settled),,prove,settled
+f0fd5f4e03b6,Equal,endzone,split,no date (settled),,prove,settled
+f32eb6cbd262,Equal,endzone,split,no date (settled),,prove,settled
+f6c7179e6cc7,Equal,endzone,split,no date (settled),,prove,settled
+f6cd0df2d210,Equal,endzone,split,no date (settled),,prove,settled
+0809dfb6cb18,Not equal,endzone,split,no date (settled),,prove,settled
+1261e08878f2,Not equal,endzone,split,no date (settled),,prove,settled
+1fe5ec14cf06,Not equal,stands,split,no date (settled),,prove,settled
+28776a3975d6,Not equal,endzone,split,no date (settled),,prove,settled
+2cd1a41f563e,Not equal,endzone,split,no date (settled),,prove,settled
+2ff59b2632cc,Not equal,endzone,split,no date (settled),,prove,settled
+3d276fb59b88,Not equal,endzone,split,no date (settled),,prove,settled
+3e2681ba9a67,Not equal,endzone,split,no date (settled),,prove,settled
+3e4f5b5212b0,Not equal,endzone,split,no date (settled),,prove,settled
+40cc20bf794f,Not equal,endzone,split,no date (settled),,prove,settled
+4639eaaf3d2c,Not equal,endzone,split,no date (settled),,prove,settled
+47105c90d494,Not equal,endzone,split,no date (settled),,prove,settled
+47b868958c7c,Not equal,endzone,split,no date (settled),,prove,settled
+4ba59cb135a3,Not equal,endzone,split,no date (settled),,prove,settled
+4ebf8444beb2,Not equal,stands,split,no date (settled),,prove,settled
+60ee86c3f8a4,Not equal,endzone,split,no date (settled),,prove,settled
+67549b36e35f,Not equal,stands,split,no date (settled),,prove,settled
+6c0b57c297ba,Not equal,endzone,split,no date (settled),,prove,settled
+869c40a1958b,Not equal,endzone,split,no date (settled),,prove,settled
+8d91a74bb5e7,Not equal,stands,split,no date (settled),,prove,settled
+9aca2e7f8fb8,Not equal,endzone,split,no date (settled),,prove,settled
+ca7a8b4604d9,Not equal,endzone,split,no date (settled),,prove,settled
+ceda31bf4e84,Not equal,endzone,split,no date (settled),,prove,settled
+d69348ee0455,Not equal,stands,split,no date (settled),,prove,settled
+e299f84d1711,Not equal,endzone,split,no date (settled),,prove,settled
+e2b253810ac3,Not equal,stands,split,no date (settled),,prove,settled
+e7e201f45906,Not equal,endzone,split,no date (settled),,prove,settled
+f167c2fbc137,Not equal,stands,split,no date (settled),,prove,settled
