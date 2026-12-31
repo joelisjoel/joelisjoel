@@ -290,7 +290,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   card's hashtag, the two follow-ups to the 905 correction, and one line on the December papers in chapter 6 (chapter 4 would have gone past 300 words). Jan 11's daily is rendered. Learned: run
   `site_tour.py` after every edit to it; "In October, two AI labs" reads as "October 2" to the page checker. Next: merge 137 just after midnight on Jan 1; chapter 0's next cut (backlog 16);
   Jan 12's daily, "Which claims did the news overtake?". Blocked: nothing.
-  12:36am: 137 has a new cut (the total's curve is dashed over the days with no reading), a page text under 300 words, and a new card and link picture from `tourvid/tools/card.mjs`. It needs a second pass.
+  12:36am: 137 has a new cut (the total's curve is dashed over the days with no reading), a page text under 300 words, and a new card and link picture from `tourvid/tools/card.mjs`. Passed again at 12:46am; it goes out just after midnight on Jan 1.
+  From the Jan 12 daily on: pin video style 20261231d, and take every colour in a scene from the tokens (`C`); a colour that carries data gets `colour-ok:` and a reason.
 - **Dec 30, 6:15pm PT (iteration 38, continued).** Found while checking Thursday's claims: the Dec 29 correction never looked up the claims the Dec 12 map calls proved. Now checked, 2,768 of 19,110 and
   every split one (RESEARCH.md F9.14, `tour/AUDIT.md`): 21 marks are wrong, 17 still open that day and 4 shown false. At least 922 claims were open, not 905; the knot stays at 64%. No line changes but one,
   in the daily of Dec 30. Done: chapter 0's next cut shows its result counts to the nearest hundred; the tug page's correction note has a new line (source only). **Next, on Thursday after site PR 125 is
