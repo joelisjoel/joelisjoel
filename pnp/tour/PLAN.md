@@ -146,7 +146,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
         needs a no, yet without NOT there is no fast circuit. Then the way across: fix the count and NOT hardly helps, so a strong enough limit there would show P is not NP. Both sides proved that step.
       - Mon Jan 11: **How can a faster program prove a limit?** (`tourvid/d0111/`, 1:27 + end card, `pipeline/daily_method.py`, RESEARCH.md F10.24.) A job that can't be rushed, a shortcut that would rush it,
         so the shortcut can't exist. It names the claims of Dec 25 and 26 (F0.23): look for a check by experts again before it goes out.
-      - Then: **Which claims did the news overtake?** The year's other claimed results (F0.24) against the map's open claims.
+      - Tue Jan 12: **What does a finished answer look like?** (`tourvid/d0112/`, 1:41 + end card, `pipeline/daily_close.py`, RESEARCH.md F10.25.) How many multiplications do two little grids need? A method from
+        above and a limit from below close in until only seven is left, with the map's own clock times. Then the same picture for P vs NP, at true scale, and the gap that's still there. It takes the place of
+        "Which claims did the news overtake?", which would have repeated Jan 1's daily.
       Names follow `tourvid/_gen/NAMES.md`: a name without a published reading goes on screen, not in the voice. Kept for later: "What does each side talk about?" and "How long does a question wait?"
     Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
     request, then the recut of chapters 2 to 5 (25).
@@ -285,6 +287,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   dated sentence. The Complexity blog named the VP ≠ VNP claim its result of the year (F0.24); we still say "claimed".
   Done: four new dailies, Jan 8 (a magic helper), Jan 9 (rare hard cases), Jan 10 (circuits without NOT) and Jan 11 (how a faster program proves a limit); dated lines that point from the tour page and Wednesday's sources to the "at least 922" correction (F9.14).
   Next: Thursday's daily goes live just after midnight, then the correction on the tug page, then Friday's pull request. Blocked: nothing.
+
+- Thu Dec 31, 5:17am PT, iteration 40. The record hasn't moved: OpenGoat is still paused. Found while looking for news: we had missed a claim from November. A step inside an OpenAI preprint gives the first
+  limit on ordinary circuits, for a problem in NP, that grows faster than a fixed number of gates for each input (RESEARCH.md F0.25). No finished review found, so it is "claimed". Chapter 2 of the tour page now says
+  so (site PR 140). At chapter 2's next cut, line `c4` ("The best proven limit is about three gates for each input") becomes "best published", and the claim gets a line if it still stands.
+  Made: Jan 12's daily (above), and Jan 11's last line now points to it. Both use a smaller encode: the same 1080p at about 60% of the size (`tools/encode_bed.sh`; VMAF 94.7 on the Jan 2 daily).
+  The site has a size limit, so the videos already up can get the same treatment, at the same addresses, once Jan 1's daily is live.
+  Next: tonight, bring 137 up to date with main; it goes out just after midnight. Then Jan 2's daily (`d0102`) as its own draft. Blocked: nothing.
 
 - Thu Dec 31, 12:15am PT, iteration 39, second half. Done: Thursday's daily is live (site PR 125, 12:01am) and so is the "at least 922" note (site PR 136). Friday's daily is a draft PR (site PR 137), with the
   card's hashtag, the two follow-ups to the 905 correction, and one line on the December papers in chapter 6 (chapter 4 would have gone past 300 words). Jan 11's daily is rendered. Learned: run

@@ -31,7 +31,7 @@ Where each line of the narration comes from. Every number is worked out from the
 
 ## Explore
 
-- **1:19** `e1` Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which claims did the news overtake?
+- **1:19** `e1` Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what does a finished answer look like?
   - Where to find it.
 
 ## What each mark means

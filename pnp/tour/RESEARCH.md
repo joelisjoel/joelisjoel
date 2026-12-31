@@ -315,6 +315,8 @@ ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs
   [search] [Li–Yang, ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/).
   An October 2026 preprint claims 3.5n − o(n), and later pages cite a 4n revision (F6.11). [search]
   In November 2026 a limit that grows faster than any straight line was claimed (F0.25).
+  Always say for which problems. This limit is for one in P, so also for one in NP, and P vs NP needs one in NP; Williams' manuscript says explicit limits "for P or NP stayed linear" until now. [search]
+  Without that, "best" and "first" are false: Kannan (1982) showed that some much harder problems need more than n to the k gates, for every k.
   [arXiv 2611.30887, which cites it](https://arxiv.org/pdf/2611.30887)
 
 ### 2e. The other champion programs (details for chapter 5)
@@ -938,6 +940,16 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
     circuit and check it with one satisfiability search. Two to the n steps save nothing; two to the n over n to the tenth is enough (`og-f273848a3537`, after Williams 2010).
   - 2,813 claims follow the method and 2,736 of them were in play on Dec 12 (open, or a result with an open claim above it), as the tug of war page's tour says.
   - Before it goes out: read F0.23 again (has anyone checked the December papers?) and the page of `og-5469fbf2eeba` (open Dec 30).
+- F10.25 What a finished answer looks like (Dec 31, `pipeline/daily_close.py`, for the Jan 12 daily). Builds on F0.15, F0.25, F0.26 and F2.27.
+  - The small question: how many multiplications two 2 by 2 grids need. Eight the school way, seven by Strassen's method (1969), never six (Winograd 1971). Sources in F0.26.
+  - On the map, each accepted on Dec 9, Pacific time (the claims' own pages, read Dec 31): at most 8, `og-2fec0821c033`, 12:55 am; at most 7, `og-73e79fdd2b9c`, 1:05 am; at least 4 (n squared),
+    `og-e547969f9958`, 1:44 am; at least 7, `og-669e45f65868`, 2:02 am. That is 67 minutes from the first to the last. Other claims prove the same facts, all later. All four stand in Not equal's stands.
+  - At least 33 claims are about multiplying grids: 32 on Not equal's side and one on Equal's (`og-84debfdd87b2`). 41 match the words; eight of Equal's nine only use the word in passing. All read by eye.
+  - The gap, for a puzzle in NP with 100 inputs: the best published limit is about 310 gates (3.1 for each input, F2.27, for one specially built problem, leaving out a small correction). Trying every answer
+    takes two to the 100, a number with 31 digits. The two aren't the same kind of step (gates, tries); on a scale where each tick is ten times more, that moves a mark by a tick or two.
+  - November's limit (F0.25) is "claimed", and it is "the first for a puzzle in NP": much harder problems outside NP have had faster-growing circuit limits since Kannan, 1982. Its size isn't given in what
+    we could read, so the video draws a question mark with no exact place.
+  - Before it goes out: read F0.25 again. Has anyone finished a review?
 
 ## Numbers the page computes
 

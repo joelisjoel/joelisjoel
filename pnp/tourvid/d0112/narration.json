@@ -1,0 +1,116 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 112,
+ "title": "What does a finished answer look like?",
+ "day": "Tue, Jan 12, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "A small one",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP is still open. So what would a finished answer look like? There's a small one on our map of what OpenGoat's AI agents claim.",
+     "say": "P versus NP is still open. So what would a finished answer look like? There's a small one on our map of what Open Goat's AI agents claim."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Seven, or six?",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Multiply two little grids of numbers. The way taught in school takes eight multiplications."
+    },
+    {
+     "id": "b2",
+     "text": "In 1969 came a surprise: a way that takes seven. That's a method. It shows that seven is enough.",
+     "say": "In nineteen sixty-nine came a surprise: a way that takes seven. That's a method. It shows that seven is enough."
+    },
+    {
+     "id": "b3",
+     "text": "So, could six be enough?",
+     "hold": 1.5
+    },
+    {
+     "id": "b4",
+     "text": "No. In 1971 came a proof that six can never be enough. That's a limit.",
+     "say": "No. In nineteen seventy-one came a proof that six can never be enough. That's a limit."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "It closes",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "One night in December, OpenGoat's agents put it on the map, step by step. Eight is enough. Seven is enough. Then, at least four. Then, at least seven.",
+     "say": "One night in December, Open Goat's agents put it on the map, step by step. Eight is enough. Seven is enough. Then, at least four. Then, at least seven."
+    },
+    {
+     "id": "c2",
+     "text": "A method from above, a limit from below, and no gap left between them. That's what finished looks like."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "The gap",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Now P vs NP. Take a puzzle in NP with 100 inputs. The best published limit proves only that some need about 300 circuit gates. Trying every answer takes a 31-digit number of tries.",
+     "say": "Now P versus NP. Take a puzzle in NP with one hundred inputs. The best published limit proves only that some need about three hundred circuit gates. Trying every answer takes a thirty-one-digit number of tries."
+    },
+    {
+     "id": "d2",
+     "text": "P vs NP is all about that gap.",
+     "say": "P versus NP is all about that gap."
+    },
+    {
+     "id": "d3",
+     "text": "In November, an OpenAI paper claimed to finish the grid question too, for huge grids. And two researchers spotted something else inside it."
+    },
+    {
+     "id": "d4",
+     "text": "For a puzzle in NP, it's the first circuit limit to grow faster than a fixed number of gates for each input. It's claimed, and we've found no finished review."
+    },
+    {
+     "id": "d5",
+     "text": "It's a small step. A proof this way must pass n squared, n cubed, and every power after that."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "Explore",
+   "n": 4,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp.",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P."
+    }
+   ]
+  }
+ ]
+}

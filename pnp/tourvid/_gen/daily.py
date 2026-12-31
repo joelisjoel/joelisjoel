@@ -512,12 +512,49 @@ def d0111(D):   # how a slightly faster program proves a limit: the method most 
         ('c3', "The catch: these limits are for problems far beyond NP. Bringing one down to NP is the open part.",
          f"NEXP is far bigger than NP. No limit of this kind is known for NP itself (tour, RESEARCH.md F2.24, F2.25). On the map, the question asked of NP itself: {ref(A['next'])}.")]),
       ('c3', 'Explore', [
-        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which claims did the news overtake?", 'Where to find it.')]),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what does a finished answer look like?", 'Where to find it.')]),
     ], 'marks': [
         "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
         f"Lit: the {n(L)} claims that follow the method. An amber ring = the claim the voice is on.",
         "The bars: longer = more steps. Only their order means something, not their exact lengths: a guess is short, trying every input reaches the speed limit, and a faster search falls just under it.",
     ]}
+def d0112(D):   # what a finished answer looks like: a method and a limit that meet, and the gap P vs NP still has (pipeline/daily_close.py)
+    A = D['steps']; G = D['gap']; L = len(D['lit']['1']) + len(D['lit']['-1']); ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))}), accepted {c['clock']} Pacific, December 9"; assert L == 33 and G == {'inputs': 100, 'limit': 310, 'all': str(2 ** 100), 'digits': 31} and [a['n'] for a in A] == [8, 7, 4, 7]
+    return {'title': 'What does a finished answer look like?', 'day': 'Tue, Jan 12, 2027', 'hold': ['b3'], 'chapters': [   # hold: a pause to guess
+      ('c0', 'A small one', [None,
+        ('a1', "P vs NP is still open. So what would a finished answer look like? There's a small one on our map of what OpenGoat's AI agents claim.",
+         f"The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. Lit: at least {L} claims about multiplying grids of numbers, found by their own words and read by eye (RESEARCH.md F10.25). P vs NP is open: F0.1.")]),
+      ('c1', 'Seven, or six?', [
+        ('b1', "Multiply two little grids of numbers. The way taught in school takes eight multiplications.",
+         "Two 2 by 2 grids (matrices): each of the four answers is two products added up. The numbers on screen are an example, worked out in the scene."),
+        ('b2', "In 1969 came a surprise: a way that takes seven. That's a method. It shows that seven is enough.",
+         "Volker Strassen, \"Gaussian elimination is not optimal\", 1969 (RESEARCH.md F0.26). The seven products on screen are his, worked out for the same two grids; adding and subtracting them gives the same four answers."),
+        ('b3', "So, could six be enough?", "The question the next line answers."),
+        ('b4', "No. In 1971 came a proof that six can never be enough. That's a limit.",
+         "Shmuel Winograd, \"On multiplication of 2 x 2 matrices\", 1971 (RESEARCH.md F0.26). It covers every method of this kind: multiply a mix of the first grid's numbers by a mix of the second's, then add up the results.")]),
+      ('c2', 'It closes', [
+        ('c1', "One night in December, OpenGoat's agents put it on the map, step by step. Eight is enough. Seven is enough. Then, at least four. Then, at least seven.",
+         "; ".join(ref(a) for a in A) + ". \"At least four\" is the claim's n squared, for n = 2. The amber ring = the claim just accepted."),
+        ('c2', "A method from above, a limit from below, and no gap left between them. That's what finished looks like.",
+         f"The first of the four was accepted at {A[0]['clock']}, the last at {A[-1]['clock']}: {D['took']} minutes.")]),
+      ('c3', 'The gap', [
+        ('d1', "Now P vs NP. Take a puzzle in NP with 100 inputs. The best published limit proves only that some need about 300 circuit gates. Trying every answer takes a 31-digit number of tries.",
+         f"Limit: 3.1 gates for each input, Li and Yang, 2022, for one specially built problem (RESEARCH.md F2.27); for {G['inputs']} inputs that is about {G['limit']}, leaving out a small correction. Every answer: two to the {G['inputs']} = {n(int(G['all']))}. On the scale, each tick is ten times more."),
+        ('d2', "P vs NP is all about that gap.", "Framing: P = NP needs a method far to the left of today's; a proof of P ≠ NP this way needs a limit far to the right of today's."),
+        ('d3', "In November, an OpenAI paper claimed to finish the grid question too, for huge grids. And two researchers spotted something else inside it.",
+         "RESEARCH.md F0.15 (the exponent, claimed to be exactly 9/4) and F0.25. The two: Or Zamir and Ryan Williams."),
+        ('d4', "For a puzzle in NP, it's the first circuit limit to grow faster than a fixed number of gates for each input. It's claimed, and we've found no finished review.",
+         "RESEARCH.md F0.25: n times a power of log n gates, for the question \"do any two items on a list match?\" The power isn't given in what we could read, so the scale marks it with a question mark and no exact place."),
+        ('d5', "It's a small step. A proof this way must pass n squared, n cubed, and every power after that.",
+         "To show P ≠ NP by circuits, some problem in NP has to need more gates than any fixed power of n (tour, chapter 2). On the scale, for 100 inputs: n squared = 10,000, n cubed = 1,000,000, and so on.")]),
+      ('c4', 'Explore', [
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp.", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        f"Lit: at least {L} claims about multiplying grids of numbers, {len(D['lit']['1'])} for not equal and {len(D['lit']['-1'])} for equal. An amber ring = the claim the voice is on.",
+        "The number line: how many multiplications two 2 by 2 grids need. White from the right = numbers a method has beaten; white from the left = numbers a limit has ruled out. The clock is when each claim was accepted.",
+        "The long scale: circuit gates (or tries) for a puzzle with 100 inputs. Each tick is ten times the one before. Marks sit at their true places, except the question mark: how far November's limit reaches isn't known to us.",
+    ], 'made_up': [('b1', 'b4', "The two grids and their numbers are an example, made up to show the two ways to multiply.")]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -554,9 +591,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109, 'd0110': d0110, 'd0111': d0111}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109, 'd0110': d0110, 'd0111': d0111, 'd0112': d0112}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0111': lambda D: {
+NOTES = {'d0112': lambda D: {
+    'blurb': "Seven multiplications are enough, and six never are. Then the gap P vs NP still has.",
+    'more': f"Multiply two small grids of numbers. The way taught in school takes eight multiplications. In 1969, Volker Strassen found a way with seven. In 1971, Shmuel Winograd proved that six can never be enough. A method from above, a limit from below, and nothing left between: a finished answer. OpenGoat's agents proved [the method](https://opengoat.com/lemma#{D['steps'][1]['id']}) and [the limit](https://opengoat.com/lemma#{D['steps'][3]['id']}) for this map in one night.\n\nP vs NP is far from that. The best published limit on ordinary circuits is about [three gates for each input](https://eccc.weizmann.ac.il/report/2021/023/), and the obvious method explodes.\n\nIn November 2026, an OpenAI preprint claimed the exact answer for huge grids. Inside it, Or Zamir and Ryan Williams spotted a claimed circuit limit, the first for a puzzle in NP that [grows faster than a fixed number of gates for each input](https://people.csail.mit.edu/rrw/ai-findings/superlinear-circuits-simpler.pdf). We've found no finished review. It's a small step: a proof this way must pass every power."},
+    'd0111': lambda D: {
     'blurb': "A job that can't be rushed, a shortcut that would rush it, and the limit that follows.",
     'more': f"Some jobs are proved slow: even with perfect guessing, they take a certain number of steps. Suppose small circuits could hold such a job's answers. Then you could guess the circuit and check it. If the check is even a little faster than trying every input, the slow job is done too fast. That can't be, so the circuits can't exist.\n\nRyan Williams turned that into a real limit [in 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf). On this map **{n(len(D['lit']['1']))}** claims follow the idea, more than any other, and [this one](https://opengoat.com/lemma#{D['claims']['method']['id']}) puts it on record.\n\nIn late December 2026, two papers made with AI [claimed the next step](https://eprint.iacr.org/2026/3653), circuits of gates that take a majority vote. We've found no word that experts have checked them. All of this is about problems far beyond NP. Bringing it down to NP is still open."},
     'd0110': lambda D: {
@@ -638,7 +678,7 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1985', 'nineteen eighty-five').replace('2011', 'twenty eleven').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1985', 'nineteen eighty-five').replace('2011', 'twenty eleven').replace('1969', 'nineteen sixty-nine').replace('1971', 'nineteen seventy-one').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 if l[0] in S.get('hold', []): d['hold'] = 1.5

@@ -1,0 +1,116 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP is still open. So what would a finished answer look like?"
+  },
+  {
+   "at": 4.29,
+   "text": "There's a small one on our map of what OpenGoat's AI agents claim."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Multiply two little grids of numbers. The way taught in school takes eight multiplications."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "In 1969 came a surprise: a way that takes seven. That's a method."
+  },
+  {
+   "at": 4.5,
+   "text": "It shows that seven is enough."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "So, could six be enough?"
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "No. In 1971 came a proof that six can never be enough. That's a limit."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "One night in December, OpenGoat's agents put it on the map, step by step. Eight is enough."
+  },
+  {
+   "at": 4.58,
+   "text": "Seven is enough. Then, at least four. Then, at least seven."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "A method from above, a limit from below, and no gap left between them."
+  },
+  {
+   "at": 4.21,
+   "text": "That's what finished looks like."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Now P vs NP. Take a puzzle in NP with 100 inputs."
+  },
+  {
+   "at": 4.48,
+   "text": "The best published limit proves only that some need about 300 circuit gates."
+  },
+  {
+   "at": 8.86,
+   "text": "Trying every answer takes a 31-digit number of tries."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "P vs NP is all about that gap."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "In November, an OpenAI paper claimed to finish the grid question too, for huge grids."
+  },
+  {
+   "at": 5.56,
+   "text": "And two researchers spotted something else inside it."
+  }
+ ],
+ "d4": [
+  {
+   "at": 0.0,
+   "text": "For a puzzle in NP,"
+  },
+  {
+   "at": 1.38,
+   "text": "it's the first circuit limit to grow faster than a fixed number of gates for each input."
+  },
+  {
+   "at": 5.93,
+   "text": "It's claimed, and we've found no finished review."
+  }
+ ],
+ "d5": [
+  {
+   "at": 0.0,
+   "text": "It's a small step. A proof this way must pass n squared, n cubed, and every power after that."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  }
+ ]
+}
