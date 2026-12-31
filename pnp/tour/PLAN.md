@@ -286,6 +286,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Done: four new dailies, Jan 8 (a magic helper), Jan 9 (rare hard cases), Jan 10 (circuits without NOT) and Jan 11 (how a faster program proves a limit); dated lines that point from the tour page and Wednesday's sources to the "at least 922" correction (F9.14).
   Next: Thursday's daily goes live just after midnight, then the correction on the tug page, then Friday's pull request. Blocked: nothing.
 
+- Thu Dec 31, 12:15am PT, iteration 39, second half. Done: Thursday's daily is live (site PR 125, 12:01am) and so is the "at least 922" note (site PR 136). Friday's daily is a draft PR (site PR 137), with the
+  card's hashtag, the two follow-ups to the 905 correction, and one line on the December papers in chapter 6 (chapter 4 would have gone past 300 words). Jan 11's daily is rendered. Learned: run
+  `site_tour.py` after every edit to it; "In October, two AI labs" reads as "October 2" to the page checker. Next: merge 137 just after midnight on Jan 1; chapter 0's next cut (backlog 16);
+  Jan 12's daily, "Which claims did the news overtake?"; a new picture for our card on the projects page, which still shows the first view. Blocked: nothing.
 - **Dec 30, 6:15pm PT (iteration 38, continued).** Found while checking Thursday's claims: the Dec 29 correction never looked up the claims the Dec 12 map calls proved. Now checked, 2,768 of 19,110 and
   every split one (RESEARCH.md F9.14, `tour/AUDIT.md`): 21 marks are wrong, 17 still open that day and 4 shown false. At least 922 claims were open, not 905; the knot stays at 64%. No line changes but one,
   in the daily of Dec 30. Done: chapter 0's next cut shows its result counts to the nearest hundred; the tug page's correction note has a new line (source only). **Next, on Thursday after site PR 125 is
