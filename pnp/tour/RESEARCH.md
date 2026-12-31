@@ -128,6 +128,17 @@ it.
   lists the refutation of ETH among the year's results, with the unique games conjecture and L = RL = BPL. So two leading experts write of October's and November's results as done. We still say
   "claimed", because we've found no word of a finished check by people, and we say this next to it. [search]
   [the review](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html)
+- F0.25 **The first limit on ordinary circuits that grows faster than a straight line, claimed** (looked up Dec 31; we missed it in November). OpenAI's preprint of Nov 24, 2026, "The matrix
+  multiplication exponent is nine fourths", has a step (its Theorem 2.2) that gives a lower bound of n·(log n)^c gates, for some constant c > 0, on general Boolean circuits for element distinctness:
+  do any two items on a list match? Or Zamir (Tel Aviv University) pointed it out on X on Nov 25, and called it "probably bigger than their entire list of theorems". Ryan Williams (MIT) lists a manuscript of
+  December 2026, "A Simpler Superlinear Circuit Lower Bound for Linear Space", which calls it the first superlinear circuit lower bound for a function in P, and proves one of the same size for another
+  problem by a shorter road. Reports say the Lean files cover part of the matrix result and not this step, and I found no peer review. So: "claimed", with Williams' own description next to it. It is far
+  below n squared, and P ≠ NP needs more than every polynomial. It doesn't answer P vs NP. [search]
+  [Williams' manuscript](https://people.csail.mit.edu/rrw/ai-findings/superlinear-circuits-simpler.pdf); [his list](https://people.csail.mit.edu/rrw/ai-findings.html); [Zamir's post](https://x.com/OREAXEAX/status/2125396378734199075)
+- F0.26 **Multiplying small grids.** Two 2 by 2 grids of numbers: the school way takes 8 multiplications, Strassen (1969) 7, and Winograd (1971) showed 6 can't do it, so 7 is exact. Two 3 by 3 grids: 23 are enough
+  (Laderman, 1976), and at least 19 are needed over every kind of number (Bläser, 2003). Preprints of 2026 claim more for special kinds: 23 exactly when every entry is 0 or 1 and 1 + 1 = 0 (arXiv 2610.11823), and at
+  least 22 for methods with whole-number constants (arXiv 2610.01639). For grids of every size: OpenAI's preprints claim the exponent is exactly 9/4 (F0.15); 2.371339 was the best before. [search]
+  [the 0-and-1 case](https://arxiv.org/pdf/2610.11823); [whole-number constants](https://arxiv.org/pdf/2610.01639); [an exposition of the 9/4 method](https://arxiv.org/pdf/2611.09716)
 
 ---
 
@@ -303,6 +314,7 @@ ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs
   gates (Li and Yang, STOC 2022, pp. 1180–1193), up from 3n (Blum, 1984). Linear, not superpolynomial.
   [search] [Li–Yang, ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/).
   An October 2026 preprint claims 3.5n − o(n), and later pages cite a 4n revision (F6.11). [search]
+  In November 2026 a limit that grows faster than any straight line was claimed (F0.25).
   [arXiv 2611.30887, which cites it](https://arxiv.org/pdf/2611.30887)
 
 ### 2e. The other champion programs (details for chapter 5)
