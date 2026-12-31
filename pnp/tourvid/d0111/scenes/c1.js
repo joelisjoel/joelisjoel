@@ -1,0 +1,17 @@
+import { D, F, C, LIT, SMALL, X0, LIM, Y1, Y2, BH, GUESS, FULL, NEAR, bar, tag, limit, line, stage, small, fade, seg, easeInOut, lerp, NOTRUTH, mono } from './lib.js';
+const SLOW = '#8d9b96', JOB = 'THE JOB THAT CAN’T BE RUSHED', CUT = 'THE SHORTCUT: GUESS A SMALL CIRCUIT, CHECK IT';
+const job = (g, p = 1, a = 1) => { bar(g, X0, Y1, FULL * p, SLOW, a); tag(g, JOB, Y1 - 28, a); };
+// b1 (voice: "a job that can't be rushed" 0.8, "perfect guessing" 2.9, "certain number of steps" 4.6, "proved" 6.7)
+function slow(g, s) { const t = s.lt, z = easeInOut(seg(t, 0, 1.0)), cam = F.camMix(F.HOME, SMALL, z); F.draw(g, { cam, lit: LIT, dim: lerp(0.25, 0.35, z), a: { ...NOTRUTH, links: lerp(1, 1.2, z) }, boost: 1.5 }); small(g, z);
+  job(g, easeInOut(seg(t, 1.0, 5.2)), fade(t, 0.8, 1.2)); limit(g, fade(t, 5.0, 5.4)); line(g, 'EVEN WITH PERFECT GUESSING', fade(t, 2.5, 2.9) * (1 - fade(t, 5.6, 5.9))); line(g, 'IT NEEDS THIS MANY STEPS', fade(t, 6.0, 6.4)); }
+// b2 (voice: "suppose small circuits" 0.3, "hold all its answers" 1.6, "a shortcut" 3.6, "guess the right circuit" 4.5, "check it" 6.1)
+function guess(g, s) { const t = s.lt; stage(g); job(g); limit(g, 1); line(g, 'IT NEEDS THIS MANY STEPS', 1 - fade(t, 0, 0.3)); line(g, 'SUPPOSE SMALL CIRCUITS HOLD ITS ANSWERS', fade(t, 0.4, 0.8), C.amber); tag(g, CUT, Y2 - 28, fade(t, 3.6, 4.0)); bar(g, X0, Y2, GUESS * seg(t, 4.6, 5.2), C.fg); mono(g, 'guess', X0 + GUESS / 2, Y2 + BH / 2 + 1, { size: 25, color: '#0b0f0e', alpha: fade(t, 5.1, 5.4) }); }
+// b3 (voice: "one big search" 0.6, "try every input" 3.3, "save nothing" 4.8, "a little faster" 6.5; silence from 7.6)
+function check(g, s) { const t = s.lt, q = easeInOut(seg(t, 6.8, 7.8)); stage(g); job(g); limit(g, 1); tag(g, CUT, Y2 - 28, 1); bar(g, X0, Y2, GUESS, C.fg); mono(g, 'guess', X0 + GUESS / 2, Y2 + BH / 2 + 1, { size: 25, color: '#0b0f0e' });
+  const w = lerp(FULL - GUESS, NEAR - GUESS, q) * easeInOut(seg(t, 0.8, 4.6)); bar(g, X0 + GUESS + 4, Y2, w - 4, C.amber); mono(g, 'check: search every input', X0 + GUESS + 24, Y2 + BH / 2 + 1, { size: 25, align: 'left', color: '#0b0f0e', alpha: fade(t, 2.6, 3.0) * (1 - fade(t, 6.5, 6.8)) });
+  mono(g, 'check: search a little faster', X0 + GUESS + 24, Y2 + BH / 2 + 1, { size: 25, align: 'left', color: '#0b0f0e', alpha: fade(t, 6.8, 7.1) });
+  line(g, 'SUPPOSE SMALL CIRCUITS HOLD ITS ANSWERS', 1 - fade(t, 0, 0.3), C.amber); line(g, 'DOES THE CIRCUIT EVER GO WRONG?', fade(t, 1.4, 1.8) * (1 - fade(t, 4.4, 4.6))); line(g, 'TRY EVERY INPUT: NOTHING SAVED', fade(t, 4.7, 5.0) * (1 - fade(t, 6.1, 6.3))); line(g, 'WHAT IF THE SEARCH IS A LITTLE FASTER?', fade(t, 6.4, 6.8)); }
+// b4 (voice: "rushed the job" 0.5, "something has to give" 2.5, "small circuits can't exist" 4.0)
+function snap(g, s) { const t = s.lt, x = X0 + NEAR; stage(g); job(g); limit(g, 1); tag(g, CUT, Y2 - 28, 1); bar(g, X0, Y2, GUESS, C.fg); mono(g, 'guess', X0 + GUESS / 2, Y2 + BH / 2 + 1, { size: 25, color: '#0b0f0e' }); bar(g, X0 + GUESS + 4, Y2, NEAR - GUESS - 4, C.amber); mono(g, 'check: search a little faster', X0 + GUESS + 24, Y2 + BH / 2 + 1, { size: 25, align: 'left', color: '#0b0f0e' });
+  mono(g, 'too fast', LIM + 22, Y2 + BH / 2, { size: 30, align: 'left', color: C.amber, alpha: fade(t, 0.5, 0.9) }); line(g, 'THE JOB IS DONE TOO FAST. IMPOSSIBLE', fade(t, 0.3, 0.7) * (1 - fade(t, 3.5, 3.8))); line(g, 'SO THOSE SMALL CIRCUITS CAN’T EXIST', fade(t, 3.9, 4.3), C.amber); }
+export default { id: 'c1', shots: { b1: [slow], b2: [guess], b3: [check], b4: [snap] } };

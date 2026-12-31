@@ -1,0 +1,118 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "The most followed idea",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+     "start": 5.0,
+     "speech": 9.408,
+     "dur": 10.0
+    },
+    {
+     "id": "a2",
+     "text": "2,813 claims for not equal follow one idea, more than any other. It sounds backwards: to prove a limit, write a faster program.",
+     "start": 15.0,
+     "speech": 8.917333333333334,
+     "dur": 9.5
+    }
+   ],
+   "dur": 24.5
+  },
+  {
+   "id": "c1",
+   "title": "A speed limit",
+   "start": 24.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "It starts with a job that can't be rushed. Even with perfect guessing, it takes a certain number of steps. That much is proved.",
+     "start": 24.5,
+     "speech": 7.296,
+     "dur": 8.0
+    },
+    {
+     "id": "b2",
+     "text": "Now suppose small circuits could hold all its answers. Then there's a shortcut. Guess the right circuit, and check it.",
+     "start": 32.5,
+     "speech": 6.8053333333333335,
+     "dur": 7.5
+    },
+    {
+     "id": "b3",
+     "text": "Checking is one big search: does the circuit ever go wrong? Try every input, and you save nothing. What if you search a little faster?",
+     "start": 40.0,
+     "speech": 7.573333333333333,
+     "dur": 9.5
+    },
+    {
+     "id": "b4",
+     "text": "Then you've rushed the job that can't be rushed. Something has to give. So those small circuits can't exist.",
+     "start": 49.5,
+     "speech": 6.016,
+     "dur": 6.5
+    }
+   ],
+   "dur": 31.5
+  },
+  {
+   "id": "c2",
+   "title": "How far it has got",
+   "start": 56.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "In 2011, Ryan Williams did it. A slightly faster search, for one kind of circuit, gave a real proof of a limit.",
+     "start": 56.0,
+     "speech": 7.488,
+     "dur": 8.0
+    },
+    {
+     "id": "c2",
+     "text": "Late in December, two papers claimed the next kind: circuits that take majority votes. We've found no word that experts have checked them.",
+     "start": 64.0,
+     "speech": 7.786666666666667,
+     "dur": 8.5
+    },
+    {
+     "id": "c3",
+     "text": "The catch: these limits are for problems far beyond NP. Bringing one down to NP is the open part.",
+     "start": 72.5,
+     "speech": 6.656,
+     "dur": 7.0
+    }
+   ],
+   "dur": 23.5
+  },
+  {
+   "id": "c3",
+   "title": "Explore",
+   "start": 79.5,
+   "lines": [
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which claims did the news overtake?",
+     "start": 79.5,
+     "speech": 7.658666666666667,
+     "dur": 8.0
+    }
+   ],
+   "dur": 8.0
+  }
+ ],
+ "total": 87.5,
+ "hold": 6.0
+}

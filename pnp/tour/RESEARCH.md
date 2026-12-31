@@ -919,6 +919,13 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - Both sides proved the step: `og-fcffdbe7f8b4` (Equal, Dec 10), `og-14058a43bf43` (Not equal, Dec 8). Both asked how far anyone has got: `og-fa5e80978a21` (Equal, closed Dec 14: "reports linear lower
     bounds"; a survey, not checked) and `og-1c232e68fd92` (Not equal, closed Dec 20). Both were open on the Dec 12 map.
   - At least 168 claims work around the idea: 68 of Equal's (each read by eye, out of 135 that match the words; the list is in the script) and 100 of Not equal's (the 94 of F10.16, its four near misses, and two on the bridge).
+- F10.24 How a faster program proves a limit (Dec 30, `pipeline/daily_method.py`, for the Jan 11 daily). Builds on F2.24, F2.29, F9.7 and F0.23.
+  - The speed limit: more time lets a guess-and-check program do strictly more. Cook 1972; Seiferas, Fischer and Meyer 1978; a simpler proof by Žák 1983. [search]
+    [Wikipedia, time hierarchy theorem](https://en.wikipedia.org/wiki/Time_hierarchy_theorem); [arXiv 1012.2034](https://arxiv.org/pdf/1012.2034)
+  - The shortcut: if every NEXP problem had small circuits, its witnesses would too (Impagliazzo, Kabanets and Wigderson 2002; on the map `og-80983c565651` asks for it), so a program could guess the
+    circuit and check it with one satisfiability search. Two to the n steps save nothing; two to the n over n to the tenth is enough (`og-f273848a3537`, after Williams 2010).
+  - 2,813 claims follow the method and 2,736 of them were in play on Dec 12 (open, or a result with an open claim above it), as the tug of war page's tour says.
+  - Before it goes out: read F0.23 again (has anyone checked the December papers?) and the page of `og-5469fbf2eeba` (open Dec 30).
 
 ## Numbers the page computes
 

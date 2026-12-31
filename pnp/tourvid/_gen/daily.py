@@ -487,6 +487,37 @@ def d0110(D):   # circuits without NOT, a party, and the one bridge back to real
         f"Lit: the {e + q} claims on this idea. An amber ring = a claim the voice is on.",
         "The party: one dot = one person, one line = two friends, a thick amber line = a pair. The six people are made up.",
     ]}
+def d0111(D):   # how a slightly faster program proves a limit: the method most of Not equal's claims follow (pipeline/daily_method.py)
+    A = D['claims']; ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))})"; L = len(D['lit']['1']); assert L == 2813 and D['play'] == 2736
+    return {'title': 'How can a faster program prove a limit?', 'day': 'Mon, Jan 11, 2027', 'hold': ['b3'], 'chapters': [   # hold: a pause to guess
+      ('c0', 'The most followed idea', [None,
+        ('a1', "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+         "The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The question in one line: tour, RESEARCH.md F0.1."),
+        ('a2', f"{n(L)} claims for not equal follow one idea, more than any other. It sounds backwards: to prove a limit, write a faster program.",
+         f"{n(L)} claims sit under the question that puts Ryan Williams' method on record, {ref(A['method'])}, by the map's own links; {n(D['play'])} of them were in play on Dec 12 (RESEARCH.md F9.7, F10.16).")]),
+      ('c1', 'A speed limit', [
+        ('b1', "It starts with a job that can't be rushed. Even with perfect guessing, it takes a certain number of steps. That much is proved.",
+         "The time hierarchy theorem, in its version for guess-and-check programs: Cook, 1972; Seiferas, Fischer and Meyer, 1978; Žák, 1983 (tour, RESEARCH.md F2.29 and F10.24)."),
+        ('b2', "Now suppose small circuits could hold all its answers. Then there's a shortcut. Guess the right circuit, and check it.",
+         "The assumption to be broken. That such a circuit can be guessed and checked is the easy witness lemma: Impagliazzo, Kabanets and Wigderson, 2002."),
+        ('b3', "Checking is one big search: does the circuit ever go wrong? Try every input, and you save nothing. What if you search a little faster?",
+         "The check asks whether some input makes a circuit say yes: circuit satisfiability. With n inputs there are two to the n of them."),
+        ('b4', "Then you've rushed the job that can't be rushed. Something has to give. So those small circuits can't exist.",
+         f"{ref(A['method'])}: \"{A['method']['plain'][:330]}...\" A search faster than two to the n by more than a fixed power of n is enough: Ryan Williams, 2010.")]),
+      ('c2', 'How far it has got', [
+        ('c1', "In 2011, Ryan Williams did it. A slightly faster search, for one kind of circuit, gave a real proof of a limit.",
+         "NEXP has no small ACC0 circuits (tour, RESEARCH.md F2.24)."),
+        ('c2', "Late in December, two papers claimed the next kind: circuits that take majority votes. We've found no word that experts have checked them.",
+         f"RESEARCH.md F0.23: papers of Dec 25 and 26, 2026, both made with AI. The map's question about such circuits and NP, still open when read Dec 30: {ref(A['next'])}."),
+        ('c3', "The catch: these limits are for problems far beyond NP. Bringing one down to NP is the open part.",
+         f"NEXP is far bigger than NP. No limit of this kind is known for NP itself (tour, RESEARCH.md F2.24, F2.25). On the map, the question asked of NP itself: {ref(A['next'])}.")]),
+      ('c3', 'Explore', [
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: which claims did the news overtake?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        f"Lit: the {n(L)} claims that follow the method. An amber ring = the claim the voice is on.",
+        "The bars: longer = more steps. Only their order means something, not their exact lengths: a guess is short, trying every input reaches the speed limit, and a faster search falls just under it.",
+    ]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -523,9 +554,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109, 'd0110': d0110}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109, 'd0110': d0110, 'd0111': d0111}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0110': lambda D: {
+NOTES = {'d0111': lambda D: {
+    'blurb': "A job that can't be rushed, a shortcut that would rush it, and the limit that follows.",
+    'more': f"Some jobs are proved slow: even with perfect guessing, they take a certain number of steps. Suppose small circuits could hold such a job's answers. Then you could guess the circuit and check it. If the check is even a little faster than trying every input, the slow job is done too fast. That can't be, so the circuits can't exist.\n\nRyan Williams turned that into a real limit [in 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf). On this map **{n(len(D['lit']['1']))}** claims follow the idea, more than any other, and [this one](https://opengoat.com/lemma#{D['claims']['method']['id']}) puts it on record.\n\nIn late December 2026, two papers made with AI [claimed the next step](https://eprint.iacr.org/2026/3653), circuits of gates that take a majority vote. We've found no word that experts have checked them. All of this is about problems far beyond NP. Bringing it down to NP is still open."},
+    'd0110': lambda D: {
     'blurb': "A party of six, a circuit with a part missing, and the one way a limit there could reach P vs NP.",
     'more': f"Can everyone at a party pair up with a friend? Add friendships and a yes never turns into a no, so a circuit shouldn't need NOT. But without NOT, no fast circuit exists. Alexander Razborov proved that in 1985, and [a 2025 paper](https://arxiv.org/abs/2507.16105) made the gap exponential.\n\nSo limits without NOT are real, but they can vanish when NOT comes back. There is one way across: fix the number of friendships. Then NOT hardly helps, as Berkowitz showed in 1982. OpenGoat's agents proved that step for [Equal](https://opengoat.com/lemma#{D['claims']['eqstep']['id']}) and for [Not equal](https://opengoat.com/lemma#{D['claims']['nestep']['id']}).\n\nA strong enough limit there, on one hard puzzle in NP, would show P is not NP. Nobody has one. At least **{len(D['lit']['-1'])}** of Equal's claims and **{len(D['lit']['1'])}** of Not equal's work around this idea."},
     'd0109': lambda D: {
@@ -604,7 +638,7 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1985', 'nineteen eighty-five').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1985', 'nineteen eighty-five').replace('2011', 'twenty eleven').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 if l[0] in S.get('hold', []): d['hold'] = 1.5

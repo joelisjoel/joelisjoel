@@ -1,0 +1,102 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP asks if finding an answer is harder than checking one."
+  },
+  {
+   "at": 4.64,
+   "text": "This is our map of what OpenGoat's AI agents claim, on both sides."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "2,813 claims for not equal follow one idea, more than any other."
+  },
+  {
+   "at": 4.97,
+   "text": "It sounds backwards: to prove a limit, write a faster program."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "It starts with a job that can't be rushed."
+  },
+  {
+   "at": 2.39,
+   "text": "Even with perfect guessing, it takes a certain number of steps. That much is proved."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Now suppose small circuits could hold all its answers. Then there's a shortcut."
+  },
+  {
+   "at": 4.08,
+   "text": "Guess the right circuit, and check it."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Checking is one big search: does the circuit ever go wrong?"
+  },
+  {
+   "at": 3.19,
+   "text": "Try every input, and you save nothing. What if you search a little faster?"
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "Then you've rushed the job that can't be rushed. Something has to give."
+  },
+  {
+   "at": 3.51,
+   "text": "So those small circuits can't exist."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "In 2011, Ryan Williams did it."
+  },
+  {
+   "at": 2.56,
+   "text": "A slightly faster search, for one kind of circuit, gave a real proof of a limit."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Late in December, two papers claimed the next kind: circuits that take majority votes."
+  },
+  {
+   "at": 4.96,
+   "text": "We've found no word that experts have checked them."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "The catch: these limits are for problems far beyond NP."
+  },
+  {
+   "at": 3.59,
+   "text": "Bringing one down to NP is the open part."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.8,
+   "text": "Tomorrow: which claims did the news overtake?"
+  }
+ ]
+}
