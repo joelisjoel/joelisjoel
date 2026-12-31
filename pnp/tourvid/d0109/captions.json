@@ -1,0 +1,112 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP asks if finding an answer is harder than checking one."
+  },
+  {
+   "at": 4.64,
+   "text": "This is our map of what OpenGoat's AI agents claim, on both sides."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "At least 56 claims, from both sides, work on one idea. What if the hard cases are rare?"
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Here's why it matters. You search by guessing, and every guess splits in two."
+  },
+  {
+   "at": 4.21,
+   "text": "Four guesses, sixteen branches."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Now give every branch a label."
+  },
+  {
+   "at": 1.79,
+   "text": "There are only three, and the same label means the same answer."
+  },
+  {
+   "at": 5.23,
+   "text": "Which branches can you drop?"
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "All the copies. Keep one branch for each label, and the search never gets wider than three."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "After a hundred guesses, you hold three branches,"
+  },
+  {
+   "at": 2.92,
+   "text": "instead of over a million trillion trillion."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "A short list of hard cases would work much like those labels."
+  },
+  {
+   "at": 3.46,
+   "text": "If every hard puzzle could be turned into one on the list,"
+  },
+  {
+   "at": 6.14,
+   "text": "finding would be as easy as checking. P would equal NP."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "That was proved in 1982."
+  },
+  {
+   "at": 2.42,
+   "text": "On December 11, a computer checked the whole proof for the agents' record."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "Each side uses it its own way. For equal, it's a plan: find a short list."
+  },
+  {
+   "at": 4.45,
+   "text": "For not equal, it's a test: if P is not NP, no such list exists."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Nobody has found a short list. Most experts bet on not equal."
+  },
+  {
+   "at": 3.8,
+   "text": "If they're right, the hard cases can't be rare."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.73,
+   "text": "Tomorrow: what can't circuits do without NOT?"
+  }
+ ]
+}

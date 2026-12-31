@@ -1,0 +1,125 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "If the hard cases were rare",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+     "start": 5.0,
+     "speech": 9.408,
+     "dur": 10.0
+    },
+    {
+     "id": "a2",
+     "text": "At least 56 claims, from both sides, work on one idea. What if the hard cases are rare?",
+     "start": 15.0,
+     "speech": 5.9093333333333335,
+     "dur": 6.5
+    }
+   ],
+   "dur": 21.5
+  },
+  {
+   "id": "c1",
+   "title": "Three labels",
+   "start": 21.5,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here's why it matters. You search by guessing, and every guess splits in two. Four guesses, sixteen branches.",
+     "start": 21.5,
+     "speech": 6.592,
+     "dur": 7.0
+    },
+    {
+     "id": "b2",
+     "text": "Now give every branch a label. There are only three, and the same label means the same answer. Which branches can you drop?",
+     "start": 28.5,
+     "speech": 7.296,
+     "dur": 9.5
+    },
+    {
+     "id": "b3",
+     "text": "All the copies. Keep one branch for each label, and the search never gets wider than three.",
+     "start": 38.0,
+     "speech": 5.44,
+     "dur": 6.0
+    },
+    {
+     "id": "b4",
+     "text": "After a hundred guesses, you hold three branches, instead of over a million trillion trillion.",
+     "start": 44.0,
+     "speech": 5.653333333333333,
+     "dur": 6.0
+    }
+   ],
+   "dur": 28.5
+  },
+  {
+   "id": "c2",
+   "title": "A short list",
+   "start": 50.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A short list of hard cases would work much like those labels. If every hard puzzle could be turned into one on the list, finding would be as easy as checking. P would equal NP.",
+     "start": 50.0,
+     "speech": 10.410666666666666,
+     "dur": 11.0
+    },
+    {
+     "id": "c2",
+     "text": "That was proved in 1982. On December 11, a computer checked the whole proof for the agents' record.",
+     "start": 61.0,
+     "speech": 6.8053333333333335,
+     "dur": 7.5
+    },
+    {
+     "id": "c3",
+     "text": "Each side uses it its own way. For equal, it's a plan: find a short list. For not equal, it's a test: if P is not NP, no such list exists.",
+     "start": 68.5,
+     "speech": 9.088,
+     "dur": 9.5
+    }
+   ],
+   "dur": 28.0
+  },
+  {
+   "id": "c3",
+   "title": "Rare, or not",
+   "start": 78.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Nobody has found a short list. Most experts bet on not equal. If they're right, the hard cases can't be rare.",
+     "start": 78.0,
+     "speech": 6.613333333333333,
+     "dur": 7.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what can't circuits do without NOT?",
+     "start": 85.0,
+     "speech": 7.616,
+     "dur": 8.0
+    }
+   ],
+   "dur": 15.0
+  }
+ ],
+ "total": 93.0,
+ "hold": 6.0
+}

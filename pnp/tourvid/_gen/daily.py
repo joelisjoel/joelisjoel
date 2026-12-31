@@ -415,11 +415,45 @@ def d0108(D):   # a magic helper, two made-up worlds and the wall they make (pip
         ('d2', "Nobody has proved it either way. Whichever side is right, its proof must use something true in our world, and false in a magic one.",
          "A proof that P = NP has to fail in the first world, and a proof that P is not NP in the second (F2.16). Such proofs exist for other questions, so the wall can be passed."),
         ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: could the hard cases be rare?", 'Where to find it.')]),
-    ], 'marks': [
+    ], 'made_up': [('b1', 'b3', "the sixteen boxes and their names, 0000 to 1111, are made up")], 'marks': [
         "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
         "Lit: the 71 claims about programs with a helper. An amber ring = the claim the voice is on.",
         "The sixteen boxes: grey = closed, dark = opened and empty, amber = the prize. Under each, its name.",
         "The big pictures of the boxes are to scale, in the same colors. First, one square = one box: 1,024 of them, 1,000 opened. Then the grey frame holds 1,048,576 boxes at two boxes to each square pixel, and the dark square is the 8,000 opened.",
+    ]}
+def d0109(D):   # if the hard cases were rare, P would equal NP: a search with three labels (pipeline/daily_rare.py)
+    A = D['claims']; ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))})"; e, q = len(D['lit']['-1']), len(D['lit']['1'])
+    assert (e, q) == (20, 36) and [len(k) for k in D['keep']] == [1, 2, 3, 3, 3] and len(D['tree'][4]) == 16 and int(D['big']) == 2 ** 100 > 10 ** 30
+    return {'title': 'Could the hard cases be rare?', 'day': 'Sat, Jan 9, 2027', 'hold': ['b2'], 'chapters': [   # hold: a pause to work it out
+      ('c0', 'If the hard cases were rare', [None,
+        ('a1', "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+         "The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The question in one line: tour, RESEARCH.md F0.1."),
+        ('a2', f"At least {e + q} claims, from both sides, work on one idea. What if the hard cases are rare?",
+         f"{e} of Equal's claims and {q} of Not equal's name the 1978 and 1982 results, their parts, or sets with few members, by the statements the page shows; each was read by eye (RESEARCH.md F10.22).")]),
+      ('c1', 'Three labels', [
+        ('b1', "Here's why it matters. You search by guessing, and every guess splits in two. Four guesses, sixteen branches.",
+         "A made-up search, four guesses deep. A branch leads to the answer exactly when one of its two does."),
+        ('b2', "Now give every branch a label. There are only three, and the same label means the same answer. Which branches can you drop?",
+         "The labels stand for the hard cases: every branch is turned into one of a few of them."),
+        ('b3', "All the copies. Keep one branch for each label, and the search never gets wider than three.",
+         f"{ref(A['step'])}, proved on Equal's side Dec 8: \"{A['step']['plain']}\" Not equal's side proved its own version on Dec 9 (og-0dcb65078665)."),
+        ('b4', "After a hundred guesses, you hold three branches, instead of over a million trillion trillion.",
+         f"Two times itself a hundred times: {int(D['big']):,}.")]),
+      ('c2', 'A short list', [
+        ('c1', "A short list of hard cases would work much like those labels. If every hard puzzle could be turned into one on the list, finding would be as easy as checking. P would equal NP.",
+         "The one-label-per-size version: Piotr Berman, 1978. The full one: Stephen Mahaney, \"Sparse complete sets for NP\", 1982: if a set with few members is NP-hard, P = NP. Few means at most a fixed power of n among those of size up to n (tour, RESEARCH.md F2.40). In the full version only the yes cases are few, so the search needs one more trick."),
+        ('c2', "That was proved in 1982. On December 11, a computer checked the whole proof for the agents' record.",
+         f"{ref(A['full'])}: \"{A['full']['plain']}\" Verified Dec 11, under another part of the record, so it isn't on our map. The question that asks for it is, and it was still open on Dec 12: {ref(A['ask'])}, with {D['under']} claims directly under it. It closed on Dec 17."),
+        ('c3', "Each side uses it its own way. For equal, it's a plan: find a short list. For not equal, it's a test: if P is not NP, no such list exists.",
+         f"Equal's plan is {ref(A['route'])}: \"Sparse target gives membership in P\". Not equal's test is the same theorem read backwards.")]),
+      ('c3', 'Rare, or not', [
+        ('d1', "Nobody has found a short list. Most experts bet on not equal. If they're right, the hard cases can't be rare.",
+         "In a 2019 poll of 124 people, 88% said P is not NP (tour, RESEARCH.md F2.1). A bet, not a proof."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what can't circuits do without NOT?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        f"Lit: the {e + q} claims on this idea. An amber ring = the claim the voice is on.",
+        "The search: one circle = one branch, one row = one guess, the letter = its label. White = kept, dark = dropped. The labels are made up, and they follow the rule: a branch has the label of a good one exactly when one of its two does.",
     ]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
@@ -457,9 +491,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0108': lambda D: {
+NOTES = {'d0109': lambda D: {
+    'blurb': "A search with three labels, and a theorem that is one side's plan and the other side's test.",
+    'more': f"A search by guessing doubles with every guess. But if every branch carried one of a few labels, and the same label meant the same answer, you could drop the copies. A hundred guesses would leave a handful of branches.\n\nA short list of hard cases would work much the same way. In 1982, [Stephen Mahaney proved](https://arxiv.org/abs/1610.05825) that if every hard puzzle could be turned into one from a short list, P would equal NP. Computers have [checked the whole proof](https://opengoat.com/lemma#{D['claims']['full']['id']}).\n\nAt least **{len(D['lit']['-1'])}** of Equal's claims and **{len(D['lit']['1'])}** of Not equal's work on the idea. For Equal it's a plan: find the list. For Not equal it's a test: if P is not NP, there is no such list. Nobody has found one."},
+    'd0108': lambda D: {
     'blurb': "Two made-up worlds with opposite answers, and why they block the easy proofs.",
     'more': f"In 1975, [Theodore Baker, John Gill and Robert Solovay](https://doi.org/10.1137/0204037) gave every program a magic helper that answers one kind of question for free. They built two such worlds. In one, finding an answer is harder than checking it. In the other, the two come out equal.\n\nThe first world is a game of hide and seek. A program can open only some of the boxes, so the prize goes in one it never opened. OpenGoat's agents proved [that step](https://opengoat.com/lemma#{D['claims']['half']['id']}) and [both](https://opengoat.com/lemma#{D['claims']['apart']['id']}) [worlds](https://opengoat.com/lemma#{D['claims']['same']['id']}) in [Lean](https://lean-lang.org/), a program that checks proofs. They're known results.\n\nTogether they make a wall: an argument that works in every world can't settle ours. At least **{len(D['lit']['-1']) + len(D['lit']['1'])}** claims on the map work on it. Equal's open question nearest the middle asks [which of its own steps would fail](https://opengoat.com/lemma#{D['claims']['open']['id']}) in such a world."},
     'd0107': lambda D: {
@@ -555,4 +592,5 @@ if __name__ == '__main__':
                 if l: out += [f'- **{mmss(at[l[0]])}** `{l[0]}` {l[1]}', f'  - {l[2]}']
             out.append('')
         out += ['## What each mark means', ''] + [f'- {m}' for m in S['marks']] + ['']
+        if S.get('made_up'): ends = {l['id']: l['start'] + l['dur'] for c in T['chapters'] for l in c['lines']}; out += ['## Illustration', ''] + [f'- {mmss(at[a])}-{mmss(ends[b])} {w}' for a, b, w in S['made_up']] + ['']
         open(f'{v}/sources.md', 'w', encoding='utf-8').write('\n'.join(out)); print(f'{v}/sources.md')

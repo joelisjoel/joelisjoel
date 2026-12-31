@@ -1,0 +1,13 @@
+import { D, F, C, A, LIST, LIT, SMALL, mark, ring, glow, sides, small, callout, head, say, fade, fit, seg, easeInOut, lerp, NOTRUTH, BAND, SUB } from './lib.js';
+const ASK = mark(A.ask), PLAN = mark(A.route), pick = u => F.at(u, F.HOME);
+const back = (g, t) => { const z = easeInOut(seg(t, 0, 1.2)), cam = F.camMix(SMALL, F.HOME, z); F.draw(g, { cam, lit: LIT, dim: lerp(0.5, 0.3, z), a: { ...NOTRUTH, links: lerp(1.2, 0.6, z) }, boost: 1.5 }); glow(g, LIST, cam, { r: lerp(3, 4, z) }); if (z < 1) small(g, 1 - z); else sides(g); };
+const sub = (g, T, a) => say(g, T, 960, SUB, { size: 34, color: C.muted, alpha: a }), big = (g, T, a, c = C.fg) => { if (a > 0) head(g, T, 960, BAND, fit(g, T, 104, 1640), { alpha: a, color: c }); };
+const ask = (g, a, T, S) => { callout(g, pick(ASK), 960, 330, T, S, { a, r: 18, to: [960, 392], size: 56, w: 560 }); if (a > 0) ring(g, ASK, F.HOME, { r: 18, a, width: 4 }); };
+// c1 (voice: "a short list" 0.1, "those labels" 2.6, "every hard puzzle" 3.9, "turned into one on the list" 5.2, "finding as easy" 6.9, "P would equal NP" ~9)
+function list(g, s) { const t = s.lt; back(g, t); big(g, 'A SHORT LIST = A FEW LABELS', fade(t, 0.3, 0.7) * (1 - fade(t, 3.5, 3.8))); sub(g, 'short: only a few hard cases of each size', fade(t, 1.0, 1.4) * (1 - fade(t, 3.5, 3.8))); big(g, 'EVERY HARD PUZZLE → ONE ON THE LIST?', fade(t, 3.9, 4.3) * (1 - fade(t, 6.6, 6.9))); big(g, 'THEN P WOULD EQUAL NP', fade(t, 7.0, 7.4), C.amber); sub(g, 'finding would be as easy as checking', fade(t, 7.0, 7.4)); }
+// c2 (voice: "proved in 1982" 0.3, "December 11" 2.6, "a computer checked" 3.9)
+function proved(g, s) { const t = s.lt, a = 1 - fade(t, 2.3, 2.6); back(g, 9); ask(g, fade(t, 0.2, 0.6), 'THE CLAIM THAT ASKS FOR IT', `${D.under} claims right under it`); big(g, 'PROVED IN 1982', a, C.amber); sub(g, 'by Stephen Mahaney', a); big(g, 'CHECKED BY COMPUTER, DECEMBER 11', fade(t, 2.7, 3.1)); sub(g, 'the whole proof, for the agents’ record', fade(t, 2.7, 3.1)); }
+// c3 (voice: "its own way" 1.0, "for equal, a plan" 1.8, "find a short list" 3.5, "for not equal, a test" 4.7, "no such list" 7.7)
+function both(g, s) { const t = s.lt, e = fade(t, 1.8, 2.2), n = fade(t, 4.7, 5.1); back(g, 9); for (const [u, y, T, S, v] of [[PLAN, 290, 'EQUAL: A PLAN', 'find a short list', e], [ASK, 580, 'NOT EQUAL: A TEST', 'if P ≠ NP, no such list', n]]) { const x = u === PLAN ? 700 : 860; callout(g, pick(u), x, y, T, S, { a: v, r: 18, to: u === PLAN ? [490, y] : [x + 120, y - 58], size: 56, w: 420 }); if (v > 0) ring(g, u, F.HOME, { r: 18, a: v, width: 4 }); }
+  big(g, 'ONE THEOREM, TWO USES', fade(t, 0.3, 0.7)); sub(g, 'a short list would make P = NP', fade(t, 1.0, 1.4)); }
+export default { id: 'c2', shots: { c1: [list], c2: [proved], c3: [both] } };

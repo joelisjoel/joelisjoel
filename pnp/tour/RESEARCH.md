@@ -899,6 +899,16 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - At true scale: names of ten give 1,024 boxes and 10^3 = 1,000 looks, 24 left. Names of twenty give 1,048,576 boxes and 20^3 = 8,000 looks, 0.76%.
   - Equal's open claim nearest the middle by our score asks which steps of its route hold in every world and which must not: `og-38ccaf7f7102`, opened Dec 13, open when read Dec 30.
     If the route is right, at least one step must fail in the world where they differ, or it would prove P = NP there too.
+- F10.22 If the hard cases were rare (Dec 30, `pipeline/daily_rare.py`, for the Jan 9 daily). Builds on F2.40.
+  - The first version is Piotr Berman's (ICALP 1978, LNCS 62, pp. 63–71): if an NP-hard set has one possible member of each length (a "tally" set), P = NP. [search]
+    [researchr](https://researchr.org/publication/Berman78); [Wikipedia, unary language](https://en.wikipedia.org/wiki/Unary_language)
+  - At least 56 claims on the Dec 12 map work on the idea: 20 on Equal's side, 36 on Not equal's. Each was read by eye; nine more matched the words but were about something else, three were added by reading.
+  - The step the video draws, `og-f57f80f43762` (Equal's side, proved Dec 8): keep one branch for each label, and a row never gets wider than the number of labels, without losing the good branch.
+    Not equal's side proved its own version, `og-0dcb65078665`, on Dec 9.
+  - The whole theorem, `og-30128968cdcd`: verified Dec 11, a port of an open-source Lean proof, under a part of the record that isn't on our map. The question on the map that asks for it, `og-925328423c90`
+    (Not equal, 34 claims directly under it), was open on Dec 12 and closed Dec 17.
+  - The labels fit Berman's case exactly. In Mahaney's, only the yes cases are few, so the search needs one more trick (drop a branch when too many different images turn up). The video says "much like".
+  - A hundred guesses: 2^100 = 1,267,650,600,228,229,401,496,703,205,376 branches, against three.
 
 ## Numbers the page computes
 

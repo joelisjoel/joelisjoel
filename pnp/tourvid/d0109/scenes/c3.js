@@ -1,0 +1,5 @@
+import { D, F, C, LIST, LIT, glow, sides, go, head, say, fade, fit, NOTRUTH, BAND, SUB } from './lib.js';
+// d1 (voice: "nobody" 0.1, "most experts" 2.0, "if they're right" 4.0, "can't be rare" 5.8)
+function rare(g, s) { const t = s.lt, a = 1 - fade(t, 1.7, 2.0), b = fade(t, 2.0, 2.4) * (1 - fade(t, 3.8, 4.1)), c = fade(t, 4.1, 4.5), T = 'IF THEY’RE RIGHT, HARD CASES AREN’T RARE'; F.draw(g, { lit: LIT, dim: 0.3, a: { ...NOTRUTH, links: 0.6 }, boost: 1.5 }); glow(g, LIST, F.HOME, { r: 4 }); sides(g);
+  head(g, 'NOBODY HAS FOUND A SHORT LIST', 960, BAND, fit(g, 'NOBODY HAS FOUND A SHORT LIST', 104, 1640), { alpha: a * fade(t, 0, 0.3) }); head(g, 'MOST EXPERTS BET ON NOT EQUAL', 960, BAND, fit(g, 'MOST EXPERTS BET ON NOT EQUAL', 104, 1640), { alpha: b }); say(g, '88% of 124 people in a 2019 poll', 960, SUB, { size: 34, color: C.muted, alpha: b }); head(g, T, 960, BAND, fit(g, T, 104, 1640), { color: C.amber, alpha: c }); say(g, 'a bet, not a proof', 960, SUB, { size: 34, color: C.muted, alpha: c }); }
+export default { id: 'c3', shots: { d1: [rare], e1: [go('what can’t circuits do without NOT?', 4.8)] } };

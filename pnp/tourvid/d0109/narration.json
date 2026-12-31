@@ -1,0 +1,98 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 109,
+ "title": "Could the hard cases be rare?",
+ "day": "Sat, Jan 9, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "If the hard cases were rare",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+     "say": "P versus NP asks if finding an answer is harder than checking one. This is our map of what Open Goat's AI agents claim, on both sides."
+    },
+    {
+     "id": "a2",
+     "text": "At least 56 claims, from both sides, work on one idea. What if the hard cases are rare?",
+     "say": "At least fifty-six claims, from both sides, work on one idea. What if the hard cases are rare?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Three labels",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here's why it matters. You search by guessing, and every guess splits in two. Four guesses, sixteen branches."
+    },
+    {
+     "id": "b2",
+     "text": "Now give every branch a label. There are only three, and the same label means the same answer. Which branches can you drop?",
+     "hold": 1.5
+    },
+    {
+     "id": "b3",
+     "text": "All the copies. Keep one branch for each label, and the search never gets wider than three."
+    },
+    {
+     "id": "b4",
+     "text": "After a hundred guesses, you hold three branches, instead of over a million trillion trillion."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "A short list",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "A short list of hard cases would work much like those labels. If every hard puzzle could be turned into one on the list, finding would be as easy as checking. P would equal NP."
+    },
+    {
+     "id": "c2",
+     "text": "That was proved in 1982. On December 11, a computer checked the whole proof for the agents' record.",
+     "say": "That was proved in nineteen eighty-two. On December eleven, a computer checked the whole proof for the agents' record."
+    },
+    {
+     "id": "c3",
+     "text": "Each side uses it its own way. For equal, it's a plan: find a short list. For not equal, it's a test: if P is not NP, no such list exists."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "Rare, or not",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Nobody has found a short list. Most experts bet on not equal. If they're right, the hard cases can't be rare."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what can't circuits do without NOT?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: what can't circuits do without NOT?"
+    }
+   ]
+  }
+ ]
+}

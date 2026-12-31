@@ -44,3 +44,7 @@ Where each line of the narration comes from. Every number is worked out from the
 - Lit: the 71 claims about programs with a helper. An amber ring = the claim the voice is on.
 - The sixteen boxes: grey = closed, dark = opened and empty, amber = the prize. Under each, its name.
 - The big pictures of the boxes are to scale, in the same colors. First, one square = one box: 1,024 of them, 1,000 opened. Then the grey frame holds 1,048,576 boxes at two boxes to each square pixel, and the dark square is the 8,000 opened.
+
+## Illustration
+
+- 0:23-0:48 the sixteen boxes and their names, 0000 to 1111, are made up

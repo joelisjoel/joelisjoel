@@ -140,9 +140,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       - Fri Jan 8: **What would a magic helper change?** (`tourvid/d0108/`, 1:47 + end card, `pipeline/daily_helper.py`, RESEARCH.md F10.21.) Two made-up worlds with opposite answers. The puzzle is hide and
         seek with sixteen boxes and five looks; then the boxes at true scale. It ends on Equal's open question nearest the middle, which asks which of its own steps would break. It uses only the Dec 12 map;
         before it goes out, read that claim's page again (it was open on Dec 30).
-      - Sat Jan 9: **Could the hard cases be rare?** (Stephen Mahaney.) If a short list held every hard case, P would equal NP. Named on both sides.
+      - Sat Jan 9: **Could the hard cases be rare?** (`tourvid/d0109/`, 1:33 + end card, `pipeline/daily_rare.py`, RESEARCH.md F10.22.) A search where every branch carries one of three labels: drop the copies
+        and a hundred guesses leave three branches. The same 1982 theorem is Equal's plan (find a short list) and Not equal's test (there is none). It uses only the Dec 12 map.
       - Sun Jan 10: **What can't you do without NOT?** (Alexander Razborov.) Switches with no way to say no, and a wall that was proved. Leave out the 8 claims chapter 2 lit by mistake (F10.16).
-      - Mon Jan 11: **How can a faster program prove a limit?** (Ryan Williams.) The road with the most claims on Not equal's side.
+      - Mon Jan 11: **How can a faster program prove a limit?** (Ryan Williams.) The road with the most claims on Not equal's side. Include the claims of Dec 25 and 26 (F0.23).
+      - Then: **Which claims did the news overtake?** The year's other claimed results (F0.24) against the map's open claims.
       Names follow `tourvid/_gen/NAMES.md`: a name without a published reading goes on screen, not in the voice. Kept for later: "What does each side talk about?" and "How long does a question wait?"
     Bigger news takes a day's slot and its question moves back. Order of site work: the day's video and the rope update in one pull
     request, then the recut of chapters 2 to 5 (25).
@@ -275,6 +277,12 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     A re-cut of chapter 2, 3 or 5 moves the "watch this" times, so build `walk.json` again after one.
 
 ## Log (newest first)
+
+- Wed Dec 30, 11:40pm PT, iteration 39. OpenGoat is still paused, so no refresh. The news check for Friday found something the Dec 28 check had missed: two papers of Dec 25 and 26, both made with AI, claim new
+  limits on small circuits (F0.23). No word yet that anyone has checked them. Friday's daily now has a line and a shot on it, with the open question on the map that asks it of NP; the tour page gets one
+  dated sentence. The Complexity blog named the VP ≠ VNP claim its result of the year (F0.24); we still say "claimed".
+  Done: two new dailies, Jan 8 (a magic helper) and Jan 9 (rare hard cases); dated lines that point from the tour page and Wednesday's sources to the "at least 922" correction (F9.14).
+  Next: Thursday's daily goes live just after midnight, then the correction on the tug page, then Friday's pull request. Blocked: nothing.
 
 - **Dec 30, 6:15pm PT (iteration 38, continued).** Found while checking Thursday's claims: the Dec 29 correction never looked up the claims the Dec 12 map calls proved. Now checked, 2,768 of 19,110 and
   every split one (RESEARCH.md F9.14, `tour/AUDIT.md`): 21 marks are wrong, 17 still open that day and 4 shown false. At least 922 claims were open, not 905; the knot stays at 64%. No line changes but one,

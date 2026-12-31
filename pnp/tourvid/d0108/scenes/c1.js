@@ -4,7 +4,7 @@ const line = (g, T, a, { c = C.fg, sub = null, size = 84, sa = a } = {}) => { if
 // b1 (voice: "sixteen boxes" 1.1, "one may hide a prize" 2.3, "or they're all empty" 3.7, "opens any box you name" 5.0)
 function game(g, s) { const t = s.lt, z = easeInOut(seg(t, 0, 1.1)), cam = F.camMix(F.HOME, SMALL, z); F.draw(g, { cam, lit: LIT, dim: lerp(0.3, 0.5, z), a: { ...NOTRUTH, links: lerp(0.6, 1.2, z) }, boost: 1.5 }); glow(g, LIST, cam, { r: lerp(4, 3, z) }); small(g, z);
   boxes(g, { from: seg(t, 0.9, 1.9), prize: [HD, fade(t, 2.6, 3.0) * (1 - fade(t, 3.7, 4.0))], hot: [LK[0], fade(t, 5.5, 5.8)], open: { [LK[0]]: fade(t, 6.1, 6.5) } });
-  const o = 1 - fade(t, 4.7, 5.0); line(g, 'ONE MAY HIDE A PRIZE', fade(t, 2.4, 2.8) * (1 - fade(t, 3.6, 3.8))); line(g, 'OR ALL ARE EMPTY', fade(t, 3.9, 4.2) * o); line(g, 'NAME A BOX, THE HELPER OPENS IT', fade(t, 5.1, 5.5)); }
+  const o = 1 - fade(t, 4.7, 5.0); line(g, `${D.game.boxes} BOXES`, fade(t, 0.9, 1.2) * (1 - fade(t, 2.0, 2.3))); line(g, 'ONE MAY HIDE A PRIZE', fade(t, 2.4, 2.8) * (1 - fade(t, 3.6, 3.8))); line(g, 'OR ALL ARE EMPTY', fade(t, 3.9, 4.2) * o); line(g, 'NAME A BOX, THE HELPER OPENS IT', fade(t, 5.1, 5.5)); }
 // b2 (voice: "with a tip" 0.1, "one box" 1.6, "on your own" 2.8, "five" 4.1, "always fool you" 4.8; silence from 6)
 function tip(g, s) { const t = s.lt, k = 1 - fade(t, 2.1, 2.4); stage(g); glow(g, LIST, SMALL, { r: 3 });
   boxes(g, { open: { [HD]: fade(t, 1.2, 1.5) * k, [LK[0]]: 1 - fade(t, 0, 0.3) }, prize: [HD, fade(t, 1.2, 1.5) * k], hot: [HD, fade(t, 0.3, 0.6) * k] });
