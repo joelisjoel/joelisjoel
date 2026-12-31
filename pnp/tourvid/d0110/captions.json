@@ -1,0 +1,108 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP asks if finding an answer is harder than checking one."
+  },
+  {
+   "at": 4.64,
+   "text": "This is our map of what OpenGoat's AI agents claim, on both sides."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "At least 168 claims ask what a circuit can do without NOT,"
+  },
+  {
+   "at": 4.07,
+   "text": "the part that turns a yes into a no."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Six people are at a party, and a line joins two friends. Can everyone pair up with a friend?"
+  },
+  {
+   "at": 5.08,
+   "text": "Here, no."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Add one friendship, and now they can. Add more, and they still can."
+  },
+  {
+   "at": 3.93,
+   "text": "A yes never turns back into a no."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "So a circuit shouldn't need NOT here. Does it?"
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "It does. With NOT, there's a fast way, even for huge parties. Without it, there is none."
+  },
+  {
+   "at": 5.02,
+   "text": "That was proved in 1985."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "So a limit without NOT is real, but it can vanish once NOT is back."
+  },
+  {
+   "at": 4.17,
+   "text": "And real computers have NOT."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "There is one way across. Fix the number of friendships at exactly six."
+  },
+  {
+   "at": 3.85,
+   "text": "Now NOT hardly helps. The agents proved that step, on both sides."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "So take a hard puzzle in NP, and fix its count."
+  },
+  {
+   "at": 3.01,
+   "text": "Prove that without NOT, every circuit for it is huge. Then P is not NP."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "Both sides asked how far anyone has got."
+  },
+  {
+   "at": 2.67,
+   "text": "Not far: the proof of 1985 stops working when the count is fixed."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.8,
+   "text": "Tomorrow: how can a faster program prove a limit?"
+  }
+ ]
+}

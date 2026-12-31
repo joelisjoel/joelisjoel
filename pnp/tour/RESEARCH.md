@@ -909,6 +909,16 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
     (Not equal, 34 claims directly under it), was open on Dec 12 and closed Dec 17.
   - The labels fit Berman's case exactly. In Mahaney's, only the yes cases are few, so the search needs one more trick (drop a branch when too many different images turn up). The video says "much like".
   - A hundred guesses: 2^100 = 1,267,650,600,228,229,401,496,703,205,376 branches, against three.
+- F10.23 Circuits without NOT, and the way across (Dec 30, `pipeline/daily_not.py`, for the Jan 10 daily). Builds on F2.22 and F10.16.
+  - Perfect matching (can everyone pair up?) never turns from yes to no when an edge is added; checked for all 32,768 graphs on six points, 24,823 of them yes. Edmonds gave a fast algorithm in 1965.
+  - Without NOT gates: more than any fixed power of n (Razborov 1985, n to the power log n); exponential since 2025: Cavalar, Göös, Riazanov, Sofronova and Sokolov, "Monotone Circuit Complexity of
+    Matching", [arXiv 2507.16105](https://arxiv.org/abs/2507.16105), [ECCC 2025/102](https://eccc.weizmann.ac.il/report/2025/102). [search]
+  - The gap between circuits with and without NOT is exponential for some function in P: Tardos 1988. On the map: `og-d76421f4af74`.
+  - The way across: on inputs with a fixed number of ones, circuits with and without NOT differ by at most a fixed power of n (Berkowitz 1982). Some NP-complete languages keep that form, so a limit
+    beyond every fixed power for one of them, without NOT, would give P ≠ NP; the known methods don't work there. [search] [Savage, Models of Computation, ch. 9](https://cs.brown.edu/people/jsavage/book/pdfs/ModelsOfComputation_Chapter9.pdf)
+  - Both sides proved the step: `og-fcffdbe7f8b4` (Equal, Dec 10), `og-14058a43bf43` (Not equal, Dec 8). Both asked how far anyone has got: `og-fa5e80978a21` (Equal, closed Dec 14: "reports linear lower
+    bounds"; a survey, not checked) and `og-1c232e68fd92` (Not equal, closed Dec 20). Both were open on the Dec 12 map.
+  - At least 168 claims work around the idea: 68 of Equal's (each read by eye, out of 135 that match the words; the list is in the script) and 100 of Not equal's (the 94 of F10.16, its four near misses, and two on the bridge).
 
 ## Numbers the page computes
 

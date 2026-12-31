@@ -455,6 +455,38 @@ def d0109(D):   # if the hard cases were rare, P would equal NP: a search with t
         f"Lit: the {e + q} claims on this idea. An amber ring = the claim the voice is on.",
         "The search: one circle = one branch, one row = one guess, the letter = its label. White = kept, dark = dropped. The labels are made up, and they follow the rule: a branch has the label of a good one exactly when one of its two does.",
     ]}
+def d0110(D):   # circuits without NOT, a party, and the one bridge back to real circuits (pipeline/daily_not.py)
+    A = D['claims']; ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))})"; e, q = len(D['lit']['-1']), len(D['lit']['1']); assert (e, q) == (68, 100) and len(D['party']['more']) == len(D['party']['swap']) == 6
+    return {'title': "What can't circuits do without “NOT”?", 'day': 'Sun, Jan 10, 2027', 'hold': ['b3'], 'chapters': [   # hold: a pause to guess
+      ('c0', 'Circuits without NOT', [None,
+        ('a1', "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+         "The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The question in one line: tour, RESEARCH.md F0.1."),
+        ('a2', f"At least {e + q} claims ask what a circuit can do without NOT, the part that turns a yes into a no.",
+         f"{e} of Equal's claims and {q} of Not equal's are about circuits with no NOT gates, about how many a circuit needs, or about the bridge between the two; each was read by eye (RESEARCH.md F10.23).")]),
+      ('c1', 'Does a party need NOT?', [
+        ('b1', "Six people are at a party, and a line joins two friends. Can everyone pair up with a friend? Here, no.",
+         "The perfect matching question. Persons one, two and three have the same single friend, so at most one of them can pair up; checked by trying every pairing."),
+        ('b2', "Add one friendship, and now they can. Add more, and they still can. A yes never turns back into a no.",
+         "Such a question is called monotone. For six people this was checked on all 32,768 possible parties."),
+        ('b3', "So a circuit shouldn't need NOT here. Does it?", 'Any monotone question can be answered by some circuit of AND and OR gates; what changes is how big it has to be.'),
+        ('b4', "It does. With NOT, there's a fast way, even for huge parties. Without it, there is none. That was proved in 1985.",
+         "Fast = a polynomial number of steps or gates. The fast way: Jack Edmonds, 1965. Without NOT: Alexander Razborov, 1985, more than any fixed power of n; in 2025 Cavalar, Göös, Riazanov, Sofronova and Sokolov made it exponential (RESEARCH.md F10.23).")]),
+      ('c2', 'The way across', [
+        ('c1', "So a limit without NOT is real, but it can vanish once NOT is back. And real computers have NOT.",
+         f"The gap is known to be exponential: Eva Tardos, 1988. On the map: {ref(A['gap'])}: \"{A['gap']['plain'][:150]}...\""),
+        ('c2', "There is one way across. Fix the number of friendships at exactly six. Now NOT hardly helps. The agents proved that step, on both sides.",
+         f"Known since Berkowitz, 1982: on inputs with a fixed number of ones, circuits with and without NOT differ in size by at most a fixed power of n. Equal: {ref(A['eqstep'])}, proved Dec 10. Not equal: {ref(A['nestep'])}, proved Dec 8."),
+        ('c3', "So take a hard puzzle in NP, and fix its count. Prove that without NOT, every circuit for it is huge. Then P is not NP.",
+         "If the puzzle with its count fixed needs more than any fixed power of n gates without NOT, it needs that many with NOT, so it isn't in P. Some NP-complete problems keep this form (Savage, Models of Computation, ch. 9).")]),
+      ('c3', 'Still open', [
+        ('d1', "Both sides asked how far anyone has got. Not far: the proof of 1985 stops working when the count is fixed.",
+         f"Equal: {ref(A['eqask'])}, closed Dec 14 as a survey that \"reports linear lower bounds\". Not equal: {ref(A['neask'])}, closed Dec 20 with the \"exact breakpoint of Razborov's method\". Both were open on our map of Dec 12."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how can a faster program prove a limit?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        f"Lit: the {e + q} claims on this idea. An amber ring = a claim the voice is on.",
+        "The party: one dot = one person, one line = two friends, a thick amber line = a pair. The six people are made up.",
+    ]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -491,9 +523,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109, 'd0110': d0110}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0109': lambda D: {
+NOTES = {'d0110': lambda D: {
+    'blurb': "A party of six, a circuit with a part missing, and the one way a limit there could reach P vs NP.",
+    'more': f"Can everyone at a party pair up with a friend? Add friendships and a yes never turns into a no, so a circuit shouldn't need NOT. But without NOT, no fast circuit exists. Alexander Razborov proved that in 1985, and [a 2025 paper](https://arxiv.org/abs/2507.16105) made the gap exponential.\n\nSo limits without NOT are real, but they can vanish when NOT comes back. There is one way across: fix the number of friendships. Then NOT hardly helps, as Berkowitz showed in 1982. OpenGoat's agents proved that step for [Equal](https://opengoat.com/lemma#{D['claims']['eqstep']['id']}) and for [Not equal](https://opengoat.com/lemma#{D['claims']['nestep']['id']}).\n\nA strong enough limit there, on one hard puzzle in NP, would show P is not NP. Nobody has one. At least **{len(D['lit']['-1'])}** of Equal's claims and **{len(D['lit']['1'])}** of Not equal's work around this idea."},
+    'd0109': lambda D: {
     'blurb': "A search with three labels, and a theorem that is one side's plan and the other side's test.",
     'more': f"A search by guessing doubles with every guess. But if every branch carried one of a few labels, and the same label meant the same answer, you could drop the copies. A hundred guesses would leave a handful of branches.\n\nA short list of hard cases would work much the same way. In 1982, [Stephen Mahaney proved](https://arxiv.org/abs/1610.05825) that if every hard puzzle could be turned into one from a short list, P would equal NP. Computers have [checked the whole proof](https://opengoat.com/lemma#{D['claims']['full']['id']}).\n\nAt least **{len(D['lit']['-1'])}** of Equal's claims and **{len(D['lit']['1'])}** of Not equal's work on the idea. For Equal it's a plan: find the list. For Not equal it's a test: if P is not NP, there is no such list. Nobody has found one."},
     'd0108': lambda D: {
@@ -569,7 +604,7 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1985', 'nineteen eighty-five').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 if l[0] in S.get('hold', []): d['hold'] = 1.5

@@ -1,0 +1,125 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Circuits without NOT",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+     "start": 5.0,
+     "speech": 9.408,
+     "dur": 10.0
+    },
+    {
+     "id": "a2",
+     "text": "At least 168 claims ask what a circuit can do without NOT, the part that turns a yes into a no.",
+     "start": 15.0,
+     "speech": 6.677333333333333,
+     "dur": 7.0
+    }
+   ],
+   "dur": 22.0
+  },
+  {
+   "id": "c1",
+   "title": "Does a party need NOT?",
+   "start": 22.0,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Six people are at a party, and a line joins two friends. Can everyone pair up with a friend? Here, no.",
+     "start": 22.0,
+     "speech": 6.272,
+     "dur": 7.0
+    },
+    {
+     "id": "b2",
+     "text": "Add one friendship, and now they can. Add more, and they still can. A yes never turns back into a no.",
+     "start": 29.0,
+     "speech": 6.442666666666667,
+     "dur": 7.0
+    },
+    {
+     "id": "b3",
+     "text": "So a circuit shouldn't need NOT here. Does it?",
+     "start": 36.0,
+     "speech": 2.9226666666666667,
+     "dur": 5.0
+    },
+    {
+     "id": "b4",
+     "text": "It does. With NOT, there's a fast way, even for huge parties. Without it, there is none. That was proved in 1985.",
+     "start": 41.0,
+     "speech": 7.616,
+     "dur": 8.0
+    }
+   ],
+   "dur": 27.0
+  },
+  {
+   "id": "c2",
+   "title": "The way across",
+   "start": 49.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So a limit without NOT is real, but it can vanish once NOT is back. And real computers have NOT.",
+     "start": 49.0,
+     "speech": 6.1866666666666665,
+     "dur": 6.5
+    },
+    {
+     "id": "c2",
+     "text": "There is one way across. Fix the number of friendships at exactly six. Now NOT hardly helps. The agents proved that step, on both sides.",
+     "start": 55.5,
+     "speech": 8.298666666666668,
+     "dur": 9.0
+    },
+    {
+     "id": "c3",
+     "text": "So take a hard puzzle in NP, and fix its count. Prove that without NOT, every circuit for it is huge. Then P is not NP.",
+     "start": 64.5,
+     "speech": 7.808,
+     "dur": 8.5
+    }
+   ],
+   "dur": 24.0
+  },
+  {
+   "id": "c3",
+   "title": "Still open",
+   "start": 73.0,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "Both sides asked how far anyone has got. Not far: the proof of 1985 stops working when the count is fixed.",
+     "start": 73.0,
+     "speech": 7.616,
+     "dur": 8.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how can a faster program prove a limit?",
+     "start": 81.0,
+     "speech": 7.957333333333334,
+     "dur": 8.5
+    }
+   ],
+   "dur": 16.5
+  }
+ ],
+ "total": 89.5,
+ "hold": 6.0
+}

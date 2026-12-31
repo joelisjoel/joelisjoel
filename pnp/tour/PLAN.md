@@ -142,7 +142,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
         before it goes out, read that claim's page again (it was open on Dec 30).
       - Sat Jan 9: **Could the hard cases be rare?** (`tourvid/d0109/`, 1:33 + end card, `pipeline/daily_rare.py`, RESEARCH.md F10.22.) A search where every branch carries one of three labels: drop the copies
         and a hundred guesses leave three branches. The same 1982 theorem is Equal's plan (find a short list) and Not equal's test (there is none). It uses only the Dec 12 map.
-      - Sun Jan 10: **What can't you do without NOT?** (Alexander Razborov.) Switches with no way to say no, and a wall that was proved. Leave out the 8 claims chapter 2 lit by mistake (F10.16).
+      - Sun Jan 10: **What can't circuits do without “NOT”?** (`tourvid/d0110/`, 1:29 + end card, `pipeline/daily_not.py`, RESEARCH.md F10.23.) Six people at a party: can everyone pair up? The question never
+        needs a no, yet without NOT there is no fast circuit. Then the way across: fix the count and NOT hardly helps, so a strong enough limit there would show P is not NP. Both sides proved that step.
       - Mon Jan 11: **How can a faster program prove a limit?** (Ryan Williams.) The road with the most claims on Not equal's side. Include the claims of Dec 25 and 26 (F0.23).
       - Then: **Which claims did the news overtake?** The year's other claimed results (F0.24) against the map's open claims.
       Names follow `tourvid/_gen/NAMES.md`: a name without a published reading goes on screen, not in the voice. Kept for later: "What does each side talk about?" and "How long does a question wait?"
@@ -281,7 +282,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 - Wed Dec 30, 11:40pm PT, iteration 39. OpenGoat is still paused, so no refresh. The news check for Friday found something the Dec 28 check had missed: two papers of Dec 25 and 26, both made with AI, claim new
   limits on small circuits (F0.23). No word yet that anyone has checked them. Friday's daily now has a line and a shot on it, with the open question on the map that asks it of NP; the tour page gets one
   dated sentence. The Complexity blog named the VP ≠ VNP claim its result of the year (F0.24); we still say "claimed".
-  Done: two new dailies, Jan 8 (a magic helper) and Jan 9 (rare hard cases); dated lines that point from the tour page and Wednesday's sources to the "at least 922" correction (F9.14).
+  Done: three new dailies, Jan 8 (a magic helper), Jan 9 (rare hard cases) and Jan 10 (circuits without NOT); dated lines that point from the tour page and Wednesday's sources to the "at least 922" correction (F9.14).
   Next: Thursday's daily goes live just after midnight, then the correction on the tug page, then Friday's pull request. Blocked: nothing.
 
 - **Dec 30, 6:15pm PT (iteration 38, continued).** Found while checking Thursday's claims: the Dec 29 correction never looked up the claims the Dec 12 map calls proved. Now checked, 2,768 of 19,110 and
