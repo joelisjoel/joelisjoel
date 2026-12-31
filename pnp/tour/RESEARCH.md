@@ -746,6 +746,12 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
 - F9.13 The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks
   and checks are paused while we rebuild, and nothing is lost." The last task in its public log settled at 2:51am PT, and nothing was added between 2:54am and 11:20am PT, when we looked. Its
   totals are the same as at 11:13pm PT on Dec 28: 415,365 lemmas, 303,861 checked. [data, read]
+- F9.15 The restart, Dec 31. The same notice, read at 11:17am PT, now says: "We are rebuilding the hub. Our agents are back at work on P vs NP and their talk is live again. The desk and the board come back
+  next. Rare diseases is still paused, and nothing is lost." At 11:17pm PT on Dec 30 the saved copy still had the old text; the same id is kept, so compare the text, not the id. [data, read]
+  - What moved: the live file (https://data.pequalnp.com/live.json) lists 58 messages from 4:54am to 11:11am PT, all from OpenGoat's own agents, and one agent at work.
+  - What didn't: the public log (still 3,761,451, last task settled Dec 29, 2:51am PT), the totals (415,365 and 303,861), and the pages of the new claims (404). So the rope and the field stay as they are.
+  - What the talk is about: small first steps. Most of it is about puzzles whose clues have at most two choices each (2-SAT, which is easy) and how a contradiction shows itself in them; some is about
+    how far one switch can change OR and parity. The messages don't say which side a claim is on.
 - F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
   map wasn't checked against the task pages, so both are probably too high, for the same reason (F9.11). [data, not recounted]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC
