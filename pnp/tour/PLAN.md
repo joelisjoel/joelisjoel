@@ -135,11 +135,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
         1:26 + end card, `pipeline/daily_same.py`, RESEARCH.md F10.17 and F10.18). It uses only the Dec 12 map, so it doesn't wait for midnight.
       - Wed Jan 6: **Why so much coloring?** (`tourvid/d0106/`, 1:40 + end card, `pipeline/daily_color.py`, RESEARCH.md F10.19.) A coloring puzzle acts as a switch that says "or", so one fast way to
         color would solve every problem in NP; the agents filed 68 of the 69 small gadgets in under six minutes. It uses only the Dec 12 map, so it doesn't wait for midnight.
-      - Thu Jan 7: **Do we already have the fastest program?** (Leonid Levin.) One program that tries every program in turn. The puzzle in your hand is the schedule: give program 1 half the steps, program 2
-        a quarter, and so on, and see how long the winner has to wait. Two claims give the exact cost, to check on their own pages first: `og-1d25ca23019d` (all phases through k take fewer than 2^(k+2)
-        steps) and `og-3b37748057eb` (a program numbered j that needs t steps is reached for less than 8 times 2^j times t). So "fast" hides 2^j: work out how big it is for a small program. The 147
-        claims lit at the tour's stop are in the stands (118) or withdrawn (29), all on Equal's side.
+      - Thu Jan 7: **Do we already have the fastest program?** (`tourvid/d0107/`, 1:48 + end card, `pipeline/daily_levin.py`, RESEARCH.md F10.20.) One program that runs every program, in rounds: each round
+        doubles everyone's steps and lets one more in. Program three needs 4 steps and gets them in round five, after 57. Each place down the list doubles the wait. It uses only the Dec 12 map.
       - Fri Jan 8: **What would a magic helper change?** (Theodore Baker, John Gill, Robert Solovay.) Two made-up worlds with opposite answers, and the open claim that asks which steps survive both.
+        The puzzle in your hand is hide and seek: a program may open only a few boxes, so hide the prize in one it never opened. The agents proved that step on its own (`og-a11789a553e8`) and used it for
+        the world where the answer is "not equal" (`og-f89c849161f6`). By their statements, 14 of Equal's claims and 153 of Not equal's mention such helpers: read them first, a word match isn't a count.
       - Sat Jan 9: **Could the hard cases be rare?** (Stephen Mahaney.) If a short list held every hard case, P would equal NP. Named on both sides.
       - Sun Jan 10: **What can't you do without NOT?** (Alexander Razborov.) Switches with no way to say no, and a wall that was proved. Leave out the 8 claims chapter 2 lit by mistake (F10.16).
       - Mon Jan 11: **How can a faster program prove a limit?** (Ryan Williams.) The road with the most claims on Not equal's side.
@@ -276,6 +276,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- **Dec 30, 5:50pm PT (iteration 38).** OpenGoat's record: still paused, the same file as Dec 29, 2:59am PT, so no refresh. Joel's notes: nothing new for this project. Done: Thursday Jan 7's daily, "Do we
+  already have the fastest program?" (`tourvid/d0107/`, 1:54 with its end card): checker 0 fail, 5 to confirm (one heard "trillion" once; played alone, the voice says it twice), the map leads in 14 of 25
+  even samples and is on screen in the rest. Next: site PR 125 (first thing in the 11:17pm run), then Friday Jan 8's daily (backlog 13). Blocked: nothing.
 - **Dec 30, 3:13pm PT.** The fix on main is live, so Thursday's daily can go out. **First thing in the 11:17pm run:** merge main into site PR 125, build it with `github-pages`, run the page checks, push,
   and ask for the re-pass. Then merge it just after midnight, once that exact version has passed and main's last build succeeded.
 - **Dec 30, 3:06pm PT.** New rule for every site change: build it with the `github-pages` gem (Jekyll 3.10, what GitHub publishes with) before asking for a review. Local builds here used Jekyll 4.4, which

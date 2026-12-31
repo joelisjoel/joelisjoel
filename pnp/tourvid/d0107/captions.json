@@ -1,0 +1,126 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP asks if finding an answer is harder than checking one."
+  },
+  {
+   "at": 4.37,
+   "text": "OpenGoat's AI agents argue both sides, and this is our map of their claims."
+  },
+  {
+   "at": 9.03,
+   "text": "One idea on equal's side is very strange."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "We found 147 claims on it."
+  },
+  {
+   "at": 2.63,
+   "text": "In 1973, Leonid Levin described one program that runs every program there is."
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Put every program in a list, and go in rounds. Round one: one step for program one."
+  },
+  {
+   "at": 4.91,
+   "text": "Each new round doubles everyone's steps, and lets one more program in."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Say program three can solve your puzzle, in four steps. Which round gets there?"
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Round five. That took 57 steps, not four."
+  },
+  {
+   "at": 3.18,
+   "text": "Wrong programs can't fool it, because every answer gets checked."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "The agents proved the rule."
+  },
+  {
+   "at": 1.72,
+   "text": "For program three, the wait is never more than 32 times as long, however big the puzzle."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "So if any program on the list is fast, this one is too."
+  },
+  {
+   "at": 3.26,
+   "text": "If P equals NP, the winning program is already written."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Here's the catch. Each place down the list doubles the wait."
+  },
+  {
+   "at": 3.17,
+   "text": "Ten places down, it's about a thousand times longer."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "If the fast one is number one hundred,"
+  },
+  {
+   "at": 1.91,
+   "text": "the wait is over two million trillion trillion times as long."
+  },
+  {
+   "at": 5.61,
+   "text": "And in a list of everything you can write in zeros and ones,"
+  },
+  {
+   "at": 8.66,
+   "text": "number one hundred has just six digits."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "So nobody runs it."
+  },
+  {
+   "at": 1.41,
+   "text": "But that number doesn't grow with the puzzle, and in theory, that still counts as fast."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "Levin's idea is proven. Whether any fast program is on the list is not. That's P vs NP."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.77,
+   "text": "Tomorrow: what would a magic helper change?"
+  }
+ ]
+}

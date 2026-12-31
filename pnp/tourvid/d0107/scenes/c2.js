@@ -1,0 +1,21 @@
+import { D, F, C, H, A, LIST, LIT, SMALL, mark, stage, ring, glow, sides, small, callout, head, say, mono, floor, top, fade, fit, seg, easeInOut, lerp, NOTRUTH, BAND, SUB } from './lib.js';
+const ALL = mark(A.all), THEN = mark(A.then), pick = u => F.at(u, F.HOME);
+// c1 (voice: "this one is too" 2.5, "if P equals NP" 3.5, "already written" 6.0): back to the whole field, with the two claims that say it
+function fast(g, s) { const t = s.lt, z = easeInOut(seg(t, 0, 1.2)), cam = F.camMix(SMALL, F.HOME, z), a = fade(t, 1.4, 1.8), b = fade(t, 3.6, 4.0);
+  F.draw(g, { cam, lit: LIT, dim: lerp(0.5, 0.3, z), a: { ...NOTRUTH, links: lerp(1.2, 0.6, z) }, boost: 1.5 }); glow(g, LIST, cam, { r: lerp(3, 4, z) }); if (z < 1) small(g, 1 - z); else sides(g);
+  callout(g, pick(ALL), 690, 400, 'IT KEEPS UP WITH THEM ALL', 'proved: one program, any rival', { a, r: 16, to: [392, 400], size: 50, w: 300 }); if (a > 0) ring(g, ALL, F.HOME, { r: 16, a, width: 4 });
+  callout(g, pick(THEN), 690, 250, 'IF ONE IS FAST, P = NP', 'proved: for three-coloring', { a: b, r: 16, to: [392, 250], size: 50, w: 300 }); if (b > 0) ring(g, THEN, F.HOME, { r: 16, a: b, width: 4 });
+  head(g, 'IF ANY IS FAST, SO IS THIS ONE', 960, BAND, 100, { alpha: fade(t, 1.0, 1.4) * (1 - fade(t, 3.2, 3.5)) }); const T = 'IF P = NP, IT’S ALREADY WRITTEN'; head(g, T, 960, BAND, fit(g, T, 108, 1640), { color: C.amber, alpha: fade(t, 4.8, 5.2) }); }
+// c2 (voice: "the catch" 0.5, "each place doubles" 1.1, "ten places" 3.3, "a thousand" 5.2), c3 ("one hundred" 1.3, "two million trillion trillion" 3.1, "zeros and ones" 7.8, "six digits" 10.6)
+const X0 = 330, U = 36, Y = [580, 640, 700, 780], INFO = ['2 thousand ×', '2 million ×', '2 billion ×', 'over 2 million trillion trillion ×'];
+if (D.waits.map(w => w.n).join() !== '10,20,30,100' || !D.waits.every((w, i) => Number(w.x) >= [2e3, 2e6, 2e9, 2e30][i])) throw new Error('the waits');
+function bars(g, on, { a = 1 } = {}) { g.with(c => { c.globalAlpha *= a * Math.min(1, on[0] * 4); c.strokeStyle = '#33403b'; c.lineWidth = 2; for (let i = 0; i <= 30; i++) { c.beginPath(); c.moveTo(X0 + i * U, 816); c.lineTo(X0 + i * U, i % 10 ? 826 : 834); c.stroke(); } });
+  D.waits.forEach((w, i) => { if (on[i] <= 0) return; const L = w.log * U * on[i], big = i === 3; mono(g, `program ${w.n}`, X0 - 24, Y[i], { size: 30, align: 'right', color: big ? C.amber : C.fg, alpha: a * Math.min(1, on[i] * 3) }); g.with(c => { c.globalAlpha *= a; c.fillStyle = big ? C.amber : '#8d9a95'; c.fillRect(X0, Y[i] - (big ? 25 : 18), L, big ? 50 : 36); });
+    const q = a * fade(on[i], 0.75, 1); if (big) head(g, INFO[i].toUpperCase(), X0 + 24, Y[i] + 2, 40, { align: 'left', color: '#14100a', alpha: q }); else head(g, INFO[i].toUpperCase(), X0 + w.log * U + 20, Y[i] + 2, 40, { align: 'left', alpha: q }); }); }
+const note = (g, a) => { head(g, 'EACH PLACE', 1610, 590, 56, { alpha: a }); head(g, 'DOUBLES THE WAIT', 1610, 648, 56, { alpha: a }); };
+function doubles(g, s) { const t = s.lt, z = easeInOut(seg(t, 0, 1.0)), cam = F.camMix(F.HOME, SMALL, z); F.draw(g, { cam, lit: LIT, dim: lerp(0.3, 0.5, z), a: { ...NOTRUTH, links: lerp(0.6, 1.2, z) }, boost: 1.5 }); glow(g, LIST, cam, { r: lerp(4, 3, z) }); small(g, z);
+  head(g, 'THE CATCH', 960, 660, 110, { color: C.amber, alpha: fade(t, 0.3, 0.6) * (1 - fade(t, 2.6, 2.9)) }); note(g, fade(t, 2.9, 3.2)); bars(g, [easeInOut(seg(t, 3.0, 3.9)), easeInOut(seg(t, 4.2, 5.1)), easeInOut(seg(t, 5.2, 6.1)), 0]); say(g, 'how much longer the wait is, at least about · each tick = ten times more', 960, 864, { size: 28, color: C.muted, alpha: fade(t, 3.6, 4.0) }); }
+function hundred(g, s) { const t = s.lt, k = fade(t, 7.4, 7.8); stage(g); glow(g, LIST, SMALL, { r: 3 }); note(g, 1 - fade(t, 0.2, 0.6)); bars(g, [1, 1, 1, easeInOut(seg(t, 1.0, 3.6))]);
+  say(g, 'how much longer the wait is, at least about · each tick = ten times more', 960, 864, { size: 28, color: C.muted, alpha: 1 - k });
+  mono(g, '0, 1, 00, 01, … number 100:', 1560, 566, { size: 28, alpha: k }); g.text(D.hundred, 1560, 640, { size: 92, font: 'mono', weight: 700, color: C.amber, alpha: fade(t, 9.2, 9.6), spacing: 8 }); mono(g, 'six digits', 1560, 706, { size: 30, color: C.fg, alpha: fade(t, 10.5, 10.9) }); }
+export default { id: 'c2', shots: { c1: [fast], c2: [doubles], c3: [hundred] } };

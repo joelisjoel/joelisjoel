@@ -1,0 +1,105 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 107,
+ "title": "Do we already have the fastest program?",
+ "day": "Thu, Jan 7, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "A strange idea",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. OpenGoat's AI agents argue both sides, and this is our map of their claims. One idea on equal's side is very strange.",
+     "say": "P versus NP asks if finding an answer is harder than checking one. Open Goat's AI agents argue both sides, and this is our map of their claims. One idea on equal's side is very strange."
+    },
+    {
+     "id": "a2",
+     "text": "We found 147 claims on it. In 1973, Leonid Levin described one program that runs every program there is.",
+     "say": "We found one hundred forty-seven claims on it. In nineteen seventy-three, Leonid Levin described one program that runs every program there is."
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Taking turns",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Put every program in a list, and go in rounds. Round one: one step for program one. Each new round doubles everyone's steps, and lets one more program in."
+    },
+    {
+     "id": "b2",
+     "text": "Say program three can solve your puzzle, in four steps. Which round gets there?",
+     "hold": 1.5
+    },
+    {
+     "id": "b3",
+     "text": "Round five. That took 57 steps, not four. Wrong programs can't fool it, because every answer gets checked.",
+     "say": "Round five. That took fifty-seven steps, not four. Wrong programs can't fool it, because every answer gets checked."
+    },
+    {
+     "id": "b4",
+     "text": "The agents proved the rule. For program three, the wait is never more than 32 times as long, however big the puzzle.",
+     "say": "The agents proved the rule. For program three, the wait is never more than thirty-two times as long, however big the puzzle."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "The catch",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So if any program on the list is fast, this one is too. If P equals NP, the winning program is already written."
+    },
+    {
+     "id": "c2",
+     "text": "Here's the catch. Each place down the list doubles the wait. Ten places down, it's about a thousand times longer."
+    },
+    {
+     "id": "c3",
+     "text": "If the fast one is number one hundred, the wait is over two million trillion trillion times as long. And in a list of everything you can write in zeros and ones, number one hundred has just six digits.",
+     "hold": 1.5
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "What is left",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "So nobody runs it. But that number doesn't grow with the puzzle, and in theory, that still counts as fast."
+    },
+    {
+     "id": "d2",
+     "text": "Levin's idea is proven. Whether any fast program is on the list is not. That's P vs NP.",
+     "say": "Levin's idea is proven. Whether any fast program is on the list is not. That's P versus NP."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what would a magic helper change?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: what would a magic helper change?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+import { D, F, C, LIST, LIT, SMALL, sides, small, glow, head, say, fade, fit, seg, easeInOut, lerp, NOTRUTH, BAND, SUB, go } from './lib.js';
+const field = (g, t, q) => { const z = easeInOut(seg(t, 0, 1.2)), cam = F.camMix(SMALL, F.HOME, z); F.draw(g, { cam, lit: q < 1 ? LIT : null, dim: lerp(lerp(0.5, 0.3, z), 1, q), a: { ...NOTRUTH, links: lerp(lerp(1.2, 0.6, z), 1.6, q) }, boost: 1.5 }); glow(g, LIST, cam, { a: 1 - q, r: lerp(3, 4, z) }); if (z < 1) small(g, 1 - z); else sides(g); };
+// d1 (voice: "nobody runs it" 0.3, "that number doesn't grow" 1.6, "in theory" 3.8, "fast" 5.5)
+function paper(g, s) { const t = s.lt, a = fade(t, 0.5, 0.9) * (1 - fade(t, 3.5, 3.8)), T = 'IN THEORY, IT STILL COUNTS AS FAST'; field(g, t, 0); head(g, 'NOBODY RUNS IT', 960, BAND, 108, { alpha: a }); say(g, 'the wait is a fixed number of times longer, whatever the puzzle', 960, SUB, { size: 34, color: C.muted, alpha: fade(t, 1.7, 2.1) }); head(g, T, 960, BAND, fit(g, T, 104, 1640), { color: C.amber, alpha: fade(t, 4.0, 4.4) }); }
+// d2 (voice: "proven" 1.1, "whether any" 2.0, "is not" 4.3, "P vs NP" 5.1)
+function open(g, s) { const t = s.lt, q = fade(t, 2.0, 3.2), T = 'IS ANY PROGRAM FAST? THAT’S P VS NP'; field(g, 9, q); head(g, 'LEVIN’S IDEA: PROVEN', 960, BAND, 104, { alpha: fade(t, 0.3, 0.7) * (1 - fade(t, 1.8, 2.1)) }); head(g, T, 960, BAND, fit(g, T, 104, 1640), { color: C.amber, alpha: fade(t, 2.4, 2.8) }); }
+export default { id: 'c3', shots: { d1: [paper], d2: [open], e1: [go('a magic helper?', 4.4)] } };

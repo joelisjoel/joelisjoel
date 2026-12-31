@@ -344,6 +344,43 @@ def d0106(D):   # why Equal's side has so much coloring: a coloring puzzle can a
         "The puzzle: one circle = one dot, a line = these two can't match. Green (Y) = yes, white (N) = no, violet (3) = the third color. A thick amber line = the two dots it joins are stuck with one color. The amber ring and the line from it tie the puzzle to its claim on the field.",
         "The gadgets: one drawing = one claim, in the record's order within each group. The two big dots are the ends, the small ones the dots between. Both green = the ends must match; green and white = they must differ; green and half green = both are possible; hollow = no coloring at all. The dashed one is the piece we found no claim for.",
     ]}
+def d0107(D):   # Levin's program that runs every program (pipeline/daily_levin.py)
+    A, W = D['claims'], {w['n']: int(w['x']) for w in D['waits']}; ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))})"
+    assert D['steps'] == 57 and D['round'] == 5 and len(D['lit']) == 147 and 1000 < W[20] / W[10] < 1050 and 2e30 < W[100] < 3e30 and len(D['hundred']) == 6
+    return {'title': 'Do we already have the fastest program?', 'day': 'Thu, Jan 7, 2027', 'hold': ['b2', 'c3'], 'chapters': [   # hold: a pause to work it out, and one to take it in
+      ('c0', 'A strange idea', [None,
+        ('a1', "P vs NP asks if finding an answer is harder than checking one. OpenGoat's AI agents argue both sides, and this is our map of their claims. One idea on equal's side is very strange.",
+         "The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The question in one line: tour, RESEARCH.md F0.1."),
+        ('a2', f"We found {len(D['lit'])} claims on it. In 1973, Leonid Levin described one program that runs every program there is.",
+         "The claims lit at the tour's stop for 1973: the two branches of Equal's side that build Levin's search, da695d0c1bcf and 2c639dce1764 (tour, RESEARCH.md F10.5 and F10.16). Levin, \"Universal sequential search problems\", Problemy Peredachi Informatsii 9(3), 1973 (F1.4, F3.13).")]),
+      ('c1', 'Taking turns', [
+        ('b1', "Put every program in a list, and go in rounds. Round one: one step for program one. Each new round doubles everyone's steps, and lets one more program in.",
+         f"The schedule the agents used, {ref(A['cost'])}: \"{A['cost']['plain']}\" Their count starts at zero; ours starts at one. Every round starts each program over."),
+        ('b2', "Say program three can solve your puzzle, in four steps. Which round gets there?",
+         "An example, made up to show the rule. Program three gets one step in round three, two in round four, four in round five."),
+        ('b3', f"Round five. That took {D['steps']} steps, not four. Wrong programs can't fool it, because every answer gets checked.",
+         "1 + 3 + 7 + 15 + 31 = 57: every square on screen is one step (pipeline/daily_levin.py). Checking a proposed coloring is fast; so is checking a proposed answer to any problem in NP (tour, RESEARCH.md F0.1)."),
+        ('b4', "The agents proved the rule. For program three, the wait is never more than 32 times as long, however big the puzzle.",
+         f"{ref(A['reach'])}, proved: \"{A['reach']['plain']}\" Program three is their j = 2, so 8 x 2^2 = 32; we also tried every number of steps up to 4,999. This counts the steps of the programs that are run. Switching between them and checking answers adds more: the agents' full bound for one machine is a polynomial, C x (t + 1)^2 x (length + 1)^d, {ref(A['all'])}.")]),
+      ('c2', 'The catch', [
+        ('c1', "So if any program on the list is fast, this one is too. If P equals NP, the winning program is already written.",
+         f"{ref(A['all'])}, settled by its {A['all']['parts']} parts, all proved: one machine keeps up with every program that finds colorings, up to a polynomial. {ref(A['then'])}, proved: if one machine finds a coloring in polynomial time whenever there is one, and three-coloring is NP-hard, then P = NP. Fast means polynomial time, on puzzles that have an answer (tour, RESEARCH.md F3.13 and F10.5)."),
+        ('c2', "Here's the catch. Each place down the list doubles the wait. Ten places down, it's about a thousand times longer.",
+         f"From the same rule: program number n waits at least about 4 x 2^(n-1) times its own steps, and always under twice that. Ten places is 2^10 = 1,024. Number 10: {n(W[10])}. Number 20: {n(W[20])}. Number 30: {n(W[30])}."),
+        ('c3', "If the fast one is number one hundred, the wait is over two million trillion trillion times as long. And in a list of everything you can write in zeros and ones, number one hundred has just six digits.",
+         f"4 x 2^99 = {W[100]:,}. The list of all strings of 0 and 1, shortest first (0, 1, 00, 01, ...; tour, RESEARCH.md F4.6): number 100 is {D['hundred']}. Most strings on such a list aren't working programs. The agents number their programs in their own way; the doubling is the same.")]),
+      ('c3', 'What is left', [
+        ('d1', "So nobody runs it. But that number doesn't grow with the puzzle, and in theory, that still counts as fast.",
+         "Gasarch calls the program that follows from P = NP this way \"completely impractical\" (tour, RESEARCH.md F3.13). Polynomial time ignores a fixed multiple."),
+        ('d2', "Levin's idea is proven. Whether any fast program is on the list is not. That's P vs NP.",
+         f"The agents' own closing note, {ref(D['top'])}: \"P = NP now rests on one named machine; {D['top']['open']}.\" They mark the result as known. P vs NP is open (tour, RESEARCH.md F0.1)."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: what would a magic helper change?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        "Lit: the 147 claims on Levin's idea. An amber ring = the claim the voice is on.",
+        "The squares: one square = one step, one row = one round, and the number in a square is the program that takes that step. Amber = program three. The rows are the schedule itself, five rounds, 57 squares.",
+        "The bars: how many times longer the wait is, at least about, on a scale where each tick is ten times the last.",
+    ]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -380,9 +417,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0106': lambda D: {
+NOTES = {'d0107': lambda D: {
+    'blurb': "One program that runs every program. If P equals NP, it's already fast.",
+    'more': f"In 1973, Leonid Levin described one program that runs every program there is, in rounds. Each round doubles everyone's steps and lets one more program in, and every answer is checked. If any program on the list finds answers fast, so does this one.\n\nOn our map, **{len(D['lit'])}** of Equal's claims work on it. OpenGoat's agents checked the idea in [Lean](https://lean-lang.org/), a program that checks proofs: the [cost of the rounds](https://opengoat.com/lemma#{D['claims']['cost']['id']}), the [longest wait](https://opengoat.com/lemma#{D['claims']['reach']['id']}), and the step from [one fast program to P = NP](https://opengoat.com/lemma#{D['claims']['then']['id']}). They mark it as a known result.\n\nThe catch: each place down the list doubles the wait. For program **100**, that's over two million trillion trillion times as long. The number doesn't grow with the puzzle, so in theory it still counts as fast. Whether any fast program is on the list is the open question."},
+    'd0106': lambda D: {
     'blurb': "A coloring puzzle can act as a switch. That's why Equal's side is full of them.",
     'more': f"At least **{n(len(D['lit']['eq']))}** of Equal's claims mention coloring; for Not equal, we found {n(len(D['lit']['ne']))}. The puzzle: dots joined by lines, three colors, and joined dots can't match.\n\nCall one color yes and another no, and [five dots](https://opengoat.com/lemma#{D['claims']['or']['id']}) act as a switch: the two in the middle can be colored only if at least one input says yes. Chain enough switches and coloring can hold any logic puzzle, so one method that is fast on every coloring puzzle would mean P equals NP. None of these claims is that method.\n\nPieces like this are called gadgets. By the agents' own rule there are **{D['full']}** with up to five dots, and we found claims for **{len(D['gadgets'])}** of them, all filed in under six minutes on December 11. The one we didn't find can't be colored at all."},
     'd0105': lambda D: {
@@ -449,7 +489,7 @@ if __name__ == '__main__':
             L = []
             for l in lines:
                 if l is None: L.append({'id': 't0', 'text': '', 'silent': 5.0}); continue
-                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
+                d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
                 if l[0] in S.get('hold', []): d['hold'] = 1.5

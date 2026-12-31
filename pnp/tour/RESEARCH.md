@@ -860,6 +860,17 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - Filed Dec 11, 12:15:01am to 12:20:28am Pacific, 327 seconds. 66 were accepted by 1:16:23am, 61 minutes after the first; the other two were settled in pieces, all accepted by 1:00:14am.
   - Outside: Stockmeyer, "Planar 3-colorability is polynomial complete", SIGACT News 5(3), 19–25, 1973 [search]; Karp's 1972 list of 21 has chromatic number, the general coloring problem [search]
     ([Karp's 21 NP-complete problems (Wikipedia)](https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems)). For three-coloring itself, F8.2.
+- F10.20 Levin's schedule in numbers (Dec 30, `pipeline/daily_levin.py`, for the Jan 7 daily). Builds on F10.5 and F10.6; here programs count from one, in the record from zero.
+  - Each round starts every program over. Program three, needing four steps, gets them in round five. All five rounds together are 1 + 3 + 7 + 15 + 31 = 57 steps.
+  - The longest wait is proved in the record: `og-3b37748057eb`, code j needing t steps is reached for less than 8 x 2^j x (t + 1). For program three that is a multiple of 32; tried here for every
+    number of steps up to 4,999, the wait stays under 32 times. The least it can be is about 4 x 2^(n-1) for program number n: 2,048 for number 10, 2.1 million for 20, 2.1 billion for 30, and
+    2.5 x 10^30 for 100.
+  - In the list of all strings of 0 and 1, shortest first (F4.6), number 100 is 100101, six digits. The record numbers its programs in its own way, so this only shows how early on a list 100 is.
+  - These numbers count the steps of the programs that are run. The record's bound for one whole machine is a polynomial, C x (t + 1)^2 x (length + 1)^d (`og-a143dbeef2d8`, settled by four parts, all
+    proved). So say "fast, in theory", never "just as fast".
+  - It works when there is an answer to find: the claims are about graphs that can be colored.
+  - The record calls it known (Levin 1973) and names what is left: "a polynomial bound for any finder" (`og-2c639dce1764`).
+  - On the map, 118 of the 147 claims lit for Levin are in the stands. Don't call the other 29 "withdrawn" on screen: ten of their pages now say accepted.
 
 ## Numbers the page computes
 
