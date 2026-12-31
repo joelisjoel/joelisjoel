@@ -295,6 +295,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   The site has a size limit, so the videos already up get the same treatment, at the same addresses, in one pull request once Jan 1's daily is live. `tourvid/tools/shrink.sh` makes each copy and fails if the
   colour tag, the colours, the frames, the size on screen, the loudness, the peak or VMAF are off. Learned: never force `bt709` on our videos. It shifts the colours, and VMAF doesn't see it. Chapters 2, 3 and 5
   get a keyframe every 4 seconds, because the tug of war page's tour links into them.
+  The dailies of Jan 2 to 4 go out as planned: one draft pull request a day, facts checked again that day. Those from Jan 5 on are a buffer: they keep going unless we hear otherwise by Jan 4.
   Next: tonight, bring 137 up to date with main; it goes out just after midnight. Then Jan 2's daily (`d0102`) as its own draft. Blocked: nothing.
 
 - Thu Dec 31, 12:15am PT, iteration 39, second half. Done: Thursday's daily is live (site PR 125, 12:01am) and so is the "at least 922" note (site PR 136). Friday's daily is a draft PR (site PR 137), with the
