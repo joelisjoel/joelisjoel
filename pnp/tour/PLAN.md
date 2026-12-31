@@ -146,7 +146,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
         needs a no, yet without NOT there is no fast circuit. Then the way across: fix the count and NOT hardly helps, so a strong enough limit there would show P is not NP. Both sides proved that step.
       - Mon Jan 11: **How can a faster program prove a limit?** (`tourvid/d0111/`, 1:27 + end card, `pipeline/daily_method.py`, RESEARCH.md F10.24.) A job that can't be rushed, a shortcut that would rush it,
         so the shortcut can't exist. It names the claims of Dec 25 and 26 (F0.23): look for a check by experts again before it goes out.
-      - Tue Jan 12: **What does a finished answer look like?** (`tourvid/d0112/`, 1:41 + end card, `pipeline/daily_close.py`, RESEARCH.md F10.25.) How many multiplications do two little grids need? A method from
+      - Tue Jan 12: **What does a finished answer look like?** (`tourvid/d0112/`, 1:40 + end card, `pipeline/daily_close.py`, RESEARCH.md F10.25.) How many multiplications do two little grids need? A method from
         above and a limit from below close in until only seven is left, with the map's own clock times. Then the same picture for P vs NP, at true scale, and the gap that's still there. It takes the place of
         "Which claims did the news overtake?", which would have repeated Jan 1's daily.
       Names follow `tourvid/_gen/NAMES.md`: a name without a published reading goes on screen, not in the voice. Kept for later: "What does each side talk about?" and "How long does a question wait?"
@@ -290,9 +290,11 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 - Thu Dec 31, 5:17am PT, iteration 40. The record hasn't moved: OpenGoat is still paused. Found while looking for news: we had missed a claim from November. A step inside an OpenAI preprint gives the first
   limit on ordinary circuits, for a problem in NP, that grows faster than a fixed number of gates for each input (RESEARCH.md F0.25). No finished review found, so it is "claimed". Chapter 2 of the tour page now says
-  so (site PR 140). At chapter 2's next cut, line `c4` ("The best proven limit is about three gates for each input") becomes "best published", and the claim gets a line if it still stands.
+  so (site PR 140, live since 5:46am), and says for which problems: a problem in NP. Without that, "best" and "first" are false. At chapter 2's next cut, line `c4` ("The best proven limit is about three gates for each input") becomes "best published", and the claim gets a line if it still stands.
   Made: Jan 12's daily (above), and Jan 11's last line now points to it. Both use a smaller encode: the same 1080p at about 60% of the size (`tools/encode_bed.sh`; VMAF 94.7 on the Jan 2 daily).
-  The site has a size limit, so the videos already up can get the same treatment, at the same addresses, once Jan 1's daily is live.
+  The site has a size limit, so the videos already up get the same treatment, at the same addresses, in one pull request once Jan 1's daily is live. `tourvid/tools/shrink.sh` makes each copy and fails if the
+  colour tag, the colours, the frames, the size on screen, the loudness, the peak or VMAF are off. Learned: never force `bt709` on our videos. It shifts the colours, and VMAF doesn't see it. Chapters 2, 3 and 5
+  get a keyframe every 4 seconds, because the tug of war page's tour links into them.
   Next: tonight, bring 137 up to date with main; it goes out just after midnight. Then Jan 2's daily (`d0102`) as its own draft. Blocked: nothing.
 
 - Thu Dec 31, 12:15am PT, iteration 39, second half. Done: Thursday's daily is live (site PR 125, 12:01am) and so is the "at least 922" note (site PR 136). Friday's daily is a draft PR (site PR 137), with the

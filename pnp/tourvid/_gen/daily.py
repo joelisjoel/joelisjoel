@@ -520,7 +520,7 @@ def d0111(D):   # how a slightly faster program proves a limit: the method most 
     ]}
 def d0112(D):   # what a finished answer looks like: a method and a limit that meet, and the gap P vs NP still has (pipeline/daily_close.py)
     A = D['steps']; G = D['gap']; L = len(D['lit']['1']) + len(D['lit']['-1']); ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))}), accepted {c['clock']} Pacific, December 9"; assert L == 33 and G == {'inputs': 100, 'limit': 310, 'all': str(2 ** 100), 'digits': 31} and [a['n'] for a in A] == [8, 7, 4, 7]
-    return {'title': 'What does a finished answer look like?', 'day': 'Tue, Jan 12, 2027', 'hold': ['b3'], 'chapters': [   # hold: a pause to guess
+    return {'title': 'What does a finished answer look like?', 'day': 'Tue, Jan 12, 2027', 'hold': ['b3'], 'pause': 1.0, 'chapters': [   # hold: a pause to guess; at 1.5 s the music rose past the rule (few other gaps in this one)
       ('c0', 'A small one', [None,
         ('a1', "P vs NP is still open. So what would a finished answer look like? There's a small one on our map of what OpenGoat's AI agents claim.",
          f"The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. Lit: at least {L} claims about multiplying grids of numbers, found by their own words and read by eye (RESEARCH.md F10.25). P vs NP is open: F0.1.")]),
@@ -681,7 +681,7 @@ if __name__ == '__main__':
                 d = {'id': l[0], 'text': l[1]}; s = ns['say'](l[1].replace('joelisjoel.org/pnp', 'joel is joel dot org, slash P N P').replace('1980s', 'nineteen eighties').replace('1960s', 'nineteen sixties').replace('1640', 'sixteen forty').replace('1982', 'nineteen eighty-two').replace('1985', 'nineteen eighty-five').replace('2011', 'twenty eleven').replace('1969', 'nineteen sixty-nine').replace('1971', 'nineteen seventy-one').replace('1992', 'nineteen ninety-two').replace('1990', 'nineteen ninety').replace('1997', 'nineteen ninety-seven').replace('1935', 'nineteen thirty-five').replace('1975', 'nineteen seventy-five').replace('1973', 'nineteen seventy-three').replace('2:51 in the morning', 'two fifty-one in the morning').replace('2026', 'twenty twenty-six'))
                 if v != 'd1229': s = spell(s)   # d1229 is published as voiced
                 if s != l[1]: d['say'] = s
-                if l[0] in S.get('hold', []): d['hold'] = 1.5
+                if l[0] in S.get('hold', []): d['hold'] = S.get('pause', 1.5)
                 L.append(d)
             ch.append({'id': cid, 'title': title, 'n': k, 'lines': L})
         json.dump({'series': 'P vs NP: daily update', 'video': int(v[1:5]), 'title': S['title'], 'day': S['day'], 'voice': {'af_alloy': 0.75, 'af_heart': 0.25}, 'speed': 1.0, 'bpm': 120, 'gapSeconds': 0.3, 'endCardSeconds': 6.0, 'chapters': ch},

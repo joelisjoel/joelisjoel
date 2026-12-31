@@ -27,15 +27,15 @@ Where each line of the narration comes from. Every number is worked out from the
 
 ## The gap
 
-- **0:53** `d1` Now P vs NP. Take a puzzle in NP with 100 inputs. The best published limit proves only that some need about 300 circuit gates. Trying every answer takes a 31-digit number of tries.
+- **0:52** `d1` Now P vs NP. Take a puzzle in NP with 100 inputs. The best published limit proves only that some need about 300 circuit gates. Trying every answer takes a 31-digit number of tries.
   - Limit: 3.1 gates for each input, Li and Yang, 2022, for one specially built problem (RESEARCH.md F2.27); for 100 inputs that is about 310, leaving out a small correction. Every answer: two to the 100 = 1,267,650,600,228,229,401,496,703,205,376. On the scale, each tick is ten times more.
 - **1:06** `d2` P vs NP is all about that gap.
   - Framing: P = NP needs a method far to the left of today's; a proof of P ≠ NP this way needs a limit far to the right of today's.
-- **1:10** `d3` In November, an OpenAI paper claimed to finish the grid question too, for huge grids. And two researchers spotted something else inside it.
+- **1:09** `d3` In November, an OpenAI paper claimed to finish the grid question too, for huge grids. And two researchers spotted something else inside it.
   - RESEARCH.md F0.15 (the exponent, claimed to be exactly 9/4) and F0.25. The two: Or Zamir and Ryan Williams.
 - **1:19** `d4` For a puzzle in NP, it's the first circuit limit to grow faster than a fixed number of gates for each input. It's claimed, and we've found no finished review.
   - RESEARCH.md F0.25: n times a power of log n gates, for the question "do any two items on a list match?" The power isn't given in what we could read, so the scale marks it with a question mark and no exact place.
-- **1:29** `d5` It's a small step. A proof this way must pass n squared, n cubed, and every power after that.
+- **1:28** `d5` It's a small step. A proof this way must pass n squared, n cubed, and every power after that.
   - To show P ≠ NP by circuits, some problem in NP has to need more gates than any fixed power of n (tour, chapter 2). On the scale, for 100 inputs: n squared = 10,000, n cubed = 1,000,000, and so on.
 
 ## Explore

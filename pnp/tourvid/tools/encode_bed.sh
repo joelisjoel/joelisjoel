@@ -4,6 +4,7 @@
 # over 1 s, one fixed gain to -14 LUFS between the stings and a true-peak limiter, so the music doesn't swell when the voice
 # pauses. tools/bedcheck.py prints the four measures. As in encode_house.sh, the end card is rendered here (timing.json
 # "hold") and the score is the series' own, "Seven Eighths" (cue pnp_tug), made 21 s longer at a bar line.
+# If a measure misses: MEQ=-3.5 lifts the line starts, DUCK_RATIO=1.85 lowers the swell (d0111, d0112).
 # Run from pnp/tourvid: V=v0 SCORE=score_78.flac STINGS=<dir with sting_pnp.flac, sting_pnp_open.flac> bash tools/encode_bed.sh
 set -euo pipefail
 cd "$(dirname "$0")/../${V:?V=vN}"
@@ -25,7 +26,7 @@ echo "$V: ${END} s, voice ${VG} dB, score ${MG} dB"
 DUCK="[1:a]asplit=2[s1][s2];[s1]atrim=0:25.5,asetpts=PTS-STARTPTS[a1];[s2]atrim=start=4.48,asetpts=PTS-STARTPTS[a2];
 [a1][a2]acrossfade=d=0.02:c1=tri:c2=tri,atrim=0:${END},aformat=channel_layouts=stereo,volume=${MG}dB,volume=0.36,equalizer=f=3200:t=q:w=0.8:g=${MEQ:--2.5},acompressor=threshold=0.025:ratio=4:attack=300:release=1500:knee=6[m];
 [0:a]aformat=channel_layouts=stereo,volume=${VG}dB,apad=whole_dur=${END},asplit=2[vo][sc];[sc]atrim=start=0.18,asetpts=PTS-STARTPTS,apad[sck];
-[m][sck]sidechaincompress=threshold=0.017:ratio=2:attack=25:release=1000:knee=4:makeup=1[md]"
+[m][sck]sidechaincompress=threshold=0.017:ratio=${DUCK_RATIO:-2}:attack=25:release=1000:knee=4:makeup=1[md]"
 PRE="$DUCK;[vo][md]amix=inputs=2:normalize=0:duration=shortest"
 CLOSE=$(python3 -c "print(round($END-6,3))"); FADE=$(python3 -c "print(round(min(max($LAST+0.05,$TOTAL-1.0),$TOTAL-0.05),3))")
 TPL() { echo "aresample=192000,alimiter=limit=$(python3 -c "print(round(10 ** ($1 / 20), 5))"):attack=5:release=50:level=disabled:latency=1,aresample=48000"; }

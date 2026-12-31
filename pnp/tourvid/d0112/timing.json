@@ -49,34 +49,34 @@
      "text": "So, could six be enough?",
      "start": 27.5,
      "speech": 1.92,
-     "dur": 4.0
+     "dur": 3.5
     },
     {
      "id": "b4",
      "text": "No. In 1971 came a proof that six can never be enough. That's a limit.",
-     "start": 31.5,
+     "start": 31.0,
      "speech": 5.290666666666667,
      "dur": 6.0
     }
    ],
-   "dur": 23.5
+   "dur": 23.0
   },
   {
    "id": "c2",
    "title": "It closes",
-   "start": 37.5,
+   "start": 37.0,
    "lines": [
     {
      "id": "c1",
      "text": "One night in December, OpenGoat's agents put it on the map, step by step. Eight is enough. Seven is enough. Then, at least four. Then, at least seven.",
-     "start": 37.5,
+     "start": 37.0,
      "speech": 8.554666666666666,
      "dur": 9.0
     },
     {
      "id": "c2",
      "text": "A method from above, a limit from below, and no gap left between them. That's what finished looks like.",
-     "start": 46.5,
+     "start": 46.0,
      "speech": 6.1226666666666665,
      "dur": 6.5
     }
@@ -86,40 +86,40 @@
   {
    "id": "c3",
    "title": "The gap",
-   "start": 53.0,
+   "start": 52.5,
    "lines": [
     {
      "id": "d1",
      "text": "Now P vs NP. Take a puzzle in NP with 100 inputs. The best published limit proves only that some need about 300 circuit gates. Trying every answer takes a 31-digit number of tries.",
-     "start": 53.0,
+     "start": 52.5,
      "speech": 12.970666666666666,
      "dur": 13.5
     },
     {
      "id": "d2",
      "text": "P vs NP is all about that gap.",
-     "start": 66.5,
+     "start": 66.0,
      "speech": 2.965333333333333,
      "dur": 3.5
     },
     {
      "id": "d3",
      "text": "In November, an OpenAI paper claimed to finish the grid question too, for huge grids. And two researchers spotted something else inside it.",
-     "start": 70.0,
+     "start": 69.5,
      "speech": 8.746666666666666,
      "dur": 9.5
     },
     {
      "id": "d4",
      "text": "For a puzzle in NP, it's the first circuit limit to grow faster than a fixed number of gates for each input. It's claimed, and we've found no finished review.",
-     "start": 79.5,
+     "start": 79.0,
      "speech": 9.088,
      "dur": 9.5
     },
     {
      "id": "d5",
      "text": "It's a small step. A proof this way must pass n squared, n cubed, and every power after that.",
-     "start": 89.0,
+     "start": 88.5,
      "speech": 5.9093333333333335,
      "dur": 6.5
     }
@@ -129,12 +129,12 @@
   {
    "id": "c4",
    "title": "Explore",
-   "start": 95.5,
+   "start": 95.0,
    "lines": [
     {
      "id": "e1",
      "text": "Explore every claim yourself, at joelisjoel.org/pnp.",
-     "start": 95.5,
+     "start": 95.0,
      "speech": 5.034666666666666,
      "dur": 5.5
     }
@@ -142,6 +142,6 @@
    "dur": 5.5
   }
  ],
- "total": 101.0,
+ "total": 100.5,
  "hold": 6.0
 }
