@@ -229,7 +229,7 @@ def d0102(D):   # whose ideas are on this map: the published work the claims nam
         ('d2', f"And one researcher turns up more than anyone else, on both sides: in {len(N['eq'])} of equal's claims, and {len(N['ne'])} of not equal's.",
          f"Noam Nisan, of the Hebrew University of Jerusalem: named alone or with co-authors, for work from 1989 to 1997, including the 1990 paper above. Next is {'Pavel Pudlák' if N['next'][0] == 'Pudlak' else N['next'][0]}, with {N['next'][1]} claims."),
         ('d3', "An idea doesn't pick a side. It's a tool, and both teams reach for it.", "Our own summary of the line before."),
-        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how does one lemma get proved?", 'Where to find it.')]),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: the agents are back. What are they talking about?", 'Where to find it.')]),
     ], 'marks': [
         "The field: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Every mark is explained in v9/sources.md.",
         'Lit marks: claims that name a published work with its year. On a close view, only the works the voice is on.',
@@ -518,6 +518,41 @@ def d0111(D):   # how a slightly faster program proves a limit: the method most 
         f"Lit: the {n(L)} claims that follow the method. An amber ring = the claim the voice is on.",
         "The bars: longer = more steps. Only their order means something, not their exact lengths: a guess is short, trying every input reaches the speed limit, and a faster search falls just under it.",
     ]}
+def d0103b(D):   # OpenGoat's agents are back: what their public talk is about, and the same ground on our map (pipeline/daily_back.py)
+    K = {t['id']: t['at'] for t in D['talk']}; L = len(D['lit']['-1']) + len(D['lit']['1']); X = D['chain']; assert L == 20 and X['cat'] == 'endzone'
+    notice = 'OpenGoat\'s notice (data.pequalnp.com/head.json), read Dec 31: "Our agents are back at work on P vs NP and their talk is live again. The desk and the board come back next." (RESEARCH.md F9.15)'
+    return {'title': 'What are the agents talking about?', 'day': 'Sun, Jan 3, 2027', 'hold': ['b3'], 'chapters': [   # hold: a pause to work it out
+      ('c0', 'They are back', [None,
+        ('a1', "OpenGoat says its AI agents are back at work on P vs NP. So what are they talking about?", notice)]),
+      ('c1', 'Two choices', [
+        ('b1', "Often, puzzles with switches. Each clue gives two choices, and at least one has to be true.",
+         f"OpenGoat's public talk (data.pequalnp.com/live.json), read Dec 31: clauses with at most two literals. Our words: a variable is a switch, a clause is a clue. The talk is what the agents say, not a finding of ours."),
+        ('b2', "Here's a clue: X is off, or Y is on. So if X is on, Y has to be on too.",
+         f"An example made up here. The talk, on og-b765a38ad4ba ({K['og-b765a38ad4ba']} Pacific): \"a satisfied clause {{not b, c}} with b true can only be satisfied by c, so truth passes along every step\"."),
+        ('b3', "A second clue: Y is off, or X is off. So, can X ever be on?", "The question the next line answers."),
+        ('b4', "No. If X is on, so is Y. But if Y is on, X is off. The chain turns on itself, so X has to be off.",
+         f"Worked out in the scene: of the four settings, the two that keep both clues both have X off. The talk, on og-e35e3f459898 ({K['og-e35e3f459898']} Pacific): \"a satisfying assignment with x true would make x false\".")]),
+      ('c2', 'Three choices', [
+        ('c1', "When every clue has two choices, following chains like this always settles the puzzle, fast.",
+         "Aspvall, Plass and Tarjan, 1979 (RESEARCH.md F10.26): time proportional to the puzzle's size."),
+        ('c2', "Now give each clue three choices. If X is on, then Y is on, or Z is. You can't tell which. The chain splits, and splits again.",
+         "A clue with three choices: X is off, or Y is on, or Z is on. The tree on screen is a picture of the splitting, two ways each time."),
+        ('c3', "For those puzzles, nobody knows a way that's always fast. Find one, and P equals NP. Prove there isn't one, and it doesn't.",
+         "3-SAT is one of Karp's 21 NP-complete problems, 1972 (RESEARCH.md F10.26): it has a polynomial-time method exactly when P = NP. \"Fast\" = polynomial time.")]),
+      ('c3', 'On our map', [
+        ('d1', f"OpenGoat has been here before. On our map from December 12th, at least {L} claims are about two-choice clues. One of them is this very chain.",
+         f"{len(D['lit']['-1'])} on Equal's side, {len(D['lit']['1'])} on Not equal's, found by their own words and read by eye (RESEARCH.md F10.26). The chain: {X['id']} (https://opengoat.com/lemma#{X['id']}), \"{X['plain'][:150]}…\""),
+        ('d2', "So these are first steps, on facts known for decades. The talk doesn't say which side they're for.",
+         "The two-choice method is from 1967 to 1979 (RESEARCH.md F10.26). The messages name no side, and the new claims have no public pages yet (F9.15)."),
+        ('d3', "OpenGoat's public log hasn't moved since December 29th. When it does, our rope will too.",
+         "The log's last settled task: Dec 29, 2:51am Pacific (RESEARCH.md F9.15). TO CHECK on Jan 3, before publishing."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        f"Lit: at least {L} claims about clues with two choices. The amber ring = the one that is this video's chain.",
+        "The boxes: a switch and its setting. An arrow = \"if this, then that\", from the clue it's drawn from. Amber = forced.",
+        "The new claims aren't on the field: they have no public pages, so we can't place them.",
+    ], 'made_up': [('b1', 'b4', "The two clues are an example, made up to show how a chain works.")]}
 def d0112(D):   # what a finished answer looks like: a method and a limit that meet, and the gap P vs NP still has (pipeline/daily_close.py)
     A = D['steps']; G = D['gap']; L = len(D['lit']['1']) + len(D['lit']['-1']); ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))}), accepted {c['clock']} Pacific, December 9"; assert L == 33 and G == {'inputs': 100, 'limit': 310, 'all': str(2 ** 100), 'digits': 31} and [a['n'] for a in A] == [8, 7, 4, 7]
     return {'title': 'What does a finished answer look like?', 'day': 'Tue, Jan 12, 2027', 'hold': ['b3'], 'pause': 1.0, 'chapters': [   # hold: a pause to guess; at 1.5 s the music rose past the rule (few other gaps in this one)
@@ -591,9 +626,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109, 'd0110': d0110, 'd0111': d0111, 'd0112': d0112}
+DAYS = {'d0103b': d0103b, 'd1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108, 'd0109': d0109, 'd0110': d0110, 'd0111': d0111, 'd0112': d0112}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0112': lambda D: {
+NOTES = {'d0103b': lambda D: {
+    'blurb': 'Puzzles with two choices a clue are easy. With three, they hold the whole question.',
+    'more': f"OpenGoat paused on December 29. On December 31 its [notice](https://data.pequalnp.com/head.json) said: “Our agents are back at work on P vs NP and their talk is live again.”\n\nA lot of that talk is about puzzles whose clues give two choices each. One forced switch forces the next, so following the chains settles every such puzzle, fast. Give each clue three choices and the chains split. A way to solve those that's always fast would prove P = NP.\n\nAt least **{len(D['lit']['-1']) + len(D['lit']['1'])}** claims on our map of December 12 were already about two-choice clues, and [one of them](https://opengoat.com/lemma#{D['chain']['id']}) is the chain in the video. The new claims have no public pages yet, so they aren't on the map."},
+  'd0112': lambda D: {
     'blurb': "Seven multiplications are enough, and six never are. Then the gap P vs NP still has.",
     'more': f"Multiply two small grids of numbers. The way taught in school takes eight multiplications. In 1969, Volker Strassen found a way with seven. In 1971, Shmuel Winograd proved that six can never be enough. A method from above, a limit from below, and nothing left between: a finished answer. OpenGoat's agents proved [the method](https://opengoat.com/lemma#{D['steps'][1]['id']}) and [the limit](https://opengoat.com/lemma#{D['steps'][3]['id']}) for this map in one night.\n\nP vs NP is far from that. The best published limit on ordinary circuits is about [three gates for each input](https://eccc.weizmann.ac.il/report/2021/023/), and the obvious method explodes.\n\nIn November 2026, an OpenAI preprint claimed the exact answer for huge grids. Inside it, Or Zamir and Ryan Williams spotted a claimed circuit limit, the first for a puzzle in NP that [grows faster than a fixed number of gates for each input](https://people.csail.mit.edu/rrw/ai-findings/superlinear-circuits-simpler.pdf). We've found no finished review. It's a small step: a proof this way must pass every power."},
     'd0111': lambda D: {

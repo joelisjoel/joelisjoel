@@ -29,9 +29,9 @@ Where each line of the narration comes from. Every number is worked out from the
   - Pavel Pudlák, "Lower bounds for resolution and cutting plane proofs and monotone computations", Journal of Symbolic Logic, 1997: an exponential lower bound on the length of cutting plane proofs [search, abstract]. 62 claims name Pudlak 1997. The nearest question on the map: [og-c3838f0bf355](https://opengoat.com/lemma#og-c3838f0bf355).
 - **1:18** `d2` And one researcher turns up more than anyone else, on both sides: in 66 of equal's claims, and 128 of not equal's.
   - Noam Nisan, of the Hebrew University of Jerusalem: named alone or with co-authors, for work from 1989 to 1997, including the 1990 paper above. Next is Pavel Pudlák, with 152 claims.
-- **1:29** `d3` An idea doesn't pick a side. It's a tool, and both teams reach for it.
+- **1:28** `d3` An idea doesn't pick a side. It's a tool, and both teams reach for it.
   - Our own summary of the line before.
-- **1:34** `e1` Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how does one lemma get proved?
+- **1:33** `e1` Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: the agents are back. What are they talking about?
   - Where to find it.
 
 ## What each mark means

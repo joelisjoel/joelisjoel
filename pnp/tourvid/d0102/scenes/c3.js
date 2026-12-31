@@ -13,4 +13,4 @@ function nisan(g, s) { const t = s.lt, p = easeInOut(seg(t, 0, 1.8)), cam = F.ca
 // d3 (voice: "an idea" 0.1, "pick a side" 1.0, "a tool" 2.1, "both teams" 3.0)
 function tool(g, s) { const t = s.lt, q = fade(t, 0.2, 1.4); F.draw(g, { lit: q > 0.5 ? ALL : M, dim: 0.24, a: { ...NOTRUTH, links: 0.4 }, boost: 1.6 }); glow(g, NIS, F.HOME, { a: 0.95 * (1 - q), r: 3.4 }); glow(g, [...ALL], F.HOME, { a: 0.75 * q, r: 2.2 }); sides(g);
   head(g, 'AN IDEA DOESN’T PICK A SIDE', 960, BAND, 112, { color: C.amber, alpha: fade(t, 0.3, 0.7) }); say(g, 'lit: every claim that names a published idea and its year', 960, SUB, { color: C.muted, alpha: fade(t, 1.9, 2.3) }); }
-export default { id: 'c3', shots: { d1: [pudlak], d2: [nisan], d3: [tool], e1: [go('how does one lemma get proved?', 4.7)] } };
+export default { id: 'c3', shots: { d1: [pudlak], d2: [nisan], d3: [tool], e1: [go('what are the agents talking about?', 4.7)] } };

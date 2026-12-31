@@ -1,0 +1,132 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "They are back",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "OpenGoat says its AI agents are back at work on P vs NP. So what are they talking about?",
+     "start": 5.0,
+     "speech": 6.528,
+     "dur": 7.0
+    }
+   ],
+   "dur": 12.0
+  },
+  {
+   "id": "c1",
+   "title": "Two choices",
+   "start": 12.0,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Often, puzzles with switches. Each clue gives two choices, and at least one has to be true.",
+     "start": 12.0,
+     "speech": 5.525333333333333,
+     "dur": 6.0
+    },
+    {
+     "id": "b2",
+     "text": "Here's a clue: X is off, or Y is on. So if X is on, Y has to be on too.",
+     "start": 18.0,
+     "speech": 5.333333333333333,
+     "dur": 6.0
+    },
+    {
+     "id": "b3",
+     "text": "A second clue: Y is off, or X is off. So, can X ever be on?",
+     "start": 24.0,
+     "speech": 4.416,
+     "dur": 6.5
+    },
+    {
+     "id": "b4",
+     "text": "No. If X is on, so is Y. But if Y is on, X is off. The chain turns on itself, so X has to be off.",
+     "start": 30.5,
+     "speech": 7.1466666666666665,
+     "dur": 7.5
+    }
+   ],
+   "dur": 26.0
+  },
+  {
+   "id": "c2",
+   "title": "Three choices",
+   "start": 38.0,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "When every clue has two choices, following chains like this always settles the puzzle, fast.",
+     "start": 38.0,
+     "speech": 5.546666666666667,
+     "dur": 6.0
+    },
+    {
+     "id": "c2",
+     "text": "Now give each clue three choices. If X is on, then Y is on, or Z is. You can't tell which. The chain splits, and splits again.",
+     "start": 44.0,
+     "speech": 7.872,
+     "dur": 8.5
+    },
+    {
+     "id": "c3",
+     "text": "For those puzzles, nobody knows a way that's always fast. Find one, and P equals NP. Prove there isn't one, and it doesn't.",
+     "start": 52.5,
+     "speech": 7.573333333333333,
+     "dur": 8.0
+    }
+   ],
+   "dur": 22.5
+  },
+  {
+   "id": "c3",
+   "title": "On our map",
+   "start": 60.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "OpenGoat has been here before. On our map from December 12th, at least 20 claims are about two-choice clues. One of them is this very chain.",
+     "start": 60.5,
+     "speech": 8.618666666666666,
+     "dur": 9.0
+    },
+    {
+     "id": "d2",
+     "text": "So these are first steps, on facts known for decades. The talk doesn't say which side they're for.",
+     "start": 69.5,
+     "speech": 5.76,
+     "dur": 6.5
+    },
+    {
+     "id": "d3",
+     "text": "OpenGoat's public log hasn't moved since December 29th. When it does, our rope will too.",
+     "start": 76.0,
+     "speech": 5.888,
+     "dur": 6.5
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?",
+     "start": 82.5,
+     "speech": 7.573333333333333,
+     "dur": 8.0
+    }
+   ],
+   "dur": 30.0
+  }
+ ],
+ "total": 90.5,
+ "hold": 6.0
+}

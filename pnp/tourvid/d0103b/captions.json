@@ -1,0 +1,106 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat says its AI agents are back at work on P vs NP. So what are they talking about?"
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Often, puzzles with switches. Each clue gives two choices, and at least one has to be true."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "Here's a clue: X is off, or Y is on. So if X is on, Y has to be on too."
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "A second clue: Y is off, or X is off. So, can X ever be on?"
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "No. If X is on, so is Y. But if Y is on, X is off."
+  },
+  {
+   "at": 4.05,
+   "text": "The chain turns on itself, so X has to be off."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "When every clue has two choices, following chains like this always settles the puzzle, fast."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "Now give each clue three choices. If X is on, then Y is on, or Z is. You can't tell which."
+  },
+  {
+   "at": 5.54,
+   "text": "The chain splits, and splits again."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "For those puzzles, nobody knows a way that's always fast. Find one, and P equals NP."
+  },
+  {
+   "at": 5.41,
+   "text": "Prove there isn't one, and it doesn't."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat has been here before."
+  },
+  {
+   "at": 2.0,
+   "text": "On our map from December 12th, at least 20 claims are about two-choice clues."
+  },
+  {
+   "at": 6.17,
+   "text": "One of them is this very chain."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "So these are first steps, on facts known for decades."
+  },
+  {
+   "at": 3.24,
+   "text": "The talk doesn't say which side they're for."
+  }
+ ],
+ "d3": [
+  {
+   "at": 0.0,
+   "text": "OpenGoat's public log hasn't moved since December 29th."
+  },
+  {
+   "at": 3.67,
+   "text": "When it does, our rope will too."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.7,
+   "text": "Tomorrow: how deep does one question go?"
+  }
+ ]
+}

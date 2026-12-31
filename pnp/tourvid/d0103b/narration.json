@@ -1,0 +1,102 @@
+{
+ "series": "P vs NP: daily update",
+ "video": 103,
+ "title": "What are the agents talking about?",
+ "day": "Sun, Jan 3, 2027",
+ "voice": {
+  "af_alloy": 0.75,
+  "af_heart": 0.25
+ },
+ "speed": 1.0,
+ "bpm": 120,
+ "gapSeconds": 0.3,
+ "endCardSeconds": 6.0,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "They are back",
+   "n": 0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "silent": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "OpenGoat says its AI agents are back at work on P vs NP. So what are they talking about?",
+     "say": "Open Goat says its AI agents are back at work on P versus NP. So what are they talking about?"
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "title": "Two choices",
+   "n": 1,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Often, puzzles with switches. Each clue gives two choices, and at least one has to be true."
+    },
+    {
+     "id": "b2",
+     "text": "Here's a clue: X is off, or Y is on. So if X is on, Y has to be on too."
+    },
+    {
+     "id": "b3",
+     "text": "A second clue: Y is off, or X is off. So, can X ever be on?",
+     "hold": 1.5
+    },
+    {
+     "id": "b4",
+     "text": "No. If X is on, so is Y. But if Y is on, X is off. The chain turns on itself, so X has to be off."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "Three choices",
+   "n": 2,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "When every clue has two choices, following chains like this always settles the puzzle, fast."
+    },
+    {
+     "id": "c2",
+     "text": "Now give each clue three choices. If X is on, then Y is on, or Z is. You can't tell which. The chain splits, and splits again."
+    },
+    {
+     "id": "c3",
+     "text": "For those puzzles, nobody knows a way that's always fast. Find one, and P equals NP. Prove there isn't one, and it doesn't."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "On our map",
+   "n": 3,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "OpenGoat has been here before. On our map from December 12th, at least 20 claims are about two-choice clues. One of them is this very chain.",
+     "say": "Open Goat has been here before. On our map from December twelfth, at least twenty claims are about two-choice clues. One of them is this very chain."
+    },
+    {
+     "id": "d2",
+     "text": "So these are first steps, on facts known for decades. The talk doesn't say which side they're for."
+    },
+    {
+     "id": "d3",
+     "text": "OpenGoat's public log hasn't moved since December 29th. When it does, our rope will too.",
+     "say": "Open Goat's public log hasn't moved since December twenty-ninth. When it does, our rope will too."
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how deep does one question go?",
+     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Tomorrow: how deep does one question go?"
+    }
+   ]
+  }
+ ]
+}

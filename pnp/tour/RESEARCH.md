@@ -956,6 +956,12 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - November's limit (F0.25) is "claimed", and it is "the first for a puzzle in NP": much harder problems outside NP have had faster-growing circuit limits since Kannan, 1982. Its size isn't given in what
     we could read, so the video draws a question mark with no exact place.
   - Before it goes out: read F0.25 again. Has anyone finished a review?
+- F10.26 Clues with two choices, and with three. When every clue names at most two choices ("A is off, or B is on"), each clue is a pair of if-thens ("if A is on, B is on"), and the puzzle has an answer
+  unless some switch being on forces it off and being off forces it on. Following those chains settles any such puzzle in time proportional to its size: Aspvall, Plass and Tarjan, "A linear-time algorithm
+  for testing the truth of certain quantified Boolean formulas", Information Processing Letters 8, 1979; Krom, 1967, for the clauses themselves. (Both are named in the claims on the map.) With three choices
+  a clue the same puzzle is 3-SAT, one of Karp's 21 (1972): a polynomial-time method for it exists exactly when P = NP. [standard; the map's own claims cite 1967 and 1979, read]
+  - On the field of Dec 12, at least 20 claims say in their own words that they are about two-choice clues: 19 on Equal's side, 1 on Not equal's (pipeline/daily_back.py; read by eye; MAX 2SAT left out,
+    because it's a harder question). One, [d51c339ca2e1](https://opengoat.com/lemma#og-d51c339ca2e1), is the chain in the video: two clues that force a switch off. [data, read]
 
 ## Numbers the page computes
 

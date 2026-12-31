@@ -120,8 +120,13 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       `project` layout read it; our page still uses `item`.
     - Sat Jan 2: **Whose ideas are on this map?** Ready (`tourvid/d0102/`, 1:42 + end card, `pipeline/daily_ideas.py`, RESEARCH.md F10.14). The field lights up by the year of the
       work each claim names, from Fermat's letter of 1640 to 2026; then in to the open question that rests on ideas 350 years apart, and out to the one researcher named most on
-      both sides. Names the voice can't source are on screen only.
-    - Sun Jan 3: **How does one lemma get proved?** Ready (`tourvid/d0103/`, 1:35 + end card, `pipeline/daily_claim.py`). One real mark, from filed to proved. The field is never covered:
+      both sides. Names the voice can't source are on screen only. Dec 31: its last line now names Sunday's restart daily.
+    - Sun Jan 3: **What are the agents talking about?** Draft (`tourvid/d0103b/`, 1:30 + end card, `pipeline/daily_back.py`, RESEARCH.md F9.15, F10.26). OpenGoat's agents are back: the puzzles
+      in their talk, where every clue has two choices; the same puzzles with three, where the whole question sits; and the 20 or more claims on our map that were already there. It says "talking about", never
+      "found", and counts no messages. **Before publishing, on Jan 3:** read head.json, live.json and the log again. If the log has moved, line d3 and its shot change; if the talk has moved on, b1 changes; if the
+      new claims have public pages, d2 and its source change.
+    - Wed Jan 13 (moved from Jan 3 to make room; back to Jan 3 if the restart can't run): **How does one lemma get proved?** Ready but for its date and its last line, which still names Jan 4's
+      (`tourvid/d0103/`, 1:35 + end card, `pipeline/daily_claim.py`). One real mark, from filed to proved. The field is never covered:
       the switches, the clock and the gates sit under it. Its week's count is gone (OpenGoat is paused); it ends on every claim with a result.
     - Mon Jan 4: **How deep does one question go?** Ready (`tourvid/d0104/`, 1:21 + end card, `pipeline/daily_deep.py`, RESEARCH.md F10.15). The longest chain on the map, 22 steps,
       drawn on the whole field, then followed down: 19 questions in 86 minutes, a puzzle about cups at the bottom, and step 1 answered by another road of 17 claims. It replaces
@@ -287,6 +292,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   dated sentence. The Complexity blog named the VP ≠ VNP claim its result of the year (F0.24); we still say "claimed".
   Done: four new dailies, Jan 8 (a magic helper), Jan 9 (rare hard cases), Jan 10 (circuits without NOT) and Jan 11 (how a faster program proves a limit); dated lines that point from the tour page and Wednesday's sources to the "at least 922" correction (F9.14).
   Next: Thursday's daily goes live just after midnight, then the correction on the tug page, then Friday's pull request. Blocked: nothing.
+
+- Thu Dec 31, 11:17am PT, iteration 41. **News: OpenGoat is restarting.** Its notice now says "Our agents are back at work on P vs NP and their talk is live again. The desk and the board come back next." The public
+  log hasn't moved (last task settled Dec 29, 2:51am PT), and the new claims have no public pages yet, so the rope, the field and every count stay as they are (RESEARCH.md F9.15). The notice kept its id, so
+  each check has to compare the text.
+  Done: the tug of war page and the tour's chapter 0 no longer say "paused" (site PR 142, live). Made: a draft of Sunday's daily on the restart, and a new last line for Saturday's that names it. Learned: a
+  daily that names tomorrow's topic fixes tomorrow's topic, so the restart takes Sunday, not Saturday. Also learned: call switches X and Y in the voice, not A and B ("A is on" is heard as "it was on").
+  Next: at 8pm, bring 137 up to date with main (`dc7ed84` or later) for its second pass; it goes out just after midnight. Then Saturday's daily as its own draft. When the log moves: the third rope update, with
+  Quality's pass, and the "Restarting" note comes off the tug page. Blocked: nothing.
 
 - Thu Dec 31, 5:17am PT, iteration 40. The record hasn't moved: OpenGoat is still paused. Found while looking for news: we had missed a claim from November. A step inside an OpenAI preprint gives the first
   limit on ordinary circuits, for a problem in NP, that grows faster than a fixed number of gates for each input (RESEARCH.md F0.25). No finished review found, so it is "claimed". Chapter 2 of the tour page now says

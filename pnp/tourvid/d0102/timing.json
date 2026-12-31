@@ -57,60 +57,60 @@
      "text": "So who's here from 1640? Pierre de Fermat. He found a pattern in prime numbers, and wrote it in a letter. The proof, he said, was too long to send.",
      "start": 38.0,
      "speech": 8.661333333333333,
-     "dur": 9.5
+     "dur": 9.0
     },
     {
      "id": "c2",
      "text": "In December, an agent filed that idea here. 76 seconds later, a computer had checked a proof. And twenty more claims use it to count three-colorings.",
-     "start": 47.5,
+     "start": 47.0,
      "speech": 9.365333333333334,
      "dur": 10.0
     },
     {
      "id": "c3",
      "text": "Beside them, thirty-nine claims name a paper from 1990. That's one open question, resting on ideas 350 years apart.",
-     "start": 57.5,
+     "start": 57.0,
      "speech": 8.981333333333334,
      "dur": 11.0
     }
    ],
-   "dur": 30.5
+   "dur": 30.0
   },
   {
    "id": "c3",
    "title": "Both sides",
-   "start": 68.5,
+   "start": 68.0,
    "lines": [
     {
      "id": "d1",
      "text": "Not equal's most named work is from 1997. It proved that one style of proof needs to be enormous for some facts. Sixty-two claims name it.",
-     "start": 68.5,
+     "start": 68.0,
      "speech": 9.472,
      "dur": 10.0
     },
     {
      "id": "d2",
      "text": "And one researcher turns up more than anyone else, on both sides: in 66 of equal's claims, and 128 of not equal's.",
-     "start": 78.5,
+     "start": 78.0,
      "speech": 8.298666666666668,
      "dur": 10.5
     },
     {
      "id": "d3",
      "text": "An idea doesn't pick a side. It's a tool, and both teams reach for it.",
-     "start": 89.0,
+     "start": 88.5,
      "speech": 4.437333333333333,
      "dur": 5.0
     },
     {
      "id": "e1",
-     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: how does one lemma get proved?",
-     "start": 94.0,
-     "speech": 7.488,
-     "dur": 8.0
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: the agents are back. What are they talking about?",
+     "start": 93.5,
+     "speech": 8.149333333333333,
+     "dur": 8.5
     }
    ],
-   "dur": 33.5
+   "dur": 34.0
   }
  ],
  "total": 102.0,
