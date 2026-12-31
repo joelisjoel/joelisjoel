@@ -137,11 +137,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
         color would solve every problem in NP; the agents filed 68 of the 69 small gadgets in under six minutes. It uses only the Dec 12 map, so it doesn't wait for midnight.
       - Thu Jan 7: **Do we already have the fastest program?** (`tourvid/d0107/`, 1:48 + end card, `pipeline/daily_levin.py`, RESEARCH.md F10.20.) One program that runs every program, in rounds: each round
         doubles everyone's steps and lets one more in. Program three needs 4 steps and gets them in round five, after 57. Each place down the list doubles the wait. It uses only the Dec 12 map.
-      - Fri Jan 8: **What would a magic helper change?** (Theodore Baker, John Gill, Robert Solovay.) Two made-up worlds with opposite answers, and the open claim that asks which steps survive both.
-        The puzzle in your hand is hide and seek: a program may open only a few boxes, so hide the prize in one it never opened. The agents proved that step on its own (`og-a11789a553e8`) and used it for
-        the world where the answer is "not equal" (`og-f89c849161f6`). Show the boxes at true scale: names of ten zeros and ones make 1,024 boxes, names of twenty make 1,048,576; a finder that opens n x n x n of
-        them opens 1,000 of the first and 8,000 of the second. End on the open claim nearest the middle on Equal's side (`og-38ccaf7f7102`): it asks which of its own steps would fail in such a world.
-        By their statements 6 of Equal's claims and 65 of Not equal's name the 1975 result, its parts or its later cousin: read each by eye before giving a number.
+      - Fri Jan 8: **What would a magic helper change?** (`tourvid/d0108/`, 1:47 + end card, `pipeline/daily_helper.py`, RESEARCH.md F10.21.) Two made-up worlds with opposite answers. The puzzle is hide and
+        seek with sixteen boxes and five looks; then the boxes at true scale. It ends on Equal's open question nearest the middle, which asks which of its own steps would break. It uses only the Dec 12 map;
+        before it goes out, read that claim's page again (it was open on Dec 30).
       - Sat Jan 9: **Could the hard cases be rare?** (Stephen Mahaney.) If a short list held every hard case, P would equal NP. Named on both sides.
       - Sun Jan 10: **What can't you do without NOT?** (Alexander Razborov.) Switches with no way to say no, and a wall that was proved. Leave out the 8 claims chapter 2 lit by mistake (F10.16).
       - Mon Jan 11: **How can a faster program prove a limit?** (Ryan Williams.) The road with the most claims on Not equal's side.

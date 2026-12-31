@@ -144,9 +144,11 @@ def d0101(D):   # where the year's news touches the map (pipeline/daily_year.py)
          f"{og(D['step'])}, checked in Lean on Dec 11: ETH implies P ≠ NP. The step is classical (Impagliazzo and Paturi, 2001) and stays true; OpenGoat's own note calls it conditional on ETH, \"which nobody has proved\". If ETH is false, the step says nothing about P vs NP. Not equal has other roads."),
         ('b3', "Right beside it is a claim that needs the opposite: a faster way to solve SAT. So the same news would close one road, and open another, toward a smaller goal.",
          f"{og(D['other'])}, open on the map of Dec 12: \"3-SAT in time 2^(eps m) for every eps > 0 puts a language of E with an NP oracle outside linear circuit size\", from Williams (2010), Theorem 6.1, \"premise NOT known to hold\". OpenAI's preprint uses its result as that premise (F0.22). The goal is smaller: it's about a larger class than NP, and small circuits only. On Dec 13 OpenGoat replaced this claim with a longer outline.")]),
-      ('c2', 'November', [
+      ('c2', 'November and December', [
         ('c1', "In November, the same labs claimed to settle a cousin of P vs NP, about arithmetic. One of not equal's broad questions asks exactly that. If they're right, the answer is yes.",
-         f"F0.10: both labs posted proofs of VP ≠ VNP on Nov 23, checked in Lean; F0.11: no human check was reported. {og(D['alg'])} asks: \"Does the permanent need superpolynomial arithmetic circuits or determinant size (VP versus VNP)?\" It was still open at the pause.")]),
+         f"F0.10: both labs posted proofs of VP ≠ VNP on Nov 23, checked in Lean; F0.11: no human check was reported. {og(D['alg'])} asks: \"Does the permanent need superpolynomial arithmetic circuits or determinant size (VP versus VNP)?\" It was still open at the pause. F0.24: the Computational Complexity blog (Lance Fortnow and William Gasarch) named it the result of the year on Dec 16."),
+        ('c2', "In the last days of December, two papers claimed a new limit. Some problems are too hard for small, shallow circuits that take majority votes. But those problems go far beyond NP. This open question asks it of NP itself.",
+         f"F0.23: JetBrains Research, about Dec 25 (NSUBEXP not in NC1), and Shiva Kintali, Dec 26 (NEXP not in TC0, NSUBEXP not in NC1). Both were made with AI, and we've found no word that experts have checked either. TC0 = small circuits of constant depth built from majority gates. NEXP and NSUBEXP are far bigger classes than NP. {og(D['tc0'])}, open when read Dec 30, with {len(D['tc0']['deps'])} claims directly under it on the map: \"Constant depth circuits of majority gates (TC0) are the smallest class with no superpolynomial floor known for NP\", and it asks what \"would magnify to NP outside TC0\".")]),
       ('c3', 'What it moved', [
         ('d1', "None of this settles P vs NP. But it moved one expert. Scott Aaronson was 97 percent sure of not equal. After October he said 95. After November, 96.",
          "F2.15, read on his blog, Nov 24, 2026: his confidence in P ≠ NP, \"which I'd lowered from 97% to 95%\" after the October result; after November's, \"I'm now back up to 96%.\" F0.13: VP ≠ VNP isn't known to imply P ≠ NP."),
@@ -178,7 +180,7 @@ def d1230(D):   # OpenGoat paused on Dec 29: what it left open, on the field (pi
          f"Its notice, in https://data.pequalnp.com/head.json: \"{D['notice']}\"")]),
       ('c2', 'What it left open', [
         ('c1', f"So what did they leave unfinished? This is our map of December 12. That day, {O} claims were open.",
-         f"The tug of war page's field, corrected Dec 29: {len(o['-1'])} open claims for Equal and {len(o['1'])} for Not equal. {cs}."),
+         f"The tug of war page's field, corrected Dec 29: {len(o['-1'])} open claims for Equal and {len(o['1'])} for Not equal. {cs}. Correction, Dec 31: at least 922 were open, 169 for Equal and 753 for Not equal. We had taken the map's word for the claims it called proved, and 17 of those we have since looked up were still open (RESEARCH.md F9.14)."),
         ('c2', f"By the pause, all but {L} of them had closed. Ten of those are equal's, and sixty are not equal's.",
          f"Same list, column \"state on its page\": open, drafted or taken = still open ({L}). Of the {O - L} others, {c['settled']} closed with a result (114 proofs, 8 refutations, the rest accepted answers), {c['split']} were settled by splitting them into smaller claims, {c['moot']} were no longer needed, 43 were dead, and 5 had a finding sent back as unfinished. Those 5 count as closed without a result, the rule the field uses for Dec 12 too; counted as open, the {L} would be {L + 5}. One row a claim: tour/open_at_pause.csv and tour/closed_by_pause.csv."),
         ('c3', f"What stayed open? Seventeen are not equal's big directions, its long roads toward a proof.",
@@ -381,6 +383,44 @@ def d0107(D):   # Levin's program that runs every program (pipeline/daily_levin.
         "The squares: one square = one step, one row = one round, and the number in a square is the program that takes that step. Amber = program three. The rows are the schedule itself, five rounds, 57 squares.",
         "The bars: how many times longer the wait is, at least about, on a scale where each tick is ten times the last.",
     ]}
+def d0108(D):   # a magic helper, two made-up worlds and the wall they make (pipeline/daily_helper.py)
+    A, (a, b) = D['claims'], D['scale']; ref = lambda c: f"{c['id']} ({task(c['id'].replace('og-', ''))})"; both = len(D['lit']['-1']) + len(D['lit']['1'])
+    assert both == 71 and len(D['game']['looks']) == 5 and D['game']['boxes'] == 16 and (a['looks'], b['looks']) == (1000, 8000)
+    BGS = 'Theodore Baker, John Gill and Robert Solovay, \"Relativizations of the P =? NP question\", SIAM J. Comput. 4(4), 1975 (tour, RESEARCH.md F2.16, F2.41)'
+    return {'title': 'What would a magic helper change?', 'day': 'Fri, Jan 8, 2027', 'hold': ['b2'], 'chapters': [   # hold: a pause to work it out
+      ('c0', 'Worlds with a helper', [None,
+        ('a1', "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+         "The tug of war page's field (joelisjoel.org/projects/pnp/tug/), OpenGoat's record of Dec 12. The question in one line: tour, RESEARCH.md F0.1."),
+        ('a2', f"At least {both} claims play with a strange idea from 1975. What if every program had a magic helper?",
+         f"{BGS}. {len(D['lit']['-1'])} of Equal's claims and {len(D['lit']['1'])} of Not equal's name it, its parts, or its later cousin (algebrization), by the statements the page shows; each was read by eye. The usual word for the helper is an oracle.")]),
+      ('c1', 'Hide and seek', [
+        ('b1', "Here's a game. Sixteen boxes. One may hide a prize, or they're all empty. The helper opens any box you name.",
+         "The game inside the 1975 proof, at a small size. A box is a name in zeros and ones, here four of them; the helper answers one question, is this name on my list?"),
+        ('b2', "With a tip, checking takes one box. To find out on your own, you get five. Can we always fool you?",
+         "Checking a yes needs one question. Five is our choice; any number under sixteen works the same."),
+        ('b3', "Yes. We watch which five you open, all empty. Say there's no prize, and we hide one in a box you never opened. Say there is, and we leave them empty.",
+         f"{ref(A['half'])}, proved: \"{A['half']['plain']}\" Every box you open is empty, so your five boxes and your answer are already set; one box you never opened is always left."),
+        ('b4', "More boxes make it worse. Give a program a thousand looks at a thousand boxes, and it sees nearly all. Give it eight thousand looks at a million, and it sees under one in a hundred.",
+         f"Names of ten zeros and ones make {n(a['boxes'])} boxes, and 10 x 10 x 10 looks is {n(a['looks'])}. Names of twenty make {n(b['boxes'])}, and 20 x 20 x 20 looks is {n(b['looks'])}: {b['looks'] / b['boxes']:.2%}. A fast program's looks grow like a power of the length; the boxes double with every letter.")]),
+      ('c2', 'Two worlds', [
+        ('c1', "So in that world, finding is harder than checking: not equal. But there's a second world, with a helper so strong that the two come out equal.",
+         f"{BGS}. The worlds differ only in what the helper knows."),
+        ('c2', "The agents proved that both worlds exist. It's a known result, checked again by computer.",
+         f"Not equal in one: {ref(A['apart'])}, proved Dec 8. Equal in the other: {ref(A['same'])}, proved Dec 9, which settled {ref(A['top'])}, the claim ringed on the map. Both were checked in Lean. An earlier proof of the second, from Nov 22, is on their first map (tour, RESEARCH.md F10.3)."),
+        ('c3', "Together, they make a wall. An argument that works in every world can't settle ours, because the worlds disagree.",
+         "This is the relativization barrier (tour, RESEARCH.md F2.16).")]),
+      ('c3', 'The wall and the map', [
+        ('d1', "This is the open question nearest the middle on equal's side. It asks which steps of its plan would break in a magic world. If the plan is right, at least one must.",
+         f"{ref(A['open'])}, open when read Dec 30: \"{A['open']['plain']}\" Nearest the middle is our score's reach, not a chance of being right."),
+        ('d2', "Nobody has proved it either way. Whichever side is right, its proof must use something true in our world, and false in a magic one.",
+         "A proof that P = NP has to fail in the first world, and a proof that P is not NP in the second (F2.16). Such proofs exist for other questions, so the wall can be passed."),
+        ('e1', "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: could the hard cases be rare?", 'Where to find it.')]),
+    ], 'marks': [
+        "The field, in every shot: the tug of war page's own, OpenGoat's record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Down = its place in the record; toward the middle = our score; the shaded bands hold proved claims, and the stands at the edges hold claims with nothing open directly above them. Every mark is explained in v9/sources.md.",
+        "Lit: the 71 claims about programs with a helper. An amber ring = the claim the voice is on.",
+        "The sixteen boxes: grey = closed, dark = opened and empty, amber = the prize. Under each, its name.",
+        "The big pictures of the boxes are to scale, in the same colors. First, one square = one box: 1,024 of them, 1,000 opened. Then the grey frame holds 1,048,576 boxes at two boxes to each square pixel, and the dark square is the 8,000 opened.",
+    ]}
 def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's request (Dec 30): where the new work landed (pipeline/daily_where.py)
     T, E, Q, P = D['total'], D['sides']['eq'], D['sides']['ne'], D['puzzle']; every = sum(T.values()); top = D['top'][2]; new = sum(E['new']) + sum(Q['new'])
     assert E['half_merged'] == 2 and Q['half_merged'] == 31 and len(P['claims']) == 60 and 0.33 < top / T['eq'] < 0.35 and 19000 <= P['n'] < 20000 and 67500 <= new < 68500
@@ -417,9 +457,12 @@ def d1229b(D):   # Tuesday's daily, recast on the tug of war field at Joel's req
         'The list with letters: an example, made up to show the rule. A, B and C stand for the three colors.',
         "The table: the real one. A row = one of 25 points, a column = one of 30 lines, filled = the point is on the line.",
     ]}
-DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107}
+DAYS = {'d1229': d1229, 'd1229b': d1229b, 'd1230': d1230, 'd1231': d1231, 'd0101': d0101, 'd0102': d0102, 'd0103': d0103, 'd0104': d0104, 'd0105': d0105, 'd0106': d0106, 'd0107': d0107, 'd0108': d0108}
 # What the page says under the video. The line in What's new is the title and the blurb. Written by pipeline/site_daily.py.
-NOTES = {'d0107': lambda D: {
+NOTES = {'d0108': lambda D: {
+    'blurb': "Two made-up worlds with opposite answers, and why they block the easy proofs.",
+    'more': f"In 1975, [Theodore Baker, John Gill and Robert Solovay](https://doi.org/10.1137/0204037) gave every program a magic helper that answers one kind of question for free. They built two such worlds. In one, finding an answer is harder than checking it. In the other, the two come out equal.\n\nThe first world is a game of hide and seek. A program can open only some of the boxes, so the prize goes in one it never opened. OpenGoat's agents proved [that step](https://opengoat.com/lemma#{D['claims']['half']['id']}) and [both](https://opengoat.com/lemma#{D['claims']['apart']['id']}) [worlds](https://opengoat.com/lemma#{D['claims']['same']['id']}) in [Lean](https://lean-lang.org/), a program that checks proofs. They're known results.\n\nTogether they make a wall: an argument that works in every world can't settle ours. At least **{len(D['lit']['-1']) + len(D['lit']['1'])}** claims on the map work on it. Equal's open question nearest the middle asks [which of its own steps would fail](https://opengoat.com/lemma#{D['claims']['open']['id']}) in such a world."},
+    'd0107': lambda D: {
     'blurb': "One program that runs every program. If P equals NP, it's already fast.",
     'more': f"In 1973, Leonid Levin described one program that runs every program there is, in rounds. Each round doubles everyone's steps and lets one more program in, and every answer is checked. If any program on the list finds answers fast, so does this one.\n\nOn our map, **{len(D['lit'])}** of Equal's claims work on it. OpenGoat's agents checked the idea in [Lean](https://lean-lang.org/), a program that checks proofs: the [cost of the rounds](https://opengoat.com/lemma#{D['claims']['cost']['id']}), the [longest wait](https://opengoat.com/lemma#{D['claims']['reach']['id']}), and the step from [one fast program to P = NP](https://opengoat.com/lemma#{D['claims']['then']['id']}). They mark it as a known result.\n\nThe catch: each place down the list doubles the wait. For program **100**, that's over two million trillion trillion times as long. The number doesn't grow with the puzzle, so in theory it still counts as fast. Whether any fast program is on the list is the open question."},
     'd0106': lambda D: {
@@ -448,7 +491,7 @@ NOTES = {'d0107': lambda D: {
     'more': f"The claim: a ring with an odd number of dots, three colors, one color banned at each dot, and neighbors that must differ. It can be colored exactly when the bans are mixed. We tried all **{len(D['rings'])}** ways to ban green or white at each dot, on rings of three, five and seven dots, and the idea held every time.\n\nIt was still refuted in under eight minutes. One pair of brackets was missing, so [Lean](https://lean-lang.org/), the program that checks the proofs, read it another way. A sister claim about the same rings was proved nine minutes later. At least **{len(D['known'])}** refuted claims on the map restate published results, Hall's marriage theorem of 1935 among them.\n\nMost refuted claims aren't slips. **{len(D['same']['pairs'])}** of the map's **{D['white']}** come from one question, asked about {D['same']['cases']} cases, {len(D['same']['pairs']) - D['same']['cases']} of them twice. Each time the agents filed both answers, so one of the two had to be false."},
     'd0101': lambda D: {
     'blurb': "The year's biggest news, and the claims on our map that it touches.",
-    'more': f"P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. In October, two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/), still far from fast enough to settle the question. One of Not equal's roads, a question with **{len(D['road']['deps'])}** claims directly under it, starts from the belief that no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. We have found no word that experts have finished checking either result.\n\nBy its own count, OpenGoat has checked **{n(D['series'][-1][1])}** claims. We have found none of the milestones experts name among them."}}
+    'more': f"P vs NP began 2026 unsolved and ends it unsolved, but the year's news lands on our map. In October, two AI labs claimed [a faster way to solve SAT](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/), still far from fast enough to settle the question. One of Not equal's roads, a question with **{len(D['road']['deps'])}** claims directly under it, starts from the belief that no such method exists. Another claim needs one. So the same news would close one road and open the other, toward a smaller goal.\n\nIn November, both labs claimed that [VP is not VNP](https://scottaaronson.blog/?p=10362), a cousin of P vs NP. That would answer an open question on the map. Lance Fortnow and William Gasarch's blog named it [the result of the year](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html). Computers have checked both proofs; we have found no word that experts have finished doing so.\n\nIn the last days of December, two papers made with AI claimed that small, shallow circuits built on majority votes [can't solve some problems far beyond NP](https://eprint.iacr.org/2026/3653). [An open question on the map](https://opengoat.com/lemma#og-{D['tc0']['id']}) asks the same of NP itself.\n\nBy its own count, OpenGoat has checked **{n(D['series'][-1][1])}** claims. We have found none of the milestones experts name among them."}}
 
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()

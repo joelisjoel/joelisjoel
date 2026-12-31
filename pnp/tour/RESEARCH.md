@@ -118,6 +118,16 @@ it.
   [Quanta](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/);
   [OpenAI's preprint, Oct 25](https://files.mathhelm.org/files/733/The-Exponential-Time-Hypothesis-is-False-October-25-2026.pdf);
   [arXiv 2611.02650](https://arxiv.org/pdf/2611.02650); [arXiv 2612.03668](https://arxiv.org/pdf/2612.03668)
+- F0.23 **A new circuit bound, claimed in the last days of December 2026** (looked up Dec 30). Two papers, both made with AI. JetBrains Research, "AI Complexity Notes", about Dec 25: NSUBEXP ⊄ NC1.
+  Shiva Kintali, Dec 26: NEXP ⊄ TC0 and NSUBEXP ⊄ NC1, both nonuniform; the paper's own note says it "is verified using AI tools". Lean versions followed on Dec 27, by Yan Ru Pei.
+  I found no expert who says they have checked either. If right, it passes Williams' 2011 bound, NEXP ⊄ ACC0 (F2.24), and takes the rung F2.25 calls open. It says nothing about NP itself. [search]
+  Scott Aaronson, Dec 26: "Yet another astounding advance in this age of wonders", and "more like a further advance in Ryan Williams' lower bounds via algorithms program". [read, comment 118]
+  On the map: `og-5469fbf2eeba`, open Dec 30, asks about NP and TC0, with 86 claims directly under it.
+  [Kintali, ePrint 2026/3653](https://eprint.iacr.org/2026/3653); [Aaronson's comment](https://scottaaronson.blog/?p=10506#comment-2047501)
+- F0.24 The Computational Complexity blog (Lance Fortnow and William Gasarch), "2026 Complexity Year in Review", Dec 16: its result of the year is VP ≠ VNP, by Claude (Anthropic) and ChatGPT (OpenAI). It
+  lists the refutation of ETH among the year's results, with the unique games conjecture and L = RL = BPL. So two leading experts write of October's and November's results as done. We still say
+  "claimed", because we've found no word of a finished check by people, and we say this next to it. [search]
+  [the review](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html)
 
 ---
 
@@ -227,7 +237,7 @@ Sources: [2002 poll, SIGACT News Complexity Theory Column 36](https://www.cs.umd
   where P ≠ NP. So no argument that works the same in every such world can settle the question.
   [search] [SIAM listing](https://www.scilit.net/publications/465bd6e25769de9154ce750a4b3bb6ba);
   [MIT lecture notes](https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf)
-- F2.39 The three authors are Theodore Baker, John Gill and Robert Solovay (F2.16; the paper, December 1975).
+- F2.41 The three authors are Theodore Baker, John Gill and Robert Solovay (F2.16; the paper, December 1975).
   [search] [the paper](https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P=NP%20Question%20(Original).pdf)
 - F2.17 **Natural proofs** (Razborov, Rudich, "Natural proofs," STOC 1994, pp. 204–213; JCSS 55(1):24–35,
   1997; Gödel Prize 2007): if strong pseudorandom functions exist, as cryptographers believe, then no
@@ -284,7 +294,7 @@ ACC and P/poly, in this order of strength: [Williams 2011 column](https://www.cs
   threshold gates. NEXP and NQP are far larger than NP; NP ⊄ ACC0 is still open. [read for 2011]
   [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf); [search]
   [J. ACM DOI](https://www.doi.org/10.1145/2559903), [Murray–Williams, ECCC TR17-188](https://eccc.weizmann.ac.il/report/2017/188/)
-- F2.25 **TC0 (open).** Add majority (threshold) gates. Even NEXP vs depth-two threshold circuits is
+- F2.25 **TC0 (open; a bound for NEXP claimed Dec 26, 2026, F0.23).** Add majority (threshold) gates. Even NEXP vs depth-two threshold circuits is
   "a major frontier." [search] [Chen, arXiv 1805.10698](https://arxiv.org/abs/1805.10698)
 - F2.26 **Formulas, the NC1 rung (open).** The best lower bound for an explicit function's formula size
   is about n³ (Andreev's function; Håstad 1998, Tal 2014). [search]
@@ -515,6 +525,7 @@ Milestones the sources name as open (as of the dates given), each a real step on
 
 - F6.1 NEXP ⊄ P/poly: open as of Oct 7, 2026 (F0.1). [read]
 - F6.2 NP ⊄ ACC0, or any superpolynomial TC0 lower bound for NEXP (F2.24, F2.25). [read/search]
+  The second half was claimed on Dec 26, 2026, and not checked by experts as far as we know (F0.23).
 - F6.3 Superpolynomial lower bounds for Frege or Extended Frege proofs (F2.38). [search]
 - F6.4 Is MCSP NP-hard? (F2.32). [search]
 - F6.5 Human checking of the VP ≠ VNP proofs, and whether their method has a Boolean version (F0.11,
@@ -545,7 +556,8 @@ Milestones the sources name as open (as of the dates given), each a real step on
   Circuits" (ECCC TR26-260, Oct 19, 2026), a preprint that improves Li and Yang's published 3.1n − o(n) (F2.27). Some later pages cite a
   revision with 4n; we couldn't confirm it. Either way it is a few gates per input. [search]
   [ECCC TR26-260](https://eccc.weizmann.ac.il/report/2026/260/)
-- F6.12 Checked again Dec 28: none of the results in F6.1 to F6.5 has been announced as proved since the last check, and we found
+- F6.12 (Corrected Dec 30: this check missed F0.23, posted two to three days before it.)
+  Checked again Dec 28: none of the results in F6.1 to F6.5 has been announced as proved since the last check, and we found
   no report that human experts have finished checking the VP ≠ VNP proofs (the latest coverage is from late November). [search]
 
 ---
@@ -879,6 +891,14 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - It works when there is an answer to find: the claims are about graphs that can be colored.
   - The record calls it known (Levin 1973) and names what is left: "a polynomial bound for any finder" (`og-2c639dce1764`).
   - On the map, 118 of the 147 claims lit for Levin are in the stands. Don't call the other 29 "withdrawn" on screen: ten of their pages now say accepted.
+- F10.21 The two worlds, as a game (Dec 30, `pipeline/daily_helper.py`, for the Jan 8 daily). Builds on F2.16 and F10.3.
+  - At least 71 claims name the 1975 result, its parts or its later cousin (algebrization): 6 on Equal's side, 65 on Not equal's. Each of the 71 was read by eye.
+  - The game in the proof: a program may ask for only some of 2^n names, so one is always left. The agents proved that step alone, with no machines in it: `og-a11789a553e8`, Dec 8. It gives the world where
+    they differ, `og-f89c849161f6`, proved Dec 8. The world where they're equal was proved on the same definitions on Dec 9, `og-aa2befe9e16d` (not on the Dec 12 map); it settled `og-5fcae0fa2f98`,
+    which is on the map. An earlier proof of it, Nov 22, has "a legacy receipt only", in the record's words, so the later one replaces it.
+  - At true scale: names of ten give 1,024 boxes and 10^3 = 1,000 looks, 24 left. Names of twenty give 1,048,576 boxes and 20^3 = 8,000 looks, 0.76%.
+  - Equal's open claim nearest the middle by our score asks which steps of its route hold in every world and which must not: `og-38ccaf7f7102`, opened Dec 13, open when read Dec 30.
+    If the route is right, at least one step must fail in the world where they differ, or it would prove P = NP there too.
 
 ## Numbers the page computes
 

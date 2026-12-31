@@ -17,7 +17,7 @@ Where each line of the narration comes from. Every number is worked out from the
 ## What it left open
 
 - **0:32** `c1` So what did they leave unfinished? This is our map of December 12. That day, 905 claims were open.
-  - The tug of war page's field, corrected Dec 29: 168 open claims for Equal and 737 for Not equal. tour/status_1212.csv: every claim on our Dec 12 map looked up on its own page (opengoat.com/c/pnp/t/<id>.json) on Dec 29, 9:08 to 10:12am Pacific, after the pause.
+  - The tug of war page's field, corrected Dec 29: 168 open claims for Equal and 737 for Not equal. tour/status_1212.csv: every claim on our Dec 12 map looked up on its own page (opengoat.com/c/pnp/t/<id>.json) on Dec 29, 9:08 to 10:12am Pacific, after the pause. Correction, Dec 31: at least 922 were open, 169 for Equal and 753 for Not equal. We had taken the map's word for the claims it called proved, and 17 of those we have since looked up were still open (RESEARCH.md F9.14).
 - **0:39** `c2` By the pause, all but 70 of them had closed. Ten of those are equal's, and sixty are not equal's.
   - Same list, column "state on its page": open, drafted or taken = still open (70). Of the 835 others, 589 closed with a result (114 proofs, 8 refutations, the rest accepted answers), 23 were settled by splitting them into smaller claims, 175 were no longer needed, 43 were dead, and 5 had a finding sent back as unfinished. Those 5 count as closed without a result, the rule the field uses for Dec 12 too; counted as open, the 70 would be 75. One row a claim: tour/open_at_pause.csv and tour/closed_by_pause.csv.
 - **0:47** `c3` What stayed open? Seventeen are not equal's big directions, its long roads toward a proof.

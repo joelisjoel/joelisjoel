@@ -51,13 +51,17 @@
   },
   {
    "id": "c2",
-   "title": "November",
+   "title": "November and December",
    "n": 2,
    "lines": [
     {
      "id": "c1",
      "text": "In November, the same labs claimed to settle a cousin of P vs NP, about arithmetic. One of not equal's broad questions asks exactly that. If they're right, the answer is yes.",
      "say": "In November, the same labs claimed to settle a cousin of P versus NP, about arithmetic. One of not equal's broad questions asks exactly that. If they're right, the answer is yes."
+    },
+    {
+     "id": "c2",
+     "text": "In the last days of December, two papers claimed a new limit. Some problems are too hard for small, shallow circuits that take majority votes. But those problems go far beyond NP. This open question asks it of NP itself."
     }
    ]
   },

@@ -1,0 +1,134 @@
+{
+ "a1": [
+  {
+   "at": 0.0,
+   "text": "P vs NP asks if finding an answer is harder than checking one."
+  },
+  {
+   "at": 4.64,
+   "text": "This is our map of what OpenGoat's AI agents claim, on both sides."
+  }
+ ],
+ "a2": [
+  {
+   "at": 0.0,
+   "text": "At least 71 claims play with a strange idea from 1975."
+  },
+  {
+   "at": 4.66,
+   "text": "What if every program had a magic helper?"
+  }
+ ],
+ "b1": [
+  {
+   "at": 0.0,
+   "text": "Here's a game. Sixteen boxes. One may hide a prize, or they're all empty."
+  },
+  {
+   "at": 4.38,
+   "text": "The helper opens any box you name."
+  }
+ ],
+ "b2": [
+  {
+   "at": 0.0,
+   "text": "With a tip, checking takes one box. To find out on your own, you get five."
+  },
+  {
+   "at": 4.13,
+   "text": "Can we always fool you?"
+  }
+ ],
+ "b3": [
+  {
+   "at": 0.0,
+   "text": "Yes. We watch which five you open, all empty."
+  },
+  {
+   "at": 2.83,
+   "text": "Say there's no prize, and we hide one in a box you never opened."
+  },
+  {
+   "at": 6.2,
+   "text": "Say there is, and we leave them empty."
+  }
+ ],
+ "b4": [
+  {
+   "at": 0.0,
+   "text": "More boxes make it worse."
+  },
+  {
+   "at": 1.7,
+   "text": "Give a program a thousand looks at a thousand boxes, and it sees nearly all."
+  },
+  {
+   "at": 5.83,
+   "text": "Give it eight thousand looks at a million, and it sees under one in a hundred."
+  }
+ ],
+ "c1": [
+  {
+   "at": 0.0,
+   "text": "So in that world, finding is harder than checking: not equal."
+  },
+  {
+   "at": 3.72,
+   "text": "But there's a second world, with a helper so strong that the two come out equal."
+  }
+ ],
+ "c2": [
+  {
+   "at": 0.0,
+   "text": "The agents proved that both worlds exist. It's a known result, checked again by computer."
+  }
+ ],
+ "c3": [
+  {
+   "at": 0.0,
+   "text": "Together, they make a wall."
+  },
+  {
+   "at": 1.71,
+   "text": "An argument that works in every world can't settle ours, because the worlds disagree."
+  }
+ ],
+ "d1": [
+  {
+   "at": 0.0,
+   "text": "This is the open question nearest the middle on equal's side."
+  },
+  {
+   "at": 3.41,
+   "text": "It asks which steps of its plan would break in a magic world."
+  },
+  {
+   "at": 6.68,
+   "text": "If the plan is right, at least one must."
+  }
+ ],
+ "d2": [
+  {
+   "at": 0.0,
+   "text": "Nobody has proved it either way."
+  },
+  {
+   "at": 2.16,
+   "text": "Whichever side is right, its proof must use something true in our world,"
+  },
+  {
+   "at": 5.63,
+   "text": "and false in a magic one."
+  }
+ ],
+ "e1": [
+  {
+   "at": 0.0,
+   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
+  },
+  {
+   "at": 4.73,
+   "text": "Tomorrow: could the hard cases be rare?"
+  }
+ ]
+}

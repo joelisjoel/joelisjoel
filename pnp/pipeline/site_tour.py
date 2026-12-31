@@ -104,7 +104,7 @@ play_say = (f"<b>Correction, Dec 29.</b> The video {'used to put' if RECUT else 
 def above(side):   # results with any open claim above them, near or far
     return sum(FD['cats'][r[0]] in ('endzone', 'stands') and r[2] > 0 for r in FD['sides'][side]['rows'])
 OLD = {'-1': (619, 3617), '1': (1092, 6267)}   # what the two-minute video's cut of Dec 29 drew: open claims, end zone
-start_say = (f"<b>Correction, Dec 29.</b> The video {'used to say' if RECUT else 'says'} 1,711 claims were open (0:46) and the pull was 265 to 168 (1:52). It was {n(_ce['field'] + _cn['field'])}, and {pn} to {pe}. {HOW} "
+start_say = (f"<b>Correction, Dec 29.</b> The video {'used to say' if RECUT else 'says'} 1,711 claims were open (0:46) and the pull was 265 to 168 (1:52). It was {n(_ce['field'] + _cn['field'])}, and {pn} to {pe}. (Dec 31: <a href="/projects/pnp/tug/#fix">at least 922</a>, and about 174 to 38.) {HOW} "
              f"The 3,617 and 6,267 proofs “holding up open claims” (0:53) {'were' if RECUT else 'are'} only those near a strong one. Counting every result with an open claim above it, it's {n(above('-1'))} and {n(above('1'))}. {'The video here now is the corrected one.' if RECUT else SOON}")
 # chapters 2, 3 and 6: the knot on their pictures (tour/AUDIT.md). Same words and sound, a corrected picture.
 kt = lambda e, q: round(100 * (q - e) / (q + e)); assert (kt(167.9, 265.0), kt(FD['sides']['-1']['pull'], FD['sides']['1']['pull'])) == (22, 64), 'the notes say 22% and 64%'

@@ -1,0 +1,132 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "beat": 0.5,
+ "chapters": [
+  {
+   "id": "c0",
+   "title": "Worlds with a helper",
+   "start": 0.0,
+   "lines": [
+    {
+     "id": "t0",
+     "text": "",
+     "start": 0.0,
+     "speech": 0.0,
+     "dur": 5.0
+    },
+    {
+     "id": "a1",
+     "text": "P vs NP asks if finding an answer is harder than checking one. This is our map of what OpenGoat's AI agents claim, on both sides.",
+     "start": 5.0,
+     "speech": 9.408,
+     "dur": 10.0
+    },
+    {
+     "id": "a2",
+     "text": "At least 71 claims play with a strange idea from 1975. What if every program had a magic helper?",
+     "start": 15.0,
+     "speech": 7.402666666666667,
+     "dur": 8.0
+    }
+   ],
+   "dur": 23.0
+  },
+  {
+   "id": "c1",
+   "title": "Hide and seek",
+   "start": 23.0,
+   "lines": [
+    {
+     "id": "b1",
+     "text": "Here's a game. Sixteen boxes. One may hide a prize, or they're all empty. The helper opens any box you name.",
+     "start": 23.0,
+     "speech": 6.848,
+     "dur": 7.5
+    },
+    {
+     "id": "b2",
+     "text": "With a tip, checking takes one box. To find out on your own, you get five. Can we always fool you?",
+     "start": 30.5,
+     "speech": 5.8453333333333335,
+     "dur": 8.0
+    },
+    {
+     "id": "b3",
+     "text": "Yes. We watch which five you open, all empty. Say there's no prize, and we hide one in a box you never opened. Say there is, and we leave them empty.",
+     "start": 38.5,
+     "speech": 8.810666666666666,
+     "dur": 9.5
+    },
+    {
+     "id": "b4",
+     "text": "More boxes make it worse. Give a program a thousand looks at a thousand boxes, and it sees nearly all. Give it eight thousand looks at a million, and it sees under one in a hundred.",
+     "start": 48.0,
+     "speech": 10.112,
+     "dur": 10.5
+    }
+   ],
+   "dur": 35.5
+  },
+  {
+   "id": "c2",
+   "title": "Two worlds",
+   "start": 58.5,
+   "lines": [
+    {
+     "id": "c1",
+     "text": "So in that world, finding is harder than checking: not equal. But there's a second world, with a helper so strong that the two come out equal.",
+     "start": 58.5,
+     "speech": 8.277333333333333,
+     "dur": 9.0
+    },
+    {
+     "id": "c2",
+     "text": "The agents proved that both worlds exist. It's a known result, checked again by computer.",
+     "start": 67.5,
+     "speech": 5.717333333333333,
+     "dur": 6.5
+    },
+    {
+     "id": "c3",
+     "text": "Together, they make a wall. An argument that works in every world can't settle ours, because the worlds disagree.",
+     "start": 74.0,
+     "speech": 6.762666666666667,
+     "dur": 7.5
+    }
+   ],
+   "dur": 23.0
+  },
+  {
+   "id": "c3",
+   "title": "The wall and the map",
+   "start": 81.5,
+   "lines": [
+    {
+     "id": "d1",
+     "text": "This is the open question nearest the middle on equal's side. It asks which steps of its plan would break in a magic world. If the plan is right, at least one must.",
+     "start": 81.5,
+     "speech": 9.408,
+     "dur": 10.0
+    },
+    {
+     "id": "d2",
+     "text": "Nobody has proved it either way. Whichever side is right, its proof must use something true in our world, and false in a magic one.",
+     "start": 91.5,
+     "speech": 7.658666666666667,
+     "dur": 8.0
+    },
+    {
+     "id": "e1",
+     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: could the hard cases be rare?",
+     "start": 99.5,
+     "speech": 7.381333333333333,
+     "dur": 8.0
+    }
+   ],
+   "dur": 26.0
+  }
+ ],
+ "total": 107.5,
+ "hold": 6.0
+}

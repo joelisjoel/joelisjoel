@@ -9,6 +9,7 @@ export const CR = view(ROAD, 430, 500, 3), CA = view(ALG, 700, 200, 2.6), CM = {
 // The year on one line, to scale, under the field when it stands back
 const Y0 = Date.UTC(2026, 0, 1), Y1 = Date.UTC(2027, 0, 1); export const AX = { x0: 230, x1: 1690, y: 664 };
 export const day = iso => lerp(AX.x0, AX.x1, (Date.parse(iso + 'T00:00:00Z') - Y0) / (Y1 - Y0));
+export const TCQ = get(D.tc0), GTC = group(D.tc0), CT = view(TCQ, 740, 200, 2.6);
 export const OCT = D.events.find(e => e[1] === 'SAT'), NOV = D.events.find(e => e[1] === 'VP ≠ VNP');
 const MX = [...'JFMAMJJASOND'].map((m, i) => [m, day(`2026-${String(i + 1).padStart(2, '0')}-01`)]);
 export function year(g, { k = 1, a = 1 } = {}) { const xe = lerp(AX.x0, AX.x1, k); g.line(AX.x0, AX.y, xe, AX.y, { color: C.fg, width: 5, glow: 0, alpha: a });

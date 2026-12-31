@@ -1,0 +1,11 @@
+import { D, F, C, A, H, LIST, LIT, mark, ring, glow, sides, head, say, mono, floor, top, callout, zoomTo, fade, fit, seg, easeInOut, lerp, NOTRUTH, BAND, SUB, go } from './lib.js';
+const Q = mark(A.open), NEAR = { x: Q.x - 60, y: Q.y + 30, z: 2.6 };
+const field = (g, k, q = 0) => { const cam = zoomTo(F.HOME, NEAR, k, [Q.x, Q.y]); F.draw(g, { cam, lit: q < 1 ? LIT : null, dim: lerp(lerp(0.3, 0.5, k), 1, q), a: { ...NOTRUTH, links: lerp(lerp(0.6, 1, k), 1.6, q) }, boost: 1.5 }); glow(g, LIST, cam, { a: 1 - q, r: 4 }); if (k > 0) { floor(g, k); top(g, k); } sides(g, 1 - k); return cam; };
+// d1 (voice: "nearest the middle" 1.4, "equal's side" 2.5, "which steps" 3.9, "break" 5.1, "at least one must" 8.3)
+function ask(g, s) { const t = s.lt, k = easeInOut(seg(t, 0.2, 2.0)), cam = field(g, k), a = fade(t, 1.6, 2.0), [x, y] = ring(g, Q, cam, { r: 26, a });
+  head(g, 'NEAREST THE MIDDLE, STILL OPEN', 960, BAND, 100, { alpha: fade(t, 0.6, 1.0) * (1 - fade(t, 3.3, 3.6)) }); const T = 'WHICH OF ITS STEPS WOULD BREAK?', b = fade(t, 7.0, 7.4); mono(g, 'an open question on Equal’s side', 960, SUB, { size: 32, color: C.muted, alpha: fade(t, 1.0, 1.4) * (1 - b) }); head(g, T, 960, BAND, fit(g, T, 104, 1640), { alpha: fade(t, 3.7, 4.1) * (1 - b) });
+  const R = 'IF THE PLAN IS RIGHT, AT LEAST ONE'; head(g, R, 960, BAND, fit(g, R, 104, 1640), { color: C.amber, alpha: b }); say(g, 'or it would also prove P = NP in the world where they differ', 960, SUB, { size: 34, color: C.muted, alpha: fade(t, 8.2, 8.6) }); }
+// d2 (voice: "nobody" 0.1, "whichever side" 2.0, "true in our world" 4.9, "false in a magic one" 6.2)
+function both(g, s) { const t = s.lt, k = 1 - easeInOut(seg(t, 0, 1.4)), T = 'TRUE IN OUR WORLD, FALSE IN A MAGIC ONE'; const cam = field(g, k, fade(t, 2.0, 3.0)); ring(g, Q, cam, { r: lerp(16, 26, k), a: 1 - fade(t, 1.6, 2.0), width: 4 });
+  head(g, 'STILL OPEN', 960, BAND, 108, { alpha: fade(t, 0.3, 0.6) * (1 - fade(t, 1.8, 2.0)) }); head(g, 'EITHER SIDE’S PROOF NEEDS A FACT', 960, BAND, fit(g, 'EITHER SIDE’S PROOF NEEDS A FACT', 104, 1640), { alpha: fade(t, 2.2, 2.6) * (1 - fade(t, 4.5, 4.7)) }); head(g, T, 960, BAND, fit(g, T, 104, 1640), { color: C.amber, alpha: fade(t, 4.8, 5.2) }); }
+export default { id: 'c3', shots: { d1: [ask], d2: [both], e1: [go('could the hard cases be rare?', 4.7)] } };

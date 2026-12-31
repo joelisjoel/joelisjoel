@@ -56,7 +56,7 @@
   },
   {
    "id": "c2",
-   "title": "November",
+   "title": "November and December",
    "start": 49.0,
    "lines": [
     {
@@ -65,40 +65,47 @@
      "start": 49.0,
      "speech": 11.093333333333334,
      "dur": 11.5
+    },
+    {
+     "id": "c2",
+     "text": "In the last days of December, two papers claimed a new limit. Some problems are too hard for small, shallow circuits that take majority votes. But those problems go far beyond NP. This open question asks it of NP itself.",
+     "start": 60.5,
+     "speech": 13.674666666666667,
+     "dur": 14.0
     }
    ],
-   "dur": 11.5
+   "dur": 25.5
   },
   {
    "id": "c3",
    "title": "What it moved",
-   "start": 60.5,
+   "start": 74.5,
    "lines": [
     {
      "id": "d1",
      "text": "None of this settles P vs NP. But it moved one expert. Scott Aaronson was 97 percent sure of not equal. After October he said 95. After November, 96.",
-     "start": 60.5,
+     "start": 74.5,
      "speech": 11.541333333333334,
      "dur": 12.0
     },
     {
      "id": "d2",
      "text": "OpenGoat's agents checked about 304 thousand claims before they paused on December 29th. But more isn't the same as closer.",
-     "start": 72.5,
+     "start": 86.5,
      "speech": 8.426666666666666,
      "dur": 10.5
     },
     {
      "id": "d3",
      "text": "Experts name milestones on the way. Here are open questions about two of them. We've found none of the milestones reached in the record.",
-     "start": 83.0,
+     "start": 97.0,
      "speech": 7.872,
      "dur": 8.5
     },
     {
      "id": "e1",
      "text": "Explore every claim yourself, at joelisjoel.org/pnp. Tomorrow: whose ideas are on this map?",
-     "start": 91.5,
+     "start": 105.5,
      "speech": 7.381333333333333,
      "dur": 8.0
     }
@@ -106,6 +113,6 @@
    "dur": 39.0
   }
  ],
- "total": 99.5,
+ "total": 113.5,
  "hold": 6.0
 }
