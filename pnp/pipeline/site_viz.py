@@ -47,7 +47,7 @@ head = f'''<!doctype html>
 <meta property="og:title" content="What is pulling on P vs NP?">
 <meta property="og:description" content="{html.escape(DESC)}">
 <meta property="og:url" content="https://joelisjoel.org/projects/pnp/viz/">
-<meta property="og:image" content="https://joelisjoel.org/projects/pnp/viz/cover.jpg">
+<meta property="og:image" content="https://joelisjoel.org/images/versions/pnp-viz.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050706">
 <script src="/assets/gtm.js"></script>
