@@ -318,6 +318,10 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
     Say it's textbook groundwork, and that these claims aren't in the picture yet. Recount on the day, and read each claim's own page first.
   - **Later:** a picture of today's record would need OpenGoat's open tasks page by page (about 59,000, 500 to a page) and each one's breakdowns; not worth it until the new work is bigger.
   - **Blocked:** nothing. Waiting on the choice about the tug of war video, and on someone seeing the new picture, before the dailies restart.
+- Fri Jan 1, 6:16am PT: **live now:** the smaller copies (site 158) and the rope with its pause (site 161).
+  - **Saturday's pull request is open as a draft, site 163:** chapter 0 "Is anyone winning?", chapter 2's new cut, a written map beside the tug of war page (made from `pages/tug_v2.sources.md` by `site_tug.py`), and
+    the field now fits phones 320 wide. The old width check compared the page with a width that had grown with it: measure against `document.documentElement.clientWidth` instead.
+  - **On Saturday, before the merge:** look for outside checks of the December circuit papers (F0.23, F0.25), merge main in, re-check, then send the two file hashes on.
 - **Dec 31, 11:30pm PT (iteration 43).** OpenGoat's record, log and talk haven't moved since 11:11am, so no refresh. Outside news looked up again at 11:22pm: no expert check of the December circuit papers (F0.23), so "claimed" stays.
   Done: a new look for our videos, first on Jan 12's daily, "What does a finished answer look like?" (`tourvid/d0112`, same words and length). Bricolage Grotesque for the title and headlines, in sentence case, and a white
   kicker and address, so blue, red and amber only ever mark things on the map. The title card shows the map sharp, with the title whole on two lines under it. Headlines and charts now end above y 810, so the captions have

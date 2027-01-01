@@ -56,7 +56,7 @@ while True:
         how = 'answer' if e['type'] == 'concluded' and b.get('as') == 'accepted' else {'proved': 'proof', 'refuted': 'refutation'}.get(b.get('result')) if e['type'] == 'recorded' else None
         if how and t and t not in seen and e['at'] / 1000 >= START:
             seen.add(t); new.append([str(e['n']), str(e['at'] // 1000), '', how, t])
-            if e['n'] > 3_761_451: basis[{'author': 'author', 'recheck': 'opengoat'}.get(check.get(e['task']), 'other')] += 1
+            if e['n'] > 3_761_451: b = check.get(e['task']); basis[b if b in ('author', 'recheck') else 'other'] += 1
     n += 1; at = ev[-1]['n']; last_at = max([last_at] + [e['at'] for e in ev])
     if n % 50 == 0: print(f'{n} pages, log {at}, {len(new)} new', flush=True)
 end = at
