@@ -128,7 +128,7 @@ watch_fix = (f"<b>Correction, Dec 29.</b> The closing shot (2:53) used to show a
 EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
 _c = EQ3['groups']['coloring']
 # chapter 0's cut of Jan 2, "Is anyone winning?" (tourvid/v0b): a new title and script, so its section gets new words once that file is on the site. The counts are the video's own (RESEARCH.md F10.10, F9.14)
-CUT0 = '-'   # the start of the new file's sha256
+CUT0 = 'b8f21691e347'   # the start of the new file's sha256
 NEW0 = hashlib.sha256(open(os.path.join(vids, 'pnp-tour-0.mp4'), 'rb').read()).hexdigest().startswith(CUT0)
 CN = json.loads(rd('tourvid', 'data', 'counts_1212.json')); _f, _s, _same = CN['filed'], CN['settled'], CN['same']['claims']; _up = lambda d, k: d[k] > d[{'1': '-1', '-1': '1'}[k]]
 assert _up(_f, '-1') and min(RC['1']['result']) > max(RC['-1']['result']) and _up(_s, '-1') and pn > pe and _f['1'] > _f['-1'] - _same, 'chapter 0: a count changed sides'
