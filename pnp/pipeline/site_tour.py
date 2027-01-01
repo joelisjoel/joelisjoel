@@ -106,8 +106,8 @@ play_say = (f"<b>Correction, Dec 29.</b> The video {'used to put' if RECUT else 
 # the two-minute video: what its cuts drew, and what holds (RESEARCH.md F9.9, F9.14)
 assert (_ce['field'] + _cn['field'], pn, pe) == (905, 170, 38) and (RC['-1']['open'][1] + RC['1']['open'][1], round(RC['1']['pull'][1]), round(RC['-1']['pull'][1])) == (922, 174, 38), 'start_say: read the counts again'
 start_say = ("<b>Correction, Jan 1.</b> Until then this video showed 905 open claims (0:46) and a pull of 170 to 38 (1:54). It's <a href='/projects/pnp/tug/#fix'>at least 922</a>, and about 174 to 38. "
-             "It also said we update the rope every day. OpenGoat's log stopped on Dec 29, and the rope moves when the log does. "
-             f"The cut before Dec 29 was further off: 1,711 open claims, a pull of 265 to 168, and 3,617 and 6,267 proofs “holding up open claims” (0:53). Counting every result with an open claim above it, it's about {hund(RC['-1']['over'][1])} and {hund(RC['1']['over'][1])}.")
+             "It also said we update the rope every day. It moves when OpenGoat's log does, and that stopped on Dec 29. "
+             f"The cut before Dec 29 was further off: 1,711 open claims, a pull of 265 to 168, and 3,617 and 6,267 proofs “holding up open claims” (0:53). Every result with an open claim above it: about {hund(RC['-1']['over'][1])} and {hund(RC['1']['over'][1])}. The video now counts those near a strong one: about {hund(RC['-1']['endzone'][1])} and {hund(RC['1']['endzone'][1])}.")
 # chapters 2, 3 and 6: the knot on their pictures (tour/AUDIT.md). Same words and sound, a corrected picture.
 kt = lambda e, q: round(100 * (q - e) / (q + e)); assert (kt(167.9, 265.0), kt(FD['sides']['-1']['pull'], FD['sides']['1']['pull'])) == (22, 64), 'the notes say 22% and 64%'
 KNOT = "with the knot (our own pull score) 22% of the way toward Not equal. It's 64%"
@@ -119,14 +119,30 @@ neq_fix = ("<b>Correction, Jan 1.</b> The video says a proof has to climb a ladd
            "From the bottom up, its ladder says at least 78, 89, 42, 76, 261 and 130 claims. Counted again, without the ones about something else, it's 71, 94, 50, 80, 294 and 153. "
            "A new cut is due Jan 2. Before Dec 29 it also drew the knot at 22%, not 64%, and called 18 claims proved, not 16.")
 if NEW2:
-    neq_fix = ("<b>Correction, Jan 2.</b> Until then this video said a proof has to climb a ladder of circuits (0:53). That's only one road. It called three gates for each input the best proven limit (1:18). It's the best published one, for a problem in NP. "
-               "From the bottom up, its ladder said at least 78, 89, 42, 76, 261 and 130 claims. Counted again, without the ones about something else, it's 71, 94, 50, 80, 294 and 153. "
+    neq_fix = ("<b>Correction, Jan 2.</b> Until then this video said a proof has to climb a ladder of circuits (0:53). That's only one road. It called three gates for each input the best proven limit (1:18). It's the best published, for a problem in NP. "
+               "Bottom up, its ladder said at least 78, 89, 42, 76, 261 and 130 claims. Counted again, without ones about something else, it's at least 71, 94, 50, 80, 294 and 153. "
                "Before Dec 29 it also drew the knot at 22%, not 64%, and called 18 claims proved, not 16.")
 eq_fix = (f"<b>Correction, Dec 29.</b> This video's cover and pictures used to show an older version of our field, {KNOT}. {LAG}. {HOW} The video here now is the corrected one.")
 watch_fix = (f"<b>Correction, Dec 29.</b> The closing shot (2:53) used to show an older version of our field of Dec 12, {KNOT}. {LAG}. {HOW} The video here now is the corrected one.")
 # chapter 3: Equal's claims about coloring (pipeline/tug_equal.py, RESEARCH.md F10.4)
 EQ3 = json.loads(rd('tourvid', 'data', 'equal_1212.json'))   # tour chapter 3 (pipeline/tug_equal.py)
 _c = EQ3['groups']['coloring']
+# chapter 0's cut of Jan 2, "Is anyone winning?" (tourvid/v0b): a new title and script, so its section gets new words once that file is on the site. The counts are the video's own (RESEARCH.md F10.10, F9.14)
+CUT0 = '-'   # the start of the new file's sha256
+NEW0 = hashlib.sha256(open(os.path.join(vids, 'pnp-tour-0.mp4'), 'rb').read()).hexdigest().startswith(CUT0)
+CN = json.loads(rd('tourvid', 'data', 'counts_1212.json')); _f, _s, _same = CN['filed'], CN['settled'], CN['same']['claims']; _up = lambda d, k: d[k] > d[{'1': '-1', '-1': '1'}[k]]
+assert _up(_f, '-1') and min(RC['1']['result']) > max(RC['-1']['result']) and _up(_s, '-1') and pn > pe and _f['1'] > _f['-1'] - _same, 'chapter 0: a count changed sides'
+where_new = f"""  <p class="lede">P vs NP has been open since 1971. This December, AI agents argued both answers in public. Who's ahead depends on what you count.</p>
+  <ul class="pts">
+    <li><b>Claims filed</b> by Dec 12: <b class="eq">Equal</b>, {n(_f['-1'])} to {n(_f['1'])}.</li>
+    <li><b>Claims with a result</b> by Dec 12: <b class="neq">Not equal</b>, about {hund(RC['1']['result'][1])} to {hund(RC['-1']['result'][1])}.</li>
+    <li><b>Tasks settled</b> from Dec 27 to 29: <b class="eq">Equal</b>, {n(_s['-1'])} to {n(_s['1'])}.</li>
+    <li><b>Promising work still open</b> on Dec 12: <b class="neq">Not equal</b>, about {round(RC['1']['pull'][1])} to {round(RC['-1']['pull'][1])}, {own} {HOW} <span class="src">OpenGoat, our counts</span></li>
+    <li><b>What's in a count?</b> {n(_same)} of Equal's claims are one small question, asked about {len(CN['same']['cases'])} cases, each both as true and as not true. Without them, Not equal has filed more: {n(_f['1'])} to {n(_f['-1'] - _same)}.</li>
+    <li><b>The count that would settle it</b> is accepted proofs, and that's 0 to 0. Or, as Scott Aaronson put it, "P≠NP isn't there." <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
+    <li>The agents are <a href="https://opengoat.com/pnp">OpenGoat</a>'s, a project by Ami &amp; Lior. The <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. They paused on Dec 29, and on Dec 31 OpenGoat said they're <a href="https://data.pequalnp.com/head.json">back at work</a>. <a href="/projects/pnp/tug/">Open the tug of war</a> to see every claim on the field of Dec 12.</li>
+    <li><b>Correction, Jan 2.</b> Until then, another video here said Not equal pulled 757 to Equal's 636 on Dec 13. Both are probably too high: {LAG}. We haven't recounted that day.</li>
+  </ul>"""
 equal_say = (f"Equal's side leans on one puzzle. On our field of Dec 12, at least {n(_c['-1']['n'])} of its claims mention coloring, against at least {_c['1']['n']} for Not equal. "
              "None of them gives a method that is fast on every map.")
 # chapter 2: Not equal's claims by the rung and the barrier they name (pipeline/tug_rungs.py and rungs_read.py, RESEARCH.md F10.1 to F10.3, F10.27)
@@ -163,14 +179,16 @@ def share_menu(cid, name, title, text, src):
 NOTES_FIXED = {'2', '3'}
 def chapter(m):
     cid, title, more, text = m.groups(); a = dict(re.findall(r'data-(\w+)="([^"]+)"', more))
+    if cid == 'where' and NEW0: title, text = 'Is anyone winning?', where_new
     # a chapter is tourvid/v<k> and pnp-tour-<k>.mp4; a follow-on names its own (data-v, data-file, data-num) and isn't counted as a chapter
     k = a.get('v') or str(len(secs)); name = a.get('file') or f'pnp-tour-{k}'; num = a.get('num') or f'Chapter {k}'
     mp4, jpg = (os.path.join(vids, name + x) for x in ('.mp4', '-poster.jpg'))
-    tm = json.loads(rd('tourvid', f'v{k}', 'timing.json')); s = int(tm['total'] + tm['hold'])   # whole seconds, cut like the player's own clock
-    sha = git('log', '-1', '--format=%H', '--', f'tourvid/v{k}/sources.md')   # the commit that last wrote this chapter's sources
-    assert sha and not git('status', '--porcelain', '--', f'tourvid/v{k}/sources.md'), f'commit and push tourvid/v{k}/sources.md first'
+    d = 'v0b' if k == '0' and NEW0 else f'v{k}'   # the folder the file on the site was made in
+    tm = json.loads(rd('tourvid', d, 'timing.json')); s = int(tm['total'] + tm['hold'])   # whole seconds, cut like the player's own clock
+    sha = git('log', '-1', '--format=%H', '--', f'tourvid/{d}/sources.md')   # the commit that last wrote this chapter's sources
+    assert sha and not git('status', '--porcelain', '--', f'tourvid/{d}/sources.md'), f'commit and push tourvid/{d}/sources.md first'
     # A new cut can be finished here before it is on the site. While the site still has the file its page was written for, keep that page's length and notes.
-    was = re.search(rf'/{re.escape(name)}\.mp4\?v={q(mp4)}".*?<p>(\d+):(\d\d), with captions</p><p><a href="[^"]*/blob/([0-9a-f]{{40}})/pnp/tourvid/v{k}/sources\.md"', before, re.S)
+    was = re.search(rf'/{re.escape(name)}\.mp4\?v={q(mp4)}".*?<p>(\d+):(\d\d), with captions</p><p><a href="[^"]*/blob/([0-9a-f]{{40}})/pnp/tourvid/{d}/sources\.md"', before, re.S)
     # NOTES_FIXED: same video, notes corrected since (the audit of Dec 29, tour/AUDIT.md): link the new ones.
     if was and not (k in NOTES_FIXED and int(was[1]) * 60 + int(was[2]) == s):
         if was[3] != sha: print(f'v{k}: the video on the site is unchanged, so its page keeps the notes of {was[3][:7]}')
@@ -181,7 +199,7 @@ def chapter(m):
     return (f'<section class="band" id="{cid}"><div class="wrap">\n  <p class="num">{num}</p>\n  <h2>{title}</h2>\n  <div class="ch">\n'
             f'  <figure><video controls playsinline preload="none" width="1280" height="720" poster="/projects/pnp/videos/{name}-poster.jpg?v={q(jpg)}" src="{src}" aria-label="Video: {title}"></video>\n  {share_menu(cid, name, title, re.search(r'<p class="lede">(.*?)</p>', text, re.S).group(1), src)}'
             f'    <figcaption><p>{s // 60}:{s % 60:02d}, with captions</p>'
-            f'<p><a href="https://github.com/joelisjoel/joelisjoel/blob/{sha}/pnp/tourvid/v{k}/sources.md" aria-label="Sources, line by line: {title}">Sources, line by line</a></p></figcaption></figure>\n'
+            f'<p><a href="https://github.com/joelisjoel/joelisjoel/blob/{sha}/pnp/tourvid/{d}/sources.md" aria-label="Sources, line by line: {title}">Sources, line by line</a></p></figcaption></figure>\n'
             f'  <div class="txt">\n{text.strip(chr(10))}\n  </div>\n  </div>\n</div></section>')
 body = re.sub(r'<section class="band" id="(\w+)" data-t="([^"]+)"([^>]*)>\n(.*?)</section>', chapter, body, flags=re.S)
 assert len(secs) == 7 and 'data-t=' not in body
@@ -190,6 +208,7 @@ t0 = pt(T['generated_at'])
 for key, val in {'n_videos': WORD[len(secs)], 'minutes': str(round(sum(secs) / 60)), 'nav': '\n'.join(nav), 'asof': f'{t0:%b} {t0.day}, {t0:%-I:%M %p} PT', 'record_day': day(T['generated_at']),
                  'lemmas': n(T['record']['lemmas']), 'checked': n(T['record']['checked']), 'map_say': map_say, 'pull_say': pull_say, 'fix_say': fix_say, 'layer_say': layer_say, 'open_say': open_say, 'neq_fix': neq_fix, 'eq_fix': eq_fix, 'watch_fix': watch_fix, 'status_sha': status_sha, 'play_say': play_say, 'start_say': start_say, 'champ_say': champ_say, 'rung_say': rung_say, 'equal_say': equal_say, 'flag_say': flag_say,
                  'claims': n(FN), 'cites': n(sum(FD['cites'].values())), 'cite_first': str(FD['years'][0]), 'cite_last': str(FD['years'][1]), 'cite_names': 'Twenty-four', 'cite_min': str(FD['min'])}.items():
+    if NEW0 and key in ('record_day', 'lemmas', 'checked', 'map_say', 'pull_say') and '{' + key + '}' not in body: continue   # only chapter 0's old words used them
     body = once(body, '{' + key + '}', val)
 assert not re.search(r'\{\w+\}', body), 'a placeholder was left unfilled'
 words = []
