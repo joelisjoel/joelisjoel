@@ -329,6 +329,8 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
   - **Saturday's pull request is open as a draft, site 163:** chapter 0 "Is anyone winning?", chapter 2's new cut, a written map beside the tug of war page (made from `pages/tug_v2.sources.md` by `site_tug.py`), and
     the field now fits phones 320 wide. The old width check compared the page with a width that had grown with it: measure against `document.documentElement.clientWidth` instead.
   - **On Saturday, before the merge:** look for outside checks of the December circuit papers (F0.23, F0.25), merge main in, re-check, then send the two file hashes on.
+- Fri Jan 1, 7:20am PT: chapter 2's file changed before it went live (`15d349c4c64e`): its scene at 2:00 had quote marks around two of Aaronson's words that aren't side by side.
+  **Rule from it:** words in quote marks on screen are one unbroken piece of the source, or have an ellipsis, and go in `QUOTED` in `tourvid/_gen/sources.py`. Check every scene for “ before a render.
 - **Dec 31, 11:30pm PT (iteration 43).** OpenGoat's record, log and talk haven't moved since 11:11am, so no refresh. Outside news looked up again at 11:22pm: no expert check of the December circuit papers (F0.23), so "claimed" stays.
   Done: a new look for our videos, first on Jan 12's daily, "What does a finished answer look like?" (`tourvid/d0112`, same words and length). Bricolage Grotesque for the title and headlines, in sentence case, and a white
   kicker and address, so blue, red and amber only ever mark things on the map. The title card shows the map sharp, with the title whole on two lines under it. Headlines and charts now end above y 810, so the captions have
