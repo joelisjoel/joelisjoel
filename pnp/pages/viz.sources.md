@@ -8,6 +8,19 @@ The page: `pages/viz.html` and `pages/viz.js`, published at joelisjoel.org/proje
 - **The test of the rule** and its limits: F9.16 in `tour/RESEARCH.md`.
 - **The tour's outside facts:** F0.3 (the prize), F0.10 and F0.11 (the claimed proofs on the permanent), F2.24 (Williams' method) in `tour/RESEARCH.md`, each with its source.
 
+## The page's numbers
+
+All are printed by `pipeline/build_viz.py` when it builds the page's data.
+
+- Results on the map: 9421 for P = NP (9,421), 10460 for P ≠ NP (10,460). Not drawn: 4753 (4,753) refuted or withdrawn: 522 and 3,112 on Equal's side, 86 and 1,033 on Not equal's.
+- Open claims: 922, which is 169 on Equal's side and 753 on Not equal's.
+- Lines of attack: 21 and 119, so 140. We named 35: 15 for P = NP and 20 for P ≠ NP. Each of the other 105 has fewer claims, open plus results, than any named line on its side.
+- Got a result by Dec 29, by layers of unproved work: 1 layer, 457 of 616 (74%); 2 layers, 112 of 167 (67%); 3 or 4, 43 of 93 (46%); 5 or more, 9 of 46 (20%).
+- The deepest group without its biggest line (24 of the 46): 8 of 22 (36%).
+- Recorded breakdowns: 75 claims, 3 on Equal's side and 72 on Not equal's; 6 of them have more than one way.
+- Unfinished pieces a claim needs, and how often it got a result: none, 457 of 616 (74%); one, 104 of 153 (68%); two or more, 60 of 153 (39%).
+- Pull: 12.87 for Equal, 77.58 for Not equal. The prize's place is (77.58 − 12.87) / (77.58 + 12.87) = 0.715, on a scale from −1 (all the pull on Equal's side) through 0 (the dashed middle line) to 1 (all on Not equal's).
+
 ## What each mark shows
 
 - Square: one claim with a result. Blue is Equal's side, red is Not equal's.
