@@ -4,7 +4,7 @@
 usual reading in its language from a dictionary. With no source, the line names the role or the work, and the name goes on screen and in the credits.
 We settle names ourselves; they aren't a question for Joel. Published videos stand as they are: everything below is for each video's **next cut**.
 The studio keeps one shared list of names with their sources, and it wins over this page. Readings live in `scripts.py` (`SAY`); changing one there
-changes the next voicing, so make these edits when that video is cut again, then ask Quality for the read-back.
+changes the next voicing, so make these edits when that video is cut again, then have it read back.
 
 **Done in the Dec 29 cut of chapters 2 to 5:** Gasarch, Agrawal, Saxena, Babai, Woeginger, Mulmuley, Sohoni, Vardi, Hemaspaandra, Hopcroft (their rows below say what changed).
 Still to do: Alpöge (chapter 0) and Mulmuley in the review video (8 b2).

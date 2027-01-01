@@ -224,7 +224,7 @@ function verdict(g, s) {
 
 // ---- c7: a different count from the pull: OpenGoat's own live task totals for each side (data/side_live.json, from
 // opengoat.com's public files) as two piles, a dot for each 100 tasks. A task can be a question, a reading or a computation
-// as well as a lemma, so this opens on its own title and never on the field or the pull's date (Quality, Dec 27: seen after
+// as well as a lemma, so this opens on its own title and never on the field or the pull's date (Dec 27: seen after
 // the pull, "that picture is two weeks old" read as Equal catching up). -----------------------------------------------
 const LIVE = await (await fetch('../data/side_live.json', { cache: 'no-store' })).json(), LIVE_DAY = ptDay(LIVE.generated_at).toUpperCase();
 const PILE = { cols: 42, d: 17, base: 742, x: { eq: 133, ne: 1073 } }, PW = (PILE.cols - 1) * PILE.d;

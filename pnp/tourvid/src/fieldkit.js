@@ -19,7 +19,7 @@ export function ring(g, u, cam, { r = 26, a = 1, width = 5, color = C.amber } = 
 export function glow(g, list, cam = F.HOME, { a = 1, r = 3.1 } = {}) { if (a <= 0) return; const z = Math.pow(cam.z, 0.8);
   g.with(c => { c.globalCompositeOperation = 'lighter'; for (const s of [-1, 1]) for (const [test, al, sq] of [[u => u.fcat === 'field' || u.fcat === 'endzone' || u.fcat === 'parked', 0.62, 0], [u => u.fcat !== 'field' && u.fcat !== 'endzone' && u.fcat !== 'parked', 0.95, 4.2]]) { c.fillStyle = F.COL[s]; c.globalAlpha = al * a; c.beginPath();
     for (const u of list) { if (u.s !== s || !test(u)) continue; const [x, y] = F.at(u, cam); if (sq) c.rect(x - sq * cam.z / 2, y - sq * cam.z / 2, sq * cam.z, sq * cam.z); else { c.moveTo(x + r * z, y); c.arc(x, y, r * z, 0, 7); } } c.fill(); } }); }
-// What the knot's place means, said where the knot is big: the page's own words (Quality, Dec 29).
+// What the knot's place means, said where the knot is big: the page's own words (Dec 29).
 export const lean = (g, x, y, a = 1) => { plate(g, x - 236, y - 22, 472, 44, { fill: 'rgba(9,12,11,0.9)', a }); mono(g, 'leans by pull, not proof', x, y, { size: 28, color: C.fg, alpha: 0.9 * a }); };
 // A callout: a line from a mark on the field to the words that name it. The line stops at the ring's edge (r) and at the words' edge.
 export function leader(g, [x0, y0], [x1, y1], { r = 0, a = 1, color = C.amber } = {}) { if (a <= 0) return; const d = Math.hypot(x1 - x0, y1 - y0); g.line(x0 + (x1 - x0) * r / d, y0 + (y1 - y0) * r / d, x1, y1, { color, width: 4, glow: 0, alpha: a }); }

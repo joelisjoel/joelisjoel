@@ -5,7 +5,7 @@
 # says what they found). It looks only at days that weren't complete in the <out live.json> it replaces, so a jump is looked at once, not
 # at every later run. Its output goes in the site PR.
 # A bar covers whole clock hours: one hour at first, then 2, 3, 6, 12 or 24 so there are never more than 48. A day is a Pacific day.
-# The file holds numbers only, under a fixed set of keys: every word and link the page shows lives in the page (Quality, Dec 27).
+# The file holds numbers only, under a fixed set of keys: every word and link the page shows lives in the page (Dec 27).
 import collections, csv, json, os, sys
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo

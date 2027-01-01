@@ -692,7 +692,7 @@ def nth(n):
     return w[:i] + (ORD.get(last) or (last[:-1] + 'ieth' if last.endswith('y') else last + 'th'))
 
 def spell(t):
-    """Numbers as words in what the voice reads, so the reading is fixed (Quality, Dec 29). The caption keeps the digits. Readings already
+    """Numbers as words in what the voice reads, so the reading is fixed (Dec 29). The caption keeps the digits. Readings already
     given in the tour's own spoken forms, [word](/ipa/), are left alone. Years and decimals have to be spelled in the line itself."""
     import re
     out = []

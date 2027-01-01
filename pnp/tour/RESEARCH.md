@@ -771,7 +771,7 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   no NOT gates 89, 63 in play; circuits that count (AC0[p], ACC0) 42, 24 in play; majority or threshold gates 76, 67 in play; formulas 261, 192 in
   play; ordinary circuits 130, 95 in play. A claim that names two kinds counts on both; 10,174 of the 12,332 statements are on the page, each cut at
   180 characters, so every count is "at least". Counted by `pipeline/tug_rungs.py`, whose header gives the patterns. Recounted later on Dec 29, after
-  Quality's sample: algebra's circuits no longer count as shallow, nor circuits without NOT gates as ordinary, unless ordinary ones are named too
+  A sample check: algebra's circuits no longer count as shallow, nor circuits without NOT gates as ordinary, unless ordinary ones are named too
   (before: 91, 256 and 161). [data]
 - F10.2 Not equal's claims that name a barrier, on Dec 12: relativization 33, natural proofs 23, algebrization 3 (same script): 59 claims in all, none of them on two barriers. Each barrier has a
   claim of its own that asks for it "as theorems of ours": og-a7f3a6d600e5, og-ce1556c2c5a8 and og-b323cfa9acab. [data]
@@ -1057,7 +1057,7 @@ and is not in this file.
 - C8 Chapter 5's champion lines follow STORYBOARD chapter 5 and facts F5.1–F5.15, F2.15, F2.24, F2.26–F2.38,
   F0.7–F0.14, F3.6–F3.9. Each card's "the fleet" line comes from `champions` in `tour.json`
   (`build_tour_data.py`, CHAMPS): each of the fleet's lines is matched by its own statement to at most one champion,
-  as the script's header says. "Tour's order" (renamed from "Experts' order" after the Quality review of Dec 24) is not a ranking anyone published. Finding, Dec 24:
+  as the script's header says. "Tour's order" (renamed from "Experts' order" after the review of Dec 24) is not a ranking anyone published. Finding, Dec 24:
   across the Equal and Not equal maps, only one step mentions geometric complexity theory (inside "The algebraic
   route"), so GCT has no line of its own, although Mulmuley, who founded it, said in 2012 "The technique will be
   GCT" (F5.5). Meta-complexity and proof complexity have no ranking quote from an expert (F5.15 is unconfirmed;
@@ -1067,21 +1067,21 @@ and is not in this file.
   the export's `breakthrough` field is empty in all 13 stripped snapshots in `snapshots/` (Nov 26 to Dec 25), and the
   page says only that, not what would fill it. The status headline is OpenGoat's own text, shown with its seat (a role,
   such as "lead-not-equal"). The closing recap restates the chapters, with their sources.
-- C10 Quality review, Dec 24 (fixed the same night). The autumn claims are now hedged the same way in every chapter: the
+- C10 Review, Dec 24 (fixed the same night). The autumn claims are now hedged the same way in every chapter: the
   3-SAT method is "claimed" and "would refute" the Exponential Time Hypothesis (F0.7), and 3SUM and shortest paths are
   credited to "AI labs and researchers working with them" (F0.9). VP ≠ VNP is "two proofs" (F0.10). Knuth's "human beings
   will never know" is about the exponent of a fast method, and is now quoted in full, "such a value" (F3 Knuth entry). The
   ω = 9/4 lower bound is for algebraic circuits. The 6.2 refute ratio in chapter 3 carries chapter 4's caveat (C7). Ch5's
   lede dates both sides of the disagreement (Aaronson Nov 25, Fortnow June 10), since no later Fortnow statement was found.
 
-C11. Chapter-video scripts, Quality's review (Dec 25). The seven narration scripts (`../tourvid/_gen/scripts.py`)
-  follow this file; Quality's script review changed these:
+C11. Chapter-video scripts, review (Dec 25). The seven narration scripts (`../tourvid/_gen/scripts.py`)
+  follow this file; the script review changed these:
   - F1.6 correction for the videos: generalized Super Mario Bros. was shown PSPACE-complete in 2016 (Demaine, Viglietta
     and Williams, FUN 2016), harder than NP-complete unless NP = PSPACE, so it is not an example of an NP-complete
     problem; the 2014 list that named it predates that. The videos use Sudoku: generalized Sudoku (n²×n² grids) is
     NP-complete: Takayuki Yato and Takahiro Seta, "Complexity and Completeness of Finding Another Solution and Its
     Application to Puzzles", IEICE Trans. Fundamentals E86-A(5), 1052–1060, May 2003 (ASP-complete, hence NP-complete,
-    by reduction from Latin square completion). [Quality, checked]
+    by reduction from Latin square completion). [checked twice]
   - Circuits in general are at least as strong as programs (P ⊆ P/poly), so "no small circuits for NP" gives P ≠ NP
     (F2.19); the weak machines are restricted circuits, not circuits as such. Lower bounds for AC⁰ and monotone
     circuits are for small circuits (F2.21, F2.22); any function has a shallow circuit if it may be huge.

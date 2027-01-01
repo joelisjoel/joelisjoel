@@ -52,7 +52,7 @@ for p in json.load(open(os.path.join(OG, 'map.json')))['programs']:
         for k in kids: assert par[k] is None and k > i; par[k] = i
     up[s] = [0 if q is None else k - q for k, q in enumerate(par)]
 
-# What the claims say, counted over every statement the page shows (Quality, Dec 30)
+# What the claims say, counted over every statement the page shows (Dec 30)
 SAID = J('tour', 'said_1212.json'); assert not set(SAID) & set(A['titles']) and set(SAID) <= {i for s in S for i in ids[s]}
 with tempfile.TemporaryDirectory() as tmp:
     P = lambda f: os.path.join(tmp, f); put = lambda f, d: json.dump(d, open(P(f), 'w', encoding='utf-8'))

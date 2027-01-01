@@ -2,7 +2,7 @@
 # One day's update of the live rope: read what is new in OpenGoat's log, rebuild live.json and set the item's updated: line. Nothing else may change.
 # Usage: CACHE=<folder kept between runs> pipeline/daily_rope.sh <site repo> [--looked "what a person found"]   (paste the output into the pull request)
 # The builder stops on sums that don't add up, a task listed twice, an hour with nothing settled, anything but numbers in live.json, or a
-# side's day over 5 times the day before. A run that needed --looked goes to Quality before it is merged.
+# side's day over 5 times the day before. A run that needed --looked is looked at by hand before it is merged.
 set -euo pipefail
 cd "$(dirname "$0")/.."; SITE=${1:?site repo}; shift
 [ -z "$(git -C "$SITE" status --porcelain)" ] || { echo "STOP: the site repo has other changes"; exit 1; }

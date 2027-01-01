@@ -15,7 +15,7 @@ import { W, H, FPS, C, FONT, GLOW } from './tokens.js';
 import { G } from './g.js';
 import { clamp, seg, easeOut, rng } from './ease.js';
 
-const CAPTION = { size: 40, maxW: 1560, y: H - 84 };  // bottom row inside title-safe (5% from the edge), Ops ruling Dec 25
+const CAPTION = { size: 40, maxW: 1560, y: H - 84 };  // bottom row inside title-safe (5% from the edge), Dec 25
 const MARK = { text: '@joelisjoel', size: 28, x: 1824, y: 1000 };          // the house style's lower-right credit, on every frame
 let LAST_ROW = 1270;                                                      // a caption's bottom row stays this narrow, clear of the credit
 // The two-corner credits (house video style 20261227a, Joel's pick of Dec 27), for videos with an overlays.json:

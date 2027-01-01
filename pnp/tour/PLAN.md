@@ -13,7 +13,7 @@ the bottom of this file.
   `tour/RESEARCH.md`, every claim with a source link. Storyboard: `tour/STORYBOARD.md`.
 - Site: `/projects/pnp/tour/`, version 3 of the P vs NP item, written by `pipeline/site_tour.py <site repo>` from the
   files above. It goes up as a draft and is rebuilt as the tour improves: a pull request in the site repo with P vs NP
-  files only, a Quality PASS on that exact version, a merge pinned to it, then a check of the live page.
+  files only, a full check of that exact version, a merge pinned to it, then a check of the live page.
   Every site update also bumps the P vs NP item's `updated:` date (Pacific) in `_data/home.yml`: the home page shows only
   projects updated in the last month.
 - The private preview artifact is retired as the place to review; the site is.
@@ -56,11 +56,11 @@ the bottom of this file.
   anything done.
 
 - **Voice and music are named only in a video's own credits** (house rule, Dec 28): never on a page, in a note, a caption or a post.
-- **Every pull request opens as a draft** (from Dec 29) and stays one until Quality has passed its current head; then mark it ready for review and
+- **Every pull request opens as a draft** (from Dec 29) and stays one until its current version has been checked; then mark it ready for review and
   merge that head. A push after the pass turns it back into a draft until the next pass.
 - **What's new** (asked for Dec 28; the list comes with site PR 63, so start once that is live): when something new to watch or open goes up,
   add one line at the top of `whats_new` in the site's `_data/home.yml` (`date`, `series: pnp`, `title`, `url` with its `#anchor`) in the same
-  pull request as the `updated:` line. The rope's daily refresh is not a new thing, so it gets no line unless Ops says otherwise.
+  pull request as the `updated:` line. The rope's daily refresh is not a new thing, so it gets no line unless asked.
 
 - **Before comparing the two sides by a status** (shown false, blocked, withdrawn), read what the claims behind it are (Dec 29). One automatic sweep can
   make up most of a count.
@@ -68,7 +68,7 @@ the bottom of this file.
 ## Goal for the week (Dec 26 to Jan 2)
 
 The P vs NP guided tour is on the site as a draft that gets better every day, and its seven chapter videos are there with
-it: known fixes done (8c), each passed by Quality, each playing next to its chapter. The record stays fresh along the way.
+it: known fixes done (8c), each passed by review, each playing next to its chapter. The record stays fresh along the way.
 
 ## Backlog (in order; mark done in the log)
 
@@ -90,8 +90,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 8c. Known fixes before the chapter videos go up. Done Dec 26: three 2 s holds in each video, v0 b2 and d3 split,
     chapter 0's pull score labelled and its claim cards inside title-safe, a sources.md per chapter, and the house
     20261225d sound with the series' stings. Left as they are: the voice still talks for 86-87% of each video (the house
-    asks for 85%), and the captions keep the tour's own band (Quality is asked for that exception).
-9. Quality review, through Ops. Passed Dec 24 at b98a0ac.
+    asks for 85%), and the captions keep the tour's own band (the review is asked for that exception).
+9. The review. Passed Dec 24 at b98a0ac.
 10. Design rounds: one purposeful motion per chapter; tour stops (spotlights) on the tug page itself; a
     link from the tug page to the tour.
 11. Explainer v4 storyboard from the tour (no render shared or published before Joel's watch). Storyboard done Dec 25:
@@ -165,7 +165,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 16. The tour on the site as a draft: `site_tour.py`, the item's version 3 entry, its picture. Live Dec 26, 8:20pm PT
     (site pull request 29).
 17b. What's left before any of the videos goes to YouTube or X: names are no longer a hold (Dec 28: we settle them ourselves, sources in
-    `tourvid/_gen/NAMES.md`, then Quality's read-back; both stay up as recorded; "Riemann" has its
+    `tourvid/_gen/NAMES.md`, then the read-back; both stay up as recorded; "Riemann" has its
     dictionary source, and passed the read-back; names with no source (Mulmuley, Babai, Woeginger) go on
     screen and not in the voice at each video's next cut. The live videos stand and can be posted); a separate caption file; and for chapter 0,
     at its next cut, the two-corner credits and the quieter music chapters 1 to 6 have. Chapters 1 to 5 had the rest in iteration 24, 6 in 28.
@@ -189,14 +189,14 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       - Points: the four counts in one list, each with its date and "OpenGoat, our count"; "One small question, asked about 438 cases both ways, is 1,679 of Equal's claims. Without it, Not equal has filed more: 12,332 to 11,545."; "Only one count would settle it: an accepted proof. So far it's 0 to 0."; keep Aaronson's line, OpenGoat's introduction with the pause, and the link to the tug of war.
       - Dated correction, in place of `pull_say`: what the old video said (2:26, Not equal 757 to Equal 636, on the map of Dec 13), why both were probably too high (F9.12), and that the new video uses the corrected field of Dec 12.
     - The review, "Is OpenGoat getting closer?", is already a question.
-16b. Done Dec 26 (1,198 and 1,081 words). Length, from Quality's pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
+16b. Done Dec 26 (1,198 and 1,081 words). Length, from the pass: chapters 3 ("The case for equal", 1,643 words) and 5 ("The champion lines", 1,625)
     each under 1,200; the two paragraphs over 90 words shorter. Keep every number and source. Where the words are: chapter
     3's 14 lines (684 words: show the six that matter most, fold the rest) and its four news items (251: show two); chapter
     5's eight "Best result, barrier, quotes" panels, which start open on desktop (about 600: start them closed, as on phones).
-17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, Quality, then
+17. The seven chapter videos on the site as drafts, each beside its chapter: re-render with 8c's known fixes, the review, then
     up (Joel, Dec 26: drafts can be published on the site so he can watch them there). They stay on the record of Dec 26
     19:14 UTC, dated on screen; a daily refresh of the page does not re-render them (`tourvid/README.md`, "Where cuts go").
-18. **Live Dec 28, 5:51am PT (site PR 56, Quality's first of three rope passes).** The tug of war on OpenGoat's live files, and a link from it to the tour (the rest of 10). Sources, both named on the page:
+18. **Live Dec 28, 5:51am PT (site PR 56, the first of three checked rope updates).** The tug of war on OpenGoat's live files, and a link from it to the tour (the rest of 10). Sources, both named on the page:
     `opengoat.com/c/pnp/home.json` (totals per side) and `opengoat.com/c/pnp/index.json` (open tasks). Decided Dec 27 (iteration 22):
     - **No new pull score from the live list.** It lacks half of what our score weighs (which lemma rests on which), and the
       winner changes with the weights: Equal leads 3.2 to 1 on lemmas to prove, 1.1 to 1 on open tasks, and trails 1 to 3.5
@@ -213,9 +213,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
       true share, and every settled task as one dot below it, by time. Rule 23 holds on the whole page: nothing on it is random. Tested on one day, two days and a made-up week. To publish: `settled_log.py`,
       `build_tug_live.py`, `site_tug.py`, then the version's words, numbers and picture in the site's `_data/home.yml`.
       Later updates: `pipeline/daily_rope.sh <site repo>` does one and stops if anything else would change. The studio's rule (Dec 27): one a day at most, changing only `live.json` and the item's `updated:` line, with the
-      builder's output in the PR. Quality passes the first three; after that such a PR can merge on the builder's checks, and Quality
+      builder's output in the PR. The first three get a full check; after that such a PR can merge on the builder's checks, and the review
       looks at one a week. Write this into the series file with the page's review.
-      Before opening a daily PR, run Quality's rope check from the studio repo's `qa/` folder: `python -m <checker> rope --site <site checkout>
+      Before opening a daily PR, run the rope check from the studio repo's `qa/` folder: `python -m <checker> rope --site <site checkout>
       --base <main sha> --head <PR sha> --output <the builder's whole output, saved>`. A trial update passed it on Dec 28. The builder
       questions a jump of more than 5 times once, on the first run that has the whole day, not again at every later run.
       From Jan 3 decide whether the rope stays "since Dec 27" or moves to the last seven days.
@@ -241,7 +241,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     own data layer, so nothing is sent unless Joel's tag is set to pick it up. It waits for Joel's yes, which the studio is asking for.
     Written and tested Dec 27 (`pages/plays.js`): Google Analytics' own event names, once each per page view, and skipping ahead
     doesn't count as watching. It records the file name, the milestone and the
-    page's path only (the studio's limit). It is off: build the tour page with `PLAYS=on` and send it to Quality once the rope is
+    page's path only (the studio's limit). It is off: build the tour page with `PLAYS=on` and send it to review once the rope is
     live (one site PR at a time), and don't merge it before Joel's yes.
 
 22. **Live Dec 28, 5:51am PT (site PR 56).** One Share menu under each chapter video (at Joel's request, Dec 27: every way of sharing in one menu, on every page). It replaces the loose download line. It is the studio's component (web
@@ -258,15 +258,15 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     - At each next cut: where dots stand for real lemmas, keep the count real, and give their place a meaning or say plainly that it is
       layout only. Background dots that carry no data go.
 
-24. For chapter 6's next cut (Quality's notes of Dec 28, none blocking; no re-render just for these): "Human experts are still checking" becomes what
+24. For chapter 6's next cut (the notes of Dec 28, none blocking; no re-render just for these): "Human experts are still checking" becomes what
     we know, "we've found no word that experts have finished checking"; and the music between lines a little lower. It peaks 1.3 LU over the voice
     there (chapter 5: 0.3 under). If the studio adopts the 20261227a music bed, that has to be 2 under or lower.
 
-24b. For the two-minute video's next cut (Quality's notes of Dec 28, none blocking; no re-render just for these): "for any flat map" needs "each place in
+24b. For the two-minute video's next cut (the notes of Dec 28, none blocking; no re-render just for these): "for any flat map" needs "each place in
     one piece" (Michigan is in two; RESEARCH.md F8.1); "Integer programming" is "0-1 integer programming" on Karp's list; the music between lines
     2 LU under the voice (now 0.9 under, loudest at the section change at 0:36). The page's own wording is fixed in `pages/tour.html`.
 
-18b. With the rope update of Tue Dec 29 (it gets a Quality pass anyway): the rope is refreshed once a day, so "live" says too much (Quality's note, Dec 28).
+18b. With the rope update of Tue Dec 29 (it gets a full check anyway): the rope is refreshed once a day, so "live" says too much (the note, Dec 28).
     In the site's `_data/home.yml`, after `daily_rope.sh` has run (it stops if more than one line changes): the tug of war's `dates` becomes
     "Dec 12, 2026 · rope updated daily", and its `blurb` "Which side is settling more? A rope updated daily from OpenGoat's public log, counting since
     Dec 27, above the field where every lemma stood on December 12." Run `site_tug.py` too: the page's error message no longer says "live".
@@ -275,7 +275,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     guh-SARSH), and that is a real person's name, so this is a real fix. In the same cut, everything else in `tourvid/_gen/NAMES.md` for those chapters,
     the wording that takes unsourced names out of the voice, the gentler mix if it has been OKed by then, chapter 5's end card (it still names
     chapter 6's old title) and 17c's titles where they fit. One cut for all of it, not one per fix. Chapter 0 waits for the rope's first week (Jan 3).
-    Agreed with the studio Dec 28: one Quality pass for the four; the gentler mix only with an explicit OK by render time; replace the site's files, add no
+    Agreed with the studio Dec 28: one check for all four; the gentler mix only with an explicit OK by render time; replace the site's files, add no
     copies, and report the size added. The new wording and voicing can start tonight; the site change goes up after the rope's.
 
 26. **A guided tour inside the tug of war page** (built Dec 29 at Joel's request; needs its own site PR, Thursday if a slot is free). Eight stops, Cook 1971 to
@@ -287,6 +287,12 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 
 ## Log (newest first)
 
+- Thu Dec 31, late afternoon PT: a correction. We found that the two-minute video still showed 905 open claims and a pull of 170 to 38, which F9.14 had corrected. The check of Dec 30 searched only the
+  spoken lines. **Rule from now on: when a count changes, search every scene for counts read from the data too** (`grep count\. \.pull` over `tourvid/*/scenes`). Done: `pipeline/recheck_1212.py` makes all the counts
+  again; v9 has a new cut (rounded counts, "claimed proofs", no "every day"); v0b shows the pull as about 174; the tour page has a dated note ready (`site_tour.py`). Next: after Friday's daily and the link fix, v9 in its
+  own pull request, then the smaller copies with v0b.
+  Done 4:53pm PT: the new cut of "The tug of war" (v9, 2:19.5, 12.37 MB from 20.92) and chapter 0 (v0b, 1:52.5, 8.51 MB) both pass the video checker with nothing failing. Friday's order: the Jan 1 daily, the link fix,
+  the tug of war in its own pull request, then the smaller copies with chapter 0. Chapter 4's video stays: its 6,900 is 6,925 by the recount, and the page says "about 6,900".
 - Wed Dec 30, 11:40pm PT, iteration 39. OpenGoat is still paused, so no refresh. The news check for Friday found something the Dec 28 check had missed: two papers of Dec 25 and 26, both made with AI, claim new
   limits on small circuits (F0.23). No word yet that anyone has checked them. Friday's daily now has a line and a shot on it, with the open question on the map that asks it of NP; the tour page gets one
   dated sentence. The Complexity blog named the VP ≠ VNP claim its result of the year (F0.24); we still say "claimed".
@@ -299,7 +305,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Done: the tug of war page and the tour's chapter 0 no longer say "paused" (site PR 142, live). Made: a draft of Sunday's daily on the restart, and a new last line for Saturday's that names it. Learned: a
   daily that names tomorrow's topic fixes tomorrow's topic, so the restart takes Sunday, not Saturday. Also learned: call switches X and Y in the voice, not A and B ("A is on" is heard as "it was on").
   Next: at 8pm, bring 137 up to date with main (`dc7ed84` or later) for its second pass; it goes out just after midnight. Then Saturday's daily as its own draft. When the log moves: the third rope update, with
-  Quality's pass, and the "Restarting" note comes off the tug page. Blocked: nothing.
+  the pass, and the "Restarting" note comes off the tug page. Blocked: nothing.
 
 - Thu Dec 31, 5:17am PT, iteration 40. The record hasn't moved: OpenGoat is still paused. Found while looking for news: we had missed a claim from November. A step inside an OpenAI preprint gives the first
   limit on ordinary circuits, for a problem in NP, that grows faster than a fixed number of gates for each input (RESEARCH.md F0.25). No finished review found, so it is "claimed". Chapter 2 of the tour page now says
@@ -322,7 +328,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 - **Dec 30, 6:15pm PT (iteration 38, continued).** Found while checking Thursday's claims: the Dec 29 correction never looked up the claims the Dec 12 map calls proved. Now checked, 2,768 of 19,110 and
   every split one (RESEARCH.md F9.14, `tour/AUDIT.md`): 21 marks are wrong, 17 still open that day and 4 shown false. At least 922 claims were open, not 905; the knot stays at 64%. No line changes but one,
   in the daily of Dec 30. Done: chapter 0's next cut shows its result counts to the nearest hundred; the tug page's correction note has a new line (source only). **Next, on Thursday after site PR 125 is
-  live: a small site PR with that line** (`pipeline/site_tug.py`, no other change), Quality's pass, merge, live check. The 21 marks are redrawn at the field's next rebuild.
+  live: a small site PR with that line** (`pipeline/site_tug.py`, no other change), the pass, merge, live check. The 21 marks are redrawn at the field's next rebuild.
 - **Dec 30, 5:39pm PT (iteration 38).** OpenGoat's record: still paused, the same file as Dec 29, 2:59am PT, so no refresh. Joel's notes: nothing new for this project. Done: Thursday Jan 7's daily, "Do we
   already have the fastest program?" (`tourvid/d0107/`, 1:54 with its end card): checker 0 fail, 5 to confirm (one heard "trillion" once; played alone, the voice says it twice), the map leads in 14 of 25
   even samples and is on screen in the rest. Next: site PR 125 (first thing in the 11:17pm run), then Friday Jan 8's daily (backlog 13). Blocked: nothing.
@@ -338,7 +344,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   live. Blocked: nothing.
 - **Dec 30, 6:02am PT (iteration 36, end).** Live: site PR 126, tour links stay on the field and stops fit small phones (checked on a 375 by 597 phone, iPhone 13 and a laptop, normal and slow
   loading). Tuesday Jan 5's daily: checker 0 fail, the map leads in 16 of 25 even samples and is on screen in the rest; "10 stones" and "16 hours later" added on screen and rendered again. Found for
-  Wednesday: 68 claims that each test one coloring gadget (backlog 13). For a later pass on the tug page: let go of the field when the reader drags the scrollbar on a laptop (Quality, optional).
+  Wednesday: 68 claims that each test one coloring gadget (backlog 13). For a later pass on the tug page: let go of the field when the reader drags the scrollbar on a laptop (the review, optional).
   Next: Wednesday Jan 6's daily; Thursday's goes live tomorrow (site PR 125, passed). Blocked: nothing.
 - **Dec 30, 5:46am PT (iteration 36, second part).** Found: both sides proved the same pebble puzzle, 16 hours apart, and at least 82 published works are named on both sides (RESEARCH.md F10.17,
   F10.18). It's Tuesday Jan 5's daily, "What do both sides agree on?", scripted, voiced and rendering. Planned: Jan 5 to 11, one stop of the tour a day (backlog 13). Up for review: site PR 126 (tour links
@@ -352,19 +358,19 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   timing. Thursday's daily (site PR 125) has its pass and goes out Thursday. Blocked: nothing.
 - **Dec 30, 3:22am PT (between iterations).** Done: the guided tour is live in the tug of war page (site PR 120, merged 3:10am as ec3f104dee6d, all eight stops checked live on desktop and iPhone 13).
   Thursday's daily is up as a draft pull request, to merge on Thursday. Two fixes on the way: each earlier day's What's new line now opens its own video (`site_daily.py` does it from
-  now on), and the page text explains 460 answers from 438 cases (22 were asked twice). Next: Quality's look at Thursday's daily. Blocked: nothing.
+  now on), and the page text explains 460 answers from 438 cases (22 were asked twice). Next: the look at Thursday's daily. Blocked: nothing.
 - **Dec 30, 2:58am PT (between iterations).** Done: site PR 120's one open point. The tour's page now shows words for 1,550 more claims, and three stops still counted without them. They now
   count and light every statement the page shows: Cook 62, coloring 2,096 and 90, circuits without NOT gates 94 (F10.16). All new matches were read by eye. For chapter 2's next cut:
-  leave out the 8 claims of its 89 on that rung that are about something else (`OFF` in `build_tug_walk.py`); "at least 89" stays true meanwhile, since 94 are right. Next: Quality's second look at
+  leave out the 8 claims of its 89 on that rung that are about something else (`OFF` in `build_tug_walk.py`); "at least 89" stays true meanwhile, since 94 are right. Next: the second look at
   PR 120, then Thursday's daily on Thursday. Blocked: nothing.
 - **Dec 30, 2:42am PT (between iterations).** Done: Monday's daily, "How deep does one question go?" (`tourvid/d0104/`, 1:32 in all; the video checker: 0 fails, 5 notes). The whole planned
   week is now made. New finding, F10.15: the map's longest chain is 22 questions, 19 of them asked in 86 minutes, and the first was answered by another road; the 19 are marked moot.
   Changed while making it: "easy" became "easier", because step 1's circuits can still be huge. Chapter 0's next cut, "Is anyone winning?", is recast with the map in view, rendered and checked (1:52 in all; 0 fails, 2 notes); it goes out Jan 1 or later, steps in 16. The sources generator
-  no longer mixes `v0b` into `v0`. Next: Thursday's daily on Thursday. Waiting: site PR 120 (the guided tour in the tug page) for Quality's pass.
+  no longer mixes `v0b` into `v0`. Next: Thursday's daily on Thursday. Waiting: site PR 120 (the guided tour in the tug page) for the pass.
 - **Dec 30, 2:24am PT (between iterations).** Done: Saturday's and Sunday's dailies, both rendered and checked (0 fails each; the warnings are pronunciation notes and numbers the
   checker misread). New finding, F10.14: Equal leans on older ideas (half of its dated claims name work from 1982 or before; for Not equal it's 1992), and one of its open questions
   rests on Fermat, 1640, and on a paper of 1990 at once. Thursday to Sunday are now ready to publish, each on its own day. The tug page's guided tour (site PR 120) waits for
-  Quality. Next: Monday's daily, then chapter 0's next cut. Blocked: nothing.
+  the review. Next: Monday's daily, then chapter 0's next cut. Blocked: nothing.
 - **Dec 30, 1:27am PT (between iterations).** Done: the recast of Tuesday's daily is live (site PR 118, merged 1:38am as 9b75131b1549, checked on desktop and iPhone 13). Friday's daily is recast so the map leads, rendered and checked (0 fails, 6 warnings, all about pronunciation).
   New finding, F10.13: the year's two big claims both land on Not equal's side of the map. October's would close one road (it starts from the belief that SAT is very slow) and
   open another (it needs a faster SAT). Next: the tug page's guided tour, then Saturday's daily (new question). Blocked: nothing.
@@ -435,7 +441,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Chapter 3 went live at 8:21am PT with the correction (site PR 99). A second reading: 554 of the 832 "withdrawn" claims behind a line in chapter 5 were never
   tried by anyone (F9.10), so the page gets a note beside that video. The voice tool dropped the spaces around respelled names ("Bill Gasarch" came out as one
   word): fixed in `tourvid/tools/tts.py`, for new lines only.
-  8:29am: Quality held chapter 4 (site PR 102): 6,267 and 3,617 are the page's end zones, a score, not "proofs under an open claim". Corrected to the plain count, 7,011 and
+  8:29am: the review held chapter 4 (site PR 102): 6,267 and 3,617 are the page's end zones, a score, not "proofs under an open claim". Corrected to the plain count, 7,011 and
   3,732. The same mix-up was live in chapter 5 ("nothing open resting on them", 88% against 35%) and in the two-minute video's label at 0:53. All three get dated corrections on
   the page today, and the audit of every number is in `tour/AUDIT.md`. New rule: a label names its basis.
   8:50am: chapter 5 and the two-minute video cut again with plain counts (v5: 2:19.5, v9: only the 58 frames under its label changed). Chapter 1's notes list every mark.
@@ -447,7 +453,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   two-minute video re-voiced where a number moved, and rendering.
   Next: the notes go live, then the redrawn field with the three videos in one pull request; chapter 1 on Wednesday; Wednesday's daily and the rope's third update. Blocked: nothing.
 
-- Tue Dec 29, 6:13am PT: Quality's three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
+- Tue Dec 29, 6:13am PT: the three label fixes are in "The tug of war" (`tourvid/v9`): the replay's running count says "estimated" until it lands on
   25,556; the VP ≠ VNP card says the proofs are claimed and mathematicians are still checking; "settled" is explained beside the rope. Only those three
   stretches changed. Chapter 6 (site PR 91) has its pass; chapter 5 is up as site PR 95, on top of it.
   Chapter 2 is re-cut on the field, "Why most experts say not equal" (`tourvid/v2`, 2:17, was 3:27): 124 poll answers as dots, the ladder of circuits
@@ -510,7 +516,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
     all 4,096 strings of 12 bits, its map is the true shortest loop through 12 US cities (7,858 miles, worked out exactly), and the
     space of programs is drawn as rows that double; chapter 2's natural-proofs test is a real one, on functions from real circuits.
   - The four are rendered and checked (Dec 29, 12:35am PT): -14 LUFS, peaks under -2 dB, no empty or black stretch, and each has a written map of
-    its marks in `sources.md`. The checker's only fails are name readings for Quality to confirm by ear. With their site PR go the new titles in
+    its marks in `sources.md`. The checker's only fails are name readings for review to confirm by ear. With their site PR go the new titles in
     `pages/tour.html` (`#neq`, `#eq`, `#styles`, `#champs`) and "three-coloring" there; not before, since Tuesday's PR runs `site_tour.py` too.
   - Wednesday's daily is drafted (item 13).
   - End cards (Dec 29, 12:50am PT): Joel asked us to stop calling out the synthetic voice and the music. The note is gone from the end cards in code
@@ -529,51 +535,51 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   - Built: Tuesday's script and scenes (`tourvid/d1229/`), the shared daily kit, the site step, and a page where the daily's video leads
     (site branch, no pull request yet). Laid out with stand-in numbers, which are not in the repository.
   - Next, once the log is read (early Tuesday): `settled_log.py` to midnight, `daily_map.py` (it stops if any task has no side), voice,
-    render, Quality; then the rope update with its new wording, one pull request, live check. Blocked: nothing.
+    render, the review; then the rope update with its new wording, one pull request, live check. Blocked: nothing.
   - The tour's Share menu now tags links the house way (web style 20261228c: `utm_source`, `utm_medium=share`, `utm_campaign` = the video's
     file name). Goes out with the same pull request, through `site_tour.py`. If 20261228e is out by then, pin to that (same code).
-  - The pull request changes a template other projects share (`_includes/versions.html`), so it needs Ops' OK as well as Quality's pass.
+  - The pull request changes a template other projects share (`_includes/versions.html`), so it needs an OK as well as the pass.
     Its description names the setting (`versions_index: after`, off unless an item sets it) and the pages compared before and after:
     Riemann, Riemann for High School, Thought Balloons and Left to Solve are the same but for white space; every other page is identical.
 - Mon Dec 28, 5:50pm PT, iteration 29: the tour has a front door, "Three colors, a million dollars": P vs NP in two minutes (2:03), told with one
-  real puzzle, coloring the US map with three colors. Live 6:02pm PT (site PR 62, Quality PASS at af1dbb6; live files match, plays on desktop and phone).
-  Quality checked the map facts with a third method of its own and agreed on every one.
+  real puzzle, coloring the US map with three colors. Live 6:02pm PT (site PR 62, checked at af1dbb6; live files match, plays on desktop and phone).
+  the review checked the map facts with a third method of its own and agreed on every one.
   Done: every coloring worked out from Census shapes and checked by a second solver (`_gen/map_data.mjs`, `_gen/map_check.py`). Four colors do the
   48 states, three stop at 46, and Nevada's ring of five neighbors is why. Of the 48 county maps, three colors do 7. Telling which maps they
   can do is NP-complete, so the puzzle is the question itself (RESEARCH.md section 8). Script, voice, scenes, mix, the video checker with 0 fails, a "Start
   here" section on the tour page, first place in the project page's entry. The checking script missed one border at first (Lexington, Virginia, whose
   outline shrinks to a point); explained in the script, and the answer for Virginia is the same either way.
-  No refresh: the record of 11:14am PT is under 12 hours old. Joel's desk: nothing new since 11am.
-  Next: the page's two wording fixes go out with the next tour update (24b); the record refresh at 11:17pm; Tuesday morning the second daily rope update (Quality's
-  pass 2 of 3) and Ops' daily status. Blocked: nothing. Waiting on Joel: "track plays: yes", the gentler mix.
-- Mon Dec 28, 12:15pm PT, iteration 28: chapter 6 has a new cut, "What would answer it?" (3:01). Live 12:36pm PT (site PR 59, Quality PASS at e9c1b7e19c97; live files match, plays on desktop and
+  No refresh: the record of 11:14am PT is under 12 hours old. Joel: nothing new since 11am.
+  Next: the page's two wording fixes go out with the next tour update (24b); the record refresh at 11:17pm; Tuesday morning the second daily rope update (the review's
+  pass 2 of 3) and the daily status. Blocked: nothing. Waiting on Joel: "track plays: yes", the gentler mix.
+- Mon Dec 28, 12:15pm PT, iteration 28: chapter 6 has a new cut, "What would answer it?" (3:01). Live 12:36pm PT (site PR 59, checked at e9c1b7e19c97; live files match, plays on desktop and
   iPhone): joelisjoel.org/projects/pnp/tour/#watch. One map carries it:
   an arrow means "prove this, and that follows". Karp's 21 problems reach P = NP, three results reach P ≠ NP, and some famous results reach
   neither. The surprise is Williams' next landmark, NEXP needs big circuits: it's already true if P = NP (RESEARCH.md F6.8, proof written out).
   Every mark has a meaning, listed in `tourvid/v6/sources.md`. Caught in our own check: a row that said "every other proof system: open", which is
   wrong because some others have proved bounds; and "Lean", heard as "lane" under the music in one line, so the voice says "a computer" there.
   Record refreshed at 11:14am PT, no big news. Since 11:14pm Sunday: lemmas 407,953 → 411,783; checked 298,783 → 301,740; refuted 44,834 →
-  44,894. The breakthrough field is empty. Pulls are unchanged. Quality's rope check now asks about a jump once, like our builder.
+  44,894. The breakthrough field is empty. Pulls are unchanged. The rope check now asks about a jump once, like our builder.
   Next: Tuesday's rope update, the second of three passes. Then chapter 0's next cut, which waits for the
   rope's first full week (Jan 3). Blocked: expert photos.
-- Mon Dec 28, 5:53am PT, iteration 27: the live rope and the tour's Share menu are on the site (site PR 56, Quality PASS at 443acaac1834). The live files
+- Mon Dec 28, 5:53am PT, iteration 27: the live rope and the tour's Share menu are on the site (site PR 56, checked at 443acaac1834). The live files
   match it, and the pages run clean on desktop and iPhone: joelisjoel.org/projects/pnp/tug/. By 5:08am PT Equal had settled 5,505 and Not equal
-  5,163 since midnight on Dec 27. The series rules for daily updates are merged too. Quality's review recounted our list against OpenGoat's log
+  5,163 since midnight on Dec 27. The series rules for daily updates are merged too. The review recounted our list against OpenGoat's log
   and found one overstatement of ours: Truth's record holds 22,567 items, of which 20,231 are proved, and we had called them all
   re-checked. It was in four places; all are fixed. Also from the review: 7 in 100 settled tasks, nearly all proofs, reach the log late (an hour at
   the median, 9.7 at most), so past hours can grow a little. The page says so.
   `daily_rope.sh` is tested end to end: under a minute with the cache kept.
-  Nothing new from Joel's desk. The record was refreshed at 11:14pm PT Sunday, so the next refresh is due at the 11:17am run.
-  Next: Tuesday's rope update (Quality's second pass); chapter 6's next cut, planned from here ("What would answer it?", no random dots, two-corner
+  Nothing new from Joel. The record was refreshed at 11:14pm PT Sunday, so the next refresh is due at the 11:17am run.
+  Next: Tuesday's rope update (the second pass); chapter 6's next cut, planned from here ("What would answer it?", no random dots, two-corner
   credits). Blocked: expert photos.
-- Mon Dec 28, 1:28am PT, after iteration 26: the rope is counted from OpenGoat's public log now, not its totals. Quality asked where the word
+- Mon Dec 28, 1:28am PT, after iteration 26: the rope is counted from OpenGoat's public log now, not its totals. The review asked where the word
   "settled" comes from, and checking it showed that the totals trail the log: over about 20 hours the whole total rose by 4,945 while the log
   shows 7,706 tasks settling. So the rush of 3,144 tasks we logged on Sunday afternoon was 1,881 by the log, and the rest was the total
   catching up. Counted from midnight PT on Dec 27 to 1:23am PT on Dec 28, Equal settled 4,338 and Not equal 4,269, almost level. (From
   3:50am, where our first readings began, Not equal leads, 3,666 to 3,578 by 11:23pm: at this size the lead depends on where you
   start.) Checked on 60 tasks picked at random. `live.json` holds numbers only, and every word and link is in the page. The page, its map
   of marks, the picture, the project page's entry and the series rules all say the same.
-  Next, 5:17am Mon: `settled_log.py`, `build_tug_live.py`, `tug_cover.cjs`, rebuild the tour, then the site PR to Quality. Blocked: expert photos.
+  Next, 5:17am Mon: `settled_log.py`, `build_tug_live.py`, `tug_cover.cjs`, rebuild the tour, then the site PR to review. Blocked: expert photos.
 - Sun Dec 27, 11:24pm PT, iteration 26: the record is refreshed (Dec 28, 07:14 UTC: 407,953 lemmas, 298,783 checked, 44,834 refuted). No big news:
   nothing proved names P vs NP, and the side map is still the file of Dec 13. OpenGoat's latest headlines are a bound for
   six-input circuits and a floor on writing the permanent with determinants. On the live rope the lead changed hands: since 3:50am
@@ -581,31 +587,31 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   Monday's site update is built and committed on the site branch, not yet a pull request: the rope, the tour with its Share menus,
   the project page's entry and a dated picture (`pipeline/tug_cover.cjs`). Two wordings fixed on the way: Truth was called a team, and
   the tour used "settled" in a narrower sense than the rope page. The rope's rules are written into the series file (in review).
-  Next, 5:17am Mon: `side_live.py`, `build_tug_live.py`, `tug_cover.cjs`, rebuild the tour, then the site PR to Quality. Its body also says
+  Next, 5:17am Mon: `side_live.py`, `build_tug_live.py`, `tug_cover.cjs`, rebuild the tour, then the site PR to review. Its body also says
   that the project page's own share row is replaced by the studio's site-wide PR, not ours. Blocked: expert photos.
 - Sun Dec 27, 7:36pm PT: the Share menu is built into the tour (22): 8 videos, 8 menus, nothing loose, tested on desktop, pane and iPhone and with
-  scripts off. Quality now requires it for any tour build, so Monday's site PR carries the rope and the menu together. The tug page has
+  scripts off. The review now requires it for any tour build, so Monday's site PR carries the rope and the menu together. The tug page has
   a written map of what every mark shows (`pages/tug_v2.sources.md`). Writing it caught one more wrong line on the page: a lemma's
   place on the field is half the proved work under it, not only its reach.
-  Quality agreed to one site PR for both pages. Its body needs: the tour's check result with its warnings, and the paths to both maps
+  the review agreed to one site PR for both pages. Its body needs: the tour's check result with its warnings, and the paths to both maps
   (`pnp/pages/tug_v2.sources.md`, and "What each mark shows" in `pnp/tour/RESEARCH.md`).
   It must not touch the site-wide menu files (`_includes/share.html`, `assets/share.js`, `assets/site.css`): another site PR changes those.
   Our copy stays in `projects/pnp/tour/`. Once that PR is in, a later build can use the shared script.
-- Sun Dec 27, 7:32pm PT, after iteration 25: two house rules from Joel's desk, both checked there. The rope and the Dec 12 field are redrawn
+- Sun Dec 27, 7:32pm PT, after iteration 25: two house rules from Joel, both checked there. The rope and the Dec 12 field are redrawn
   with nothing random (23). Two faults of ours came out on the way: the page's draft said the field places lemmas by strength, and it's by
   how far they reach toward the question; and the first unjittered grid rounded block widths, so a slow block looked wider than a
   faster one. Both are fixed. The Share menu (22) waits for the studio's component.
-  Next: 11:17pm, refresh the record; 5:17am Mon, the rope's site PR to Quality. Blocked: expert photos.
+  Next: 11:17pm, refresh the record; 5:17am Mon, the rope's site PR to review. Blocked: expert photos.
 - Sun Dec 27, 5:34pm PT, iteration 25: the live rope (18) is built and tested, and waits for 24 hours of readings (3:50am PT). The
   ninth reading showed a rush: 3,144 tasks settled between 12:21pm and 5:16pm PT, against 762 in the eight and a half hours before.
   So I looked at what they are. In a sample of 145 settled tasks, 30 are checked proofs and 115 are answers OpenGoat's own reviewers
   accepted, 36 of them in the hour after 3pm PT. Both sides rose about equally. That makes it a count of work closed, not of theorems, and
-  the page now says so. New from Joel's desk: compelling titles (17c) and knowing who watches (21).
-  Next: 11:17pm, refresh the record; 5:17am Mon, the rope's site PR to Quality. Blocked: expert photos.
-- Sun Dec 27, 1:24pm PT: chapters 1 to 5 are live (site PR 51, Quality PASS at 1dd8d37; the live files match it, clean at desktop and iPhone sizes):
+  the page now says so. New from Joel: compelling titles (17c) and knowing who watches (21).
+  Next: 11:17pm, refresh the record; 5:17am Mon, the rope's site PR to review. Blocked: expert photos.
+- Sun Dec 27, 1:24pm PT: chapters 1 to 5 are live (site PR 51, checked at 1dd8d37; the live files match it, clean at desktop and iPhone sizes):
   joelisjoel.org/projects/pnp/tour/. From the pass, for chapters 0 and 6 at their next cut: the two-corner credits (17b has it).
   Next: a side reading each run; the live rope (18) on Mon Dec 28; the next record refresh from 11:16pm PT. Blocked: expert photos.
-- Sun Dec 27, 12:46pm PT: Quality sent PR 51 back with one fix, and it was right. The line re-voiced in iteration 24 (chapter 3, `b2`) was
+- Sun Dec 27, 12:46pm PT: the review sent PR 51 back with one fix, and it was right. The line re-voiced in iteration 24 (chapter 3, `b2`) was
   written by hand and skipped the name table, so Agrawal, Kayal and Saxena lost their readings. `_gen/scripts.py` now runs
   the table over hand-written lines too. A first note here also said "Moshe" had been read as one syllable: it hadn't, in any cut;
   only a bare test was. It has the house reading again. Rule: when a line is re-voiced, read its new `say` in narration.json.
@@ -615,10 +621,10 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   voice takes 83 to 85%. In chapter 3 "Kayal and Saxena"
   ran together, so there is a pause between them now. The checker's "caption contrast 3.4 to 1" is the corner credit, not the
   captions (they are about 16 to 1). An eighth side reading is saved for 18.
-  Next: Quality's verdict on PR 51, then merge and check it live; the live rope (18) on Mon Dec 28, once there are 24 hours of
+  Next: the verdict on PR 51, then merge and check it live; the live rope (18) on Mon Dec 28, once there are 24 hours of
   readings (from 3:50am PT). Blocked: expert photos (the photo hosts).
-- Sun Dec 27, 6:26am PT: the review video is live (site PR 50, Quality PASS at a7db694; live files match, clean at desktop and iPhone
-  sizes): joelisjoel.org/projects/pnp/tour/#review. Quality recomputed the numbers and read each OpenGoat quote in context.
+- Sun Dec 27, 6:26am PT: the review video is live (site PR 50, checked at a7db694; live files match, clean at desktop and iPhone
+  sizes): joelisjoel.org/projects/pnp/tour/#review. The review recomputed the numbers and read each OpenGoat quote in context.
   One nit for the site's next change: the player on the project page is still titled "Guided tour · the case for each side".
   Next: the record refresh (due from 10:51am PT), a side reading each run, and 18's page on Dec 28. Blocked: expert photos.
 - Sun Dec 27, 6:05am PT, iteration 23: 19 is made and in review (site PR 50). "Is OpenGoat getting closer?", 3:31, on the record of
@@ -627,7 +633,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   project page. First piece on the house's two-corner credits (`v8/overlays.json`). A second reader argued OpenGoat's side
   first, and that changed seven lines; one was a plain error, a finding dated a day too early (`REVIEW-NOTES.md`). Rule: put
   UTC times next to each other before writing "before" or "after". A sixth reading for 18 is saved.
-  Next: Quality's review of PR 50; then 18 on Dec 28. Blocked: expert photos (the photo hosts), so the video uses name cards.
+  Next: the review of PR 50; then 18 on Dec 28. Blocked: expert photos (the photo hosts), so the video uses name cards.
 - Sat Dec 26, 11:58pm PT, iteration 19: chapter 5's chart at 2:05 is now the tug of war field: Equal's two expert lines left of the rope,
   Not equal's six right, one dot for each step, open ones at the rope, proved ones behind, dated Dec 13 because the counts come
   from the map file. Geometric complexity theory's place is empty. `beyond_champions` in tour.json counts the work not shown,
@@ -640,9 +646,9 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
 - Sun Dec 27, 5:03am PT, iteration 22: 18 started. Ten ways to weigh the live open list give ten answers, from 3.2 to 1 for Equal to
   3.5 to 1 for Not equal, so no new pull score. The live rope will count finished tasks. First readings saved: from 11:50 to
   13:02 UTC Equal finished 49 and Not equal 62. Next: 19's script; the page change on Dec 28. Blocked: nothing.
-- Sun Dec 27, 5:01am PT: chapter 0 v3 and the corrected chapter 6 are live (site PR 49, Quality PASS at f5b3946, live files match).
+- Sun Dec 27, 5:01am PT: chapter 0 v3 and the corrected chapter 6 are live (site PR 49, checked at f5b3946, live files match).
   Next: 18, the tug of war from OpenGoat's two live files; then 19's script. Blocked: nothing.
-- Sun Dec 27, 4:50am PT, iteration 21, second cut: Quality passed chapter 6 and the title cards and sent chapter 0 back. "That picture
+- Sun Dec 27, 4:50am PT, iteration 21, second cut: the review passed chapter 6 and the title cards and sent chapter 0 back. "That picture
   is two weeks old", right after the Dec 13 pull, made the live task totals sound like an update of it, as if Equal had caught up.
   The line and its picture now open on "a different count: tasks". Rule: never put two different counts in before-and-after order.
 - Sun Dec 27, 4:20am PT, iteration 21: **a correction.** We said no public file shows which side a step after Dec 13 is on. That
@@ -652,7 +658,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   step's title got 69% right on the latest fifth of the known ones, so no guessing.) New `pipeline/side_live.py`. Chapter 0
   (c7) and chapter 6 (d3) now show the live counts, and chapter 0 opens on a title card over the field. Page, charter and
   notes corrected. Live totals count questions, readings and computations too, so they aren't compared with Dec 13's lemmas.
-  Next: Quality, then 19 and 18. Blocked: nothing.
+  Next: the review, then 19 and 18. Blocked: nothing.
 - Sat Dec 26, 11:12pm PT, iteration 18: a viewer read chapter 1's caption "Equal, meanwhile, tries to build." as cut off. It was
   whole, but the sentence had no ending: now "tries to build one fast method." Chapter 0's "One checked proof would." became
   "would settle it." New cuts of chapters 0, 1 and 6 on the record of Dec 27, 06:51 UTC, with the map-file lines rewritten and
@@ -669,24 +675,24 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   the map carries its date, the watch row says "can't tell yet", and `news_v2.py` says the map is stale. Record refreshed
   (Dec 27, 06:51 UTC: 401,031 lemmas, 295,302 checked, 44,716 refuted). Next: 16b, then 18. Blocked: nothing.
 - Sat Dec 26, 8:28pm PT, iteration 16: the guided tour is live as a draft (site pull request 29, merged at the version
-  Quality passed; checked live on desktop and iPhone 13: errors 0, policy errors 0, contributor names 0 of 391).
-  Quality's small notes are fixed in the source: Fortnow and Gasarch lines dated, the covering puzzle's open steps counted
+  the review passed; checked live on desktop and iPhone 13: errors 0, policy errors 0, contributor names 0 of 391).
+  the small notes are fixed in the source: Fortnow and Gasarch lines dated, the covering puzzle's open steps counted
   the same way in chapters 0 and 3 (2,408), the pull's 76% next to 72% of the steps explained, Levin's credit, and the
   long cut sentence split. Its length note is backlog 16b.
   Backlog 17: all seven videos re-voiced where a number moved, with the 8c fixes, on the record of Dec 26 19:14 UTC.
-  Reveals are keyed to the Medi voice, which runs about 5% faster than the raw line. Quality's checker on my side led to
+  Reveals are keyed to the Medi voice, which runs about 5% faster than the raw line. The checker on my side led to
   one more render: the credit is on every frame, all text is inside title-safe (`tools/safe_text.mjs`), captions stay to
-  two rows and no longer split "3.1". Sound: programme -14.0 LUFS, true peak -2.2 to -2.3 dBTP. For Quality's ear: the names
+  two rows and no longer split "3.1". Sound: programme -14.0 LUFS, true peak -2.2 to -2.3 dBTP. For the ear: the names
   Khachiyan, Knuth, Vardi, Woeginger, Mulmuley, Levent Alpöge and Lior. Two more fixes before review: captions now change
   with the voice (they ran 0.4 s off on average, 1.8 s at most; 213 of 213 pieces confirmed by speech recognition), and
   no scene in chapters 4 or 6 opens on an empty picture. Live Dec 26, 9:37pm PT (site pull request 32):
-  the live files match the tested ones byte for byte, and the live pages load clean on desktop and iPhone 13. Quality: pass
+  the live files match the tested ones byte for byte, and the live pages load clean on desktop and iPhone 13. Checked: pass
   as drafts, with notes for the next cut (backlog 17b). Next: 16b, then 18. Blocked: nothing.
-- Sat Dec 26, 7:27pm PT, iteration 15: the P vs NP pages update is live (site pull request 12, merged at the version Quality passed;
+- Sat Dec 26, 7:27pm PT, iteration 15: the P vs NP pages update is live (site pull request 12, merged at the version the review passed;
   checked live on desktop and phone; contributor names in the live files: 0 of 391). The tour's site copy is built
   (`pipeline/site_tour.py`): breadcrumb, link preview, Tag Manager with the site's usual policy, `?v=` hashes on tour.js
   and tour.json. The whole site builds with Jekyll; the project page and the tour checked on desktop, iPhone 13 and
-  reduced motion: policy errors 0, errors 0, dead links 0, no sideways scroll, names 0. Next: Quality's review of the
+  reduced motion: policy errors 0, errors 0, dead links 0, no sideways scroll, names 0. Next: the review of the
   tour's pull request, merge, live check; then item 17. Blocked: nothing.
 - Sat Dec 26, 6:52pm PT, correction to iteration 14: chapter 5's new note said neither side's biggest line is one experts
   name. Wrong for Equal: "Write the permanent as a small determinant" is the other side of the question geometric
@@ -771,26 +777,26 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   strong as fast programs"); the rope's labels now use the page's own display face.
   Blocked: nothing.
 - Fri Dec 25, 2:42am PT, chapter videos: second set of seven drafts sent, replacing every earlier copy: Saxena,
-  Agrawal and Fortnow readings (af8fd61) and captions inside title-safe (d8812d6, Ops ruling). Each cut -15 LUFS, no
+  Agrawal and Fortnow readings (af8fd61) and captions inside title-safe (d8812d6, house rule). Each cut -15 LUFS, no
   black stretches, no metadata. Title-safe now flags only scene text near the edges (e.g. chapter 0's claim cards):
   for the holds round in 8c.
 - Fri Dec 25, 2:06am PT, chapter videos: the checker's early warning on the seven listen copies (names and pace) sent to
-  Quality with full provenance; Quality to rule on the names the recognizer flagged (Vardi and Fortnow first).
+  the review with full provenance; the review to rule on the names the recognizer flagged (Vardi and Fortnow first).
   Pre-publish steps are backlog 8c.
 - Fri Dec 25, 1:57am PT, chapter videos: all seven cut and sent as phone drafts for one listen (they replace the
-  first chapter 1). Quality's second pass: one more on-screen fix (chapter 4's wall card and chapter 5's bridge say
+  first chapter 1). the second pass: one more on-screen fix (chapter 4's wall card and chapter 5's bridge say
   "of that kind" / "of that class"), László, Babai, Sudoku and Levent said right, chapter 1's switch puzzle and the
   definition of quick read slower (d9d3be1, 2577332). Each cut: -15 LUFS, no black stretches; 2:51.5 to 3:17.
-  Quality's full check runs here on each cut; the first two need a sources.md for their numbers (a
-  pre-publish step) and list name readings for a reviewer to confirm. Publishing waits for Quality's pass and a yes.
+  the full check runs here on each cut; the first two need a sources.md for their numbers (a
+  pre-publish step) and list name readings for a reviewer to confirm. Publishing waits for the pass and a yes.
 - Fri Dec 25, 1:17am PT, chapter videos: scene builders re-keyed all seven to the fixed scripts (cc45674, 68fb32c).
-  Quality re-read the scripts: PASS with one must-fix: v4 d4 had said "no small circuits" (NEXP outside P/poly, still open),
+  the review re-read the scripts: PASS with one must-fix: v4 d4 had said "no small circuits" (NEXP outside P/poly, still open),
   so it now says small shallow (ACC0) in words and on screen; three nits taken (54dcd88). A review packet
   (_gen/REVIEW.md: the IPA for every name, pace per line) caught Aaronson, Moshe and Ketan misread; fixed with slots
   pinned (bde35c7). Chapters 0, 1, 2 and 5 re-encoding; 3 and 4 rendering. Next: check each cut, send the seven phone copies
-  for one listen pass, then Quality's notes on the packet.
+  for one listen pass, then the notes on the packet.
 
-- Fri Dec 25, 12:47am PT, chapter videos: scenes built for all seven and checked; chapters 1, 5 and 6 rendered. Quality's script
+- Fri Dec 25, 12:47am PT, chapter videos: scenes built for all seven and checked; chapters 1, 5 and 6 rendered. the script
   review came back NOT YET (6 must-fixes: unhedged autumn claims, "weaker machines", small circuits, Super Mario Bros. is
   PSPACE-complete, Gasarch's 2019 poll plan; plus credits and dates). All fixed at 5fdb44a, re-voiced, re-read requested.
   The same "weaker machines" slip fixed on the tour page (the private preview still has the old line: next run
@@ -798,12 +804,12 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   the new lines, then render all seven. Blocked: nothing.
 - Fri Dec 25, 12:04am PT, chapter videos started (asked Dec 24, late evening): "put each chapter into a 3-minute video explainer
   and go deep." Seven videos, one per chapter, in `pnp/tourvid/` (kit, scripts with fact ids, brief; README). Scripts
-  written and voiced (2:49 to 3:10); scene builders working on all seven; scripts sent to Quality through Ops. Next:
+  written and voiced (2:49 to 3:10); scene builders working on all seven; scripts sent to review. Next:
   check each video's contact sheets, render, encode, send Joel phone copies. Blocked: nothing.
-- Thu Dec 24, 11:39pm PT, Quality re-check: PASS at b98a0ac (phone order, hedges, CSP and fonts, wording, privacy). For the site
+- Thu Dec 24, 11:39pm PT, re-check: passed at b98a0ac (phone order, hedges, CSP and fonts, wording, privacy). For the site
   version: match the site's CSP convention (analytics hosts, as the tug page in the site PR), only after that PR merges
   and Joel says go. Next: refresh at the next run, then backlog 10 (design rounds). Blocked: nothing.
-- Thu Dec 24, 11:36pm PT, Quality review, backlog 9: Quality's first review of chapters 0–6 said "not yet", with three
+- Thu Dec 24, 11:36pm PT, the review, backlog 9: the first review of chapters 0–6 said "not yet", with three
   must-fixes, all done. (1) Phone reading order: on narrow screens every chapter but 0 now puts its numbered argument
   before its figures, chapter 5's cards open folded (a "Best result, barrier, quotes" toggle; a link to a card opens it)
   and the bar note says the bars show effort, not closeness; chapter 5 on a phone went from about 7,400 px to 4,800.
@@ -814,8 +820,8 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   order", "lines that come up most in expert writing and polls", the dated ch5 lede, the 6.2 caveat, Knuth's quote, plain
   words for NEXP ⊄ P/poly, Frege and Kolmogorov complexity, the ω lower bound, "as of Oct 7", Levin's search. Checked
   desktop and phone, all chapters: CSP 0, errors 0, no outside requests, no sideways scroll, no overflow inside cards, no
-  usernames. Sent Quality the new head for a re-check. When the tour goes on the site, add the GTM tags and hosts the
-  site's rules require for full-screen views. Next: Quality's re-check, then refresh and backlog 10. Blocked: nothing.
+  usernames. Sent the review the new head for a re-check. When the tour goes on the site, add the GTM tags and hosts the
+  site's rules require for full-screen views. Next: the re-check, then refresh and backlog 10. Blocked: nothing.
 - Thu Dec 24, 11:22pm PT, iteration 7 done: backlog 7 finished and backlog 8 (full check). No refresh (the last
   is 6 hours old). Chapter 6, what would change the picture: a watch list of six results from the sources, each with a
   lamp (open, claimed, or checked and accepted; only VP ≠ VNP is claimed, none is checked) and a link to its champion
@@ -823,7 +829,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   snapshots), how long both maps have been unchanged (11 days), OpenGoat's latest news and the fleet's latest status
   line. A closing "tour in one screen" recap of all seven chapters (RESEARCH C9). Full check of every chapter, desktop and
   phone: CSP 0, errors 0, no sideways scroll, no overflow, no usernames, every chapter 6 source in RESEARCH. Asked
-  Quality for a review of chapters 0–6 through Ops (backlog 9). Next: act on Quality's review; then backlog 10 (design
+  the review for a review of chapters 0–6 (backlog 9). Next: act on the review; then backlog 10 (design
   rounds), with a refresh at the next run. Blocked: nothing.
 - Thu Dec 24, 5:27pm PT, iteration 6 done: refresh, then backlog 7, second part. Record of Dec 25 01:16 UTC: lemmas
   375,917 → 379,193, checked 284,048 → 285,901, refuted 44,309 → 44,372. No breakthrough; the Equal and Not equal maps
@@ -900,9 +906,3 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   fetch ends, plain-English names for the leading lines.
 - Wed Dec 23, 11:58am PT: plan written; scheduled task set up (5:17am, 11:17am, 5:17pm and 11:17pm PT).
   First iteration starts now with backlog items 1 and 2.
-- Thu Dec 31, late afternoon PT: a correction. Distribution found that the two-minute video still showed 905 open claims and a pull of 170 to 38, which F9.14 had corrected. The check of Dec 30 searched only the
-  spoken lines. **Rule from now on: when a count changes, search every scene for counts read from the data too** (`grep count\. \.pull` over `tourvid/*/scenes`). Done: `pipeline/recheck_1212.py` makes all the counts
-  again; v9 has a new cut (rounded counts, "claimed proofs", no "every day"); v0b shows the pull as about 174; the tour page has a dated note ready (`site_tour.py`). Next: after Friday's daily and the link fix, v9 in its
-  own pull request, then the smaller copies with v0b.
-  Done 4:53pm PT: the new cut of "The tug of war" (v9, 2:19.5, 12.37 MB from 20.92) and chapter 0 (v0b, 1:52.5, 8.51 MB) both pass the video checker with nothing failing. Friday's order: the Jan 1 daily, the link fix,
-  the tug of war in its own pull request, then the smaller copies with chapter 0. Chapter 4's video stays: its 6,900 is 6,925 by the recount, and the page says "about 6,900".

@@ -25,19 +25,19 @@ Equal withdrawing 1,245 lemmas 15:03–18:58 UTC, three in four under questions 
 on Dec 12 (5,661 lemmas born in under eleven hours, most proved by outside provers); and six "at most 52 new squares"
 ceilings refuted 10:02–12:01 UTC, their "reaches 54" twins proved.
 
-Quality's notes (Saga #84), Dec 12: w2 says "withdrew" ("pulled" read as strength), m1 names its one play-money
+Review notes, Dec 12: w2 says "withdrew" ("pulled" read as strength), m1 names its one play-money
 market, m2 dates the 18% peak to November, w1 calls the bridge "known, now checked by Lean" rather than a success,
 and 17 words came out for pace (502 to 485). Every slot kept its length (`PIN_TIMING`), so the score still fits.
 
 Style: video 20261128a, voice 20261202a (Medi 2026-12-02a, pinned in `tools/voice/`), audio 20261129a's mix.
 Known differences, on purpose: the view's own palette and type rather than the TRON default (as a viz clip does),
 and the score is the series' own, **Seven Eighths**, not Lantern (the `pnp` row of `studio/series.json` in
-joelisjoel/Saga is the one record of that choice). Credit on the end card.
+the private style repo is the one record of that choice). Credit on the end card.
 
 ## Music
 
 - Stem: repo `dendroslabs.github.io`, `video/score-lab/out/pnp_tug.flac` at 2bee6c9 (branch
-  `claude/adoring-volta-8f6a7s`), rendered by the music department from its cue in `joelisjoel/Saga`
+  `claude/adoring-volta-8f6a7s`), rendered from its cue in the private style repo
   (`talent/music/cues/pnp_tug.py`, on `claude/music-department` until it merges) onto this `timing.json`; 48 kHz
   stereo, 190.5 s, -16 LUFS, unducked. Copy it to `audio/score_78.flac`.
 - Mix (`MUSIC=house`): voice at -26.8 LUFS, music at -24 LUFS then x0.7, ducked by the voice

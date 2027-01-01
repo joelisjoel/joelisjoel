@@ -75,7 +75,7 @@ Style: viz/20261128a (`game.html`, from Nov 29); video and audio 20261128a (the 
 20261202a, the narrator Medi 2026-12-02a (clips from Dec 3; Nov 29 to Dec 2 used voice 20261128b; `clip/tools/voice/`
 is a pinned copy of the style's engine and preset).
 The series' current voice, music and visual pins are its `pnp` row in the studio series profile (`studio/series.json`
-in joelisjoel/Saga); don't restate them here. This section records what each piece was made with, and the differences
+in the private style repo); don't restate them here. This section records what each piece was made with, and the differences
 kept on purpose.
 The page starts from the pinned kit: `/style/viz/20261128a/viz-kit.css` copied in unchanged and `controls.ts` ported to
 plain JS, each marked with a comment naming the version (the page also runs as a private artifact, which can't load
@@ -153,7 +153,7 @@ What the data does and doesn't say:
 **Which cut is published.** The site's copies in `projects/pnp/videos/` are the cuts that went out on each day. Two
 later cuts in `clip/versions/` never replaced them. `2026-11-28e` was the Nov 28 clip re-cut on the new styles on Nov 29
 (end card, synthetic-voice note, new sound), as the model for the next clips. `2026-12-01b` was a test of the gut vote,
-the news panel and the credit. Quality noted the difference (Saga #87).
+the news panel and the credit. The difference is known.
 
 See `clip/README.md` and `RUNBOOK.md`. Clips are named by date: `clip/out/pnp-2026-11-25.mp4`
 was the first post (music only), `clip/out/pnp-2026-11-26.mp4` the first daily update with

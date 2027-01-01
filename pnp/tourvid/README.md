@@ -68,7 +68,7 @@ is computed from them. Voice: Medi 2026-12-02a (`tools/voice/`). Music: the seri
 each end card.
 
 **Where cuts go:** `projects/pnp/videos/pnp-tour-<n>.mp4` in the website repo, with a 1280x720 `-poster.jpg` (`tools/poster.sh`), after
-Quality passes that exact file; `../pipeline/site_tour.py` then shows each one under its chapter's heading. They go up as
+that exact file is checked; `../pipeline/site_tour.py` then shows each one under its chapter's heading. They go up as
 drafts for Joel to watch there (Joel, Dec 26). Each re-render adds about 100 MB to the website's history, so re-render
 for a fix or a real change in the story, not for each day's record: every number spoken or shown is dated. The review goes up
 by its date, `pnp-2026-12-27.mp4`, and so does the two-minute start, `pnp-2026-12-28.mp4`.

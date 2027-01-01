@@ -1,5 +1,5 @@
 # Writes v0..v6/sources.md: for each narration line, when it plays, what it says and where each claim comes from
-# (Ops' pre-publish ruling, Dec 25: a sources.md per chapter). Reads the fact ids in _gen/scripts.py's comments, the
+# (Dec 25: a sources.md per chapter). Reads the fact ids in _gen/scripts.py's comments, the
 # facts and their links in ../tour/RESEARCH.md, and each video's timing.json. Lines with no fact id are listed at the
 # end of each file, so a reviewer can see which are framing and which still need a source.
 import json, os, re

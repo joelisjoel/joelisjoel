@@ -61,4 +61,4 @@ Vardi.
 
 1. Research: finish the three readings, run the four tests, read the photo licenses.
 2. Script, about 25 lines, every line sourced. Scenes from chapter 5's field.
-3. Render, checks, Quality, then up on the tour as a draft.
+3. Render, checks, then up on the tour as a draft.

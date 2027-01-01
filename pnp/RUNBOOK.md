@@ -75,7 +75,7 @@ The daily clip will be a short cut of the tug of war in motion, built from the e
 `src/field.js` draws the field from `tug_v2.json`; the replay plays `tug_hist.json`), not from the Tug 1 page. Its
 shape, for whoever builds it:
 - **45 to 90 seconds**, end card included (the house video style, latest version in `style/README.md` of
-  joelisjoel/Saga); 1920x1080; captions inside title-safe (bottom band at y = H − 84, as `tourvid/src/player.js`).
+  the private style repo); 1920x1080; captions inside title-safe (bottom band at y = H − 84, as `tourvid/src/player.js`).
 - **Lines** (ids fixed so the tool can map each to a stretch of the record): `o1` what this is and the date, over
   today's field; `r1` the story so far, one sentence, over the replay from the split (Dec 7) to the last post, fast;
   `n1` the new hours, replayed; `s1` one spotlight (a unit's story from its record: when it was proposed, its attempts,
