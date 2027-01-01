@@ -113,7 +113,7 @@ kt = lambda e, q: round(100 * (q - e) / (q + e)); assert (kt(167.9, 265.0), kt(F
 KNOT = "with the knot (our own pull score) 22% of the way toward Not equal. It's 64%"
 vids = os.path.join(site, 'projects', 'pnp', 'videos'); q = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()[:10]
 # chapter 2's cut of Jan 2 (the ladder counted again, the claims of November and December). The page changes its words only once that file is on the site.
-CUT2 = '2e49c534d71b'   # the start of the new file's sha256
+CUT2 = '150da26d0997'   # the start of the new file's sha256
 NEW2 = bool(CUT2) and hashlib.sha256(open(os.path.join(vids, 'pnp-tour-2.mp4'), 'rb').read()).hexdigest().startswith(CUT2)
 neq_fix = ("<b>Correction, Jan 1.</b> The video says a proof has to climb a ladder of circuits (0:53). That's only one road. “Best proven limit” (1:18) should be best published, for a problem in NP. "
            "From the bottom up, its ladder says at least 78, 89, 42, 76, 261 and 130 claims. Counted again, without the ones about something else, it's 71, 94, 50, 80, 294 and 153. "
