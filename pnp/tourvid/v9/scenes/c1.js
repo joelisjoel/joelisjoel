@@ -1,5 +1,5 @@
 // The argument: six days of claims, replayed; why we drew it; how to read it; one claim up close.
-import { W, H, C, F, D, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH, LEAD, BASE, N_EQ, N_NE } from './lib.js';
+import { W, H, C, F, D, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH, LEAD, BASE, N_EQ, N_NE, RC, hundred } from './lib.js';
 // b1 and the first words of b2: the page's replay, Dec 7 to Dec 12, with the running count of claims
 const SPAN = 9.6, tauAt = T => { const p = clamp((T - 25.2) / SPAN); return p >= 1 ? null : F.END * p; };   // one steady clock, so its speed is the record's own
 function count(g, tau, a = 1) {
@@ -33,13 +33,14 @@ function colors(g, s) {
 // b4: open claims only, and what their distance to the middle says
 const OPENU = new Set(F.U.filter(u => u.s && u.fcat === 'field')), PROVED = new Set(F.U.filter(u => u.s && u.fcat === 'endzone'));
 const CLOSE = { x: 960, y: 448, z: 1.72 };
+const OVER = 900, NOPEN = [0, 1].map(i => RC['-1'].open[i] + RC['1'].open[i]);   // the lit marks, and at least this many by the claims' own pages: one label that is true of both
+if (NOPEN[0] !== OPENU.size || NOPEN.some(n => n <= OVER || n >= OVER + 100)) throw new Error('b4 says more than 900 open claims');
 function arrow(g, x0, x1, y, col, a) { g.with(c => { const d = Math.sign(x1 - x0); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 7; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.moveTo(x1 - d * 26, y - 22); c.lineTo(x1, y); c.lineTo(x1 - d * 26, y + 22); c.stroke(); }); }
 function middle(g, s) {
   const t = s.lt, p = easeInOut(seg(t, 0, 1.6)), cam = F.camMix(F.HOME, CLOSE, p), a = fade(t, 2.0, 2.4);
   F.draw(g, { cam, lit: OPENU, dim: lerp(1, 0.12, p), a: { ...NOTRUTH, links: lerp(1.5, 0.5, p) }, boost: 1.35 });
   plate(g, 0, CUT, W, H - CUT, { fill: C.bg, a: p });
-  const n = c => D.sides['-1'].count[c] + D.sides['1'].count[c];
-  mono(g, `${fmt(n('field'))} OPEN CLAIMS`, 960, 146, { size: 34, color: C.fg, alpha: fade(t, 0.5, 0.9) });
+  mono(g, `MORE THAN ${fmt(OVER)} OPEN CLAIMS`, 960, 84, { size: 34, color: C.fg, alpha: fade(t, 0.5, 0.9) });
   const q = easeOut(seg(t, 2.0, 3.0)); arrow(g, 110, lerp(110, 560, q), BAND, C.eq, a); arrow(g, 1810, lerp(1810, 1360, q), BAND, C.neq, a);
   head(g, 'NEARER THE MIDDLE', 960, BAND, 78, { alpha: a });
   say(g, 'more proof under it', 760, SUB, { alpha: fade(t, 3.6, 4.0), size: 36 }); say(g, 'more riding on it', 1170, SUB, { alpha: fade(t, 5.0, 5.4), size: 36 });
@@ -49,8 +50,8 @@ function line(g, s) {
   const t = s.lt, p = easeInOut(seg(t, 0, 1.0)), cam = F.camMix(CLOSE, F.HOME, p), q = fade(t, 1.2, 1.6);
   F.draw(g, { cam, lit: q > 0.02 ? new Set([...PROVED, ...(q < 1 ? [] : [])]) : OPENU, dim: q > 0.02 ? lerp(0.7, 0.2, q) : 0.12, a: { ...NOTRUTH, links: lerp(0.5, 4.5, p) }, boost: 1.35 });
   plate(g, 0, CUT, W, H - CUT, { fill: C.bg, a: 1 - p });
-  const a = fade(t, 1.3, 1.7), c = D.sides;
-  for (const [n, x, col] of [[c['-1'].count.endzone, 367, C.eq], [c['1'].count.endzone, 1553, C.neq]]) { head(g, fmt(n), x, BAND, 120, { color: col, alpha: a }); say(g, 'results near a strong open claim', x, SUB, { alpha: a, color: C.muted }); }
+  const a = fade(t, 1.3, 1.7);
+  for (const [[was, now], x, col] of [[RC['-1'].endzone, 367, C.eq], [RC['1'].endzone, 1553, C.neq]]) { if (Math.abs(was - hundred(now)) > 60) throw new Error('b5: the marks and the rounded count are too far apart'); head(g, `ABOUT ${fmt(hundred(now))}`, x, BAND, 104, { color: col, alpha: a }); say(g, 'results near a strong open claim', x, SUB, { alpha: a, color: C.muted }); }
 }
 // b6: one real claim, then everything it rests on
 const [lx, ly] = [LEAD.u.x, LEAD.u.y], NEAR = { x: lx + 118, y: ly + 34, z: 5 }, HALF = { x: 1290, y: 448, z: 1.6 };

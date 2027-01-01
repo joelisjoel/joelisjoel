@@ -49,7 +49,7 @@ by hand.
 - **1:32** `d1` Experts don't agree either. In a 2019 poll, 88 percent expected not equal. Donald Knuth has come to believe they're equal.
   - F2.1 (see dossier): The table above. Gasarch calls the percentages approximate. In 2019 everyone chose Equal or Not equal; the survey form may explain the missing "other" answers.
   - F3.7 (read): Knuth (2014): he has "come to believe that P = NP," in the sense that some number M and some algorithm solve every n-bit NP problem in n^M steps; but "such a proof will almost surely be nonconstructive," and "Although I think M probably exists, I also think hu… [Twenty Questions for Donald Knuth, InformIT, May 20, 2014, question 17](https://www.informit.com/articles/article.aspx?p=2213858&seqNum=17)
-- **1:41** `d2` This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow's answer is always the same: 50 years.
+- **1:41** `d2` This fall, AI systems claimed proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is “not far.” Lance Fortnow's answer is always the same: 50 years.
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
   - F0.11 (search): Anthropic's repository says no human mathematician has checked the proof, and that Lean does not check that the formal statement means what is claimed.; says the result was still being verified by human mathematicians [aiweekly.co](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified) [Harvard SEAS](https://seas.harvard.edu/news/47-year-old-math-problem-was-solved-ai)
   - F0.13 (search): VP ≠ VNP does not imply P ≠ NP. The known link runs the other way: VP = VNP over a suitable field would give P/poly = NP/poly; "no implication in the other direction is known" (as the Anthropic paper reportedly says). [aiweekly.co summary of the paper](https://aiweekly.co/alerts/anthropic-posts-claude-written-vp-vnp-proof-unverified)
@@ -57,9 +57,10 @@ by hand.
   - F5.3 (search): Fortnow: 2012, "It will be resolved in an unpredictably long time"; 2019, "It's a Poisson distribution so I'll always say 50 years in the future" [read, polls]. June 2026: we don't even have a viable approach, and he does not expect a proof in his lifetime, by… [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
 - **1:52** `d3` So who's winning? The knot leans to the side with more promising work still open. That measures effort, not truth.
   - F9.5 (data): Pull on Dec 12: Equal 38, Not equal 170 (37.7 and 170.2), the sum of our strength score over each side's open claims. Effort and promise, not evidence for either answer. **Corrected Dec 29** from 168 and 265 (F9.11).
-- **1:59** `d4` And the argument keeps growing: 195,000 new tasks since December 13th. We update the rope every day.
+- **1:59** `d4` And the argument kept growing: 195,000 new tasks in 16 days. Our rope moves when their public log does.
   - F9.6 (data): From Dec 13, 7:16am PT to midnight PT on Dec 29, OpenGoat's log added 194,996 tasks. Settled on Dec 27 and 28, Pacific: Equal 7,092, Not equal 6,595. Counted from the log for the daily video of Dec 29 (`tourvid/data/d1229.json`).
-- **2:07** `e1` Explore every claim yourself, and watch the series to see how each side could win.
+  - F9.13 (see dossier): The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks and checks are paused while we rebuild, and nothing is lost." The l…
+- **2:08** `e1` Explore every claim yourself, and watch the series to see how each side could win.
 
 ## What each mark means
 
@@ -67,12 +68,13 @@ by hand.
 - Knot: each side's share of the pull on Dec 12 (0:00 to 0:45, 1:32, 1:52, 2:07). On the title card it is drawn larger; its middle is the true place.
 - Replay (0:25): every claim moving between zones from Dec 7 to Dec 12, at one steady speed, with the running count. Birth times are estimated from the record's numbering (F9.1), so the count is an estimate, and says so, until it lands on 25,556.
 - Lines of text (0:35): 24 statements in a row from the record, cut to fit.
-- Open claims (0:46): 905, 168 of Equal's and 737 of Not equal's. Two counts (0:53): the page's end zones, 3,467 and 6,242. That is a score, not a plain count: results whose service is 0.12 or more, which means close under a strong open claim. Counting every result with any open claim above it, near or far, it is 4,934 and 9,180 (F9.9). Pull (1:52): 38 and 170 (F9.5). Corrected Dec 29: the cut before this one showed 1,711 open claims, "3,617" and "6,267" proofs "holding up open claims", and a pull of 168 and 265 (F9.11).
+- Counts (corrected Dec 31, F9.14): the field's marks are the map's of Dec 12, and at least 21 of them don't match their claims' own pages, so the numbers on screen are rounded to what holds both ways (pipeline/recheck_1212.py). The cut before this one showed 905 open claims, 3,467 and 6,242 results, and a pull of 38 and 170.
+- Open claims (0:46): the 905 marks the map calls open are lit; by their own pages at least 922 were. Two counts (0:53): the page's end zones, drawn as 3,467 and 6,242; about 3,468 and 6,260 with the 21 put right. That is a score, not a plain count: results whose service is 0.12 or more, which means close under a strong open claim. Counting every result with any open claim above it, near or far, it is 4,934 and 9,180 (F9.9). Pull (1:52): about 38 and 174 (F9.5, F9.14). Corrected Dec 29: the first cut showed 1,711 open claims, "3,617" and "6,267" proofs "holding up open claims", and a pull of 168 and 265 (F9.11).
 - One claim (0:55): 118 lines to the claims it rests on. Red = proved, amber = still open. Our plain wording of its statement; the original is in F9.3.
 - Lit dots (1:04): claims that cite dated published work, lit in the order of the oldest work each one cites.
 - Names (1:12): every researcher cited by 35 or more claims. Across = the share of those claims that are red. Down = most cited first. Each line = one claim that cites them. It shows who uses the work, not what the person believes.
 - Lit red dots (1:24): the claims under lines that follow Williams' method.
-- Dots over the rope (1:59): one dot = 20 tasks settled on Dec 27 and 28, Pacific; the knot there = each side's share of them. Settled = the task has its result, whichever way it went; it isn't progress toward a proof.
+- Dots over the rope (1:59): one dot = 20 tasks settled from Dec 27 until OpenGoat's public log stopped on Dec 29 (F9.13), 7,192 and 6,725, Pacific; the knot there = each side's share of them. Settled = the task has its result, whichever way it went; it isn't progress toward a proof.
 
 ## Lines with no source note
 

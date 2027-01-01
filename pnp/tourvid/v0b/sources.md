@@ -21,7 +21,8 @@ by hand.
   - : 13,224 and 12,332
 - **0:24** `b2` Count the ones that came back with a result, and it's not equal.
   - F10.10 (see dossier): Four fair counts, and the bigger number changes sides every time (`pipeline/build_counts.py`, `tourvid/data/counts_1212.json`; the build stops if that stops being true): 1. Claims filed by Dec 12, on the corrected field: Equal **13,224**, Not equal 12,332. 2. …
-  - : end zone + stands, 9,423 and 10,479, shown to the nearest hundred (F9.14)
+  - F9.14 (data): The other half of F9.11, checked Dec 30. The Dec 29 correction looked up the claims the Dec 12 map called open or blocked, and took its word for the 19,110 it called proved. Those are now checked too, by the same dating rule (`pipeline/check_results.py`; the o…
+  - : end zone + stands, 9,423 and 10,479, shown to the nearest hundred ()
 - **0:29** `b3` Count the tasks settled in the last days before the agents paused, and it's equal again.
   - F9.13 (see dossier): The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks and checks are paused while we rebuild, and nothing is lost." The l…
   - the public log Dec 27 to 29: 7,192 and 6,725

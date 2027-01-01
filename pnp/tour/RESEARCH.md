@@ -742,6 +742,9 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   the 21 turned up; in a random 300 of the rest, none did (so probably under 1 in 100).
   - What moves: at least 922 claims were open, not 905 (753 and 169). Claims with a result: 10,460 and 9,421, from 10,479 and 9,423. The pull would be about 174 and 38, from 170 and 38; the knot stays at 64%.
   - No spoken line changes but one: the daily of Dec 30 says "905 claims were open" (0:32). The 70 still open at the pause are the same 70. The field's marks change at its next rebuild.
+  - **Missed on Dec 30, found Dec 31:** the two-minute video draws these counts on screen without saying them: 905 open claims (0:46), 3,467 and 6,242 results near a strong open claim (0:53), a pull of 38 and 170 (1:54).
+    Its new cut gives them rounded. `pipeline/recheck_1212.py` makes every count again with the 21 marks put right: results near a strong open claim 3,468 and about 6,260 to 6,270; results directly under an open claim 3,285 (the
+    same) and 6,925 (from 6,900; chapter 4's voice says "nearly 7,000", which holds); pull 37.9 and 174; knot 64% both ways. Lesson: search the scenes for counts read from the data, not only the script.
   - Give the result counts to the nearest hundred: 9,400 and 10,500 hold either way. [data]
 - F9.13 The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks
   and checks are paused while we rebuild, and nothing is lost." The last task in its public log settled at 2:51am PT, and nothing was added between 2:54am and 11:20am PT, when we looked. Its

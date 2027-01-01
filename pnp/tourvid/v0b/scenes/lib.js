@@ -3,9 +3,10 @@
 import { F, C, W, H, fade, head, say, mono, plate, fmt, lerp, NOTRUTH } from '../../src/fieldkit.js';
 export * from '../../src/fieldkit.js';
 export const N = await (await fetch('../data/counts_1212.json', { cache: 'no-store' })).json();
-export const NAMES = ['claims filed by Dec 12', 'claims with a result by Dec 12, to the nearest hundred', 'tasks settled, Dec 27 to 29', 'our pull score, Dec 12'], SETS = [N.filed, N.result, N.settled, N.pull];
+export const NAMES = ['claims filed by Dec 12', 'claims with a result by Dec 12, to the nearest hundred', 'tasks settled, Dec 27 to 29', 'our pull score, approximate, on Dec 12'], SETS = [N.filed, N.result, N.settled, N.pull];
 // shown to the nearest hundred: 21 of these marks closed only later or were refuted, and not every claim's own page was read (RESEARCH.md F9.14)
-export const shown = i => i === 1 ? { '-1': Math.round(N.result['-1'] / 100) * 100, 1: Math.round(N.result['1'] / 100) * 100 } : SETS[i];
+const RC = (await (await fetch('../data/recheck_1212.json', { cache: 'no-store' })).json()).sides;   // the pull with those marks put right (pipeline/recheck_1212.py); the knot stays at 64%
+export const shown = i => i === 3 ? { '-1': RC['-1'].pull[1], 1: RC['1'].pull[1] } : i === 1 ? { '-1': Math.round(N.result['-1'] / 100) * 100, 1: Math.round(N.result['1'] / 100) * 100 } : SETS[i];
 const count = s => F.S[s].reduce((n, u) => { n[u.fcat] = (n[u.fcat] || 0) + 1; return n; }, {});
 for (const s of ['-1', '1']) { const c = count(s); if (F.S[s].length !== N.filed[s] || c.endzone + c.stands !== N.result[s] || N.filed[s] - c.withdrawn !== N.kept[s] || F.D.sides[s].pull !== N.pull[s]) throw new Error('the counts and the field no longer agree'); }
 // The field from further back, whole, so a chart sits under it and never on it (at Joel's request, Dec 30); p = 0 is the home view

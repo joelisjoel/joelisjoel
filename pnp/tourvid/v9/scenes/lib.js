@@ -6,6 +6,9 @@ import * as F from '../../src/tugfield.js';
 export { W, H, C, seg, easeOut, easeInOut, clamp, lerp, F };
 export { lean } from '../../src/fieldkit.js';
 export const D = F.D, DAY = await (await fetch('../data/d1229.json', { cache: 'no-store' })).json();
+// The field's marks are the map's of Dec 12; 21 of them don't match their claims' own pages (RESEARCH.md F9.14). RC = the same counts with those put right (pipeline/recheck_1212.py): [as drawn, put right, ...].
+export const RC = (await (await fetch('../data/recheck_1212.json', { cache: 'no-store' })).json()).sides, SETTLED = (await (await fetch('../data/counts_1212.json', { cache: 'no-store' })).json()).settled;
+export const hundred = n => Math.round(n / 100) * 100;
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const fade = (t, a, b = a + 0.4) => easeOut(seg(t, a, b));
 export const head = (g, s, x, y, size, o = {}) => g.text(s, x, y, { size, font: 'title', weight: 700, color: C.fg, ...o });

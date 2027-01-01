@@ -1,5 +1,5 @@
 // Still unsettled: the experts, this fall, who is ahead (and what that means), how it keeps growing, and where to go next.
-import { W, H, C, F, D, DAY, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH } from './lib.js';
+import { W, H, C, F, D, DAY, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, head, say, mono, plate, sides, BAND, SUB, CUT, NOTRUTH, RC, SETTLED } from './lib.js';
 const quiet = { a: { ...NOTRUTH, links: 0.7, all: 0.45 }, boost: 1.35 };
 // d1: the experts, each on their side of the field
 function experts(g, s) {
@@ -25,23 +25,23 @@ function knot(g, s) {
   F.draw(g, { cam, lit: OPENU, dim: lerp(0.5, 0.1, p), a: { ...NOTRUTH, links: 0.6 }, boost: 1.4 });
   F.rope(g, cam, { size: 1.5, x: lerp(960, F.knotX(), m) });
   plate(g, 0, CUT, W, H - CUT, { fill: C.bg, a: p }); sides(g);
-  const e = D.sides['-1'].pull, n = D.sides['1'].pull, a = fade(t, 2.6, 3.0);
-  head(g, fmt(e), 420, BAND, 132, { color: C.eq, alpha: a }); head(g, fmt(n), 1500, BAND, 132, { color: C.neq, alpha: a });
-  say(g, 'pull: our score of its open claims', 420, SUB, { color: C.muted, alpha: a }); say(g, 'December 12, 2026', 1500, SUB, { color: C.muted, alpha: a });
-  head(g, 'EFFORT, NOT TRUTH', 960, BAND, 92, { alpha: fade(t, 4.9, 5.3), color: C.amber });
+  const e = RC['-1'].pull[1], n = RC['1'].pull[1], a = fade(t, 2.6, 3.0);   // the knot stays at 64% either way
+  head(g, `ABOUT ${fmt(e)}`, 360, BAND, 104, { color: C.eq, alpha: a }); head(g, `ABOUT ${fmt(n)}`, 1560, BAND, 104, { color: C.neq, alpha: a });
+  say(g, 'pull: our score of its open claims', 360, SUB, { color: C.muted, alpha: a }); say(g, 'December 12, 2026', 1560, SUB, { color: C.muted, alpha: a });
+  head(g, 'EFFORT, NOT TRUTH', 960, BAND, 86, { alpha: fade(t, 4.9, 5.3), color: C.amber });
 }
-// d4: the live rope of the page: tasks settled since Dec 27, one dot for 20, over the field
-const R = DAY.rope, PER = 20, TOT = Object.values(DAY.total).reduce((a, b) => a + b, 0);
+// d4: the rope of the page: tasks settled from Dec 27 until OpenGoat's log stopped on Dec 29 (RESEARCH.md F9.13), one dot for 20, over the field
+const R = { eq: SETTLED['-1'], ne: SETTLED['1'] }, PER = 20, TOT = Object.values(DAY.total).reduce((a, b) => a + b, 0);
 function live(g, s) {
   const t = s.lt, p = easeInOut(seg(t, 0.2, 3.6)), o = 1 - fade(t, 5.6, 5.95), q = fade(t, 6.0, 6.4), P = 17, rows = 22, share = R.ne / (R.eq + R.ne), y = 672;
   F.draw(g, { a: { ...NOTRUTH, links: 0.12, all: 0.12 }, boost: 1.35 }); sides(g);
-  head(g, fmt(TOT * p), 960, BAND, 136, { color: C.amber, alpha: o }); say(g, 'new tasks since December 13', 960, SUB, { color: C.muted, alpha: o });
+  head(g, fmt(TOT * p), 960, BAND, 136, { color: C.amber, alpha: o }); say(g, 'new tasks, December 13 to 28', 960, SUB, { color: C.muted, alpha: o });
   g.with(c => { for (const [n, d, col] of [[R.eq, -1, C.eq], [R.ne, 1, C.neq]]) { const k = Math.round(n / PER); c.fillStyle = col; c.globalAlpha = 0.9; c.beginPath(); for (let i = 0; i < k * p; i++) { const x = 960 + d * (24 + Math.floor(i / rows) * P), yy = 230 + (i % rows) * P; c.moveTo(x + 6, yy); c.arc(x, yy, 6, 0, 7); } c.fill(); } });
   const x0 = 260, x1 = 1660, kx = lerp(x0, x1, lerp(0.5, share, p)); g.line(x0, y, x1, y, { color: C.amber, width: 6, glow: 0 }); g.line(960, y - 22, 960, y + 22, { color: C.muted, width: 3, glow: 0 }); g.dot(kx, y, 20, { color: C.amber, glow: 0 });
   head(g, fmt(R.eq * p), 250, 330, 110, { color: C.eq }); head(g, fmt(R.ne * p), 1670, 330, 110, { color: C.neq });
-  for (const x of [250, 1670]) { say(g, 'settled on', x, 414, { color: C.muted, size: 30 }); say(g, 'Dec 27 and 28', x, 454, { color: C.muted, size: 30 }); }
+  for (const x of [250, 1670]) { say(g, 'settled on', x, 414, { color: C.muted, size: 30 }); say(g, 'Dec 27 to 29', x, 454, { color: C.muted, size: 30 }); }
   say(g, 'settled = a task has its result. It isn’t progress toward a proof.', 960, 624, { size: 30, alpha: fade(t, 0.8, 1.2) });
-  head(g, 'UPDATED EVERY DAY', 960, BAND, 104, { alpha: q }); say(g, `one dot = ${PER} settled tasks`, 960, SUB, { color: C.muted, alpha: q });
+  head(g, 'IT MOVES WHEN THEIR LOG DOES', 960, BAND, 92, { alpha: q }); say(g, `one dot = ${PER} settled tasks`, 960, SUB, { color: C.muted, alpha: q });
 }
 // e1: the whole field again, and where to find it
 function go(g, s) {

@@ -132,9 +132,9 @@
     },
     {
      "id": "d2",
-     "text": "This fall, AI systems posted proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is \u201cnot far.\u201d Lance Fortnow's answer is always the same: 50 years.",
+     "text": "This fall, AI systems claimed proofs of a cousin of not equal. Then Scott Aaronson wrote that the real thing is \u201cnot far.\u201d Lance Fortnow's answer is always the same: 50 years.",
      "start": 101.0,
-     "speech": 11.029333333333334,
+     "speech": 10.944,
      "dur": 11.5
     },
     {
@@ -146,22 +146,22 @@
     },
     {
      "id": "d4",
-     "text": "And the argument keeps growing: 195,000 new tasks since December 13th. We update the rope every day.",
+     "text": "And the argument kept growing: 195,000 new tasks in 16 days. Our rope moves when their public log does.",
      "start": 119.5,
-     "speech": 7.658666666666667,
-     "dur": 8.0
+     "speech": 8.0,
+     "dur": 8.5
     },
     {
      "id": "e1",
      "text": "Explore every claim yourself, and watch the series to see how each side could win.",
-     "start": 127.5,
+     "start": 128.0,
      "speech": 5.12,
      "dur": 5.5
     }
    ],
-   "dur": 41.0
+   "dur": 41.5
   }
  ],
- "total": 133.0,
+ "total": 133.5,
  "hold": 6.0
 }
