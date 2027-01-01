@@ -904,3 +904,5 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   spoken lines. **Rule from now on: when a count changes, search every scene for counts read from the data too** (`grep count\. \.pull` over `tourvid/*/scenes`). Done: `pipeline/recheck_1212.py` makes all the counts
   again; v9 has a new cut (rounded counts, "claimed proofs", no "every day"); v0b shows the pull as about 174; the tour page has a dated note ready (`site_tour.py`). Next: after Friday's daily and the link fix, v9 in its
   own pull request, then the smaller copies with v0b.
+  Done 4:53pm PT: the new cut of "The tug of war" (v9, 2:19.5, 12.37 MB from 20.92) and chapter 0 (v0b, 1:52.5, 8.51 MB) both pass the video checker with nothing failing. Friday's order: the Jan 1 daily, the link fix,
+  the tug of war in its own pull request, then the smaller copies with chapter 0. Chapter 4's video stays: its 6,900 is 6,925 by the recount, and the page says "about 6,900".
