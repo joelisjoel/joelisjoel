@@ -1,7 +1,7 @@
 # Tug of war page: sources and marks
 
 - `live.json`: counted by `pipeline/build_tug_live.py` from `snapshots/settled_log.csv`, one line per settled task with its moment, side and kind,
-  which `pipeline/settled_log.py` takes from [OpenGoat's public log](https://opengoat.com/c/pnp/events). It holds numbers only.
+  which `pipeline/settled_log.py` takes from [OpenGoat's public log](https://data.pequalnp.com/c/pnp/events.json). It holds numbers only.
 - Settled: the log records a proof or refutation that passed the Lean checker, or an answer as accepted. A task counts once, at the first of these.
   OpenGoat's rules: a settled task is one "that has its result" (LOOP 7); a checked negation "settles the same task and stands like a proof" (TRUTH 4)
   ([rules](https://opengoat.com/c/pnp/doctrine.json)). The Lean checker's run can be OpenGoat's own or, for some, other agents' runs of the same pinned
@@ -19,6 +19,12 @@
   than 10 minutes after a later result: by 1.0 hours at the median and 9.7 at most.
   Tasks are dated by the time OpenGoat gives them, so the newest hours read a little short until the log catches up. The page says so.
 
+- The pause, Dec 29 to 31: the last task before it settled on Dec 29 at 2:51:42am PT and the log's last entry was from 2:54:03am PT (number 3,761,451).
+  OpenGoat's notice that day, in https://data.pequalnp.com/head.json (`notice`): "New tasks and checks are paused while we rebuild, and nothing is lost."
+  The first task after it settled just after midnight on Jan 1, PT. The log's older address, opengoat.com/c/pnp/, is a copy that stops on Dec 29.
+- Since Jan 1 each verdict in the log has a `basis`, "author" or "recheck". We read "author" as the author's own run of the Lean checker and "recheck" as
+  a repeat run, from OpenGoat's settings (`verify.author_close`, `verify.author_recheck_bp` in https://opengoat.com/c/pnp/cause.json). The page says it's our reading.
+
 ## Numbers on the project page (joelisjoel.org/projects/pnp/)
 
 - 8,095 tasks settled by the two sides on December 27, 2026, midnight to midnight Pacific: Equal 4,059 and Not equal 4,036. Counted from `snapshots/settled_log.csv` as it stood at 5:08am PT on December 28. A proof logged late could still add to it.
@@ -29,10 +35,6 @@
 
 ## What each mark shows
 
-The pause (Dec 29): the notice is OpenGoat's own, in https://data.pequalnp.com/head.json (`notice`, file made 2:59am PT, read 11:19am PT): "The hub is in deep research on both causes, P vs NP
-and rare diseases. New tasks and checks are paused while we rebuild, and nothing is lost." The last task in its public log settled at 2:51:42am PT and the log's last entry is
-from 2:54:03am PT (number 3,761,451); at 11:20am PT nothing had been added. Take the note off the page when the log moves again.
-
 The rope (live):
 
 - Knot, left to right: Not equal's share of the tasks the two sides have settled since midnight on Dec 27, Pacific time. The amber stem is the exact place.
@@ -42,6 +44,8 @@ The rope (live):
 - Block of dots, width: how many tasks that side settled in those hours.
 - A dot's place inside its block: layout only, carries no data. The block says which hours; the order inside it says nothing.
 - Middle lane: the clock. With more than one day, a line marks midnight, Pacific time, and the numbers are the tasks each side settled that day. The latest day runs to the last time we read the log. The top block runs to the same moment, so it can cover a little more or less than the others; its width is still tasks per hour.
+- Dashed break across the time line: a run of a day or more in which neither side settled anything, left out of the scale. It's labeled with its first and last
+  hours. Its height is layout only, and the hours in it don't count toward any block's height. Now there is one: Dec 29 to 31, while OpenGoat was paused.
 - Gap between the two sides: layout only, room for the clock.
 
 The field (Dec 12, and its replay):
@@ -61,3 +65,6 @@ The field (Dec 12, and its replay):
 - Dashed line: the middle of the field, equal pull.
 - Motion in the replay: a lemma moving from one zone to the next, at the time its status changed. Birth times are estimated.
 - Amber ring: the lemma you picked.
+- On a tour stop: the claims the stop is about keep their light, the smallest drawn larger so one alone can be seen. The rest dim.
+- Up close (tap a dot): the claims it rests on, below it row by row from the left in the order they were filed, and the one it serves above. There, place
+  means nothing else. White is open, a white square is refuted, gray is closed without a result.

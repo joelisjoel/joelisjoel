@@ -6,6 +6,9 @@
 walk.json (pipeline/build_tug_walk.py) carries the tour's stops and each claim's parent; pages/viewlink.js, the studio's view addresses and
 Share menu, goes beside it.
 
+README.md, the written map of every mark, is made from pages/tug_v2.sources.md, so the two can't drift apart. Keep it in `exclude:` in the
+site's _config.yml: it's read on GitHub, not served.
+
 The live rope's data is a file of its own, so new readings don't touch the page:
 
     build_tug_live.py snapshots/settled_log.csv <site repo>/projects/pnp/tug/live.json
@@ -92,4 +95,25 @@ if walk:
     K, V = json.load(open(walk)), json.load(open(data))
     assert K['record'] == V['generated_at'] and all(len(K['up'][s]) == len(V['sides'][s]['ids']) for s in ('-1', '1')), 'walk.json belongs to another record'
     shutil.copyfile(walk, os.path.join(out, 'walk.json')); shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(src)), 'viewlink.js'), os.path.join(out, 'viewlink.js'))
+marks = open(os.path.join(os.path.dirname(os.path.abspath(src)), 'tug_v2.sources.md'), encoding='utf-8').read().split('## What each mark shows\n', 1)[1].strip()
+with open(os.path.join(out, 'README.md'), 'w', encoding='utf-8') as f:
+    f.write(f'''# P vs NP: the tug of war
+
+The page: https://joelisjoel.org/projects/pnp/tug/
+
+## What each mark shows
+
+Every mark is data unless it says "layout only". Nothing is placed at random.
+
+{marks}
+
+## Data
+
+- `live.json`: the rope. Counts only, one entry per block of hours, from [OpenGoat's public log](https://data.pequalnp.com/c/pnp/events.json).
+- `tug_v2.json`: the field, OpenGoat's record of Dec 12, 2026, with our score for each lemma. `tug_hist.json`: its replay from Dec 7.
+- `walk.json`: the tour's stops, and which lemma each one serves.
+
+Where each number comes from, and the scripts that build these files:
+https://github.com/joelisjoel/joelisjoel/blob/claude/p-np-project-overview-vf39gz/pnp/pages/tug_v2.sources.md
+''')
 print('site tug:', os.path.join(out, 'index.html'), f'+ tug.js?v={ver},', 'Tag Manager', gtm + ',', os.path.getsize(data), 'bytes of data')
