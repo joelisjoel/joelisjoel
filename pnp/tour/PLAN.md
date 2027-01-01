@@ -287,6 +287,13 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
 
 ## Log (newest first)
 
+- **Dec 31, 6pm PT (iteration 42).** OpenGoat's record and public log haven't moved since 11:11am, so no refresh. Done: chapter 2's new cut, "Why most experts say not equal" (`tourvid/v2`, 2:19.5, 6.61 MB from
+  10.94; sha256 `2e49c534d71b…`; the video checker: 0 fails, 5 pronunciation notes; the voice runs 84% of the time). What changed: the ladder is counted again over 10,830 statements, every match read by eye
+  (F10.27, `pipeline/rungs_read.py`, `tour/rungs_off_1212.json`); "one road to a proof" instead of "a proof has to"; "best published, for a problem in NP" instead of "best proven"; the claims of November (F0.25)
+  and December (F0.23), shown as claims; years in the lines, so "this December" doesn't go stale in January.
+  **To release it** (its own pull request, after the tug of war's and the smaller copies): copy the new mp4 and poster over `pnp-tour-2.*`, then run `site_tour.py`, which switches chapter 2's words and its note
+  by the file's hash (`CUT2`); rebuild `walk.json` and the tug page, because the "watch this" times follow `v2/timing.json`. Don't rebuild the tug page before that. Look for a finished expert check of F0.23 and F0.25 on
+  the day. The file's corner date is Jan 2. Next: Friday's daily just after midnight; then the tug of war's new cut. Blocked: nothing.
 - Thu Dec 31, late afternoon PT: a correction. We found that the two-minute video still showed 905 open claims and a pull of 170 to 38, which F9.14 had corrected. The check of Dec 30 searched only the
   spoken lines. **Rule from now on: when a count changes, search every scene for counts read from the data too** (`grep count\. \.pull` over `tourvid/*/scenes`). Done: `pipeline/recheck_1212.py` makes all the counts
   again; v9 has a new cut (rounded counts, "claimed proofs", no "every day"); v0b shows the pull as about 174; the tour page has a dated note ready (`site_tour.py`). Next: after Friday's daily and the link fix, v9 in its

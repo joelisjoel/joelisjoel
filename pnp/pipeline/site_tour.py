@@ -118,9 +118,9 @@ NEW2 = bool(CUT2) and hashlib.sha256(open(os.path.join(vids, 'pnp-tour-2.mp4'), 
 neq_fix = (f"<b>Correction, Dec 29.</b> This video's cover and pictures used to show an older version of our field of Dec 12, {KNOT}. {LAG}. {HOW} "
            "At 1:33 it also called 18 claims proved: 16 were, and two had an accepted answer. The video here now is the corrected one.")
 if NEW2:
-    neq_fix = ("<b>Correction, Jan 2.</b> Until then this video said a proof has to climb a ladder of circuits (0:53). That's one road, not the only one. It called about three gates for each input the best <em>proven</em> limit (1:18), "
-               "without saying for which problems. It's the best <em>published</em> one for a problem in NP. From the bottom up, its ladder said at least 78, 89, 42, 76, 261 and 130 claims. We've read more of them since, and dropped those about something else: 71, 94, 50, 80, 294 and 153. "
-               f"<b>Dec 29:</b> its pictures used an older version of our field of Dec 12, {KNOT}. It also called 18 claims proved: 16 were, and two had an accepted answer.")
+    neq_fix = ("<b>Correction, Jan 2.</b> Until then this video said a proof has to climb a ladder of circuits (0:53). That's only one road. It called three gates for each input the best proven limit (1:18). It's the best published one, for a problem in NP. "
+               "From the bottom up, its ladder said at least 78, 89, 42, 76, 261 and 130 claims. Counted again, without the ones about something else, it's 71, 94, 50, 80, 294 and 153. "
+               "Before Dec 29 it also drew the knot at 22%, not 64%, and called 18 claims proved, not 16.")
 eq_fix = (f"<b>Correction, Dec 29.</b> This video's cover and pictures used to show an older version of our field, {KNOT}. {LAG}. {HOW} The video here now is the corrected one.")
 watch_fix = (f"<b>Correction, Dec 29.</b> The closing shot (2:53) used to show an older version of our field of Dec 12, {KNOT}. {LAG}. {HOW} The video here now is the corrected one.")
 # chapter 3: Equal's claims about coloring (pipeline/tug_equal.py, RESEARCH.md F10.4)
@@ -131,7 +131,7 @@ equal_say = (f"Equal's side leans on one puzzle. On our field of Dec 12, at leas
 # chapter 2: Not equal's claims by the rung and the barrier they name (pipeline/tug_rungs.py and rungs_read.py, RESEARCH.md F10.1 to F10.3, F10.27)
 assert not NEW2 or [v['n'] for v in json.loads(rd('tourvid', 'data', 'rungs_1212b.json'))['rungs'].values()] == [71, 94, 50, 80, 294, 153], 'neq_fix: read the counts again'
 RG = json.loads(rd('tourvid', 'data', 'rungs_1212b.json' if NEW2 else 'rungs_1212.json')); assert RG['of'] == sum(FD['sides']['1']['count'].values())
-rung_say = (f"The climb shows on OpenGoat's map. Of the {n(RG['read'])} Not equal claims we could read (it had {n(RG['of'])} on Dec 12), at least {RG['rungs']['ordinary']['n']} name ordinary circuits, the top rung, "
+rung_say = (f"{"On OpenGoat's map, of" if NEW2 else "The climb shows on OpenGoat's map. Of"} the {n(RG['read'])} Not equal claims we could read (it had {n(RG['of'])} on Dec 12), at least {RG['rungs']['ordinary']['n']} name ordinary circuits, the top rung, "
             f"and {sum(v['n'] for v in RG['barriers'].values())} name a barrier.")
 assert T['breakthrough'] is None, 'the record flags a breakthrough: rewrite flag_say'
 flag_say = f"OpenGoat's record has a field named breakthrough. It was still empty on {day(T['generated_at'])}."
@@ -183,7 +183,7 @@ def chapter(m):
             f'<p><a href="https://github.com/joelisjoel/joelisjoel/blob/{sha}/pnp/tourvid/v{k}/sources.md" aria-label="Sources, line by line: {title}">Sources, line by line</a></p></figcaption></figure>\n'
             f'  <div class="txt">\n{text.strip(chr(10))}\n  </div>\n  </div>\n</div></section>')
 if NEW2:
-    for a, b in ((' A proof needs more than any polynomial. (Dec 31: not in the video.)', ' A proof along this road needs more than any polynomial.'), ('To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been', 'One road to a proof climbs a ladder of ever-stronger circuits, and for NP the climb has been')):
+    for a, b in (("In November, experts spotted a step in an OpenAI preprint that would give the first to grow faster. We've found no finished check. A proof needs more than any polynomial. (Dec 31: not in the video.)", "A step in an OpenAI preprint of November would give the first to grow faster. We've found no finished check."), ('To prove it, you climb a ladder of ever-stronger circuits, and for NP the climb has been', 'One road to a proof climbs a ladder of ever-stronger circuits, and for NP the climb has been')):
         assert body.count(a) == 1, a; body = body.replace(a, b)
 body = re.sub(r'<section class="band" id="(\w+)" data-t="([^"]+)"([^>]*)>\n(.*?)</section>', chapter, body, flags=re.S)
 assert len(secs) == 7 and 'data-t=' not in body
