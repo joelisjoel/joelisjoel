@@ -6,6 +6,9 @@ import json, os, sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, '_gen')
 n = lambda x: f'{x:,}'
+# The look of Jan 1, 2027 (src/tokens.js, applyLook), from the Jan 12 daily on: the map sharp on frame one, grey and white trim, because blue, red and amber mark things on the map.
+LOOK = {'look': {'title': 'sharp', 'trim': 'neutral', 'accent': 'white', 'display': 'bricolage'}}
+
 def about(x):   # as said aloud: to the nearest thousand from 10,000 up, the nearest hundred below
     u = 1000 if x >= 10000 else 100; return n(round(x / u) * u)
 WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split()
@@ -726,7 +729,7 @@ if __name__ == '__main__':
                   open(f'{v}/narration.json', 'w'), indent=1, ensure_ascii=False)
         iso = f'{2026 if v[1:3] == "12" else 2027}-{v[1:3]}-{v[3:5]}'
         tag = {'group': '#DataArtsWG'} if v == 'd1229' else {'group': '#DataArts', 'project': '#PvsNP', 'tabs': False}   # house stamp 20261231a; d1229 is published with the old one
-        json.dump({**tag, 'date': iso, 'data': 'OpenGoat', 'mark': '@joelisjoel', 'with': 'Claude'}, open(f'{v}/overlays.json', 'w'))
+        json.dump({**tag, 'date': iso, 'data': 'OpenGoat', 'mark': '@joelisjoel', 'with': 'Claude', **(LOOK if iso >= '2027-01-12' else {})}, open(f'{v}/overlays.json', 'w'))
         for c in ch:
             for l in c['lines']: print(l['id'], l['text'])
         print(v, sum(len(l['text'].split()) for c in ch for l in c['lines']), 'words')

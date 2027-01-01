@@ -1,7 +1,7 @@
 // The daily videos from Dec 30 on, staged on the tug of war field (src/tugfield.js): the title card, the rope since Sunday, the closing shot
 // and the end card, plus the helpers of the two-minute video. Every mark is data; the field is on screen in every shot.
 import { D, N, V, box, pt } from './daily.js';
-import { W, H, C, F, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, BAND, SUB, NOTRUTH, head, say, mono, fit, plate, sides } from './fieldkit.js';
+import { W, H, C, LOOK, F, balance, seg, easeOut, easeInOut, clamp, lerp, fmt, fade, BAND, SUB, NOTRUTH, head, say, mono, fit, plate, sides } from './fieldkit.js';
 import { fieldEnd } from './fieldend.js';
 export * from './fieldkit.js';
 export { D, N, V, box, pt };
@@ -9,6 +9,7 @@ export { D, N, V, box, pt };
 // The title card, finished on frame one: the whole field, the day's mark and its question.
 export const title = (extra = () => {}) => ({ draw(g, s) {
   F.draw(g, { a: { ...NOTRUTH, links: 1.6 }, boost: 1.4 }); sides(g); extra(g, s);
+  if (LOOK.on) { const { size, rows } = balance(g, N.title, 112, 1560); rows.forEach((r, i) => head(g, r, 960, rows.length > 1 ? 780 + i * size : 826, size)); mono(g, `P vs NP daily  ·  ${N.day}`, 960, 984, { size: 32, color: C.accent }); return; }
   const T = N.title.toUpperCase();
   head(g, T, 960, 806, fit(g, T, 140, 1660)); mono(g, `P VS NP DAILY  ·  ${N.day.toUpperCase()}`, 960, 908, { size: 36, color: C.amber, spacing: 3 });
 } });

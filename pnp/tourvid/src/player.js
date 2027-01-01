@@ -11,7 +11,7 @@
 //     lt/lp   : seconds / progress into the whole narration line
 //     T       : absolute video time (use for beat-synced pulses)
 // Shots must be pure functions of time (no state carried between frames).
-import { W, H, FPS, C, FONT, GLOW } from './tokens.js';
+import { W, H, FPS, C, FONT, GLOW, applyLook } from './tokens.js';
 import { G } from './g.js';
 import { clamp, seg, easeOut, rng } from './ease.js';
 
@@ -31,6 +31,7 @@ export async function createPlayer(canvas, { captions = true, only = null } = {}
   for (const f of [`400 40px ${FONT.mono}`, `700 40px ${FONT.mono}`, `700 40px ${FONT.title}`, `400 40px ${FONT.sans}`, `700 40px ${FONT.sans}`]) await document.fonts.load(f);
   OV = await fetch(`../${V}/overlays.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null, () => null);
   if (OV) { CAPTION.size = 38; CAPTION.maxW = 900; LAST_ROW = 880; }
+  if (OV && OV.look) { applyLook(OV.look); await document.fonts.load(`700 40px ${FONT.title}`); }   // before any scene loads
   let endCard = null;
   try { endCard = (await import(`../${V}/scenes/end.js?v=${Date.now()}`)).default; } catch (e) { console.error('end card load failed', e); }
   const HOLD = only ? 0 : (timing.hold || 0);

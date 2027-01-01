@@ -29,6 +29,7 @@ export const C = {
   green:   '#7fd6a0',
   grid:    'rgba(152,165,158,0.10)',
   gridHot: 'rgba(152,165,158,0.25)',
+  accent:  '#ffb547',   // words that carry no data (a kicker, an address); applyLook can change it
 };
 
 export const FONT = {
@@ -39,3 +40,13 @@ export const FONT = {
 
 // Glow strength (shadowBlur px): kept low, this look is printed rather than neon.
 export const GLOW = { s: 0, m: 4, l: 10 };
+
+// The look of Jan 1, 2027, for a video whose overlays.json has a "look": { display, accent }. A video without one keeps the look it was made with.
+//   display  "bricolage": Bricolage Grotesque for the title and the headlines, in sentence case ("P ≠ NP" takes its sign from Work Sans)
+//   accent   the colour of words that carry no data. "white" here, because amber marks things on the map.
+export const LOOK = { on: false };
+const ACCENT = { white: C.fg, amber: C.amber, neutral: C.muted };
+export function applyLook(look) {
+  if (look.display !== 'bricolage' || !ACCENT[look.accent]) throw new Error('look: display must be "bricolage", accent white, amber or neutral');
+  LOOK.on = true; FONT.title = '"Bricolage Grotesque", "Work Sans", sans-serif'; C.accent = ACCENT[look.accent];
+}

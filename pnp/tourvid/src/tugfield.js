@@ -117,6 +117,6 @@ export function rope(g, cam = HOME, { tau = null, alpha = 1, size = 1, x = null 
   const z = cam.z, sx = v => (v - cam.x) * z + W / 2, y = (ROPE.y - cam.y) * z + H / 2, kx = sx(x ?? knotX(tau)), hw = 86 * size, hh = 32 * size;
   g.line(sx(ROPE.x0), y, sx(ROPE.x1), y, { color: C.amber, width: 5 * size, glow: 0, alpha: 0.85 * alpha });
   g.with(c => { c.globalAlpha = alpha; c.fillStyle = C.bg; c.strokeStyle = C.amber; c.lineWidth = 4 * size; c.beginPath(); c.roundRect(kx - hw, y - hh, hw * 2, hh * 2, hh); c.fill(); c.stroke(); });
-  g.text('P ?= NP', kx, y + 3 * size, { size: 44 * size, font: 'title', weight: 700, color: C.fg, alpha });
+  g.text('P ?= NP', kx, y + 3 * size, { size: Math.min(44, 44 * 146 / g.measure('P ?= NP', { size: 44, font: 'title', weight: 700 })) * size, font: 'title', weight: 700, color: C.fg, alpha });
   return [kx, y];
 }

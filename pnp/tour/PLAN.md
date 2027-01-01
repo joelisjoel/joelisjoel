@@ -287,6 +287,15 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
 
 ## Log (newest first)
 
+- **Dec 31, 11:30pm PT (iteration 43).** OpenGoat's record, log and talk haven't moved since 11:11am, so no refresh. Outside news looked up again at 11:22pm: no expert check of the December circuit papers (F0.23), so "claimed" stays.
+  Done: a new look for our videos, first on Jan 12's daily, "What does a finished answer look like?" (`tourvid/d0112`, same words and length). Bricolage Grotesque for the title and headlines, in sentence case, and a white
+  kicker and address, so blue, red and amber only ever mark things on the map. The title card shows the map sharp, with the title whole on two lines under it. Headlines and charts now end above y 810, so the captions have
+  the bottom quarter to themselves. The look is a switch: `"look"` in a video's `overlays.json` (`applyLook` in `src/tokens.js`; `_gen/daily.py` writes it from Jan 12 on). A video without it draws exactly as before:
+  fifteen frames of v2, v5 and d0110 came out the same, byte for byte. **For a new daily:** headlines in sentence case, 66 px at y 744 to 766, nothing but captions and credits below y 810 after the title card. Two lines say more
+  than before: "Best published limit for a puzzle in NP" and "A proof this way must pass every power". Its mix needs `DUCK_RATIO=1.85 MEQ=-3.5`.
+  Also ready: the tug of war's new cut is scripted and tried on top of Friday's page (four files, 8.54 MB smaller, every note dated Jan 1).
+  Next: Friday's daily just after midnight; then the plus game's and the video links' pull requests, the tug of war's new cut, and the smaller copies with chapter 0's new cut. Saturday: Jan 2's daily, then chapter 2's new cut.
+  Later: the new look on Jan 13's daily, when its date changes. Blocked: nothing.
 - **Dec 31, 6pm PT (iteration 42).** OpenGoat's record and public log haven't moved since 11:11am, so no refresh. Done: chapter 2's new cut, "Why most experts say not equal" (`tourvid/v2`, 2:19.5, 6.61 MB from
   10.94; sha256 `2e49c534d71b…`; the video checker: 0 fails, 5 pronunciation notes; the voice runs 84% of the time). What changed: the ladder is counted again over 10,830 statements, every match read by eye
   (F10.27, `pipeline/rungs_read.py`, `tour/rungs_off_1212.json`); "one road to a proof" instead of "a proof has to"; "best published, for a problem in NP" instead of "best proven"; the claims of November (F0.25)

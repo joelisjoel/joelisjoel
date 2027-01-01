@@ -1,8 +1,8 @@
 // Drawing helpers for videos staged on the tug of war field (src/tugfield.js): the dailies (fielddaily.js) and the tour chapters.
-import { W, H, C } from './tokens.js';
+import { W, H, C, LOOK } from './tokens.js';
 import { seg, easeOut, easeInOut, clamp, lerp } from './ease.js';
 import * as F from './tugfield.js';
-export { W, H, C, F, seg, easeOut, easeInOut, clamp, lerp };
+export { W, H, C, LOOK, F, seg, easeOut, easeInOut, clamp, lerp };
 export const fmt = n => Math.round(n).toLocaleString('en-US');
 export const fade = (t, a, b = a + 0.4) => easeOut(seg(t, a, b));
 export const BAND = 770, SUB = 846, CUT = 710, NOTRUTH = { truth: 0 };   // as in v9/scenes/lib.js: one line of words under the field, its small label, and where a zoomed field ends
@@ -10,6 +10,9 @@ export const head = (g, s, x, y, size, o = {}) => g.text(s, x, y, { size, font: 
 export const say = (g, s, x, y, o = {}) => g.text(s, x, y, { size: 32, font: 'sans', color: C.fg, ...o });
 export const mono = (g, s, x, y, o = {}) => g.text(s, x, y, { size: 28, font: 'mono', weight: 700, color: C.muted, ...o });
 export const fit = (g, s, size, w) => Math.min(size, size * w / g.measure(s, { size, font: 'title', weight: 700 }));   // the largest size up to `size` that keeps s within w
+// A title on one line or two balanced ones, at the largest size from `max` down that fits w (the look of Jan 1, 2027).
+export function balance(g, s, max, w) { const wd = (t, z) => g.measure(t, { size: z, font: 'title', weight: 700 }), W1 = s.split(' '); if (wd(s, max) <= w) return { size: max, rows: [s] };
+  let best = [s], m = Infinity; for (let i = 1; i < W1.length; i++) { const r = [W1.slice(0, i).join(' '), W1.slice(i).join(' ')], q = Math.max(...r.map(t => wd(t, max))); if (q < m) { m = q; best = r; } } return { size: Math.min(max, max * w / m), rows: best }; }
 export const plate = (g, x, y, w, h, { a = 1, edge = null, fill = 'rgba(9,12,11,0.92)' } = {}) => { if (a > 0) g.with(c => { c.globalAlpha = a; c.fillStyle = fill; c.fillRect(x, y, w, h); if (edge) { c.fillStyle = edge; c.fillRect(x, y, 6, h); } }); };
 export const floor = (g, a = 1) => plate(g, 0, CUT, W, H - CUT, { fill: C.bg, a });   // under a zoomed field
 export const top = (g, a = 1) => plate(g, 0, 0, W, 100, { fill: C.bg, a });   // over a zoomed field, so its marks don't run behind the corner stamp

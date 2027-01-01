@@ -118,7 +118,7 @@ it.
   [Quanta](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/);
   [OpenAI's preprint, Oct 25](https://files.mathhelm.org/files/733/The-Exponential-Time-Hypothesis-is-False-October-25-2026.pdf);
   [arXiv 2611.02650](https://arxiv.org/pdf/2611.02650); [arXiv 2612.03668](https://arxiv.org/pdf/2612.03668)
-- F0.23 **A new circuit bound, claimed in the last days of December 2026** (looked up Dec 30). Two papers, both made with AI. JetBrains Research, "AI Complexity Notes", about Dec 25: NSUBEXP ⊄ NC1.
+- F0.23 **A new circuit bound, claimed in the last days of December 2026** (looked up Dec 30; again Dec 31, 11:22pm PT: still no expert check). Two papers, both made with AI. JetBrains Research, "AI Complexity Notes", about Dec 25: NSUBEXP ⊄ NC1.
   Shiva Kintali, Dec 26: NEXP ⊄ TC0 and NSUBEXP ⊄ NC1, both nonuniform; the paper's own note says it "is verified using AI tools". Lean versions followed on Dec 27, by Yan Ru Pei.
   I found no expert who says they have checked either. If right, it passes Williams' 2011 bound, NEXP ⊄ ACC0 (F2.24), and takes the rung F2.25 calls open. It says nothing about NP itself. [search]
   Scott Aaronson, Dec 26: "Yet another astounding advance in this age of wonders", and "more like a further advance in Ryan Williams' lower bounds via algorithms program". [read, comment 118]
