@@ -329,6 +329,15 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
   - **Saturday's pull request is open as a draft, site 163:** chapter 0 "Is anyone winning?", chapter 2's new cut, a written map beside the tug of war page (made from `pages/tug_v2.sources.md` by `site_tug.py`), and
     the field now fits phones 320 wide. The old width check compared the page with a width that had grown with it: measure against `document.documentElement.clientWidth` instead.
   - **On Saturday, before the merge:** look for outside checks of the December circuit papers (F0.23, F0.25), merge main in, re-check, then send the two file hashes on.
+- Fri Jan 1, 11:52am PT, iteration 45. **The rope's page now tells two kinds of result apart** (built and tested here, not on the site yet).
+  - **Record:** log read to 10:45am PT. Since the pause: Equal 284, Not equal 57, Truth 33. 152 of Equal's are answers written before the pause and accepted only today (F9.18). Never report the day's count without that.
+  - **Done, `pages/tug_v2.html`:** bright dots passed the Lean checker, darker ones are accepted answers; a key above the rope; "Two ways to count" (Equal has more checker results, Not equal more accepted answers);
+    the field's dots are to scale (area for strength, and for service in the end zones), which closes that note for this page; a tap on Play before the field has loaded now waits and plays (it was ignored).
+    `build_tug_live.py` writes the answers by side (`eqa`, `nea`); `late_answers.py` counts a day's backlog; `settled_log.py` no longer files accepted answers under "other" checks.
+  - **Next, in this order:** (1) site 163 on Saturday; (2) then one pull request for this page, off the new main: rerun `settled_log.py`, `late_answers.py` for Jan 1 (the "152" sentence is typed by hand in the header) and
+    `build_tug_live.py --looked`, then `site_tug.py` with `walk.json`. `daily_rope.sh` alone isn't enough that once, because the page changes too, and the new page needs the new live.json.
+  - **The next daily, "The agents are back. What did they prove first?",** gains its best moment from this: the first morning looks like a surge for Equal, and then you see that half of it is old answers being signed off.
+  - **Blocked:** nothing. Dailies wait for the new picture to be seen.
 - Fri Jan 1, 7:20am PT: chapter 2's file changed before it went live (`15d349c4c64e`): its scene at 2:00 had quote marks around two of Aaronson's words that aren't side by side.
   **Rule from it:** words in quote marks on screen are one unbroken piece of the source, or have an ellipsis, and go in `QUOTED` in `tourvid/_gen/sources.py`. Check every scene for “ before a render.
 - **Dec 31, 11:30pm PT (iteration 43).** OpenGoat's record, log and talk haven't moved since 11:11am, so no refresh. Outside news looked up again at 11:22pm: no expert check of the December circuit papers (F0.23), so "claimed" stays.

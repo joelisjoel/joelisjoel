@@ -15,7 +15,11 @@ R = list(csv.DictReader(open(log))); M = json.load(open(log.replace('.csv', '.js
 if len({r['task'] for r in R}) != len(R): sys.exit('STOP: a task is listed twice')
 T = [(int(r['at']), r['side'], r['how']) for r in R if r['side'] in K]
 if any(not first <= t <= last for t, _, _ in T): sys.exit('STOP: a task settled outside the hours we read')
-def count(a, b, end=False): c = collections.Counter(s for t, s, _ in T if a <= t < b or end and t == b); return {k: c[k] for k in K}
+def count(a, b, end=False):   # settled by each side, and how many of those are accepted answers (the rest passed the Lean checker)
+    c, q = collections.Counter(), collections.Counter()
+    for t, s, x in T:
+        if a <= t < b or end and t == b: c[s] += 1; q[s] += x == 'answer'
+    return {**{k: c[k] for k in K}, 'eqa': q['eq'], 'nea': q['ne']}
 def cuts(step):   # clock times every `step` hours, Pacific, from the first moment to the last
     d = datetime.fromtimestamp(first, PT); x = [first]
     while True:
@@ -34,13 +38,14 @@ step = next(s for s in (1, 2, 3, 6, 12, 24) if len(cuts(s)) <= 49 or s == 24); b
 mid, d = [first], datetime.fromtimestamp(first, PT)
 while (d := (d + timedelta(days=1)).replace(hour=0)).timestamp() < last: mid.append(int(d.timestamp()))
 days = spans(mid + [last]); total = count(first, last, True)
-for k in K:
+for k in (*K, 'eqa', 'nea'):
     if not total[k] == sum(b[k] for b in bars) == sum(x[k] for x in days): sys.exit(f'STOP: {k}: the bars or the days do not add up to the total')
 name = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d')
 shown = json.load(open(out))['last'] if os.path.exists(out) else 0   # how far the published rope already went
 jumps = [f"{name(q['from'])} {k}: {q[k]:,} after {p[k]:,}" for p, q in zip(days, days[1:]) for k in ('eq', 'ne') if q['to'] > shown and q[k] > 5 * max(p[k], 1)]
 if jumps and not looked: sys.exit('STOP: more than 5 times the day before: ' + '; '.join(jumps))
 h = collections.Counter(x for _, s, x in T if s != 'truth')
+if total['eqa'] + total['nea'] != h['answer']: sys.exit('STOP: the answers by side do not add up')
 L = {'first': first, 'last': last, 'step': step, 'settled': total, 'how': {x: h[x] for x in HOW}, 'bars': bars, 'days': days}
 def numbers(x, at='live'):
     if isinstance(x, dict): [numbers(v, f'{at}.{k}') for k, v in x.items()]
@@ -50,5 +55,6 @@ numbers(L); json.dump(L, open(out, 'w'), separators=(',', ':'))
 pt = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d, %-I:%M%p PT')
 print(f"log read: {pt(first)} to {pt(last)}; {len(bars)} bars of {step} hour{'s' if step > 1 else ''}\nsettled: Equal {total['eq']:,}, Not equal {total['ne']:,}, Truth {total['truth']:,}; {len(R) - len(T):,} on none of the three, left out")
 print('the two sides, how: ' + ', '.join(f"{L['how'][x]:,} {w}" for x, w in zip(HOW, ('proofs', 'refutations', 'accepted answers'))))
+print(f"passed the checker: Equal {total['eq'] - total['eqa']:,}, Not equal {total['ne'] - total['nea']:,}; accepted answers: Equal {total['eqa']:,}, Not equal {total['nea']:,}")
 print('days: ' + '; '.join(f"{name(x['from'])} {x['eq']:,} / {x['ne']:,}" for x in days))
 print('OK: bars and days add up to the totals; no task twice; no empty hour' + (f' but the {sum(PAUSE[0] <= h < PAUSE[1] for h in none)} of the pause and {sum(h >= PAUSE[1] for h in none)} quiet ones the log covers' if none else '') + '; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else "no new day over 5 times the day before" if len(days) > 1 else 'one day only, so no day before to compare'))

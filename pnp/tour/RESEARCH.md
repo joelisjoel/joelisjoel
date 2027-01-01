@@ -774,6 +774,14 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   **What the new work is about** (we read the plain text of 122 of the first 164): mostly resolution, the classic proof method behind SAT solvers. On Equal's side, the solvers' own tools:
   unit propagation, learned clauses, removing a variable (Davis and Putnam), puzzles with two literals a clause. On Not equal's side, how long such proofs must be: a set of m clauses with
   none to spare needs at least 2m - 1 lines (`24f044961fae`), and the pigeonhole puzzles. Textbook groundwork on both sides, not news about the question itself.
+- **F9.18** What Equal's first morning back is made of, and why the kind of result matters (read Jan 1, 2027, 11:20am to 11:52am PT; log to entry 3766309, 10:45am PT). [data, read]
+  Since the pause: Equal 284, Not equal 57, Truth 33. **152 of Equal's 284 are answers written before the pause** (the accepted finding on each task's own page is dated Dec 28, 7:51am, to Dec 29,
+  before 3am PT) and accepted only on Jan 1, most of them between 7am and 8am. Nearly all come from one list: 16 subjects (hafnians mod 4, 1-in-3 puzzles, matrix rigidity ...) crossed with the same 10
+  instructions, in one fixed wording ("For ... on ...: ...; provide exact verified numbers and explicit witness structures."), filed on Dec 28 under 14 questions; the dozen or so we read are about other things. They ask for small computed tables.
+  None of 400 tasks drawn at random from Dec 27 to 29 (200 a side) has that wording, so it's one batch, not how the busy days were made. Recount for any day: `pipeline/late_answers.py`.
+  **Which side has more depends on what you count.** Since Dec 27, results that passed the Lean checker: Equal 4,286, Not equal 3,347 (Equal 56%). Accepted answers: Equal 3,190, Not equal 3,435
+  (Not equal 52%). Before the pause it was the same way round (55.8% and 53.1%). All of them together: 7,476 and 6,782. The log's "author" and "recheck" marks are on checker results only; an
+  accepted answer has none. None of the 374 results since the pause is in the new picture or on the Dec 12 field.
 - F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
   map wasn't checked against the task pages, so both are probably too high, for the same reason (F9.11). [data, not recounted]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC

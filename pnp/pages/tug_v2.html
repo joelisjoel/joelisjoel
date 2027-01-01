@@ -34,8 +34,26 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .live canvas{position:absolute;inset:0;width:100%;height:100%}
 .cap{padding-block:10px 0;color:var(--muted);font-size:14px}
 .cap p{margin:0;max-width:78ch}
-.say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
 .say h2{font-size:24px;margin-bottom:6px}
+.two{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--fg)}
+.band .two{margin:14px 0 0;font-size:14px;line-height:1.5}
+.two[hidden]{display:none}
+.two span{display:inline-flex;align-items:center;gap:5px}
+.two span i:last-of-type{margin-right:3px}
+.two i{width:10px;height:10px;border-radius:50%}
+.two .eq,.ways .eq{background:var(--eq)}
+.two .neq,.ways .neq{background:var(--neq)}
+.two .eqa,.ways .eqa{background:#2a66a8}
+.two .neqa,.ways .neqa{background:#a63c41}
+.ways{margin:12px 0 0;max-width:560px}
+.ways dt{font-size:14px;color:var(--muted)}
+.ways dd{margin:3px 0 12px}
+.ways .bar{position:relative;display:flex;gap:2px;height:12px}
+.ways .bar::after{content:"";position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--fg)}
+.ways .nums{display:flex;justify-content:space-between;font:600 14px/1.5 var(--mono)}
+.ways .nums b:first-child{color:var(--eq)}
+.ways .nums b:last-child{color:var(--neq)}
 .say p{margin:0;max-width:62ch}
 .say a,.then a{color:var(--amber);text-underline-offset:3px}
 .then{border-top:1px solid var(--rule);padding-bottom:12px}
@@ -70,6 +88,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
 .tops h3{margin:0 0 8px;font:800 20px/1.1 var(--disp)}
 .replay{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:12px;padding-bottom:0}
 .replay button{min-height:44px;padding:0 16px;border:1px solid var(--amber);border-radius:22px;background:transparent;color:var(--fg);font:600 15px system-ui,sans-serif;cursor:pointer}
+.replay button:disabled{opacity:.6;cursor:progress}
 .replay button:hover{background:rgba(255,181,71,.12)}
 .replay button:focus-visible,.replay input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .replay input[type=range]{flex:1 1 240px;height:44px;accent-color:var(--amber);background:transparent}
@@ -129,7 +148,8 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <p class="find" id="find">Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. The rope leans toward whichever has settled more tasks.</p>
   <p class="find"><a class="go" href="#view=cook-1971">Take the tour: 55 years of P vs NP in eight stops ›</a></p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a>'s public log<span id="asof"></span></p>
-  <p class="fix"><b>Moving again.</b> OpenGoat paused on Dec 29 and its agents have been settling tasks again since early on Jan 1, far fewer than before so far. The break in the time line marks the pause.</p>
+  <p class="fix"><b>Moving again.</b> OpenGoat's agents paused on Dec 29 and have been settling tasks again since early on Jan 1, far fewer than before so far. 152 of Equal's results that day are answers written before the pause.</p>
+  <p class="two" id="two" hidden><span>Each dot is a settled task:</span><span><i class="eq"></i><i class="neq"></i>passed the Lean checker</span><span><i class="eqa"></i><i class="neqa"></i>an answer OpenGoat accepted</span></p>
 </header>
 <div class="live" id="live"><canvas id="lv" role="img" aria-label="A rope between Equal and Not equal"></canvas></div>
 <div class="band cap"><p id="lcap"><noscript>The rope and the field are drawn by a script, so they need JavaScript.</noscript></p></div>
@@ -137,6 +157,11 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <div>
     <h2>What "settled" means</h2>
     <p>OpenGoat calls a task settled once it "has its result": a proof, a refutation or an answer. <span id="smp"></span></p>
+  </div>
+  <div id="ways" hidden>
+    <h2>Two ways to count</h2>
+    <p id="wsay"></p>
+    <dl class="ways"></dl>
   </div>
   <div>
     <h2>What it doesn't mean</h2>
@@ -182,7 +207,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
     <ul>
       <li><b>Nearer the middle:</b> on the field, a lemma with more proved work under it and more reach (below). In an end zone, a result that does more for the open ones.</li>
       <li><b>Up and down:</b> its place in OpenGoat's record, first at the top.</li>
-      <li><b>Bigger and brighter:</b> stronger, by the score below. The sizes aren't to scale: twice the area isn't twice the strength.</li>
+      <li><b>Bigger and brighter:</b> stronger, by the score below. Twice the area is twice the strength. In an end zone, size is how much a result does for the open ones, on a smaller scale.</li>
       <li><b>Thin lines:</b> from an open lemma to the ones it rests on, brighter for a stronger lemma.</li>
       <li><b>On the tour:</b> the claims a stop is about keep their light, the smallest drawn larger, and the rest dim.</li>
       <li><b>Up close:</b> tap a dot and the claims it rests on spread out below it, row by row from the left, in the order they were filed. The one it serves sits above. There, place means nothing else. White is open, a white square is refuted, and gray closed without a result.</li>
@@ -335,7 +360,7 @@ function stepDay() {
   if (head >= H_END) stop('Play again'); else timer = setTimeout(stepDay, 1200);
 }
 playBtn.addEventListener('click', async () => {
-  if (!D) return;
+  if (!D) { playBtn.disabled = true; playBtn.textContent = 'Loading the field…'; const ok = await start(); playBtn.disabled = false; if (!ok) { playBtn.textContent = 'Replay unavailable'; return; } }   // a tap that came before the field did
   if (playing) { stop('Play'); return; }
   go({ view: 'whole' });
   try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; clock.textContent = e.message; return; }
@@ -344,7 +369,7 @@ playBtn.addEventListener('click', async () => {
   if (still.matches) { showAt(head, 0); timer = setTimeout(stepDay, 1200); } else timer = requestAnimationFrame(tick);
 });
 scrub.addEventListener('input', async () => {
-  if (!D) return;
+  if (!D && !(await start())) return;
   if (playing) stop('Play');
   if (VIEW.name !== 'whole') go({ view: 'whole' });
   if (!HI) { const want = +scrub.value / +scrub.max; try { await loadHist(); } catch (e) { playBtn.textContent = 'Replay unavailable'; return; } scrub.value = Math.round(want * H_END / 60) * 60; playBtn.textContent = 'Play'; }
@@ -440,6 +465,8 @@ function draw() {
 function hits() {
   grid = new Map(); for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.cat === 'unborn') continue; const key = `${Math.floor(u.x / 12)},${Math.floor(u.y / 12)}`; (grid.get(key) || grid.set(key, []).get(key)).push(i); }
 }
+// A dot's area is in step with its strength on the field, and with its service in an end zone. 0.5 px is the floor, for a strength of 0 in the replay.
+const size = (u) => Math.max(0.5, (u.cat === 'field' ? 4.7 : 2.8) * Math.sqrt(u.v));
 // al: the light the view leaves it; g: how much its radius has grown with the zoom; k: the zoom, which the stands' rows follow exactly
 function dot(u, al, g, k) {
   const c = COL[u.s];
@@ -448,16 +475,16 @@ function dot(u, al, g, k) {
   else if (u.cat === 'withdrawn') sq('#98a59e', 0.4);
   else if (u.cat === 'stands') sq(c, 0.75);
   else if (u.cat === 'refuted') sq('#ffffff', 0.95);
-  else if (u.cat === 'endzone') { const q = Math.min(1, u.v / 0.6); ctx.globalAlpha = (0.25 + 0.6 * q) * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, (0.9 + 1.2 * q) * g, 0, 7); ctx.fill(); }
+  else if (u.cat === 'endzone') { const q = Math.min(1, u.v / 0.6); ctx.globalAlpha = (0.25 + 0.6 * q) * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, size(u) * g, 0, 7); ctx.fill(); }
   else if (u.cat === 'parked') { ctx.globalAlpha = 0.45 * al; ctx.strokeStyle = c; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(u.x, u.y, 2 * g, 0, 7); ctx.stroke(); }
   else { const h = u.v; if (h > 0.35) { ctx.globalAlpha = (0.12 + 0.25 * h) * al * al; ctx.fillStyle = c; ctx.beginPath(); ctx.arc(u.x, u.y, (4 + 9 * h) * g, 0, 7); ctx.fill(); }
-    ctx.globalAlpha = (0.55 + 0.45 * h) * al; ctx.fillStyle = h > 0.5 ? '#ffffff' : c; ctx.beginPath(); ctx.arc(u.x, u.y, (1.4 + 3.6 * h) * g, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = (0.55 + 0.45 * h) * al; ctx.fillStyle = h > 0.5 ? '#ffffff' : c; ctx.beginPath(); ctx.arc(u.x, u.y, size(u) * g, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
 }
 // a claim a tour stop is about: its own mark once more, never smaller than `least` px in radius, so one alone can be seen
 function spot(u, t, g, k, least) {
   ctx.globalAlpha = t; ctx.fillStyle = u.cat === 'refuted' || u.cat === 'field' && u.v > 0.5 ? '#ffffff' : u.cat === 'withdrawn' ? '#98a59e' : COL[u.s];
-  if (LIVE.has(u.cat)) { const rad = u.cat === 'field' ? 1.4 + 3.6 * u.v : 0.9 + 1.2 * Math.min(1, u.v / 0.6); ctx.beginPath(); ctx.arc(u.x, u.y, Math.max(least, rad * g), 0, 7); ctx.fill(); }
+  if (LIVE.has(u.cat)) { ctx.beginPath(); ctx.arc(u.x, u.y, Math.max(least, size(u) * g), 0, 7); ctx.fill(); }
   else { const z = Math.max(least * 1.5, u.q * k * 0.72); ctx.fillRect(u.x - z / 2, u.y - z / 2, z, z); }
   ctx.globalAlpha = 1;
 }
@@ -639,13 +666,19 @@ const pt = (s, o) => new Date(s * 1000).toLocaleString('en-US', { timeZone: 'Ame
 const hm = (s) => pt(s, { hour: 'numeric', minute: '2-digit' }).replace(/\s/g, '').toLowerCase();
 const longDay = (s) => pt(s, { month: 'long', day: 'numeric' });
 const dayName = (s) => pt(s, { weekday: 'short', month: 'short', day: 'numeric' });
+const ANS = { eq: '#2a66a8', ne: '#a63c41' };   // an accepted answer: the side's color, darker
 const BACK = 1798790400;   // midnight on Jan 1, Pacific: nothing settled from Dec 29, 2:51am until after this
 fetch('live.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((d) => {
   L = d; const E = d.settled.eq, N = d.settled.ne, one = (a, b) => longDay(a) === longDay(b);
   $('#find').innerHTML = `Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. Since ${esc(longDay(d.first))}, <b class="eq">Equal</b> has settled ${n(E)} tasks and <b class="neq">Not equal</b> ${n(N)}. ${Math.abs(N - E) / (N + E || 1) < 0.02 ? 'That is almost level, so the knot sits close to the middle.' : 'The rope leans toward the side that has settled more.'}`;
   $('#asof').textContent = `, ${dayName(d.first)}, ${hm(d.first)} to ${one(d.first, d.last) ? '' : `${dayName(d.last)}, `}${hm(d.last)} PT`;
-  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}${quiet(d) ? ` The dashed break leaves out OpenGoat's pause, ${quiet(d).words}, when nothing settled.` : ''}`;
+  $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. In each block the results that passed the checker sit nearest the middle and the accepted answers outside them. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}${quiet(d) ? ` The dashed break leaves out OpenGoat's pause, ${quiet(d).words}, when nothing settled.` : ''}`;
   $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.${d.last > BACK ? " Since Jan 1 OpenGoat's log marks most proofs “author” and some “recheck.” We read that as the author's own run of the checker, and a repeat run." : ''}`;
+  // the same tasks counted two ways: what the checker passed, and what OpenGoat accepted
+  const ea = d.settled.eqa, na = d.settled.nea, ways = [['Passed the Lean checker', E - ea, N - na, 'eq', 'neq'], ['Answers OpenGoat accepted', ea, na, 'eqa', 'neqa']], share = (x, y) => Math.round(100 * Math.max(x, y) / (x + y || 1)), who = (x, y) => share(x, y) < 51 ? 'the sides are level' : `${x > y ? 'Equal' : 'Not equal'} has ${share(x, y)}%`, flip = (E - ea > N - na) !== (ea > na);
+  $('#wsay').textContent = `${flip ? 'Which side has more depends on what you count. ' : ''}Of the results that passed the checker, ${who(ways[0][1], ways[0][2])}. Of the accepted answers, ${who(ea, na)}.`;
+  $('.ways').innerHTML = ways.map(([t, x, y, a, b]) => `<dt>${t}</dt><dd><div class="bar" aria-hidden="true"><span class="${a}" style="flex:${x} 0 0"></span><span class="${b}" style="flex:${y} 0 0"></span></div><div class="nums"><b>Equal ${n(x)}</b><b>Not equal ${n(y)}</b></div></dd>`).join('');
+  $('#ways').hidden = $('#two').hidden = false;
   $('#tru').textContent = `Truth, the program that re-checks known results for both sides, settled ${n(d.settled.truth)} and pulls for neither.`;
   lv.setAttribute('aria-label', `A rope between Equal, with ${n(E)} tasks settled, and Not equal, with ${n(N)}. The knot sits ${Math.abs(N - E) / (N + E) < 0.02 ? 'almost at the middle' : `toward ${E > N ? 'Equal' : 'Not equal'}`}. Below it, one dot per settled task, by time.`);
   new ResizeObserver(() => rope()).observe(liveBox);
@@ -687,9 +720,10 @@ function rope() {
   const key = `${W} ${H} ${dpr}`; if (dots.key !== key) { dots.key = key; dots.width = lv.width; dots.height = lv.height; const g = dots.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); pile(g); }   // drawn once per size: there can be tens of thousands
   c.drawImage(dots, 0, 0, W, H);
   function pile(c) { L.bars.forEach((b, i) => { const top = Y(b.to), h = Y(b.from) - top;
-    for (const [v, s, col] of [[b.eq, -1, '#4da3ff'], [b.ne, 1, '#ff5f64']]) { if (!v) continue;
+    for (const [v, a, s, col, dim] of [[b.eq, b.eqa, -1, '#4da3ff', ANS.eq], [b.ne, b.nea, 1, '#ff5f64', ANS.ne]]) { if (!v) continue;
       const rows = Math.max(1, Math.round(h / sp)), dy = h / rows, dx = room / dy; c.fillStyle = col; c.beginPath();
-      for (let k = 0; k < v; k++) { const x = mid + s * (gap + (Math.floor(k / rows) + 0.5) * dx), y = top + (k % rows + 0.5) * dy;
+      for (let k = 0; k < v; k++) { if (k === v - a) { c.fill(); c.fillStyle = dim; c.beginPath(); }   // nearest the time line: results that passed the checker; outside them: accepted answers
+        const x = mid + s * (gap + (Math.floor(k / rows) + 0.5) * dx), y = top + (k % rows + 0.5) * dy;
         if (sp < 3) c.rect(x - dx * 0.36, y - dy * 0.36, dx * 0.72, dy * 0.72); else { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } }
       c.fill(); } }); }
   // the time line between the two sides: days, and the hours where they fit
