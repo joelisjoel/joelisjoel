@@ -62,7 +62,7 @@ by hand.
   - F9.13 (see dossier): The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks and checks are paused while we rebuild, and nothing is lost." The l…
 - **2:08** `e1` Explore every claim yourself, and watch the series to see how each side could win.
 
-## What each mark means
+## What each mark shows
 
 - The field, in every shot: the tug of war page's own (joelisjoel.org/projects/pnp/tug/), the record of Dec 12, drawn by the same rules (pages/tug_v2.sources.md): one mark = one claim; blue = Equal, red = Not equal; height = its place in the record; distance to the middle = our score; white center = strong; thin line = an open claim rests on the claim at the other end. Marks are drawn larger than on the page, for phones. Not drawn: Truth, which supports neither side.
 - Knot: each side's share of the pull on Dec 12 (0:00 to 0:45, 1:32, 1:52, 2:07). On the title card it is drawn larger; its middle is the true place.

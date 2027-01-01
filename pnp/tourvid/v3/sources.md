@@ -58,7 +58,7 @@ by hand.
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
 - **2:00** `g1` Explore every claim yourself, at joelisjoel.org/pnp. Next: overnight, or the long haul?
 
-## What each mark means
+## What each mark shows
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Corrected Dec 29: the cut before this one drew the field from OpenGoat's map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).
 - Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones: an end zone holds proofs whose service score is 0.12 or more).

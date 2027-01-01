@@ -43,7 +43,7 @@ by hand.
   - F1.7 (search): Asymmetry: P = NP needs one algorithm, proved correct and fast on every input. P ≠ NP needs a statement about every possible algorithm. Fortnow (2026): we have no way to handle general polynomial-time algorithms except by simulating them, and relativization sh… [Fortnow, June 10, 2026](https://blog.computationalcomplexity.org/2026/06/respect-p-v-np-problem.html)
 - **1:35** `f1` Explore every claim yourself, at joelisjoel.org/pnp. Next: why most experts say not equal.
 
-## What each mark means
+## What each mark shows
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.
 - Close-ups: the same field, 12 times larger, on the part of Equal's stands where the six claims about primes sit. Bright = the claims the shot is about; the amber frames name them. Nothing has been moved.

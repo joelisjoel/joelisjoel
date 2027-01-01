@@ -55,7 +55,7 @@ V['v0b'] = ('Is anyone winning?', [   # the Dec 30 re-cut: four fair counts over
   L('b1', 'Count the claims each side had filed by December 12th, and equal has more.', say='Count the claims each side had filed by December twelfth, and equal has more.'),  # F9.1: 13,224 and 12,332
   L('b2', 'Count the ones that came back with a result, and it\'s not equal.'),  # F10.10: end zone + stands, 9,423 and 10,479, shown to the nearest hundred (F9.14)
   L('b3', 'Count the tasks settled in the last days before the agents paused, and it\'s equal again.'),  # F9.13, the public log Dec 27 to 29: 7,192 and 6,725
-  L('b4', 'Or weigh the work still open by how promising we judge it. That\'s our knot, and it leans toward not equal.')]),  # F9.5, F9.11: 37.7 and 170.2
+  L('b4', 'Or weigh the work still open by how promising we judge it. That\'s our knot, and it leans toward not equal.')]),  # F9.14, F9.11: on screen, about 38 and 174 (37.9 and 174.1 in data/recheck_1212.json, with the 21 wrong marks put right); "115 to 32" is the Dec 29 test, worked out from that day's 37.7 and 170.2 and not worked out again since
  ('c2', 'What a count is', [
   L('c1', 'Four fair counts, and the bigger number changes sides every time. So what\'s in a count?'),
   L('c2', 'Take this stripe. Here, 1,679 of equal\'s claims ask one small question, over and over, about different little cases. And every case went in both ways: it\'s true, and it\'s not.', say='Take this stripe. Here, sixteen hundred and seventy-nine of equal\'s claims ask one small question, over and over, about different little cases. And every case went in both ways: it\'s true, and it\'s not.'),  # F10.10

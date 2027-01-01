@@ -64,7 +64,7 @@ by hand.
   - F5.14 (read): Peter Shor (2019): "I think nobody can see more than 30 years in the future." (same source)
 - **2:05** `f1` Explore every line yourself, at joelisjoel.org/pnp. Next: what would answer it?
 
-## What each mark means
+## What each mark shows
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md.
 - Bright marks: the claims on the line of attack named in the panel, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones). In play is counted plainly, not by zone: open, or a result with any open claim above it, near or far (F9.7). When the counts split in play from out of play, only the claims in play stay lit. Corrected Dec 29: the cut before this one counted by zone and said nothing open rests on the claims in the stands; each claim's status now comes from its own page (F9.11). The bright lines tie an open claim to what it rests on.

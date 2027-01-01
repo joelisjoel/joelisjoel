@@ -49,7 +49,7 @@ by hand.
   - F9.7 (data): Where each line of attack stands on Dec 12. In play, counted plainly = open, or a result with any open claim above it, near or far. **Corrected Dec 29, twice** (tour/AUDIT.md): first the page's zones were read as "nothing open rests on the rest", then claims w…
 - **1:39** `f1` Explore both sides at joelisjoel.org/pnp. Next: each side's best shot.
 
-## What each mark means
+## What each mark shows
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the cards it is dimmed.
 - The list (0:11 to 0:42): every string of zeros and ones, shortest first, worked out in the scene (F4.6). The amber frame moves down it one string at a time, as someone searching would; where it stands means nothing. A line through a string = ruled out, in a picture of the task. Nobody has ruled out the list.

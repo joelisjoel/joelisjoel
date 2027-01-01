@@ -180,7 +180,7 @@ for vid in sorted(cites):
                 out.append(f'  - {note + " (" + rest + ")" if note else rest}')
             if not ids and not rest: uncited.append(ln['id'])
         out.append('')
-    if MARKS.get(vid): out += ['## What each mark means', ''] + [f'- {m}' for m in MARKS[vid]] + ['']
+    if MARKS.get(vid): out += ['## What each mark shows', ''] + [f'- {m}' for m in MARKS[vid]] + ['']
     if ILLUS.get(vid):
         out += ['## Illustration', ''] + [f'- {mmss(a)}-{mmss(b)} {what}' for a, b, what in ILLUS[vid]] + ['']
     out += ['## Lines with no source note', '',

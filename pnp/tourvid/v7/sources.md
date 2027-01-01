@@ -56,7 +56,7 @@ by hand.
 - **1:48** `e1` So: easy to check. Easy to find? Nobody knows. If you want to see why, the tour has seven short chapters. Start with any of them.
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
 
-## What each mark means
+## What each mark shows
 
 - Shapes: the 48 states that touch each other, and their 3,107 counties, from the US Census Bureau (2017). Not drawn: Alaska and Hawaii (no shared state border) and the District of Columbia (not a state).
 - Fill: teal, sand, violet and, while four are allowed, pink. Which place gets which is the solver's answer; the colors themselves mean nothing.

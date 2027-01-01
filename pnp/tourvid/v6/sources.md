@@ -70,7 +70,7 @@ by hand.
 - **2:46** `f1` Until one is proved, and checked by machines and by people, P vs NP stays open.
 - **2:53** `f2` Explore every claim yourself at joelisjoel.org/pnp, and watch the rest of the series.
 
-## What each mark means
+## What each mark shows
 
 - Box or dot: one result. Hollow or outlined = not proved. Amber = claimed, and still being checked (VP ≠ VNP).
 - Arrow: a proved theorem. Prove the thing at its tail, and the thing at its head follows.

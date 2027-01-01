@@ -27,9 +27,9 @@ by hand.
   - F9.13 (see dossier): The pause, Dec 29. OpenGoat's own notice (https://data.pequalnp.com/head.json, `notice`, file made 2:59am PT): "The hub is in deep research on both causes, P vs NP and rare diseases. New tasks and checks are paused while we rebuild, and nothing is lost." The l…
   - the public log Dec 27 to 29: 7,192 and 6,725
 - **0:35** `b4` Or weigh the work still open by how promising we judge it. That's our knot, and it leans toward not equal.
-  - F9.5 (data): Pull on Dec 12: Equal 38, Not equal 170 (37.7 and 170.2), the sum of our strength score over each side's open claims. Effort and promise, not evidence for either answer. **Corrected Dec 29** from 168 and 265 (F9.11).
+  - F9.14 (data): The other half of F9.11, checked Dec 30. The Dec 29 correction looked up the claims the Dec 12 map called open or blocked, and took its word for the 19,110 it called proved. Those are now checked too, by the same dating rule (`pipeline/check_results.py`; the o…
   - F9.11 (data): What the Dec 12 map got wrong, found Dec 29. OpenGoat's map file of that day is stamped 19:36 UTC, but no claim on it was filed after 12:47 UTC and none was settled after 12:56, on either side: it shows the record at 12:56 UTC (4:56am PT). And it ran behind th…
-  - : 37.7 and 170.2
+  - : on screen, about 38 and 174 (37.9 and 174.1 in data/recheck_1212.json, with the 21 wrong marks put right); "115 to 32" is the Dec 29 test, worked out from that day's 37.7 and 170.2 and not worked out again since
 
 ## 0:42 What a count is
 
@@ -54,7 +54,7 @@ by hand.
   - F2.1 (see dossier): The table above. Gasarch calls the percentages approximate. In 2019 everyone chose Equal or Not equal; the survey form may explain the missing "other" answers.
 - **1:38** `e1` Explore every claim yourself, at joelisjoel.org/pnp. Next: is finding harder than checking?
 
-## What each mark means
+## What each mark shows
 
 - The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. From further back it is the same field at 64% of its size.
 - The title card: the knot sits at its true place (our pull score, F9.5). The line leads to the 1,679 claims in Equal's stands that ask one repeated question (F10.10).

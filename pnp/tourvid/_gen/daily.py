@@ -741,6 +741,6 @@ if __name__ == '__main__':
             for l in lines:
                 if l: out += [f'- **{mmss(at[l[0]])}** `{l[0]}` {l[1]}', f'  - {l[2]}']
             out.append('')
-        out += ['## What each mark means', ''] + [f'- {m}' for m in S['marks']] + ['']
+        out += ['## What each mark shows', ''] + [f'- {m}' for m in S['marks']] + ['']
         if S.get('made_up'): ends = {l['id']: l['start'] + l['dur'] for c in T['chapters'] for l in c['lines']}; out += ['## Illustration', ''] + [f'- {mmss(at[a])}-{mmss(ends[b])} {w}' for a, b, w in S['made_up']] + ['']
         open(f'{v}/sources.md', 'w', encoding='utf-8').write('\n'.join(out)); print(f'{v}/sources.md')

@@ -23,7 +23,8 @@ const worlds = (first) => (g, s) => {
 function second(g, s) {
   const t = s.lt, cam = F.camMix(NEAR, RED, easeInOut(seg(t, 0, 1.0))), u = BAR.natural.u; F.draw(g, { cam, lit: new Set(u), dim: 0.1, a: { ...NOTRUTH, links: 1.6 }, side: { '-1': 0.45 }, boost: 1.4 }); glow(g, u, cam, { r: 6 }); floor(g);
   card(g, 96, 'BARRIER 2, 1994', 'NATURAL PROOFS', fade(t, 0.3)); say(g, 'One whole style of proof would', 144, 376, { align: 'left', size: 38, alpha: fade(t, 0.8) }); say(g, 'also break strong encryption.', 144, 430, { align: 'left', size: 38, alpha: fade(t, 0.8) });
-  say(g, 'Claimed proofs “should evade” it', 144, 540, { align: 'left', size: 40, weight: 700, color: C.amber, alpha: fade(t, AT4) }); say(g, 'Scott Aaronson, Nov 24, 2026', 144, 596, { align: 'left', size: 32, color: C.muted, alpha: fade(t, AT4) });
+  say(g, 'On November’s claimed proofs:', 144, 498, { align: 'left', size: 32, color: C.muted, alpha: fade(t, AT4) });   // his words, unbroken (RESEARCH F0.14)
+  say(g, '“… should let these arguments evade', 144, 545, { align: 'left', size: 35, weight: 700, color: C.amber, alpha: fade(t, AT4) }); say(g, 'the infamous natural proofs barrier.”', 144, 589, { align: 'left', size: 35, weight: 700, color: C.amber, alpha: fade(t, AT4) }); say(g, 'Scott Aaronson, Nov 24, 2026', 144, 637, { align: 'left', size: 32, color: C.muted, alpha: fade(t, AT4) });
   head(g, fmt(BAR.natural.n), 960, BAND - 6, 118, { color: C.neq, alpha: fade(t, 0.8) }); say(g, 'claims on the map, at least, name this barrier', 960, SUB + 4, { color: C.muted, alpha: fade(t, 0.8) });
 }
 const AT4 = 3.6;
