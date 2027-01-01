@@ -39,123 +39,130 @@
    "lines": [
     {
      "id": "b1",
-     "text": "First, the long search. For half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one.",
+     "text": "First, for half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one.",
      "start": 19.5,
-     "speech": 8.597333333333333,
-     "dur": 9.0
+     "speech": 7.594666666666667,
+     "dur": 8.0
     },
     {
      "id": "b2",
-     "text": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P = NP, why would they?",
-     "start": 28.5,
-     "speech": 10.858666666666666,
-     "dur": 12.5
+     "text": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at the same line. If P = NP, why would they?",
+     "start": 27.5,
+     "speech": 10.154666666666667,
+     "dur": 11.5
     },
     {
      "id": "b3",
-     "text": "But look at this autumn. A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.",
-     "start": 41.0,
-     "speech": 11.178666666666667,
-     "dur": 12.5
+     "text": "But in late 2026, a claimed method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.",
+     "start": 39.0,
+     "speech": 11.562666666666667,
+     "dur": 12.0
     }
    ],
-   "dur": 34.0
+   "dur": 31.5
   },
   {
    "id": "c2",
    "title": "The ladder",
-   "start": 53.5,
+   "start": 51.0,
    "lines": [
     {
      "id": "c1",
-     "text": "But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.",
-     "start": 53.5,
-     "speech": 8.448,
-     "dur": 10.0
+     "text": "But sure is not proved. One road to a proof climbs a ladder of circuits, from weak ones to ordinary ones. These claims name each rung.",
+     "start": 51.0,
+     "speech": 8.234666666666667,
+     "dur": 9.0
     },
     {
      "id": "c2",
      "text": "The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.",
-     "start": 63.5,
+     "start": 60.0,
      "speech": 5.717333333333333,
      "dur": 6.5
     },
     {
      "id": "c3",
      "text": "In 2011, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.",
-     "start": 70.0,
+     "start": 66.5,
      "speech": 7.253333333333333,
      "dur": 8.0
     },
     {
+     "id": "c3b",
+     "text": "In December 2026, papers claimed the next two rungs. Same catch.",
+     "start": 74.5,
+     "speech": 5.12,
+     "dur": 6.0
+    },
+    {
      "id": "c4",
-     "text": "And the top rung? The best proven limit is about three gates for each input. A proof this way needs more than any polynomial.",
-     "start": 78.0,
-     "speech": 7.424,
-     "dur": 8.0
+     "text": "At the top, for a problem in NP, the best published limit is about three gates for each input. In November, OpenAI claimed one that grows faster. This road needs more than any polynomial.",
+     "start": 80.5,
+     "speech": 11.669333333333332,
+     "dur": 12.0
     }
    ],
-   "dur": 32.5
+   "dur": 41.5
   },
   {
    "id": "c3",
    "title": "The barriers",
-   "start": 86.0,
+   "start": 92.5,
    "lines": [
     {
      "id": "d1",
-     "text": "Why so stuck? Because there are barriers: theorems about proofs themselves. And they are on this map, too.",
-     "start": 86.0,
-     "speech": 5.76,
-     "dur": 6.5
+     "text": "Why so stuck? There are barriers: theorems about proofs themselves. And they are on this map, too.",
+     "start": 92.5,
+     "speech": 5.376,
+     "dur": 6.0
     },
     {
      "id": "d2",
      "text": "The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.",
-     "start": 92.5,
+     "start": 98.5,
      "speech": 11.626666666666667,
      "dur": 12.0
     },
     {
      "id": "d3",
-     "text": "OpenGoat's agents have proved that both worlds exist: the equal one in November, the other on December 8.",
-     "start": 104.5,
-     "speech": 6.997333333333334,
-     "dur": 8.5
+     "text": "Both worlds are on this map, and OpenGoat's agents checked each one by machine.",
+     "start": 110.5,
+     "speech": 4.8213333333333335,
+     "dur": 5.5
     },
     {
      "id": "d4",
      "text": "And the second barrier? Aaronson says November's algebra proofs should get around it.",
-     "start": 113.0,
+     "start": 116.0,
      "speech": 5.12,
      "dur": 5.5
     }
    ],
-   "dur": 32.5
+   "dur": 29.0
   },
   {
    "id": "c4",
    "title": "Where that leaves it",
-   "start": 118.5,
+   "start": 121.5,
    "lines": [
     {
      "id": "e1",
-     "text": "So there is strong evidence, no proof, and a map of where the climb is stuck.",
-     "start": 118.5,
-     "speech": 4.309333333333333,
-     "dur": 5.0
+     "text": "Strong evidence, no proof, and a map of where the climb is stuck.",
+     "start": 121.5,
+     "speech": 3.8613333333333335,
+     "dur": 4.5
     },
     {
      "id": "f1",
-     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: why take equal seriously?",
-     "start": 123.5,
-     "speech": 7.168,
+     "text": "Explore every claim at joelisjoel.org/pnp. Next: why take equal seriously?",
+     "start": 126.0,
+     "speech": 6.72,
      "dur": 7.5
     }
    ],
-   "dur": 12.5
+   "dur": 12.0
   }
  ],
- "total": 131.0,
+ "total": 133.5,
  "hold": 6.0
 }

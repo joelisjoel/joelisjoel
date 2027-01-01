@@ -39,19 +39,18 @@
    "lines": [
     {
      "id": "b1",
-     "text": "First, the long search. For half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one."
+     "text": "First, for half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one."
     },
     {
      "id": "b2",
-     "text": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P = NP, why would they?",
-     "say": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P equals NP, why would they?",
+     "text": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at the same line. If P = NP, why would they?",
+     "say": "Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at the same line. If P equals NP, why would they?",
      "hold": 1.0
     },
     {
      "id": "b3",
-     "text": "But look at this autumn. A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.",
-     "say": "But look at this autumn. A claimed new method for three-SAT took Scott [Aaronson](/ˈɛɹənsən/) from ninety-seven percent sure to ninety-five. A claimed proof of the algebra version took it back to ninety-six.",
-     "hold": 1.0
+     "text": "But in late 2026, a claimed method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.",
+     "say": "But in late twenty twenty-six, a claimed method for three-SAT took Scott [Aaronson](/ˈɛɹənsən/) from ninety-seven percent sure to ninety-five. A claimed proof of the algebra version took it back to ninety-six."
     }
    ]
   },
@@ -62,8 +61,7 @@
    "lines": [
     {
      "id": "c1",
-     "text": "But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.",
-     "hold": 1.0
+     "text": "But sure is not proved. One road to a proof climbs a ladder of circuits, from weak ones to ordinary ones. These claims name each rung."
     },
     {
      "id": "c2",
@@ -76,8 +74,14 @@
      "say": "In twenty eleven, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP."
     },
     {
+     "id": "c3b",
+     "text": "In December 2026, papers claimed the next two rungs. Same catch.",
+     "say": "In December twenty twenty-six, papers claimed the next two rungs. Same catch.",
+     "hold": 0.5
+    },
+    {
      "id": "c4",
-     "text": "And the top rung? The best proven limit is about three gates for each input. A proof this way needs more than any polynomial."
+     "text": "At the top, for a problem in NP, the best published limit is about three gates for each input. In November, OpenAI claimed one that grows faster. This road needs more than any polynomial."
     }
    ]
   },
@@ -88,7 +92,7 @@
    "lines": [
     {
      "id": "d1",
-     "text": "Why so stuck? Because there are barriers: theorems about proofs themselves. And they are on this map, too."
+     "text": "Why so stuck? There are barriers: theorems about proofs themselves. And they are on this map, too."
     },
     {
      "id": "d2",
@@ -97,9 +101,8 @@
     },
     {
      "id": "d3",
-     "text": "OpenGoat's agents have proved that both worlds exist: the equal one in November, the other on December 8.",
-     "say": "Open Goat's agents have proved that both worlds exist: the equal one in November, the other on December eighth.",
-     "hold": 1.0
+     "text": "Both worlds are on this map, and OpenGoat's agents checked each one by machine.",
+     "say": "Both worlds are on this map, and Open Goat's agents checked each one by machine."
     },
     {
      "id": "d4",
@@ -115,12 +118,12 @@
    "lines": [
     {
      "id": "e1",
-     "text": "So there is strong evidence, no proof, and a map of where the climb is stuck."
+     "text": "Strong evidence, no proof, and a map of where the climb is stuck."
     },
     {
      "id": "f1",
-     "text": "Explore every claim yourself, at joelisjoel.org/pnp. Next: why take equal seriously?",
-     "say": "Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why take equal seriously?"
+     "text": "Explore every claim at joelisjoel.org/pnp. Next: why take equal seriously?",
+     "say": "Explore every claim at joel is joel dot org, slash P N P. Next: why take equal seriously?"
     }
    ]
   }

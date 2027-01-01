@@ -1,0 +1,67 @@
+{
+ "monotone": {
+  "og-ac1bc4655cde": "non-monotone",
+  "og-75de976926fb": "non-monotone",
+  "og-9f9b39811d94": "non-monotone",
+  "og-b41f0f": "monotone in the size bound",
+  "og-35ad75": "a monotone chain of inputs",
+  "og-478c5b": "a monotone chain of inputs",
+  "og-3ed9ed": "a wire of a circuit with NOT gates",
+  "og-1c6f6a": "circuits with few NOT gates",
+  "og-7fe3df": "circuits with few NOT gates",
+  "og-1adf57": "slice functions, no circuit named",
+  "og-fe303a": "slice functions, no circuit named"
+ },
+ "shallow": {
+  "og-5c9ec99bdfb7": "about proof systems, not circuits",
+  "og-232340f53a3b": "about proof systems, not circuits",
+  "og-66db367184c2": "about proof systems, not circuits",
+  "og-ddb07121f9f6": "names circuits that count, the next rung but one",
+  "og-90a4b3532c73": "names circuits that count, the next rung but one",
+  "og-988864aac0de": "names circuits that count, the next rung but one",
+  "og-0b0e970ae64d": "names circuits that count, the next rung but one",
+  "og-7dfe3c8542eb": "names circuits that count, the next rung but one",
+  "og-ba088cd7014e": "names circuits that count, the next rung but one",
+  "og-5469fbf2eeba": "names circuits of majority or threshold gates",
+  "og-8910de11d5cd": "names circuits of majority or threshold gates",
+  "og-f1725afa9c3a": "names circuits of majority or threshold gates",
+  "og-b9a31e48cbf0": "names circuits of majority or threshold gates",
+  "og-92c5bf3f4583": "names circuits of majority or threshold gates",
+  "og-e6222efd1803": "names circuits of majority or threshold gates",
+  "og-ef20fa1115d4": "names circuits of majority or threshold gates",
+  "og-08e30e69100a": "names circuits of majority or threshold gates",
+  "og-ce53dc6eedd4": "names circuits of majority or threshold gates",
+  "og-bd8832c4c824": "names circuits of majority or threshold gates",
+  "og-b8ddf84b889c": "sums over numbers, not AND and OR gates",
+  "og-c4d848dc90f9": "a formula of some depth",
+  "og-254ed2d579b6": "a formula of some depth",
+  "og-73c491462b09": "no circuit named",
+  "og-313f8d9db865": "no circuit named",
+  "og-05306b68ce8b": "no circuit named"
+ },
+ "counting": {
+  "og-232340f53a3b": "about proof systems, not circuits",
+  "og-66db367184c2": "about proof systems, not circuits",
+  "og-dc64e1370d81": "the act of counting, not a gate",
+  "og-f7e696f77ef1": "one parity gate, no circuit that counts"
+ },
+ "majority": {
+  "og-ad647c07240f": "an ordinary circuit that computes a vote",
+  "og-32a7137842e7": "an ordinary circuit that computes a vote",
+  "og-1905982c253e": "an ordinary circuit that computes a vote",
+  "og-7dfe3c8542eb": "names the title of another claim only"
+ },
+ "formula": {
+  "og-a36d5cd166cf": "a puzzle written as a formula, not a circuit"
+ },
+ "ordinary": {
+  "og-eb24ab0986b2": "algebra's circuits",
+  "og-8782d9c9e0ee": "algebra's circuits",
+  "og-62c04a171aab": "a formula",
+  "og-b890ef717cfe": "about formulas and their depth",
+  "og-bd8832c4c824": "names circuits of threshold gates"
+ },
+ "natural": {
+  "og-b5087ceba19f": "algebra's version of the barrier"
+ }
+}

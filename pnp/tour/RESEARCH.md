@@ -965,6 +965,11 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   a clue the same puzzle is 3-SAT, one of Karp's 21 (1972): a polynomial-time method for it exists exactly when P = NP. [standard; the map's own claims cite 1967 and 1979, read]
   - On the field of Dec 12, at least 20 claims say in their own words that they are about two-choice clues: 19 on Equal's side, 1 on Not equal's (pipeline/daily_back.py; read by eye; MAX 2SAT left out,
     because it's a harder question). One, [d51c339ca2e1](https://opengoat.com/lemma#og-d51c339ca2e1), is the chain in the video: two clues that force a switch off. [data, read]
+- F10.27 The ladder and the barriers, counted again (Dec 31, `pipeline/rungs_read.py`, for chapter 2's new cut). F10.1 and F10.2 read 10,174 of Not equal's 12,332 statements; the tug of war page now shows 10,830
+  (F10.16), and this count reads every one. Every match was read by eye, and the ones about something else are left out, each with its reason (`tour/rungs_off_1212.json`). Now: shallow circuits 71, circuits with no NOT
+  gates 94, circuits that count 50, majority or threshold gates 80, formulas 294, ordinary circuits 153; relativization 40, natural proofs 26, algebrization 5, none on two barriers. Still "at least": 1,502 statements
+  can't be read, and each is cut at 180 characters. Shallow went down from 78, because ten claims about shallow circuits of majority gates now count only on that rung, six about gates that count only on theirs, and
+  nine are about proof systems, formulas or sums, or name no circuit. [data]
 
 ## Numbers the page computes
 

@@ -83,27 +83,28 @@ V['v1'] = ('Is finding harder than checking?', [   # the Dec 29 re-cut: prime nu
   L('e1', 'Equal says there\'s some way in. Not equal says there\'s nothing to find.'),  # F1.7
   L('f1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: why most experts say not equal.', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why most experts say not equal.')]),
 ])
-V['v2'] = ('Why most experts say not equal', [   # the Dec 29 re-cut: the tug of war field on screen throughout; Not equal's claims lit by the rung and the barrier they name
+V['v2'] = ('Why most experts say not equal', [   # the Dec 29 re-cut, cut again Dec 31 (the claims of November and December, and the ladder counted again): the tug of war field on screen throughout; Not equal's claims lit by the rung and the barrier they name
  ('c0', 'Why most experts say not equal', [TITLE('t0'),
   L('a1', 'P vs NP is unsolved. But ask the people who study it, and most pick the same side. In a 2019 poll, 88 percent said not equal.', say='P vs NP is unsolved. But ask the people who study it, and most pick the same side. In a twenty nineteen poll, eighty-eight percent said not equal.'),  # F0.1, F2.1
   L('a2', 'So what makes them so sure? And why has nobody proved it?')]),  # F0.1
  ('c1', 'The evidence', [
-  L('b1', 'First, the long search. For half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one.'),  # F2.7
-  L('b2', 'Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P = NP, why would they?'),  # F2.8
-  L('b3', 'But look at this autumn. A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.', say='But look at this autumn. A claimed new method for three-SAT took Scott Aaronson from ninety-seven percent sure to ninety-five. A claimed proof of the algebra version took it back to ninety-six.')]),  # F0.7, F0.10, F2.15
+  L('b1', 'First, for half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one.'),  # F2.7
+  L('b2', 'Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at the same line. If P = NP, why would they?'),  # F2.8
+  L('b3', 'But in late 2026, a claimed method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.', say='But in late twenty twenty-six, a claimed method for three-SAT took Scott Aaronson from ninety-seven percent sure to ninety-five. A claimed proof of the algebra version took it back to ninety-six.')]),  # F0.7, F0.10, F2.15
  ('c2', 'The ladder', [
-  L('c1', 'But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.'),  # 2d, F10.1
+  L('c1', 'But sure is not proved. One road to a proof climbs a ladder of circuits, from weak ones to ordinary ones. These claims name each rung.'),  # 2d, F10.27
   L('c2', 'The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.', say='The low rungs fell in the nineteen eighties: shallow circuits, then circuits with no NOT gates.'),  # F2.21, F2.22
   L('c3', 'In 2011, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.', say='In twenty eleven, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.'),  # F2.24
-  L('c4', 'And the top rung? The best proven limit is about three gates for each input. A proof this way needs more than any polynomial.')]),  # F2.27, F6.11, F2.19
+  L('c3b', 'In December 2026, papers claimed the next two rungs. Same catch.', say='In December twenty twenty-six, papers claimed the next two rungs. Same catch.'),  # F0.23
+  L('c4', 'At the top, for a problem in NP, the best published limit is about three gates for each input. In November, OpenAI claimed one that grows faster. This road needs more than any polynomial.')]),  # F2.27, F0.25, F6.11, F2.19
  ('c3', 'The barriers', [
-  L('d1', 'Why so stuck? Because there are barriers: theorems about proofs themselves. And they are on this map, too.'),  # 2c, F10.2
+  L('d1', 'Why so stuck? There are barriers: theorems about proofs themselves. And they are on this map, too.'),  # 2c, F10.27
   L('d2', 'The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.', say='The first, from nineteen seventy-five, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.'),  # F2.16
-  L('d3', 'OpenGoat\'s agents have proved that both worlds exist: the equal one in November, the other on December 8.', say='Open Goat\'s agents have proved that both worlds exist: the equal one in November, the other on December eighth.'),  # F10.3
+  L('d3', 'Both worlds are on this map, and OpenGoat\'s agents checked each one by machine.', say='Both worlds are on this map, and Open Goat\'s agents checked each one by machine.'),  # F10.3
   L('d4', 'And the second barrier? Aaronson says November\'s algebra proofs should get around it.')]),  # F0.14, F2.17
  ('c4', 'Where that leaves it', [
-  L('e1', 'So there is strong evidence, no proof, and a map of where the climb is stuck.'),  # F0.1
-  L('f1', 'Explore every claim yourself, at joelisjoel.org/pnp. Next: why take equal seriously?', say='Explore every claim yourself, at joel is joel dot org, slash P N P. Next: why take equal seriously?')]),
+  L('e1', 'Strong evidence, no proof, and a map of where the climb is stuck.'),  # F0.1
+  L('f1', 'Explore every claim at joelisjoel.org/pnp. Next: why take equal seriously?', say='Explore every claim at joel is joel dot org, slash P N P. Next: why take equal seriously?')]),
 ])
 V['v3'] = ('Why take equal seriously?', [   # the Dec 29 re-cut: the tug of war field on screen throughout; Equal's claims lit by what they are about; Levin's program as the centerpiece
  ('c0', 'Why take equal seriously?', [TITLE('t0'),
@@ -266,7 +267,7 @@ V['v9'] = ('The tug of war', [   # the redo of the two-minute video (Joel, Dec 2
   L('e1', 'Explore every claim yourself, and watch the series to see how each side could win.')]),
 ])
 # Room to look: seconds of quiet after a line whose picture is worth a pause. Only lines drawn as one shot, so no cut moves.
-HOLD = {'v0': ['b5', 'c5', 'd1'], 'v0b': [('b4', 0.5), ('c2', 0.5), ('c3', 0.5), ('d2', 1.0)], 'v1': [('b1', 0.5), ('b2', 0.5), ('c1', 0.5), ('d1', 0.5), ('e1', 1.0)], 'v2': [('b2', 1.0), ('b3', 1.0), ('c1', 1.0), ('d3', 1.0)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
+HOLD = {'v0': ['b5', 'c5', 'd1'], 'v0b': [('b4', 0.5), ('c2', 0.5), ('c3', 0.5), ('d2', 1.0)], 'v1': [('b1', 0.5), ('b2', 0.5), ('c1', 0.5), ('d1', 0.5), ('e1', 1.0)], 'v2': [('b2', 1.0), ('c3b', 0.5)], 'v3': [('d2', 1.0), ('d2b', 1.0), ('d4', 0.5), ('e1', 0.5)],
         'v4': [('b1', 0.5), ('b3', 0.5), ('c2', 1.0), ('d1', 0.25), ('e2', 1.0)], 'v5': [('b2', 0.5), ('b4', 0.5), ('b7', 0.5), ('d1', 1.0)], 'v6': ['b1', 'c3', 'd1'], 'v7': ['a4', 'b1'], 'v8': ['b1', 'b4', 'e3', 'g1'], 'v9': ['b2', 'c2']}
 for v, (title, chapters) in V.items():
     byid = {l['id']: l for c in chapters for l in c[2]}

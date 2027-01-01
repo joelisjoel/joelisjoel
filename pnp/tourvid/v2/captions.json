@@ -18,14 +18,14 @@
  "b1": [
   {
    "at": 0.0,
-   "text": "First, the long search."
+   "text": "First, for half a century,"
   },
   {
-   "at": 1.67,
-   "text": "For half a century, people have hunted for a fast way to solve the hardest problems in NP."
+   "at": 1.73,
+   "text": "people have hunted for a fast way to solve the hardest problems in NP."
   },
   {
-   "at": 6.67,
+   "at": 5.7,
    "text": "Nobody has found one."
   }
  ],
@@ -35,40 +35,36 @@
    "text": "Second, a strange coincidence. For many of those problems,"
   },
   {
-   "at": 3.57,
-   "text": "the best method we know and the best proof of hardness stop at exactly the same line."
+   "at": 3.54,
+   "text": "the best method we know and the best proof of hardness stop at the same line."
   },
   {
-   "at": 8.08,
+   "at": 7.4,
    "text": "If P = NP, why would they?"
   }
  ],
  "b3": [
   {
    "at": 0.0,
-   "text": "But look at this autumn."
+   "text": "But in late 2026, a claimed method for 3-SAT took Scott Aaronson from 97 percent sure to 95."
   },
   {
-   "at": 1.41,
-   "text": "A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95."
-  },
-  {
-   "at": 7.0,
+   "at": 7.42,
    "text": "A claimed proof of the algebra version took it back to 96."
   }
  ],
  "c1": [
   {
    "at": 0.0,
-   "text": "But being sure is not a proof."
+   "text": "But sure is not proved."
   },
   {
-   "at": 1.7,
-   "text": "A proof has to climb a ladder of circuits, from weak ones up to ordinary ones."
+   "at": 1.58,
+   "text": "One road to a proof climbs a ladder of circuits, from weak ones to ordinary ones."
   },
   {
-   "at": 5.91,
-   "text": "Here are the claims that name each rung."
+   "at": 6.0,
+   "text": "These claims name each rung."
   }
  ],
  "c2": [
@@ -87,23 +83,37 @@
    "text": "but only for problems far bigger than NP."
   }
  ],
+ "c3b": [
+  {
+   "at": 0.0,
+   "text": "In December 2026, papers claimed the next two rungs. Same catch."
+  }
+ ],
  "c4": [
   {
    "at": 0.0,
-   "text": "And the top rung? The best proven limit is about three gates for each input."
+   "text": "At the top, for a problem in NP,"
   },
   {
-   "at": 4.38,
-   "text": "A proof this way needs more than any polynomial."
+   "at": 2.34,
+   "text": "the best published limit is about three gates for each input."
+  },
+  {
+   "at": 5.27,
+   "text": "In November, OpenAI claimed one that grows faster."
+  },
+  {
+   "at": 8.69,
+   "text": "This road needs more than any polynomial."
   }
  ],
  "d1": [
   {
    "at": 0.0,
-   "text": "Why so stuck? Because there are barriers: theorems about proofs themselves."
+   "text": "Why so stuck? There are barriers: theorems about proofs themselves."
   },
   {
-   "at": 3.89,
+   "at": 3.56,
    "text": "And they are on this map, too."
   }
  ],
@@ -120,11 +130,7 @@
  "d3": [
   {
    "at": 0.0,
-   "text": "OpenGoat's agents have proved that both worlds exist:"
-  },
-  {
-   "at": 4.04,
-   "text": "the equal one in November, the other on December 8."
+   "text": "Both worlds are on this map, and OpenGoat's agents checked each one by machine."
   }
  ],
  "d4": [
@@ -140,17 +146,13 @@
  "e1": [
   {
    "at": 0.0,
-   "text": "So there is strong evidence, no proof, and a map of where the climb is stuck."
+   "text": "Strong evidence, no proof, and a map of where the climb is stuck."
   }
  ],
  "f1": [
   {
    "at": 0.0,
-   "text": "Explore every claim yourself, at joelisjoel.org/pnp."
-  },
-  {
-   "at": 4.55,
-   "text": "Next: why take equal seriously?"
+   "text": "Explore every claim at joelisjoel.org/pnp. Next: why take equal seriously?"
   }
  ]
 }

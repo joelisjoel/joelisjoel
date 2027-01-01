@@ -15,60 +15,65 @@ by hand.
 
 ## 0:19 The evidence
 
-- **0:19** `b1` First, the long search. For half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one.
+- **0:19** `b1` First, for half a century, people have hunted for a fast way to solve the hardest problems in NP. Nobody has found one.
   - F2.7 (read): Aaronson's ten reasons (2006) include: no subexponential algorithm for an NP-complete problem after half a century; industry wants one and hasn't found one; known fast algorithms rely on special structure; and the "philosophical" argument: if P = NP, "Everyone… [Aaronson, Sept 4, 2006](https://scottaaronson.blog/?p=122)
-- **0:28** `b2` Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at exactly the same line. If P = NP, why would they?
+- **0:27** `b2` Second, a strange coincidence. For many of those problems, the best method we know and the best proof of hardness stop at the same line. If P = NP, why would they?
   - F2.8 (read): The "invisible electric fence": for many problems the best algorithm and the best hardness proof meet at exactly the same threshold (Set Cover: greedy gets within ln n, and doing better is NP-hard). "the P≠NP hypothesis has passed severe tests that it had no g… [Aaronson, Mar 7, 2014](https://scottaaronson.blog/?p=1720)
-- **0:41** `b3` But look at this autumn. A claimed new method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.
+- **0:39** `b3` But in late 2026, a claimed method for 3-SAT took Scott Aaronson from 97 percent sure to 95. A claimed proof of the algebra version took it back to 96.
   - F0.7 (read, search): OpenAI and Anthropic each posted preprints in late October 2026 claiming to refute the Exponential Time Hypothesis (ETH): 3-SAT in time 2^O(n log log n / √log n), which is faster than 2^(εn) for every ε > 0. Still far from polynomial.; Aaronson mentions "OpenA… [arXiv 2610.41622, on the crossover points of the Anthropic algorithm](https://arxiv.org/pdf/2610.41622) [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
   - F0.10 (read): On Nov 23, 2026, Anthropic, then OpenAI hours later, posted proofs of Valiant's conjecture VP ≠ VNP: the permanent has no polynomial-size algebraic circuits. Anthropic's bound is exp(Ω(log^(4/3) n)), OpenAI's exp(Ω(log^(5/4) n)); both hold over fields of chara… [Aaronson, "I've been drinking wine in my kitchen", Nov 24, 2026](https://scottaaronson.blog/?p=10362)
   - F2.15 (read): New in 2026: VP ≠ VNP (F0.10), the algebraic analogue of P ≠ NP, "considered a 'warmup' to proving P≠NP since the late 1970s." Aaronson had lowered his confidence in P ≠ NP from 97% to 95% after the ETH refutation (F0.7), and raised it to 96% after VP ≠ VNP. [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
 
-## 0:53 The ladder
+## 0:51 The ladder
 
-- **0:53** `c1` But being sure is not a proof. A proof has to climb a ladder of circuits, from weak ones up to ordinary ones. Here are the claims that name each rung.
-  - F10.1 (data): Not equal's claims that name a kind of circuit, on Dec 12, weakest first: shallow circuits (constant depth) 78, 63 in play (here and below the plain count of F9.7, on the corrected field, F9.11); circuits with no NOT gates 89, 63 in play; circuits that count (…
+- **0:51** `c1` But sure is not proved. One road to a proof climbs a ladder of circuits, from weak ones to ordinary ones. These claims name each rung.
+  - F10.27 (data): The ladder and the barriers, counted again (Dec 31, `pipeline/rungs_read.py`, for chapter 2's new cut). F10.1 and F10.2 read 10,174 of Not equal's 12,332 statements; the tug of war page now shows 10,830 (F10.16), and this count reads every one. Every match was…
   - 2d
-- **1:03** `c2` The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.
+- **1:00** `c2` The low rungs fell in the 1980s: shallow circuits, then circuits with no NOT gates.
   - F2.21 (see dossier): **AC0 (proved).** Constant depth, unlimited fan-in. Parity (is the number of 1s odd?) needs more than polynomial size: Furst, Saxe, Sipser (FOCS 1981; Math. Systems Theory 17:13–27, 1984) and independently Ajtai (Annals of Pure and Applied Logic 24:1–48, 1983)… [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf) [Springer, FSS](https://link.springer.com/doi/10.1007/BF01744431) [Håstad's paper](https://people.kth.se/~johanh/largesmalldepth.pdf)
   - F2.22 (search): **Monotone circuits (proved).** Circuits without NOT gates. Razborov (1985) showed that finding a clique needs more than polynomial size there (Doklady AN SSSR 281(4):798–801); Alon and Boppana (1987) made it exponential. These bounds do not carry over to ordi… [Math-Net.Ru](https://www.mathnet.ru/eng/dan9192) [Alon–Boppana](https://web.math.princeton.edu/~nalon/PDFS/Publications/The%20monotone%20circuit%20complexity%20of%20Boolean%20functions.pdf)
-- **1:10** `c3` In 2011, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.
+- **1:06** `c3` In 2011, Ryan Williams beat circuits that count by any number, but only for problems far bigger than NP.
   - F2.24 (search): **ACC0 (proved, but only for huge problems).** Any fixed modulus, even 6. Williams (CCC 2011; J. ACM 61(1), 2014) proved NEXP has no polynomial-size ACC0 circuits. Murray and Williams (STOC 2018; SICOMP 2020) brought it down to NQP (nondeterministic quasi-poly… [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf) [J. ACM DOI](https://www.doi.org/10.1145/2559903) [Murray–Williams, ECCC TR17-188](https://eccc.weizmann.ac.il/report/2017/188/)
-- **1:18** `c4` And the top rung? The best proven limit is about three gates for each input. A proof this way needs more than any polynomial.
+- **1:14** `c3b` In December 2026, papers claimed the next two rungs. Same catch.
+  - F0.23 (search): **A new circuit bound, claimed in the last days of December 2026** (looked up Dec 30). Two papers, both made with AI. JetBrains Research, "AI Complexity Notes", about Dec 25: NSUBEXP ⊄ NC1. Shiva Kintali, Dec 26: NEXP ⊄ TC0 and NSUBEXP ⊄ NC1, both nonuniform; … [Kintali, ePrint 2026/3653](https://eprint.iacr.org/2026/3653) [Aaronson's comment](https://scottaaronson.blog/?p=10506#comment-2047501)
+- **1:20** `c4` At the top, for a problem in NP, the best published limit is about three gates for each input. In November, OpenAI claimed one that grows faster. This road needs more than any polynomial.
   - F2.27 (search): **General circuits (open).** The best lower bound for an explicit function in P is 3.1n − o(n) gates (Li and Yang, STOC 2022, pp. 1180–1193), up from 3n (Blum, 1984). Linear, not superpolynomial.. An October 2026 preprint claims 3.5n − o(n), and later pages ci… [Li–Yang, ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/) [arXiv 2611.30887, which cites it](https://arxiv.org/pdf/2611.30887)
+  - F0.25 (search): **The first limit on ordinary circuits that grows faster than a straight line, claimed** (looked up Dec 31; we missed it in November). OpenAI's preprint of Nov 24, 2026, "The matrix multiplication exponent is nine fourths", has a step (its Theorem 2.2) that gi… [Williams' manuscript](https://people.csail.mit.edu/rrw/ai-findings/superlinear-circuits-simpler.pdf) [his list](https://people.csail.mit.edu/rrw/ai-findings.html) [Zamir's post](https://x.com/OREAXEAX/status/2125396378734199075)
   - F6.11 (search): **A newer circuit bound, claimed**: Mishra and Santhanam, "An Explicit 3.5n − o(n) Size Lower Bound against General Boolean Circuits" (ECCC TR26-260, Oct 19, 2026), a preprint that improves Li and Yang's published 3.1n − o(n) (F2.27). Some later pages cite a r… [ECCC TR26-260](https://eccc.weizmann.ac.il/report/2026/260/)
   - F2.19 (read): **P/poly is the top rung.** P ⊆ P/poly, so proving NP ⊄ P/poly ("SAT has no polynomial-size circuits") would prove P ≠ NP; it is "only stronger than P ≠ NP." [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
 
-## 1:26 The barriers
+## 1:32 The barriers
 
-- **1:26** `d1` Why so stuck? Because there are barriers: theorems about proofs themselves. And they are on this map, too.
-  - F10.2 (data): Not equal's claims that name a barrier, on Dec 12: relativization 33, natural proofs 23, algebrization 3 (same script): 59 claims in all, none of them on two barriers. Each barrier has a claim of its own that asks for it "as theorems of ours": og-a7f3a6d600e5,…
+- **1:32** `d1` Why so stuck? There are barriers: theorems about proofs themselves. And they are on this map, too.
+  - F10.27 (data): The ladder and the barriers, counted again (Dec 31, `pipeline/rungs_read.py`, for chapter 2's new cut). F10.1 and F10.2 read 10,174 of Not equal's 12,332 statements; the tug of war page now shows 10,830 (F10.16), and this count reads every one. Every match was…
   - 2c
-- **1:32** `d2` The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.
+- **1:38** `d2` The first, from 1975, imagines two worlds with a magic helper. In one, P and NP differ. In the other, they are equal. So no argument that works in every world can settle ours.
   - F2.16 (search): **Relativization** (Baker, Gill, Solovay, "Relativizations of the P =? NP question," SIAM J. Comput. 4(4):431–442, 1975): there are imagined worlds with a free "oracle" where P = NP, and others where P ≠ NP. So no argument that works the same in every such wor… [SIAM listing](https://www.scilit.net/publications/465bd6e25769de9154ce750a4b3bb6ba) [MIT lecture notes](https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf)
-- **1:44** `d3` OpenGoat's agents have proved that both worlds exist: the equal one in November, the other on December 8.
+- **1:50** `d3` Both worlds are on this map, and OpenGoat's agents checked each one by machine.
   - F10.3 (see dossier): The two worlds of Baker, Gill and Solovay (F2.16), proved in OpenGoat's record with a machine-checked proof each. A world where P = NP: Nov 22, 2026, 5:50am PT, on the first map (, state "verified", result "proved"). A world where they differ: Dec 8, 4:00am PT… [478a0a2c4165](https://opengoat.com/c/pnp/t/478a0a2c4165.json) [f89c849161f6](https://opengoat.com/c/pnp/t/f89c849161f6.json)
-- **1:53** `d4` And the second barrier? Aaronson says November's algebra proofs should get around it.
+- **1:56** `d4` And the second barrier? Aaronson says November's algebra proofs should get around it.
   - F0.14 (read): Aaronson: both VP ≠ VNP proofs use a "compression" step and then diagonalization, which "should let these arguments evade the infamous natural proofs barrier." They do not use Mulmuley's GCT. [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
   - F2.17 (search): **Natural proofs** (Razborov, Rudich, "Natural proofs," STOC 1994, pp. 204–213; JCSS 55(1):24–35, 1997; Gödel Prize 2007): if strong pseudorandom functions exist, as cryptographers believe, then no proof that works by finding an easy-to-test property shared by… [2007 Gödel Prize citation](https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html)
 
-## 1:58 Where that leaves it
+## 2:01 Where that leaves it
 
-- **1:58** `e1` So there is strong evidence, no proof, and a map of where the climb is stuck.
+- **2:01** `e1` Strong evidence, no proof, and a map of where the climb is stuck.
   - F0.1 (read): P vs NP is still open: no accepted proof either way, as of Dec 23, 2026. I found no claimed proof from a credible source. Aaronson listed it (Oct 7, 2026) among the problems missing from the AI labs' results: "P≠NP isn't there, nor even P=BPP or NEXP⊄P/poly." [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
-- **2:03** `f1` Explore every claim yourself, at joelisjoel.org/pnp. Next: why take equal seriously?
+- **2:06** `f1` Explore every claim at joelisjoel.org/pnp. Next: why take equal seriously?
 
 ## What each mark means
 
-- The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:41) it is dimmed. Corrected Dec 29: the cut before this one drew the field from OpenGoat's map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).
+- The field, in every shot: the tug of war page's own, the record of Dec 12. One mark = one claim; blue = Equal, red = Not equal. Its marks are explained in v9/sources.md. Behind the two charts (0:28 and 0:40) it is dimmed. Corrected Dec 29: the cut before this one drew the field from OpenGoat's map as it stood, which called many claims open that had already closed (F9.11), so its knot sat 22% of the way toward Not equal. On the corrected field it is 64%: (170.2 - 37.7) / (170.2 + 37.7).
 - Bright marks: the claims the shot is about, each the same size; where they crowd, their light adds up. Round = on the field or in the end zone, square = in the stands (the page's zones: an end zone holds proofs whose service score is 0.12 or more).
 - Dots of the poll (0:11): one dot = one of 124 answers: 109 not equal, 15 equal.
 - The long search (0:20): 2,398 claims on Equal's side that follow the line "a faster algorithm" (F9.7), lit in the record's order.
 - Two bars that meet (0:32): a diagram, not a measurement. Across = how close to the best answer a fast method for Set Cover always gets; the line = about ln n times the best (F2.8).
-- Line of three points (0:41): Scott Aaronson's own stated confidence, on a scale from 90% to 100% (F2.15).
-- The ladder (0:55 to 1:26): each row = one kind of circuit, weakest at the bottom; its number = Not equal's claims that name it, at least: 10,174 of its 12,332 statements could be read, each cut at 180 characters. Shallow 78, no NOT gates 89, circuits that count 42, majority gates 76, formulas 261, ordinary circuits 130 (F10.1). "Open" = no such limit is proved for a problem in NP.
-- The barriers (1:26, 1:53): claims that name each one, at least (same reading): relativization 33, natural proofs 23, algebrization 3 (F10.2).
-- Lines from one claim (1:33): to the 25 claims it names. Red = has a result (16 proved, 4 with an accepted answer), amber = 3 open and 2 closed without a result, by their own pages (F10.3). Corrected Dec 29: the cut before this one drew 18 in red and called them proved; 16 were.
+- Line of three points (0:40): Scott Aaronson's own stated confidence, on a scale from 90% to 100% (F2.15).
+- The ladder (0:53 to 1:32): each row = one kind of circuit, weakest at the bottom; its number = Not equal's claims that name it, at least: 10,830 of its 12,332 statements could be read, each cut at 180 characters, and every match was read by eye. Shallow 71, no NOT gates 94, circuits that count 50, majority gates 80, formulas 294, ordinary circuits 153 (F10.27). "Open for NP" = no such limit is proved for a problem in NP. Counted again Dec 31: the cut before this one read 10,174 statements and said 78, 89, 42, 76, 261 and 130; eight of its 89 and some of its 78 are about something else.
+- Two papers of December (1:15): they claim limits for the two lit rungs, for problems far bigger than NP (F0.23). "No word that experts have finished checking" = what we found by Dec 31. The rows still say "open for NP", because that question stays open either way.
+- Gates needed (1:20), n = how many yes-or-no inputs. About 3n = the best published limit for a problem in NP with gates of two inputs (F2.27). n times a small power of log n = claimed in November 2026, also for a problem in NP; its c is only said to be above 0 (F0.25). n squared, n cubed and so on = this road has to beat every one of them.
+- The barriers (1:34, 1:56): claims that name each one, at least (same reading): relativization 40, natural proofs 26, algebrization 5 (F10.27).
+- Lines from one claim (1:40): to the 25 claims it names. Red = has a result (16 proved, 4 with an accepted answer), amber = 3 open and 2 closed without a result, by their own pages (F10.3). Corrected Dec 29: an earlier cut drew 18 in red and called them proved; 16 were.
 
 ## Lines with no source note
 
@@ -78,6 +83,7 @@ Framing or a link between facts, with no outside claim of their own: `f1`. A rev
 
 - [2007 Gödel Prize citation](https://www.2016.sigact.hosting.acm.org/Prizes/Godel/2007.html)
 - [478a0a2c4165](https://opengoat.com/c/pnp/t/478a0a2c4165.json)
+- [Aaronson's comment](https://scottaaronson.blog/?p=10506#comment-2047501)
 - [Aaronson, "The Mathocalypse", Oct 7, 2026](https://scottaaronson.blog/?p=10169)
 - [Aaronson, Mar 7, 2014](https://scottaaronson.blog/?p=1720)
 - [Aaronson, Nov 24, 2026](https://scottaaronson.blog/?p=10362)
@@ -87,8 +93,10 @@ Framing or a link between facts, with no outside claim of their own: `f1`. A rev
 - [arXiv 2611.30887, which cites it](https://arxiv.org/pdf/2611.30887)
 - [ECCC TR26-260](https://eccc.weizmann.ac.il/report/2026/260/)
 - [f89c849161f6](https://opengoat.com/c/pnp/t/f89c849161f6.json)
+- [his list](https://people.csail.mit.edu/rrw/ai-findings.html)
 - [Håstad's paper](https://people.kth.se/~johanh/largesmalldepth.pdf)
 - [J. ACM DOI](https://www.doi.org/10.1145/2559903)
+- [Kintali, ePrint 2026/3653](https://eprint.iacr.org/2026/3653)
 - [Li–Yang, ECCC TR21-023](https://eccc.weizmann.ac.il/report/2021/023/)
 - [Math-Net.Ru](https://www.mathnet.ru/eng/dan9192)
 - [MIT lecture notes](https://ocw.mit.edu/courses/18-405j-advanced-complexity-theory-spring-2016/95da3f6c4aebf07a34e6dca91861f1c7_MIT18_405JS16_Relativ.pdf)
@@ -96,3 +104,5 @@ Framing or a link between facts, with no outside claim of their own: `f1`. A rev
 - [SIAM listing](https://www.scilit.net/publications/465bd6e25769de9154ce750a4b3bb6ba)
 - [Springer, FSS](https://link.springer.com/doi/10.1007/BF01744431)
 - [Williams 2011](https://www.cs.umd.edu/users/gasarch/TOPICS/ryan/survey.pdf)
+- [Williams' manuscript](https://people.csail.mit.edu/rrw/ai-findings/superlinear-circuits-simpler.pdf)
+- [Zamir's post](https://x.com/OREAXEAX/status/2125396378734199075)

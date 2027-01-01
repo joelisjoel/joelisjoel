@@ -62,9 +62,7 @@ with tempfile.TemporaryDirectory() as tmp:
     run('build_tug_people.py', P('hist.json'), P('ideas.json'), P('F.json')); run('tug_equal.py', old, P('E.json')); run('tug_rungs.py', old, P('R.json'))
     F2, E2, R2 = (json.load(open(P(f), encoding='utf-8')) for f in ('F.json', 'E.json', 'R.json'))
 # Read by eye, Dec 30: these match the words for circuits without NOT gates but are about something else
-OFF = {'og-ac1bc4655cde': 'non-monotone', 'og-75de976926fb': 'non-monotone', 'og-9f9b39811d94': 'non-monotone',
-       'og-b41f0f': 'monotone in the size bound', 'og-35ad75': 'a monotone chain of inputs', 'og-478c5b': 'a monotone chain of inputs', 'og-3ed9ed': 'a wire of a circuit with NOT gates',
-       'og-1c6f6a': 'circuits with few NOT gates', 'og-7fe3df': 'circuits with few NOT gates', 'og-1adf57': 'slice functions, no circuit named', 'og-fe303a': 'slice functions, no circuit named'}
+OFF = J('tour', 'rungs_off_1212.json')['monotone']
 def more(new, was, s):   # every claim the chapters lit is still picked, and each new one is a claim whose words come from `said`
     assert set(was) <= set(new) and all(ids[s][k] in SAID for k in set(new) - set(was)); return new
 
