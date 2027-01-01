@@ -759,7 +759,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   it, otherwise 1 more than its deepest unfinished part. Where the record holds a certified breakdown, only that breakdown's pieces count, and with several breakdowns the shallowest counts. Of the 922 claims open on Dec 12, the share with a
   result when the public log stopped on Dec 29: **1 layer 74% (457 of 616), 2 layers 67% (112 of 167), 3 or 4 46% (43 of 93), 5 or more 20% (9 of 46)**. The order held when each of the five biggest lines was left out in turn.
   - Two limits: 24 of the 46 deepest claims are in one line (`og-9df9d6d82328`); without it that group is 36% (8 of 22). And on Equal's side alone 1 and 2 layers are level (84% of 129, 85% of 27).
-  - Unfinished parts act as needed: with none left 78% (313 of 403), one open 69% (102 of 148), two or more 39% (61 of 158). With nothing recorded under it, 68% (145 of 213).
+  - Unfinished pieces act as needed. With none, 74% got a result (457 of 616); with one, 68% (104 of 153); with two or more, 39% (60 of 153). Anyone can count this again from the page's `viz.json` and `tour/viz_outcomes_1212.json`. (Our first
+    count, 78%, 69% and 39%, used OpenGoat's Dec 12 map file, which isn't public any more, so the page doesn't use it.)
   - Only 75 of the 922 have a recorded breakdown whose pieces are on the map (3 Equal, 72 Not equal; 6 of those offer a choice). Everywhere else the record says a claim came out of its parent, not how the parts combine.
   - Limits: a result can be a proof, a refutation or an answer. This says how often a claim that deep got one, not how likely P = NP is. The lines are alternatives, so their shares can't be combined into odds for the question.
   - The deepest claim, `og-ac9ddd4abb8b` (20 layers), isn't among the four pieces of its parent's breakdown (`og-9df9d6d82328`, 5 layers). By Dec 29 it was closed as moot and its parent had a result.

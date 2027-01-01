@@ -63,14 +63,13 @@ def layers(s):
         return m[n]
     for n in range(len(s['ids'])): h(n)
     return m
-tally = defaultdict(lambda: [0, 0]); parts = defaultdict(lambda: [0, 0])
+tally = defaultdict(lambda: [0, 0])
 for s in S.values():
     s['h'] = layers(s)
     for n, h in s['h'].items():
-        g = O[s['ids'][n]]['state'] in GOOD; ks = [s['st'][d] for d in s['deps'][n] if s['st'][d] in ('open', 'result')]; un = ks.count('open')
-        for t, key in ((tally, band(h)), (parts, 'none' if not ks else 'all done' if not un else 'one open' if un == 1 else 'two or more open')): t[key][0] += g; t[key][1] += 1
+        tally[band(h)][0] += O[s['ids'][n]]['state'] in GOOD; tally[band(h)][1] += 1
 share = {h: tally[h][0] / tally[h][1] for h in tally}
-res = {'record': '2026-12-12T12:56:59Z', 'outcomes': '2026-12-29', 'layers': {h: [*tally[h], round(share[h], 4)] for h in sorted(tally)}, 'parts': dict(parts), 'sides': {}}
+res = {'record': '2026-12-12T12:56:59Z', 'outcomes': '2026-12-29', 'layers': {h: [*tally[h], round(share[h], 4)] for h in sorted(tally)}, 'sides': {}}
 for k, s in S.items():
     N = len(s['ids']); opened = [n for n in range(N) if s['st'][n] == 'open']
     def up(n):                                     # the nearest open claim above
@@ -95,6 +94,17 @@ for k, s in S.items():
     res['sides'][k] = {'name': s['name'], 'claims': N, 'count': dict(c), 'open': order, 'lines': [[idx[n], size(n), have(n)] for n in heads],
                        'results': [[idx[a], i] for a, i in sorted(rest, key=lambda r: idx[r[0]])], 'loose': under[None], 'pull': round(sum(share[band(s['h'][n])] for n in heads), 2)}
 e, q = res['sides']['-1']['pull'], res['sides']['1']['pull']; res['knot'] = round((q - e) / (q + e), 3)
+# Unfinished pieces a claim needs, and how often it got a result: counted from this file's own tree and the recorded breakdowns, so anyone can count it again from the two published files
+parts = {c: [0, 0] for c in ('none', 'one', 'two or more')}
+for s in res['sides'].values():
+    row = s['open']; at = {o[0]: i for i, o in enumerate(row)}; kids = defaultdict(list)
+    for i, o in enumerate(row):
+        if o[1] >= 0: kids[o[1]].append(i)
+    for i, o in enumerate(row):
+        ways = [[at[c] for c in w if c in at] for w in O[o[0]]['splits']] or [kids[i]]
+        need = len(min(ways, key=lambda w: (max((row[j][2] for j in w), default=0), len(w)))); c = ('none', 'one', 'two or more')[min(need, 2)]
+        parts[c][0] += o[5] == 1; parts[c][1] += 1
+res['parts'] = parts
 names = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tour', 'viz_names.json')))   # our plain names for the biggest lines; the card always gives OpenGoat's own words
 ids = {}
 for k, s in res['sides'].items():                  # the results' ids go in a file of their own: only a tap on a result needs them

@@ -18,7 +18,7 @@ rest = [d[2] for d in deep if d[:2] != big]; assert 0.45 < 1 - len(rest) / len(d
 fill = {'rest': round(100 * sum(rest) / len(rest)), 'eq_lines': len(e['lines']), 'ne_lines': len(q['lines']), 'small': len(e['lines']) + len(q['lines']) - len(e['names']) - len(q['names']),
         'eq_res': n(e['count']['result']), 'ne_res': n(q['count']['result']), 'open': n(len(e['open']) + len(q['open'])),
         'rows': ''.join(f'<tr><td>{word[h]}</td><td>{n(b)}</td><td>{100 * s:.0f}%</td></tr>' for h, (a, b, s) in L.items()),
-        'broken': sum(len(O[o[0]]['splits']) > 0 for s in (e, q) for o in s['open']), 'two': P['two or more open'], 'done': P['all done'],
+        'broken': sum(len(O[o[0]]['splits']) > 0 for s in (e, q) for o in s['open']), 'two': P['two or more'], 'one': P['one'],
         'gone': n(sum(s['count'][c] for s in (e, q) for c in ('refuted', 'withdrawn'))), 'source': f'https://github.com/joelisjoel/joelisjoel/blob/{sha or "main"}/pnp/pipeline/build_viz.py'}
 page = rd('pages/viz.html'); js = rd('pages/viz.js')
 for k, v in fill.items(): assert '{{' + k + '}}' in page, k; page = page.replace('{{' + k + '}}', str(v))

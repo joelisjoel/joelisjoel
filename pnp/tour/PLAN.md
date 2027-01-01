@@ -292,7 +292,7 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
     layers of unproved work it rests on.
   - The rule was tested, not assumed: F9.16. The old rule on `tug/` put a claim nearer the middle the more finished work it had and the more built on it. That page stays as it is.
   - A rejected idea: scoring a claim by the average of its parts. It put the biggest lines near certainty just for having many finished pieces.
-  - In it: tap any mark to light its chain from the base to the prize, a list of 34 named lines, a seven-stop tour, the Share menu, credit to OpenGoat and Ami & Lior at the top and to its contributors in "How it works".
+  - In it: tap any mark to light its chain from the base to the prize, a list of 35 named lines, a seven-stop tour, the Share menu, credit to OpenGoat and Ami & Lior at the top and to its contributors in "How it works".
   - Build: `build_viz.py` (data), then `site_viz.py` (page). Checked at 1280x900, 1440x810, iPhone 13 and 360x640: no errors, no sideways scroll. The layers and the pull were counted again by separate code: the same.
   - Next: the site PR, then restage the dailies on the new picture. Blocked: nothing.
 - **Dec 31, 11:30pm PT (iteration 43).** OpenGoat's record, log and talk haven't moved since 11:11am, so no refresh. Outside news looked up again at 11:22pm: no expert check of the December circuit papers (F0.23), so "claimed" stays.
