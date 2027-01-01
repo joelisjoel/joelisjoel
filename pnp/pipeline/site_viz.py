@@ -13,7 +13,9 @@ D = json.load(open(os.path.join(src, 'viz.json'))); e, q = D['sides']['-1'], D['
 L = D['layers']; word = {'1': '1: nothing unproved below', '2': '2', '3': '3 or 4', '5': '5 or more'}
 P = {k: round(100 * a / b) for k, (a, b) in D['parts'].items()}
 O = json.loads(rd('tour/viz_outcomes_1212.json')); sha = subprocess.run(['git', '-C', here, 'log', '-1', '--format=%H', '--', 'pipeline/build_viz.py'], capture_output=True, text=True).stdout.strip()
-fill = {'eq_lines': len(e['lines']), 'ne_lines': len(q['lines']), 'small': len(e['lines']) + len(q['lines']) - len(e['names']) - len(q['names']),
+deep = [(k, o[3], o[5] == 1) for k, s in D['sides'].items() for o in s['open'] if o[2] >= 5]; big = max({d[:2] for d in deep}, key=lambda g: sum(d[:2] == g for d in deep))   # the line with the most deep claims
+rest = [d[2] for d in deep if d[:2] != big]; assert 0.45 < 1 - len(rest) / len(deep) < 0.55, 'the page says about half'
+fill = {'rest': round(100 * sum(rest) / len(rest)), 'eq_lines': len(e['lines']), 'ne_lines': len(q['lines']), 'small': len(e['lines']) + len(q['lines']) - len(e['names']) - len(q['names']),
         'eq_res': n(e['count']['result']), 'ne_res': n(q['count']['result']), 'open': n(len(e['open']) + len(q['open'])),
         'rows': ''.join(f'<tr><td>{word[h]}</td><td>{n(b)}</td><td>{100 * s:.0f}%</td></tr>' for h, (a, b, s) in L.items()),
         'broken': sum(len(O[o[0]]['splits']) > 0 for s in (e, q) for o in s['open']), 'two': P['two or more open'], 'done': P['all done'],
