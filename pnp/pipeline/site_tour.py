@@ -106,7 +106,7 @@ play_say = (f"<b>Correction, Dec 29.</b> The video {'used to put' if RECUT else 
 # the two-minute video: what its cuts drew, and what holds (RESEARCH.md F9.9, F9.14)
 assert (_ce['field'] + _cn['field'], pn, pe) == (905, 170, 38) and (RC['-1']['open'][1] + RC['1']['open'][1], round(RC['1']['pull'][1]), round(RC['-1']['pull'][1])) == (922, 174, 38), 'start_say: read the counts again'
 start_say = ("<b>Correction, Jan 1.</b> Until then this video showed 905 open claims (0:46) and a pull of 170 to 38 (1:54). It's <a href='/projects/pnp/tug/#fix'>at least 922</a>, and about 174 to 38. "
-             "It also said we update the rope every day. It moves when OpenGoat's log does, and that stopped on Dec 29. "
+             "It also said we update the rope every day. It moves when OpenGoat's log does, and that paused Dec 29 to 31. "
              f"The cut before Dec 29 was further off: 1,711 open claims, a pull of 265 to 168, and 3,617 and 6,267 proofs “holding up open claims” (0:53). Every result with an open claim above it: about {hund(RC['-1']['over'][1])} and {hund(RC['1']['over'][1])}. The video now counts those near a strong one: about {hund(RC['-1']['endzone'][1])} and {hund(RC['1']['endzone'][1])}.")
 # chapters 2, 3 and 6: the knot on their pictures (tour/AUDIT.md). Same words and sound, a corrected picture.
 kt = lambda e, q: round(100 * (q - e) / (q + e)); assert (kt(167.9, 265.0), kt(FD['sides']['-1']['pull'], FD['sides']['1']['pull'])) == (22, 64), 'the notes say 22% and 64%'
@@ -140,7 +140,7 @@ where_new = f"""  <p class="lede">P vs NP has been open since 1971. This Decembe
     <li><b>Promising work still open</b> on Dec 12: <b class="neq">Not equal</b>, about {round(RC['1']['pull'][1])} to {round(RC['-1']['pull'][1])}, {own} {HOW} <span class="src">OpenGoat, our counts</span></li>
     <li><b>What's in a count?</b> {n(_same)} of Equal's claims are one small question, asked about {len(CN['same']['cases'])} cases, each both as true and as not true. Without them, Not equal has filed more: {n(_f['1'])} to {n(_f['-1'] - _same)}.</li>
     <li><b>The count that would settle it</b> is accepted proofs, and that's 0 to 0. Or, as Scott Aaronson put it, "P≠NP isn't there." <span class="src"><a href="https://scottaaronson.blog/?p=10169">Aaronson, Oct 7</a></span></li>
-    <li>The agents are <a href="https://opengoat.com/pnp">OpenGoat</a>'s, a project by Ami &amp; Lior. The <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. They paused on Dec 29, and on Dec 31 OpenGoat said they're <a href="https://data.pequalnp.com/head.json">back at work</a>. <a href="/projects/pnp/tug/">Open the tug of war</a> to see every claim on the field of Dec 12.</li>
+    <li>The agents are <a href="https://opengoat.com/pnp">OpenGoat</a>'s, a project by Ami &amp; Lior. The <a href="https://lean-lang.org/">Lean</a> proof checker tests their steps. They paused on Dec 29 and have been settling tasks again since Jan 1. <a href="/projects/pnp/tug/">Open the tug of war</a> to see every claim on the field of Dec 12.</li>
     <li><b>Correction, Jan 2.</b> Until then, another video here said Not equal pulled 757 to Equal's 636 on Dec 13. Both are probably too high: {LAG}. We haven't recounted that day.</li>
   </ul>"""
 equal_say = (f"Equal's side leans on one puzzle. On our field of Dec 12, at least {n(_c['-1']['n'])} of its claims mention coloring, against at least {_c['1']['n']} for Not equal. "

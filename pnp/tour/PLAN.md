@@ -308,6 +308,16 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
     (`v0b` goes in as `pnp-tour-0.mp4`); set `CUT0` in `site_tour.py` to the start of the new file's hash, push, run it; rebuild `walk.json` and the tug of war page; in `_data/home.yml` change chapter 0's date, note and length,
     the minutes in all, and the line about its December 13 scores. Look for expert checks (F0.23, F0.25) first.
   - **Clicks on a laptop (the new picture):** 168 tries of a result and then a claim. All 138 clicks that reached the picture chose the right claim; the other 30 landed on the open card. Not a bug.
+- Fri Jan 1, 5:40am PT (iteration 44): **OpenGoat's agents are settling tasks again**, from just after midnight on Jan 1; its log moved to a new address (RESEARCH.md F9.17).
+  - **Done:** the log reader uses the new address; the rope counts through Jan 1, 5:23am (Equal 7,286, Not equal 6,764) and draws the pause as a marked break. Site pull request 161 waits for its pass; 158 follows it.
+    Two of Saturday's sentences now say the agents are back. The page builder refuses a script that doesn't parse.
+  - **Found:** none of the 165 new results finishes a claim in the new picture (922 open on Dec 12) or stands on the Dec 12 field at all: the agents opened fresh work. So the new picture needs no change.
+  - **Next daily, when the dailies restart: "The agents are back. What did they prove first?"** Open on the new picture with two or three callouts, then the rope's break. One method, two uses: *resolution*, which
+    combines two "this or that" rules into a third. On Equal's side it's a tool: what solvers do with it (one forced choice after another, learned rules, removing a variable). On Not equal's side it's a target: how long
+    such a proof has to be. Zoom in on pigeons and holes: three pigeons, two holes, and the shortest proof that they don't fit (`97ccf043c4a8` says at most 19 lines; `58777746e920` the floor, given one assumption).
+    Say it's textbook groundwork, and that these claims aren't in the picture yet. Recount on the day, and read each claim's own page first.
+  - **Later:** a picture of today's record would need OpenGoat's open tasks page by page (about 59,000, 500 to a page) and each one's breakdowns; not worth it until the new work is bigger.
+  - **Blocked:** nothing. Waiting on the choice about the tug of war video, and on someone seeing the new picture, before the dailies restart.
 - **Dec 31, 11:30pm PT (iteration 43).** OpenGoat's record, log and talk haven't moved since 11:11am, so no refresh. Outside news looked up again at 11:22pm: no expert check of the December circuit papers (F0.23), so "claimed" stays.
   Done: a new look for our videos, first on Jan 12's daily, "What does a finished answer look like?" (`tourvid/d0112`, same words and length). Bricolage Grotesque for the title and headlines, in sentence case, and a white
   kicker and address, so blue, red and amber only ever mark things on the map. The title card shows the map sharp, with the title whole on two lines under it. Headlines and charts now end above y 810, so the captions have
