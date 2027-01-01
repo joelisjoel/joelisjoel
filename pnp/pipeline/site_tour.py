@@ -87,7 +87,9 @@ def under(side):   # results (proofs, and a few answered questions) directly und
     return sum(C[R[k][0]] in ('endzone', 'stands') for k in on)
 _un, _ue = under('1'), under('-1'); assert (_un, _ue) == (6900, 3285), 'the chapter 4 video says 6,900 and 3,285'
 LOW = (6299, 3065)   # the same counts if every claim with no closing date had closed by then (tour/RESEARCH.md F9.11)
-layer_say = (f"On our field of Dec 12, {n(_un)} of Not equal's {n(sum(_cn.values()))} claims are results directly under a claim that was still open. For Equal it's {n(_ue)} of {n(sum(_ce.values()))}. "
+RC = json.loads(rd('tourvid', 'data', 'recheck_1212.json'))['sides']; hund = lambda x: n(round(x / 100) * 100)   # the same counts with 21 wrong marks put right (pipeline/recheck_1212.py, RESEARCH.md F9.14): given to the nearest hundred, which holds both ways
+assert hund(_un) == hund(RC['1']['under'][1]) and hund(_ue) == hund(RC['-1']['under'][1])
+layer_say = (f"On our field of Dec 12, about {hund(_un)} of Not equal's {n(sum(_cn.values()))} claims are results directly under a claim that was still open. For Equal it's about {hund(_ue)} of {n(sum(_ce.values()))}. "
              "That shows how the work is arranged, not who is right.")
 open_say = (f"<b>Correction, Dec 29.</b> This page and the video (0:42) said 7,011 and 3,732. {LAG}. "
             f"If every open claim with no closing date had closed by then, those counts would be {n(LOW[0])} and {n(LOW[1])}. {'The video here now is the corrected one.' if RECUT else SOON}")
@@ -101,11 +103,11 @@ champ_say = (f"On our field of Dec 12, the most claims follow Ryan Williams' met
              "Geometric complexity theory, its co-founder's pick in 2012, had 354 claims on OpenGoat's first map and has no line on this one.")   # RESEARCH.md F9.7, F9.8
 play_say = (f"<b>Correction, Dec 29.</b> The video {'used to put' if RECUT else 'puts'} 88%, 35% and 37% in play (0:31, 0:46, 1:48), and {'said' if RECUT else 'says'} nothing open rests on the rest. That left out results that hold up a weaker open claim. "
             f"For part of Dec 29 this page said 83% for the direct attack and 60% for faster algorithms. Also wrong: {LAG}. {'The video here now is the corrected one.' if RECUT else SOON + ' At 1:36 the video says a third of the claims on Equal\'s main line are withdrawn. That doesn\'t mean they failed: on 554 of those 832, the record shows no try.'}")
-def above(side):   # results with any open claim above them, near or far
-    return sum(FD['cats'][r[0]] in ('endzone', 'stands') and r[2] > 0 for r in FD['sides'][side]['rows'])
-OLD = {'-1': (619, 3617), '1': (1092, 6267)}   # what the two-minute video's cut of Dec 29 drew: open claims, end zone
-start_say = (f"<b>Correction, Dec 29.</b> The video {'used to say' if RECUT else 'says'} 1,711 claims were open (0:46) and the pull was 265 to 168 (1:52). It was {n(_ce['field'] + _cn['field'])}, and {pn} to {pe}. (Dec 31: <a href='/projects/pnp/tug/#fix'>at least 922</a>, and about 174 to 38.) {HOW} "
-             f"The 3,617 and 6,267 proofs “holding up open claims” (0:53) {'were' if RECUT else 'are'} only those near a strong one. Counting every result with an open claim above it, it's {n(above('-1'))} and {n(above('1'))}. {'The video here now is the corrected one.' if RECUT else SOON}")
+# the two-minute video: what its cuts drew, and what holds (RESEARCH.md F9.9, F9.14)
+assert (_ce['field'] + _cn['field'], pn, pe) == (905, 170, 38) and (RC['-1']['open'][1] + RC['1']['open'][1], round(RC['1']['pull'][1]), round(RC['-1']['pull'][1])) == (922, 174, 38), 'start_say: read the counts again'
+start_say = ("<b>Correction, Jan 1.</b> Until today this video showed 905 open claims (0:46) and a pull of 170 to 38 (1:54). It's <a href='/projects/pnp/tug/#fix'>at least 922</a>, and about 174 to 38. "
+             "It also said we update the rope every day. OpenGoat's log stopped on Dec 29, and the rope moves when the log does. "
+             f"The cut before Dec 29 was further off: 1,711 open claims, a pull of 265 to 168, and 3,617 and 6,267 proofs “holding up open claims” (0:53). Counting every result with an open claim above it, it's about {hund(RC['-1']['over'][1])} and {hund(RC['1']['over'][1])}.")
 # chapters 2, 3 and 6: the knot on their pictures (tour/AUDIT.md). Same words and sound, a corrected picture.
 kt = lambda e, q: round(100 * (q - e) / (q + e)); assert (kt(167.9, 265.0), kt(FD['sides']['-1']['pull'], FD['sides']['1']['pull'])) == (22, 64), 'the notes say 22% and 64%'
 KNOT = "with the knot (our own pull score) 22% of the way toward Not equal. It's 64%"

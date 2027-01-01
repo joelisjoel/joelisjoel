@@ -12,6 +12,7 @@ data/*
 !data/field_1212.json
 !data/rungs_1212.json
 !data/counts_1212.json
+!data/recheck_1212.json
 !data/equal_1212.json
 !data/refuted_1212.json
 !data/withdrawn_1212.json
@@ -20,3 +21,4 @@ data/*
 !data/us-counties-albers-10m.json
 !data/US-ATLAS.md
 !data/d[0-9][0-9][0-9][0-9].json
+!data/d[0-9][0-9][0-9][0-9]b.json

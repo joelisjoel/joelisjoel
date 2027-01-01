@@ -50,8 +50,14 @@ for s, name in (('-1', 'Equal'), ('1', 'Not equal')):
             for d, h in dist.items(): serve[d] = max(serve[d], x * DECAY ** (h - 1)) if now[d] in done else 0
         return round(sum(v.values()), 1), sum(x >= MIN for x in serve)
     under = lambda z: sum(z[d] in done for d in {d for k in range(n) if z[k] == 'field' for d in deps[k]})
+    def over(z):                                          # results with any open claim above them, near or far
+        seen, fr = set(), [d for k in range(n) if z[k] == 'field' for d in deps[k]]
+        while fr:
+            x = fr.pop()
+            if x not in seen: seen.add(x); fr.extend(deps[x])
+        return sum(z[x] in done for x in seen)
     (pl, el), (pm, em), (ph, eh) = count(low), count(mid), count(high)
-    res['sides'][s] = {'open': [was.count('field'), now.count('field')], 'result': [sum(z in done for z in was), sum(z in done for z in now)], 'under': [under(was), under(now)],
+    res['sides'][s] = {'open': [was.count('field'), now.count('field')], 'result': [sum(z in done for z in was), sum(z in done for z in now)], 'under': [under(was), under(now)], 'over': [over(was), over(now)],
                        'endzone': [was.count('endzone'), em, min(el, eh), max(el, eh)], 'pull': [T['sides'][s]['pull'], pm, min(pl, ph), max(pl, ph)], 'newly_open': len(new)}
     print(name, res['sides'][s])
 E, N = res['sides']['-1']['pull'], res['sides']['1']['pull']; res['knot'] = [round((b - a) / (a + b), 3) for a, b in ((E[0], N[0]), (E[1], N[1]))]; print('knot', res['knot'])
