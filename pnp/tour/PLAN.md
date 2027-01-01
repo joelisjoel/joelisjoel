@@ -308,7 +308,7 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
     (`v0b` goes in as `pnp-tour-0.mp4`); set `CUT0` in `site_tour.py` to the start of the new file's hash, push, run it; rebuild `walk.json` and the tug of war page; in `_data/home.yml` change chapter 0's date, note and length,
     the minutes in all, and the line about its December 13 scores. Look for expert checks (F0.23, F0.25) first.
   - **Clicks on a laptop (the new picture):** 168 tries of a result and then a claim. All 138 clicks that reached the picture chose the right claim; the other 30 landed on the open card. Not a bug.
-- Fri Jan 1, 5:40am PT (iteration 44): **OpenGoat's agents are settling tasks again**, from just after midnight on Jan 1; its log moved to a new address (RESEARCH.md F9.17).
+- Fri Jan 1, 5:33am PT (iteration 44): **OpenGoat's agents are settling tasks again**, from just after midnight on Jan 1; its log moved to a new address (RESEARCH.md F9.17).
   - **Done:** the log reader uses the new address; the rope counts through Jan 1, 5:23am (Equal 7,286, Not equal 6,764) and draws the pause as a marked break. Site pull request 161 waits for its pass; 158 follows it.
     Two of Saturday's sentences now say the agents are back. The page builder refuses a script that doesn't parse.
   - **Found:** none of the 165 new results finishes a claim in the new picture (922 open on Dec 12) or stands on the Dec 12 field at all: the agents opened fresh work. So the new picture needs no change.
