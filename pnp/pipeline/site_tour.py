@@ -105,7 +105,7 @@ play_say = (f"<b>Correction, Dec 29.</b> The video {'used to put' if RECUT else 
             f"For part of Dec 29 this page said 83% for the direct attack and 60% for faster algorithms. Also wrong: {LAG}. {'The video here now is the corrected one.' if RECUT else SOON + ' At 1:36 the video says a third of the claims on Equal\'s main line are withdrawn. That doesn\'t mean they failed: on 554 of those 832, the record shows no try.'}")
 # the two-minute video: what its cuts drew, and what holds (RESEARCH.md F9.9, F9.14)
 assert (_ce['field'] + _cn['field'], pn, pe) == (905, 170, 38) and (RC['-1']['open'][1] + RC['1']['open'][1], round(RC['1']['pull'][1]), round(RC['-1']['pull'][1])) == (922, 174, 38), 'start_say: read the counts again'
-start_say = ("<b>Correction, Jan 1.</b> Until today this video showed 905 open claims (0:46) and a pull of 170 to 38 (1:54). It's <a href='/projects/pnp/tug/#fix'>at least 922</a>, and about 174 to 38. "
+start_say = ("<b>Correction, Jan 1.</b> Until then this video showed 905 open claims (0:46) and a pull of 170 to 38 (1:54). It's <a href='/projects/pnp/tug/#fix'>at least 922</a>, and about 174 to 38. "
              "It also said we update the rope every day. OpenGoat's log stopped on Dec 29, and the rope moves when the log does. "
              f"The cut before Dec 29 was further off: 1,711 open claims, a pull of 265 to 168, and 3,617 and 6,267 proofs “holding up open claims” (0:53). Counting every result with an open claim above it, it's about {hund(RC['-1']['over'][1])} and {hund(RC['1']['over'][1])}.")
 # chapters 2, 3 and 6: the knot on their pictures (tour/AUDIT.md). Same words and sound, a corrected picture.

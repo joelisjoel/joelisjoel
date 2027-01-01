@@ -900,3 +900,7 @@ it: known fixes done (8c), each passed by Quality, each playing next to its chap
   fetch ends, plain-English names for the leading lines.
 - Wed Dec 23, 11:58am PT: plan written; scheduled task set up (5:17am, 11:17am, 5:17pm and 11:17pm PT).
   First iteration starts now with backlog items 1 and 2.
+- Thu Dec 31, late afternoon PT: a correction. Distribution found that the two-minute video still showed 905 open claims and a pull of 170 to 38, which F9.14 had corrected. The check of Dec 30 searched only the
+  spoken lines. **Rule from now on: when a count changes, search every scene for counts read from the data too** (`grep count\. \.pull` over `tourvid/*/scenes`). Done: `pipeline/recheck_1212.py` makes all the counts
+  again; v9 has a new cut (rounded counts, "claimed proofs", no "every day"); v0b shows the pull as about 174; the tour page has a dated note ready (`site_tour.py`). Next: after Friday's daily and the link fix, v9 in its
+  own pull request, then the smaller copies with v0b.
