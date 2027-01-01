@@ -176,7 +176,8 @@ def share_menu(cid, name, title, text, src):
             f'      <li hidden><button type="button" class="share-item" data-method="copy">{svg("copy")}<span class="share-label">Copy link</span></button></li>\n'
             f'      <li><a class="share-item" data-method="download" href="{src}" download="{name}.mp4">{svg("down")}<span class="share-label">Download video (MP4)</span></a></li>\n'
             '    </ul>\n    <span class="share-status" role="status" aria-live="polite"></span>\n  </details>\n')
-NOTES_FIXED = {'2', '3'}
+def spoken(c, d):   # the lines and their times in a source list, as of commit c: the same in two versions means the same video, with better notes in the newer
+    return [l for l in git('show', f'{c}:./tourvid/{d}/sources.md').split('\n') if l.startswith('- **')]
 def chapter(m):
     cid, title, more, text = m.groups(); a = dict(re.findall(r'data-(\w+)="([^"]+)"', more))
     if cid == 'where' and NEW0: title, text = 'Is anyone winning?', where_new
@@ -189,8 +190,8 @@ def chapter(m):
     assert sha and not git('status', '--porcelain', '--', f'tourvid/{d}/sources.md'), f'commit and push tourvid/{d}/sources.md first'
     # A new cut can be finished here before it is on the site. While the site still has the file its page was written for, keep that page's length and notes.
     was = re.search(rf'/{re.escape(name)}\.mp4\?v={q(mp4)}".*?<p>(\d+):(\d\d), with captions</p><p><a href="[^"]*/blob/([0-9a-f]{{40}})/pnp/tourvid/{d}/sources\.md"', before, re.S)
-    # NOTES_FIXED: same video, notes corrected since (the audit of Dec 29, tour/AUDIT.md): link the new ones.
-    if was and not (k in NOTES_FIXED and int(was[1]) * 60 + int(was[2]) == s):
+    # Same video, notes corrected since (Jan 1: chapter 0's page still linked its old list): link the newest.
+    if was and not (int(was[1]) * 60 + int(was[2]) == s and spoken(was[3], d) == spoken(sha, d)):
         if was[3] != sha: print(f'v{k}: the video on the site is unchanged, so its page keeps the notes of {was[3][:7]}')
         s, sha = int(was[1]) * 60 + int(was[2]), was[3]
     if not a: secs.append(s)
