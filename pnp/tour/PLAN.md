@@ -288,7 +288,8 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
   2.5 + 0.75·√(hours an attempt has been open), at most 10, or 2.3 + 1.05·√(criticality), at most 9. With a number added and a cap, areas aren't in
   proportion. Use k·√value with nothing added and name any cap in the map, or say the size carries no number. Add a README.md map of the marks beside
   the page, as the tug of war page has. The same rule holds for any new page.
-  **The tug of war's field has it too** (`pages/tug_v2.html`, `dot()`): an open lemma's radius is 1.4 + 3.6·strength and an end-zone dot's 0.9 + 1.2·service.
+  **The tug of war's field has it too** (`pages/tug_v2.html`, `dot()`): an open lemma's radius is 1.4 + 3.6·strength and an end-zone dot's 0.9 + 2·service, level from 0.6.
+  The key and the map say so since Jan 2; to scale is still the better fix.
   Same fix at that page's next change; the videos that draw the field copy its dots, so they'd change only when re-cut. The new picture's dots carry no number.
 
 ## Log (newest first)

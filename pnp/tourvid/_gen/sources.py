@@ -147,6 +147,12 @@ for line in src:
         c = line.split('#', 1)[1].strip() if re.search(r"\)\]?\)?\]?\)?,?\s*#", line) else ''
         cites[vid][m.group(1)] = c
 
+# Words in quote marks on screen, exactly as their source has them: unbroken, or with an ellipsis where something is left out
+QUOTED = {
+  'v0b': ['"one more point of a table changes no decision": OpenGoat\'s closing note on 269 withdrawn claims, [for example](https://opengoat.com/lemma#og-006d46760922) (F10.10).'],
+  'v2': ['"... should let these arguments evade the infamous natural proofs barrier.": Scott Aaronson, Nov 24, 2026, [his post](https://scottaaronson.blog/?p=10362) (F0.14). The whole sentence: "Diagonalization is what should let these arguments evade the infamous natural proofs barrier."'],
+}
+
 def mmss(s): return f'{int(s // 60)}:{int(s % 60):02d}'
 
 ON_FIELD = {'v0b', 'v1', 'v2', 'v3', 'v4', 'v5'}   # chapters re-cut on the tug of war page's field: their record is the field's
@@ -181,6 +187,7 @@ for vid in sorted(cites):
             if not ids and not rest: uncited.append(ln['id'])
         out.append('')
     if MARKS.get(vid): out += ['## What each mark shows', ''] + [f'- {m}' for m in MARKS[vid]] + ['']
+    if QUOTED.get(vid): out += ['## Quoted', ''] + [f'- {q}' for q in QUOTED[vid]] + ['']
     if ILLUS.get(vid):
         out += ['## Illustration', ''] + [f'- {mmss(a)}-{mmss(b)} {what}' for a, b, what in ILLUS[vid]] + ['']
     out += ['## Lines with no source note', '',

@@ -63,6 +63,10 @@ by hand.
 - The stripe: those 1,679 claims in their own places in the stands, 9 times larger or so. Blue = proved, white = shown false, gray = withdrawn without being opened. Amber frames = the claims of the case being read.
 - The poll: one dot = one answer (109 and 15), under the side it picked.
 
+## Quoted
+
+- "one more point of a table changes no decision": OpenGoat's closing note on 269 withdrawn claims, [for example](https://opengoat.com/lemma#og-006d46760922) (F10.10).
+
 ## Lines with no source note
 
 Framing or a link between facts, with no outside claim of their own: `a2`, `c1`, `e1`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.

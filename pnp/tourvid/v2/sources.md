@@ -75,6 +75,10 @@ by hand.
 - The barriers (1:34, 1:56): claims that name each one, at least (same reading): relativization 40, natural proofs 26, algebrization 5 (F10.27).
 - Lines from one claim (1:40): to the 25 claims it names. Red = has a result (16 proved, 4 with an accepted answer), amber = 3 open and 2 closed without a result, by their own pages (F10.3). Corrected Dec 29: an earlier cut drew 18 in red and called them proved; 16 were.
 
+## Quoted
+
+- "... should let these arguments evade the infamous natural proofs barrier.": Scott Aaronson, Nov 24, 2026, [his post](https://scottaaronson.blog/?p=10362) (F0.14). The whole sentence: "Diagonalization is what should let these arguments evade the infamous natural proofs barrier."
+
 ## Lines with no source note
 
 Framing or a link between facts, with no outside claim of their own: `f1`. A reviewer who finds a claim in one of them should add its fact id to `_gen/scripts.py`.
