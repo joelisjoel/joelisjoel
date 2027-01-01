@@ -1,7 +1,7 @@
 # The live rope's data (the tug of war page, backlog 18): what each side has settled since midnight, Dec 27 (Pacific).
 # Usage: build_tug_live.py snapshots/settled_log.csv <out live.json> [--looked "what a person found"]
-# It stops, writing nothing, if the sums don't add up, a task is listed twice, an hour in the middle is empty for both sides (a gap in
-# our copy of the log), or a side's day is more than 5 times its day before (the studio's rule, Dec 27: someone looks first; --looked
+# It stops, writing nothing, if the sums don't add up, a task is listed twice, an hour in the middle is empty for both sides and can't be
+# accounted for (so it may be a gap in our copy of the log), or a side's day is more than 5 times its day before (the studio's rule, Dec 27: someone looks first; --looked
 # says what they found). It looks only at days that weren't complete in the <out live.json> it replaces, so a jump is looked at once, not
 # at every later run. Its output goes in the site PR.
 # A bar covers whole clock hours: one hour at first, then 2, 3, 6, 12 or 24 so there are never more than 48. A day is a Pacific day.
@@ -25,7 +25,10 @@ def cuts(step):   # clock times every `step` hours, Pacific, from the first mome
     if len(x) > 1 and last - x[-1] < step * 1800: x.pop()   # a last bar shorter than half a step joins the one before it
     return x + [last]
 def spans(x): return [{'from': a, 'to': b, **count(a, b, b == last)} for a, b in zip(x, x[1:])]
-hourly = spans(cuts(1)); empty = [b['from'] for b in hourly if not b['eq'] + b['ne']]
+# Two kinds of empty hour are real: OpenGoat's pause (nothing settled from Dec 29, 2:51am until after midnight on Jan 1; its notices say so), and a quiet
+# hour since then in which the log we read has entries of other kinds. The page marks the pause as a break in the time line.
+PAUSE = (1798542000, 1798790400); busy = {int(k) for k, v in M.get('log_hours', {}).items() if v}   # Dec 29, 3am, to Jan 1, 12am
+hourly = spans(cuts(1)); none = [b['from'] for b in hourly if not b['eq'] + b['ne']]; empty = [h for h in none if not PAUSE[0] <= h < PAUSE[1] and h not in busy]
 if empty: sys.exit(f'STOP: {len(empty)} hours with nothing settled on either side, the first at {datetime.fromtimestamp(empty[0], PT)}: is our copy of the log complete?')
 step = next(s for s in (1, 2, 3, 6, 12, 24) if len(cuts(s)) <= 49 or s == 24); bars = spans(cuts(step))
 mid, d = [first], datetime.fromtimestamp(first, PT)
@@ -48,4 +51,4 @@ pt = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d, %-I:%M%p PT')
 print(f"log read: {pt(first)} to {pt(last)}; {len(bars)} bars of {step} hour{'s' if step > 1 else ''}\nsettled: Equal {total['eq']:,}, Not equal {total['ne']:,}, Truth {total['truth']:,}; {len(R) - len(T):,} on none of the three, left out")
 print('the two sides, how: ' + ', '.join(f"{L['how'][x]:,} {w}" for x, w in zip(HOW, ('proofs', 'refutations', 'accepted answers'))))
 print('days: ' + '; '.join(f"{name(x['from'])} {x['eq']:,} / {x['ne']:,}" for x in days))
-print('OK: bars and days add up to the totals; no task twice; no empty hour; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else "no new day over 5 times the day before" if len(days) > 1 else 'one day only, so no day before to compare'))
+print('OK: bars and days add up to the totals; no task twice; no empty hour' + (f' but the {sum(PAUSE[0] <= h < PAUSE[1] for h in none)} of the pause and {sum(h >= PAUSE[1] for h in none)} quiet ones the log covers' if none else '') + '; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else "no new day over 5 times the day before" if len(days) > 1 else 'one day only, so no day before to compare'))

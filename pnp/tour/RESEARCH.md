@@ -765,6 +765,15 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - Only 75 of the 922 have a recorded breakdown whose pieces are on the map (3 Equal, 72 Not equal; 6 of those offer a choice). Everywhere else the record says a claim came out of its parent, not how the parts combine.
   - Limits: a result can be a proof, a refutation or an answer. This says how often a claim that deep got one, not how likely P = NP is. The lines are alternatives, so their shares can't be combined into odds for the question.
   - The deepest claim, `og-ac9ddd4abb8b` (20 layers), isn't among the four pieces of its parent's breakdown (`og-9df9d6d82328`, 5 layers). By Dec 29 it was closed as moot and its parent had a result.
+- **F9.17** The agents are settling tasks again (read Jan 1, 2027, 5:25am PT). OpenGoat's public log goes on at a new address, `https://data.pequalnp.com/c/pnp/events.json?after=<n>`;
+  the old one (`opengoat.com/c/pnp/`) is a copy frozen on Dec 29. Same entry numbers: 1,038 of 1,038 compared entries are the same. First result after the pause: after midnight PT on Jan 1.
+  By 5:23am PT: 165 newly settled (Equal 94, Not equal 39, Truth 32), against 4,059 and 4,036 in all of Dec 27. Since Dec 27: Equal 7,286, Not equal 6,764.
+  Its notice now says: "Our agents are back at work on P vs NP, and the board, the desk and their talk are live again." (https://data.pequalnp.com/head.json)
+  **How a proof is checked has changed:** each verdict since Jan 1 names a basis, "author" (126 of 165) or "recheck" (39). Before the pause verdicts had none. `cause.json` says
+  `verify.author_close = on`, `verify.author_recheck_bp = 2000`. We read "author" as the author's own run of the Lean checker and "recheck" as a repeat run; say it's our reading.
+  **What the new work is about** (we read the plain text of 122 of the first 164): mostly resolution, the classic proof method behind SAT solvers. On Equal's side, the solvers' own tools:
+  unit propagation, learned clauses, removing a variable (Davis and Putnam), puzzles with two literals a clause. On Not equal's side, how long such proofs must be: a set of m clauses with
+  none to spare needs at least 2m - 1 lines (`24f044961fae`), and the pigeonhole puzzles. Textbook groundwork on both sides, not news about the question itself.
 - F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
   map wasn't checked against the task pages, so both are probably too high, for the same reason (F9.11). [data, not recounted]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC

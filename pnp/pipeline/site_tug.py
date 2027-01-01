@@ -42,6 +42,9 @@ scripts = re.findall(r'<script>(.*?)</script>', page, flags=re.S)
 assert len(scripts) == 1 and '<script' not in page.replace('<script>', '', 1), 'expected exactly one inline script and no others'
 assert not re.search(r'\son[a-z]+\s*=', page.split('<script>')[0]), 'inline event handlers need unsafe-inline'
 js = scripts[0].strip('\n') + '\n'
+import subprocess   # a script that doesn't parse draws nothing, so it never leaves here (Jan 1: a stray apostrophe did this in a test build)
+bad = subprocess.run(['node', '--check', '-'], input=js, text=True, capture_output=True)
+assert bad.returncode == 0, 'the page script does not parse: ' + bad.stderr[:600]
 ver = hashlib.sha256(js.encode('utf-8')).hexdigest()[:10]
 page = page.replace(f'<script>{scripts[0]}</script>', f'<script src="tug.js?v={ver}" defer></script>', 1)
 old = os.path.join(out, 'index.html')
