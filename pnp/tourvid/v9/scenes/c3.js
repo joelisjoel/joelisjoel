@@ -35,7 +35,7 @@ const R = { eq: SETTLED['-1'], ne: SETTLED['1'] }, PER = 20, TOT = Object.values
 function live(g, s) {
   const t = s.lt, p = easeInOut(seg(t, 0.2, 3.6)), o = 1 - fade(t, 5.6, 5.95), q = fade(t, 6.0, 6.4), P = 17, rows = 22, share = R.ne / (R.eq + R.ne), y = 672;
   F.draw(g, { a: { ...NOTRUTH, links: 0.12, all: 0.12 }, boost: 1.35 }); sides(g);
-  head(g, fmt(TOT * p), 960, BAND, 136, { color: C.amber, alpha: o }); say(g, 'new tasks, December 13 to 28', 960, SUB, { color: C.muted, alpha: o });
+  head(g, fmt(TOT * p), 960, BAND, 136, { color: C.amber, alpha: o }); say(g, 'new tasks in 16 days, December 13 to 28', 960, SUB, { color: C.muted, alpha: o });
   g.with(c => { for (const [n, d, col] of [[R.eq, -1, C.eq], [R.ne, 1, C.neq]]) { const k = Math.round(n / PER); c.fillStyle = col; c.globalAlpha = 0.9; c.beginPath(); for (let i = 0; i < k * p; i++) { const x = 960 + d * (24 + Math.floor(i / rows) * P), yy = 230 + (i % rows) * P; c.moveTo(x + 6, yy); c.arc(x, yy, 6, 0, 7); } c.fill(); } });
   const x0 = 260, x1 = 1660, kx = lerp(x0, x1, lerp(0.5, share, p)); g.line(x0, y, x1, y, { color: C.amber, width: 6, glow: 0 }); g.line(960, y - 22, 960, y + 22, { color: C.muted, width: 3, glow: 0 }); g.dot(kx, y, 20, { color: C.amber, glow: 0 });
   head(g, fmt(R.eq * p), 250, 330, 110, { color: C.eq }); head(g, fmt(R.ne * p), 1670, 330, 110, { color: C.neq });
