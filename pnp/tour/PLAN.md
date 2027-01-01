@@ -295,6 +295,10 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
   - In it: tap any mark to light its chain from the base to the prize, a list of 35 named lines, a seven-stop tour, the Share menu, credit to OpenGoat and Ami & Lior at the top and to its contributors in "How it works".
   - Build: `build_viz.py` (data), then `site_viz.py` (page). Checked at 1280x900, 1440x810, iPhone 13 and 360x640: no errors, no sideways scroll. The layers and the pull were counted again by separate code: the same.
   - Next: the site PR, then restage the dailies on the new picture. Blocked: nothing.
+- Fri Jan 1, 1:43am PT, **the new visualization is live** (site pull request 152): https://joelisjoel.org/projects/pnp/viz/
+  - Changed before it went up: a string's width is exactly the share it shows; the unfinished-pieces line is counted from published files (68% with one, 39% with two or more); the page says it's independent of OpenGoat; `pages/viz.sources.md` lists every mark and number.
+  - Found by tapping the live page, fixed in the code, not live yet: on a phone a finished square's card could hide the prize (23 of 57 taps; now 0), and a slow details file could put the wrong card up. They go up with the tug of war video's new cut.
+  - Next: that new cut; chapter 2's new cut on Sat Jan 2; then the dailies on the new picture, once Joel has seen it.
 - **Dec 31, 11:30pm PT (iteration 43).** OpenGoat's record, log and talk haven't moved since 11:11am, so no refresh. Outside news looked up again at 11:22pm: no expert check of the December circuit papers (F0.23), so "claimed" stays.
   Done: a new look for our videos, first on Jan 12's daily, "What does a finished answer look like?" (`tourvid/d0112`, same words and length). Bricolage Grotesque for the title and headlines, in sentence case, and a white
   kicker and address, so blue, red and amber only ever mark things on the map. The title card shows the map sharp, with the title whole on two lines under it. Headlines and charts now end above y 810, so the captions have
