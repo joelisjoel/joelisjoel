@@ -284,6 +284,10 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
     `site_tug.py` publishes both. Before the PR: add a What's new line. `walk.json` is 0.38 MB.
     Each stop links to its source paper (RESEARCH.md F1.2, F1.4, F1.5, F2.22, F2.28, F2.39, F2.40). The PR's text states the net MB. Slot: Thursday.
     A re-cut of chapter 2, 3 or 5 moves the "watch this" times, so build `walk.json` again after one.
+- **First tug page (`pages/game.html`, line 707; `projects/pnp/tug1/` on the site), whenever it next changes; not a hotfix.** A marker's radius is
+  2.5 + 0.75·√(hours an attempt has been open), at most 10, or 2.3 + 1.05·√(criticality), at most 9. With a number added and a cap, areas aren't in
+  proportion. Use k·√value with nothing added and name any cap in the map, or say the size carries no number. Add a README.md map of the marks beside
+  the page, as the tug of war page has. The same rule holds for any new page.
 
 ## Log (newest first)
 
