@@ -755,6 +755,13 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   - What didn't: the public log (still 3,761,451, last task settled Dec 29, 2:51am PT), the totals (415,365 and 303,861), and the pages of the new claims (404). So the rope and the field stay as they are.
   - What the talk is about: small first steps. Most of it is about puzzles whose clues have at most two choices each (2-SAT, which is easy) and how a contradiction shows itself in them; some is about
     how far one switch can change OR and parity. The messages don't say which side a claim is on.
+- F9.16 Layers of unproved work predict what gets done, counted Jan 1 from the Dec 12 map and each open claim's own page (`tour/viz_outcomes_1212.json`, `pipeline/build_viz.py`). A claim's layers: 1 if nothing open is under
+  it, otherwise 1 more than its deepest unfinished part. Where the record holds a certified breakdown, only that breakdown's pieces count, and with several breakdowns the shallowest counts. Of the 922 claims open on Dec 12, the share with a
+  result when the public log stopped on Dec 29: **1 layer 74% (457 of 616), 2 layers 67% (112 of 167), 3 or 4 46% (43 of 93), 5 or more 20% (9 of 46)**. The order held when each of the five biggest lines was left out in turn.
+  - Unfinished parts act as needed: with none left 78% (313 of 403), one open 69% (102 of 148), two or more 39% (61 of 158). With nothing recorded under it, 68% (145 of 213).
+  - Only 75 of the 922 have a recorded breakdown whose pieces are on the map (3 Equal, 72 Not equal; 6 of those offer a choice). Everywhere else the record says a claim came out of its parent, not how the parts combine.
+  - Limits: a result can be a proof, a refutation or an answer. This says how often a claim that deep got one, not how likely P = NP is. The lines are alternatives, so their shares can't be combined into odds for the question.
+  - The deepest claim, `og-ac9ddd4abb8b` (20 layers), isn't among the four pieces of its parent's breakdown (`og-9df9d6d82328`, 5 layers). By Dec 29 it was closed as moot and its parent had a result.
 - F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
   map wasn't checked against the task pages, so both are probably too high, for the same reason (F9.11). [data, not recounted]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC
