@@ -696,7 +696,9 @@ fetch('live.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Err
   // since the pause: work done since, and work finished before it that OpenGoat only signed off now
   const none = { eq: 0, ne: 0 }, { new: fresh, old, undated } = d.since || { new: none, old: none, undated: none }, gone = undated.eq + undated.ne, all = fresh.eq + fresh.ne + old.eq + old.ne + gone, most = Math.max(fresh.eq + old.eq, fresh.ne + old.ne, 1);
   if (all) {
-    $('#old').textContent = `Of the ${n(all)} the two sides have settled since, ${n(old.eq + old.ne)} were finished before the pause and only signed off now.`;
+    // no entry of any kind for three hours or more when we last looked: say so, and don't call it a pause
+    const quiet = d.looked - d.last >= 10800 ? ` When we last looked, ${dayName(d.looked)}, ${hm(d.looked)} PT, its log had been silent since ${one(d.last, d.looked) ? '' : `${dayName(d.last)}, `}${hm(d.last)}.` : '';
+    $('#old').textContent = `Of the ${n(all)} the two sides have settled since, ${n(old.eq + old.ne)} were finished before the pause and only signed off now.${quiet}`;
     $('#msay').textContent = `OpenGoat's log counts a task when it signs the result off, which can be weeks after the work. Since the pause, ${n(fresh.eq + fresh.ne)} of the two sides' ${n(all)} are new work.${gone ? ` ${n(gone)} more ${gone === 1 ? 'carries' : 'carry'} no date, so ${gone === 1 ? "it isn't" : "they aren't"} in the bars.` : ''}`;
     $('#new-old').innerHTML = [['Equal', fresh.eq, old.eq, 'eq'], ['Not equal', fresh.ne, old.ne, 'neq']].map(([t, x, y, k]) => `<dt>${t}</dt><dd><div class="bar one" aria-hidden="true" style="width:${100 * (x + y) / most}%"><span class="${k}" style="flex:${x} 0 0"></span><span class="${k} hollow" style="flex:${y} 0 0"></span></div><div class="nums plain"><b>new ${n(x)}</b><b>from before the pause ${n(y)}</b></div></dd>`).join('');
     $('#made').hidden = false;

@@ -329,6 +329,21 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
   - **Saturday's pull request is open as a draft, site 163:** chapter 0 "Is anyone winning?", chapter 2's new cut, a written map beside the tug of war page (made from `pages/tug_v2.sources.md` by `site_tug.py`), and
     the field now fits phones 320 wide. The old width check compared the page with a width that had grown with it: measure against `document.documentElement.clientWidth` instead.
   - **On Saturday, before the merge:** look for outside checks of the December circuit papers (F0.23, F0.25), merge main in, re-check, then send the two file hashes on.
+- Fri Jan 1, 11:28pm PT, iteration 47. **Two results from opposite sides answer a question OpenGoat's front page calls open** (F9.20).
+  - **Record:** OpenGoat's log has been silent since 5:07pm PT, with no agents at work, though its notice still says they're back. We write "silent since", not "paused". The rope's counts are unchanged: 7,527 and 6,946.
+  - **Found:** Equal's side proved on Jan 1 that everything Davis and Putnam's 1960 solver writes is a resolution proof. Not equal's side had checked on Dec 8 that such proofs explode on pigeon puzzles. Joined: no order of removal keeps
+    that solver fast on every puzzle. Experts have known it since 1977. Our own run shows the explosion: 20 rules for 3 pigeons, 126,014 for 11.
+  - **The first daily after the break is now this story. "What happens when you join two rivals' lemmas?"** (replaces "What did they prove first?"; keep that as its opening line). Aim for 1:45. Scenes:
+    1. The new picture, whole field, two callouts, one on each side. "On New Year's Day, two teams of AI agents went back to work on P vs NP."
+    2. Equal's first job: one of the oldest puzzle solvers there is, Davis and Putnam, 1960. Remove one unknown at a time; join the rules that disagree on it. Show it on three pigeons and two holes, every rule a mark.
+    3. The pile: 20 rules, 70, 228, and on to 126,014 at 11 pigeons, drawn to scale from `dp_cost.json`. "Would a smarter order help?" OpenGoat's words on screen, in one unbroken quote.
+    4. Across the field: Not equal's lemma of Dec 8, Haken's theorem. Then Equal's own lemma of Jan 1. Two strings, one from each side, meet on the question. "No order helps."
+    5. "It stops one method. It doesn't settle P vs NP: there are endless others." Then the picture and the series.
+    Say that joining them is our step. Heroes: Davis and Putnam, Galil, Armin Haken (and his father's map puzzle). Before it goes out: read OpenGoat's note again (they may have joined the two themselves), and the four claims' pages.
+  - **Done:** the next tug of war page says when the log has gone silent, by itself (`settled_log.py` keeps when it looked). Nothing new from experts on the circuit claims.
+  - **Site 163:** main merged in at `4c1056d`, checked again, cleared to merge from midnight.
+  - **Posting order** (settled tonight): chapters 1 to 6 from Mon Jan 4 to Sat Jan 9. Chapter 0 and the tug of war post come after the series.
+  - **Blocked:** nothing. The dailies wait for the new picture to be seen.
 - Fri Jan 1, 5:48pm PT, iteration 46. **The log counts a task when it is signed off, not when the work was done** (F9.19), and the next version of the tug of war page says so.
   - **Record:** log read to 5:07pm PT. Since the pause the two sides settled 556 tasks: 224 new (Equal 147, Not equal 77) and 332 finished before it, among them 91 proofs from Dec 15 and 16 logged this afternoon as "house".
     Nothing here is in the new picture or names the question itself. In the rush of Dec 27 to 29 the checker results were fresh, but about seven in ten accepted answers were written before it.

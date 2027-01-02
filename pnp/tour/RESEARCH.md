@@ -118,7 +118,7 @@ it.
   [Quanta](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/);
   [OpenAI's preprint, Oct 25](https://files.mathhelm.org/files/733/The-Exponential-Time-Hypothesis-is-False-October-25-2026.pdf);
   [arXiv 2611.02650](https://arxiv.org/pdf/2611.02650); [arXiv 2612.03668](https://arxiv.org/pdf/2612.03668)
-- F0.23 **A new circuit bound, claimed in the last days of December 2026** (looked up Dec 30; again Dec 31, 11:22pm PT: still no expert check). Two papers, both made with AI. JetBrains Research, "AI Complexity Notes", about Dec 25: NSUBEXP ⊄ NC1.
+- F0.23 **A new circuit bound, claimed in the last days of December 2026** (looked up Dec 30, Dec 31 and again Jan 1, 11:20pm PT: still no expert check). Two papers, both made with AI. JetBrains Research, "AI Complexity Notes", about Dec 25: NSUBEXP ⊄ NC1.
   Shiva Kintali, Dec 26: NEXP ⊄ TC0 and NSUBEXP ⊄ NC1, both nonuniform; the paper's own note says it "is verified using AI tools". Lean versions followed on Dec 27, by Yan Ru Pei.
   I found no expert who says they have checked either. If right, it passes Williams' 2011 bound, NEXP ⊄ ACC0 (F2.24), and takes the rung F2.25 calls open. It says nothing about NP itself. [search]
   Scott Aaronson, Dec 26: "Yet another astounding advance in this age of wonders", and "more like a further advance in Ryan Williams' lower bounds via algorithms program". [read, comment 118]
@@ -128,7 +128,7 @@ it.
   lists the refutation of ETH among the year's results, with the unique games conjecture and L = RL = BPL. So two leading experts write of October's and November's results as done. We still say
   "claimed", because we've found no word of a finished check by people, and we say this next to it. [search]
   [the review](https://blog.computationalcomplexity.org/2026/12/2026-complexity-year-in-review.html)
-- F0.25 **The first limit on ordinary circuits that grows faster than a straight line, claimed** (looked up Dec 31; we missed it in November). OpenAI's preprint of Nov 24, 2026, "The matrix
+- F0.25 **The first limit on ordinary circuits that grows faster than a straight line, claimed** (looked up Dec 31 and Jan 1, no finished review; we missed it in November). OpenAI's preprint of Nov 24, 2026, "The matrix
   multiplication exponent is nine fourths", has a step (its Theorem 2.2) that gives a lower bound of n·(log n)^c gates, for some constant c > 0, on general Boolean circuits for element distinctness:
   do any two items on a list match? Or Zamir (Tel Aviv University) pointed it out on X on Nov 25, and called it "probably bigger than their entire list of theorems". Ryan Williams (MIT) lists a manuscript of
   December 2026, "A Simpler Superlinear Circuit Lower Bound for Linear Space", which calls it the first superlinear circuit lower bound for a function in P, and proves one of the same size for another
@@ -789,6 +789,21 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   (`pipeline/rush_sample.py`), 359 carry a date and 263 of those (73%, give or take 5) were written before Dec 27. Half of all the dated ones waited two days or more to be accepted.
   So "settled on Dec 27" is right, and "done on Dec 27" isn't. Never write that the agents proved or answered 8,095 tasks in a day. Published lines say "settled" (checked Jan 1).
   OpenGoat's log was silent from 10:45am to 12:05pm PT on Jan 1: the entry numbers run straight on, so nothing is missing from our copy.
+- **F9.20** Two results, one from each side, together answer a question OpenGoat's front page calls open (read Jan 1, 2027, 11:20 to 11:30pm PT). [data, our reading, our own run]
+  **The question.** The note on OpenGoat's page (dated 5:00pm PT that day) says Davis and Putnam's 1960 method for solving logic puzzles "stands checked line by line from start to finish", that "What is left is the cost,
+  because the rules can multiply with every removal", and "we think the whole question of a fast solver on this line comes down to whether some order of removal keeps them few".
+  **Equal's half, Jan 1:** every rule the method writes, in any order of removal, follows from the puzzle by resolution (`c6bbad1276f5`, passed the checker 5:13am PT). Also `ea963a394d60`: the method always gives the right answer.
+  **Not equal's half, Dec 8 and 9:** for some constant c, every resolution proof that n + 1 pigeons don't fit in n holes has at least 2^(n/c) lines (`3f48daeb53dd`; `4835b6acb859` puts it on the same definitions Equal's
+  half uses). It's Armin Haken's theorem of 1985 (F2.37).
+  **Joined (our step, by hand, not checked in Lean):** each rule the method writes is a starting rule or joins two earlier ones, so its whole list, in the order written, is one resolution proof. So on pigeon puzzles the list
+  has at least 2^(n/c) rules, **whatever the order**. The answer is no: no order keeps them few on every puzzle. We haven't seen the two joined on OpenGoat's record.
+  **Known since 1977.** Zvi Galil's abstract, as search results give it: an exponential lower bound on the distinct clauses the procedure writes, "using any order of variable elimination" (Theoretical Computer Science 4:23-46). [search; the page
+  itself can't be reached from here] [listing](https://ftp.math.utah.edu/pub/tex/bib/idx/tcs1975/4/1/23_46.html)
+  **Our own run** (`pipeline/dp_cost.py`, `snapshots/dp_cost.json`; the code agrees with brute force on 400 random puzzles). Rules written in the best order we tried, hole by hole, for 3 to 11 pigeons:
+  20, 70, 228, 709, 2,126, 6,166, 17,332, 47,339, 126,014. Each extra pigeon about triples it (3.5 times at first, 2.7 at the end). The pile held at any one moment doesn't grow at all up to 5 pigeons, so small tests look harmless.
+  Another order may do better; the theorem says none escapes.
+  **What it doesn't say:** nothing about P vs NP itself. It stops this one method as it stands. Other programs aren't touched, and adding new unknowns as you go gives short proofs for pigeons (Haken's abstract says so).
+  **The people:** Armin Haken is the eldest son of Wolfgang Haken, who proved the four color theorem with Kenneth Appel in 1976, the map puzzle in our main video. [search] [Wolfgang Haken](https://en.wikipedia.org/wiki/Wolfgang_Haken)
 - F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
   map wasn't checked against the task pages, so both are probably too high, for the same reason (F9.11). [data, not recounted]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC

@@ -52,7 +52,7 @@ for r in R:
         made['undated' if r['done'] == '0' else 'old' if int(r['done']) < PAUSE[0] else 'new'][r['side']] += 1
 h = collections.Counter(x for _, s, x in T if s != 'truth')
 if total['eqa'] + total['nea'] != h['answer']: sys.exit('STOP: the answers by side do not add up')
-L = {'first': first, 'last': last, 'step': step, 'settled': total, 'how': {x: h[x] for x in HOW}, 'since': made, 'bars': bars, 'days': days}
+L = {'first': first, 'last': last, 'step': step, 'settled': total, 'how': {x: h[x] for x in HOW}, 'looked': M.get('looked', last), 'since': made, 'bars': bars, 'days': days}
 def numbers(x, at='live'):
     if isinstance(x, dict): [numbers(v, f'{at}.{k}') for k, v in x.items()]
     elif isinstance(x, list): [numbers(v, f'{at}[]') for v in x]

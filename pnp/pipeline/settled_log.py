@@ -79,7 +79,7 @@ for r in new: r[2] = side(r[4])
 json.dump(parent, open(P, 'w'))
 with open(OUT + '.part', 'w') as f: f.write('log,at,side,how,task,done\n' + ''.join(','.join(r) + '\n' for r in rows + new))
 os.replace(OUT + '.part', OUT); json.dump({'log': end}, open(C, 'w'))
-json.dump({'from': START, 'to': last_at // 1000, 'log': end, 'checked_by': dict(basis), 'silent': silent, 'last_entry': prev, 'log_hours': {str(k): hours[k] for k in sorted(hours)}}, open(OUT.replace('.csv', '.json'), 'w'))   # what this file covers
+json.dump({'from': START, 'looked': int(time.time()), 'to': last_at // 1000, 'log': end, 'checked_by': dict(basis), 'silent': silent, 'last_entry': prev, 'log_hours': {str(k): hours[k] for k in sorted(hours)}}, open(OUT.replace('.csv', '.json'), 'w'))   # what this file covers
 c = collections.Counter((r[2], r[3]) for r in rows + new)
 print(f'log {first} to {end}: {len(new)} newly settled, {len(rows) + len(new)} in all; {asked} task pages asked; since the pause, checked by {dict(basis)}')
 for s in ('eq', 'ne', 'truth', 'other'): print(s, {h: c[s, h] for h in ('proof', 'refutation', 'answer')})
