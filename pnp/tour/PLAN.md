@@ -343,7 +343,8 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
   - **Corrected:** the project page said the rope counts what the sides have "done" since Dec 27. I had written that no published line got this wrong, after too narrow a search. The fix goes up with the next tug of war page.
     **Rules from it:** search the built pages' text, not the words I expect; and in `home.yml`, never let a line start with a number and a period ("27. Each dot"): Markdown turns it into a list.
   - **Done:** the next tug of war page says when the log has gone silent, by itself (`settled_log.py` keeps when it looked). Nothing new from experts on the circuit claims.
-  - **Site 163:** main merged in at `4c1056d`, checked again, cleared to merge from midnight.
+  - **Site 163 is live** (merged Sat Jan 2, 12:00am PT, `e0d4955`): chapter 0 "Is anyone winning?" and chapter 2's new cut, checked live on desktop and phone size, both videos by hash.
+  - **Site 170, draft** (`a58e646`): the next tug of war page and the project page's correction. Waiting for its check.
   - **Posting order** (settled tonight): chapters 1 to 6 from Mon Jan 4 to Sat Jan 9. Chapter 0 and the tug of war post come after the series.
   - **Blocked:** nothing. The dailies wait for the new picture to be seen.
 - Fri Jan 1, 5:48pm PT, iteration 46. **The log counts a task when it is signed off, not when the work was done** (F9.19), and the next version of the tug of war page says so.
