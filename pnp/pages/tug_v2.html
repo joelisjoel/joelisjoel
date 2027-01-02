@@ -34,7 +34,7 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .live canvas{position:absolute;inset:0;width:100%;height:100%}
 .cap{padding-block:10px 0;color:var(--muted);font-size:14px}
 .cap p{margin:0;max-width:78ch}
-.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.say{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
 .say h2{font-size:24px;margin-bottom:6px}
 .two{display:flex;flex-wrap:wrap;gap:4px 22px;color:var(--fg)}
 .band .two{margin:14px 0 0;font-size:14px;line-height:1.5}
@@ -51,9 +51,17 @@ a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .ways dd{margin:3px 0 12px}
 .ways .bar{position:relative;display:flex;gap:2px;height:12px}
 .ways .bar::after{content:"";position:absolute;left:calc(50% - 1px);top:-4px;bottom:-4px;width:2px;background:var(--fg)}
+.ways .bar.one::after{content:none}
+.ways .hollow{background:transparent;border:2px solid}
+.ways .eq.hollow{border-color:var(--eq)}
+.ways .neq.hollow{border-color:var(--neq)}
+.say .wide{grid-column:span 2;max-width:78ch}
 .ways .nums{display:flex;justify-content:space-between;font:600 14px/1.5 var(--mono)}
 .ways .nums b:first-child{color:var(--eq)}
 .ways .nums b:last-child{color:var(--neq)}
+.ways .plain b:first-child,.ways .plain b:last-child{color:var(--fg)}
+.ways .plain b{font-weight:500}
+@media(max-width:1020px){.say{grid-template-columns:repeat(2,minmax(0,1fr))}.say .wide{grid-column:auto}}
 .say p{margin:0;max-width:62ch}
 .say a,.then a{color:var(--amber);text-underline-offset:3px}
 .then{border-top:1px solid var(--rule);padding-bottom:12px}
@@ -148,7 +156,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <p class="find" id="find">Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. The rope leans toward whichever has settled more tasks.</p>
   <p class="find"><a class="go" href="#view=cook-1971">Take the tour: 55 years of P vs NP in eight stops ›</a></p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a>'s public log<span id="asof"></span></p>
-  <p class="fix"><b>Moving again.</b> OpenGoat's agents paused on Dec 29 and have been settling tasks again since early on Jan 1, far fewer than before so far. 152 of Equal's results that day are answers written before the pause.</p>
+  <p class="fix"><b>Moving again.</b> OpenGoat's agents paused on Dec 29 and have been settling tasks again since early on Jan 1. <span id="old"></span></p>
   <p class="two" id="two" hidden><span>Each dot is a settled task:</span><span><i class="eq"></i><i class="neq"></i>passed the Lean checker</span><span><i class="eqa"></i><i class="neqa"></i>an answer OpenGoat accepted</span></p>
 </header>
 <div class="live" id="live"><canvas id="lv" role="img" aria-label="A rope between Equal and Not equal"></canvas></div>
@@ -161,15 +169,21 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <div id="ways" hidden>
     <h2>Two ways to count</h2>
     <p id="wsay"></p>
-    <dl class="ways"></dl>
+    <dl class="ways" id="two-ways"></dl>
+  </div>
+  <div id="made" hidden>
+    <h2>New work, or signed off?</h2>
+    <p id="msay"></p>
+    <dl class="ways" id="new-old"></dl>
+    <p>It was partly so before the pause too. Of 400 answers accepted Dec 27 to 29, picked at random, about seven in ten were written before Dec 27. Results that passed the checker were logged within hours.</p>
   </div>
   <div>
     <h2>What it doesn't mean</h2>
     <p>A settled task isn't a step toward a proof, and the side that settles more isn't likelier to be right. Nothing on either side has reached the question. For what each side would have to prove, watch <a href="/projects/pnp/tour/">the guided tour</a>.</p>
   </div>
-  <div>
+  <div class="wide">
     <h2>How we count</h2>
-    <p>We read OpenGoat's <a href="https://data.pequalnp.com/c/pnp/events.json">public log</a>, which gives the moment each task settled, and count each task once. OpenGoat's own totals run behind its log, so they differ from ours. Some proofs reach the log hours late, so the newest hours may still fill in. <span id="tru"></span></p>
+    <p>We read OpenGoat's <a href="https://data.pequalnp.com/c/pnp/events.json">public log</a>, which gives the moment each task settled, and count each task once. OpenGoat's own totals run behind its log, so they differ from ours. Some results reach the log late, so the newest hours may still fill in. <span id="tru"></span></p>
   </div>
 </section>
 <section class="band then" id="field">
@@ -668,17 +682,25 @@ const longDay = (s) => pt(s, { month: 'long', day: 'numeric' });
 const dayName = (s) => pt(s, { weekday: 'short', month: 'short', day: 'numeric' });
 const ANS = { eq: '#2a66a8', ne: '#a63c41' };   // an accepted answer: the side's color, darker
 const BACK = 1798790400;   // midnight on Jan 1, Pacific: nothing settled from Dec 29, 2:51am until after this
-fetch('live.json').then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((d) => {
+fetch('live.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then((d) => {
   L = d; const E = d.settled.eq, N = d.settled.ne, one = (a, b) => longDay(a) === longDay(b);
   $('#find').innerHTML = `Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. Since ${esc(longDay(d.first))}, <b class="eq">Equal</b> has settled ${n(E)} tasks and <b class="neq">Not equal</b> ${n(N)}. ${Math.abs(N - E) / (N + E || 1) < 0.02 ? 'That is almost level, so the knot sits close to the middle.' : 'The rope leans toward the side that has settled more.'}`;
   $('#asof').textContent = `, ${dayName(d.first)}, ${hm(d.first)} to ${one(d.first, d.last) ? '' : `${dayName(d.last)}, `}${hm(d.last)} PT`;
   $('#lcap').textContent = `The knot sits at each side's share of the settled tasks: in the middle, it's half each. Below, each dot is one settled task, packed side by side, newest at the top. In each block the results that passed the checker sit nearest the middle and the accepted answers outside them. A block covers ${d.step > 1 ? `${d.step} hours` : 'one hour'}, so the wider it is, the more tasks were settled then.${L.days.length > 1 ? ' A line across marks midnight, Pacific time, and the numbers are the tasks settled that day.' : ''}${quiet(d) ? ` The dashed break leaves out OpenGoat's pause, ${quiet(d).words}, when nothing settled.` : ''}`;
-  $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.${d.last > BACK ? " Since Jan 1 OpenGoat's log marks most proofs “author” and some “recheck.” We read that as the author's own run of the checker, and a repeat run." : ''}`;
+  $('#smp').textContent = `The two sides' ${n(E + N)} so far are ${n(d.how.proof)} proofs that passed the Lean checker, ${n(d.how.refutation)} refutations that did too, and ${n(d.how.answer)} answers that OpenGoat accepted.${d.last > BACK ? " Since Jan 1 OpenGoat's log marks each proof “author,” “recheck” or “house.” We read those as the author's own run of the checker, a repeat run, and OpenGoat's own run." : ''}`;
   // the same tasks counted two ways: what the checker passed, and what OpenGoat accepted
-  const ea = d.settled.eqa, na = d.settled.nea, ways = [['Passed the Lean checker', E - ea, N - na, 'eq', 'neq'], ['Answers OpenGoat accepted', ea, na, 'eqa', 'neqa']], share = (x, y) => Math.round(100 * Math.max(x, y) / (x + y || 1)), who = (x, y) => share(x, y) < 51 ? 'the sides are level' : `${x > y ? 'Equal' : 'Not equal'} has ${share(x, y)}%`, flip = (E - ea > N - na) !== (ea > na);
+  const ea = d.settled.eqa || 0, na = d.settled.nea || 0, ways = [['Passed the Lean checker', E - ea, N - na, 'eq', 'neq'], ['Answers OpenGoat accepted', ea, na, 'eqa', 'neqa']], share = (x, y) => Math.round(100 * Math.max(x, y) / (x + y || 1)), who = (x, y) => share(x, y) < 51 ? 'the sides are level' : `${x > y ? 'Equal' : 'Not equal'} has ${share(x, y)}%`, flip = (E - ea > N - na) !== (ea > na);
   $('#wsay').textContent = `${flip ? 'Which side has more depends on what you count. ' : ''}Of the results that passed the checker, ${who(ways[0][1], ways[0][2])}. Of the accepted answers, ${who(ea, na)}.`;
-  $('.ways').innerHTML = ways.map(([t, x, y, a, b]) => `<dt>${t}</dt><dd><div class="bar" aria-hidden="true"><span class="${a}" style="flex:${x} 0 0"></span><span class="${b}" style="flex:${y} 0 0"></span></div><div class="nums"><b>Equal ${n(x)}</b><b>Not equal ${n(y)}</b></div></dd>`).join('');
-  $('#ways').hidden = $('#two').hidden = false;
+  $('#two-ways').innerHTML = ways.map(([t, x, y, a, b]) => `<dt>${t}</dt><dd><div class="bar" aria-hidden="true"><span class="${a}" style="flex:${x} 0 0"></span><span class="${b}" style="flex:${y} 0 0"></span></div><div class="nums"><b>Equal ${n(x)}</b><b>Not equal ${n(y)}</b></div></dd>`).join('');
+  $('#ways').hidden = $('#two').hidden = d.settled.eqa === undefined;   // an older live.json doesn't tell them apart
+  // since the pause: work done since, and work finished before it that OpenGoat only signed off now
+  const none = { eq: 0, ne: 0 }, { new: fresh, old, undated } = d.since || { new: none, old: none, undated: none }, gone = undated.eq + undated.ne, all = fresh.eq + fresh.ne + old.eq + old.ne + gone, most = Math.max(fresh.eq + old.eq, fresh.ne + old.ne, 1);
+  if (all) {
+    $('#old').textContent = `Of the ${n(all)} the two sides have settled since, ${n(old.eq + old.ne)} were finished before the pause and only signed off now.`;
+    $('#msay').textContent = `OpenGoat's log counts a task when it signs the result off, which can be weeks after the work. Since the pause, ${n(fresh.eq + fresh.ne)} of the two sides' ${n(all)} are new work.${gone ? ` ${n(gone)} more ${gone === 1 ? 'carries' : 'carry'} no date, so ${gone === 1 ? "it isn't" : "they aren't"} in the bars.` : ''}`;
+    $('#new-old').innerHTML = [['Equal', fresh.eq, old.eq, 'eq'], ['Not equal', fresh.ne, old.ne, 'neq']].map(([t, x, y, k]) => `<dt>${t}</dt><dd><div class="bar one" aria-hidden="true" style="width:${100 * (x + y) / most}%"><span class="${k}" style="flex:${x} 0 0"></span><span class="${k} hollow" style="flex:${y} 0 0"></span></div><div class="nums plain"><b>new ${n(x)}</b><b>from before the pause ${n(y)}</b></div></dd>`).join('');
+    $('#made').hidden = false;
+  }
   $('#tru').textContent = `Truth, the program that re-checks known results for both sides, settled ${n(d.settled.truth)} and pulls for neither.`;
   lv.setAttribute('aria-label', `A rope between Equal, with ${n(E)} tasks settled, and Not equal, with ${n(N)}. The knot sits ${Math.abs(N - E) / (N + E) < 0.02 ? 'almost at the middle' : `toward ${E > N ? 'Equal' : 'Not equal'}`}. Below it, one dot per settled task, by time.`);
   new ResizeObserver(() => rope()).observe(liveBox);
@@ -722,7 +744,7 @@ function rope() {
   function pile(c) { L.bars.forEach((b, i) => { const top = Y(b.to), h = Y(b.from) - top;
     for (const [v, a, s, col, dim] of [[b.eq, b.eqa, -1, '#4da3ff', ANS.eq], [b.ne, b.nea, 1, '#ff5f64', ANS.ne]]) { if (!v) continue;
       const rows = Math.max(1, Math.round(h / sp)), dy = h / rows, dx = room / dy; c.fillStyle = col; c.beginPath();
-      for (let k = 0; k < v; k++) { if (k === v - a) { c.fill(); c.fillStyle = dim; c.beginPath(); }   // nearest the time line: results that passed the checker; outside them: accepted answers
+      for (let k = 0; k < v; k++) { if (a && k === v - a) { c.fill(); c.fillStyle = dim; c.beginPath(); }   // nearest the time line: results that passed the checker; outside them: accepted answers
         const x = mid + s * (gap + (Math.floor(k / rows) + 0.5) * dx), y = top + (k % rows + 0.5) * dy;
         if (sp < 3) c.rect(x - dx * 0.36, y - dy * 0.36, dx * 0.72, dy * 0.72); else { c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); } }
       c.fill(); } }); }

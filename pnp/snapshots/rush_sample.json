@@ -1,0 +1,25 @@
+{
+ "answers_accepted_dec_27_to_29": 6470,
+ "no_date_found": 41,
+ "both": {
+  "sampled": 359,
+  "written_before_dec_27": 263,
+  "percent": 73,
+  "plus_or_minus": 4.6,
+  "median_hours_to_acceptance": 48
+ },
+ "equal": {
+  "sampled": 155,
+  "written_before_dec_27": 122,
+  "percent": 79,
+  "plus_or_minus": 6.4,
+  "median_hours_to_acceptance": 49
+ },
+ "not_equal": {
+  "sampled": 204,
+  "written_before_dec_27": 141,
+  "percent": 69,
+  "plus_or_minus": 6.3,
+  "median_hours_to_acceptance": 46
+ }
+}

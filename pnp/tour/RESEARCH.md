@@ -778,10 +778,17 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   Since the pause: Equal 284, Not equal 57, Truth 33. **152 of Equal's 284 are answers written before the pause** (the accepted finding on each task's own page is dated Dec 28, 7:51am, to Dec 29,
   before 3am PT) and accepted only on Jan 1, most of them between 7am and 8am. Nearly all come from one list: 16 subjects (hafnians mod 4, 1-in-3 puzzles, matrix rigidity ...) crossed with the same 10
   instructions, in one fixed wording ("For ... on ...: ...; provide exact verified numbers and explicit witness structures."), filed on Dec 28 under 14 questions; the dozen or so we read are about other things. They ask for small computed tables.
-  None of 400 tasks drawn at random from Dec 27 to 29 (200 a side) has that wording, so it's one batch, not how the busy days were made. Recount for any day: `pipeline/late_answers.py`.
+  None of 400 tasks drawn at random from Dec 27 to 29 (200 a side) has that wording, so it's one batch, not how the busy days were made. Recount: `pipeline/own_dates.py`.
   **Which side has more depends on what you count.** Since Dec 27, results that passed the Lean checker: Equal 4,286, Not equal 3,347 (Equal 56%). Accepted answers: Equal 3,190, Not equal 3,435
   (Not equal 52%). Before the pause it was the same way round (55.8% and 53.1%). All of them together: 7,476 and 6,782. The log's "author" and "recheck" marks are on checker results only; an
   accepted answer has none. None of the 374 results since the pause is in the new picture or on the Dec 12 field.
+- **F9.19** OpenGoat's log counts a task when it signs the result off, not when the work was done (read Jan 1, 2027, 5:20 to 6:15pm PT; log to entry 3767401, 5:07pm PT). [data, sampled]
+  **Since the pause**, the two sides settled 556 tasks. 224 are new work (Equal 147, Not equal 77). **332 were finished before it** (188 and 144): 241 accepted answers, and 91 proofs dated Dec 15 and 16 that
+  entered the log between 3:30 and 5pm on Jan 1 under a third basis, "house" (92 with Truth's one). We read "house" as OpenGoat's own run of the checker. Every date: `pipeline/own_dates.py`, kept in the `done` column.
+  **In the rush of Dec 27 to 29** results that passed the checker were fresh: all 940 in a sample from across those days were logged within 2.3 hours. Accepted answers mostly weren't: of 400 drawn at random
+  (`pipeline/rush_sample.py`), 359 carry a date and 263 of those (73%, give or take 5) were written before Dec 27. Half of all the dated ones waited two days or more to be accepted.
+  So "settled on Dec 27" is right, and "done on Dec 27" isn't. Never write that the agents proved or answered 8,095 tasks in a day. Published lines say "settled" (checked Jan 1).
+  OpenGoat's log was silent from 10:45am to 12:05pm PT on Jan 1: the entry numbers run straight on, so nothing is missing from our copy.
 - F9.12 Chapter 0's pull scores (video, 2:26), 757 for Not equal and 636 for Equal, are from OpenGoat's last map, of Dec 13 (15:16 UTC), scored the same way as the published field of Dec 12. That
   map wasn't checked against the task pages, so both are probably too high, for the same reason (F9.11). [data, not recounted]
 - F9.8 OpenGoat's first map, before it started over on Dec 7, had a program named "Geometric complexity theory", with 354 claims by Dec 6, 23:09 UTC

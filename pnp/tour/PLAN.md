@@ -329,13 +329,21 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
   - **Saturday's pull request is open as a draft, site 163:** chapter 0 "Is anyone winning?", chapter 2's new cut, a written map beside the tug of war page (made from `pages/tug_v2.sources.md` by `site_tug.py`), and
     the field now fits phones 320 wide. The old width check compared the page with a width that had grown with it: measure against `document.documentElement.clientWidth` instead.
   - **On Saturday, before the merge:** look for outside checks of the December circuit papers (F0.23, F0.25), merge main in, re-check, then send the two file hashes on.
+- Fri Jan 1, 5:48pm PT, iteration 46. **The log counts a task when it is signed off, not when the work was done** (F9.19), and the next version of the tug of war page says so.
+  - **Record:** log read to 5:07pm PT. Since the pause the two sides settled 556 tasks: 224 new (Equal 147, Not equal 77) and 332 finished before it, among them 91 proofs from Dec 15 and 16 logged this afternoon as "house".
+    Nothing here is in the new picture or names the question itself. In the rush of Dec 27 to 29 the checker results were fresh, but about seven in ten accepted answers were written before it.
+  - **Rule from it:** "settled on Dec 27" is right; "proved" or "done" that day isn't. No published line gets this wrong.
+  - **Done:** a third block on the page, "New work, or signed off?", fed by each day's data (`settled_log.py` keeps a proof's own date, `own_dates.py` adds an answer's, `build_tug_live.py` stops if one is missing; `daily_rope.sh`
+    runs all three). The header's sentence is computed now, not typed. A silent hour passes only when the log's entry numbers run straight on. The page asks for fresh numbers each time, and still draws if it gets an older file.
+  - **Next:** as in iteration 45: site 163 on Saturday, then one pull request for this page. Outside news on the circuit papers gets looked up before 163 merges.
+  - **The daily "The agents are back. What did they prove first?"** now has its honest answer: count only the 224, and read those.
+  - **Blocked:** nothing.
 - Fri Jan 1, 11:52am PT, iteration 45. **The rope's page now tells two kinds of result apart** (built and tested here, not on the site yet).
   - **Record:** log read to 10:45am PT. Since the pause: Equal 284, Not equal 57, Truth 33. 152 of Equal's are answers written before the pause and accepted only today (F9.18). Never report the day's count without that.
   - **Done, `pages/tug_v2.html`:** bright dots passed the Lean checker, darker ones are accepted answers; a key above the rope; "Two ways to count" (Equal has more checker results, Not equal more accepted answers);
     the field's dots are to scale (area for strength, and for service in the end zones), which closes that note for this page; a tap on Play before the field has loaded now waits and plays (it was ignored).
-    `build_tug_live.py` writes the answers by side (`eqa`, `nea`); `late_answers.py` counts a day's backlog; `settled_log.py` no longer files accepted answers under "other" checks.
-  - **Next, in this order:** (1) site 163 on Saturday; (2) then one pull request for this page, off the new main: rerun `settled_log.py`, `late_answers.py` for Jan 1 (the "152" sentence is typed by hand in the header) and
-    `build_tug_live.py --looked`, then `site_tug.py` with `walk.json`. `daily_rope.sh` alone isn't enough that once, because the page changes too, and the new page needs the new live.json.
+    `build_tug_live.py` writes the answers by side (`eqa`, `nea`); `own_dates.py` dates each result since the pause; `settled_log.py` no longer files accepted answers under "other" checks.
+  - **Next, in this order:** (1) site 163 on Saturday; (2) then one pull request for this page, off the new main: rerun `settled_log.py`, `own_dates.py` and `build_tug_live.py --looked`, then `site_tug.py` with `walk.json`. `daily_rope.sh` alone isn't enough that once, because the page changes too, and the new page needs the new live.json.
   - **The next daily, "The agents are back. What did they prove first?",** gains its best moment from this: the first morning looks like a surge for Equal, and then you see that half of it is old answers being signed off.
   - **Blocked:** nothing. Dailies wait for the new picture to be seen.
 - Fri Jan 1, 7:20am PT: chapter 2's file changed before it went live (`15d349c4c64e`): its scene at 2:00 had quote marks around two of Aaronson's words that aren't side by side.

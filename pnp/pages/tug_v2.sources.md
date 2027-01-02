@@ -22,7 +22,11 @@
 - The pause, Dec 29 to 31: the last task before it settled on Dec 29 at 2:51:42am PT and the log's last entry was from 2:54:03am PT (number 3,761,451).
   OpenGoat's notice that day, in https://data.pequalnp.com/head.json (`notice`): "New tasks and checks are paused while we rebuild, and nothing is lost."
   The first task after it settled just after midnight on Jan 1, PT. The log's older address, opengoat.com/c/pnp/, is a copy that stops on Dec 29.
-- Since Jan 1 each verdict in the log has a `basis`, "author" or "recheck". We read "author" as the author's own run of the Lean checker and "recheck" as
+- New work or older work, since the pause: a result that passed the checker names its own moment in the log; an accepted answer's is the date of the finding its task page says it was accepted from
+  (`pipeline/own_dates.py`). Older means before the pause began, Dec 29, 3am PT. Results with no date are counted apart.
+- "About seven in ten" answers accepted Dec 27 to 29 were written before Dec 27: 263 of the 359 that carry a date, in a random sample of 400 of the 6,470 (73%, give or take 5; 66% to 76% whatever the 41
+  undated ones are). `pipeline/rush_sample.py`, `snapshots/rush_sample.json`. "Within hours": all 940 proofs and refutations in 60 pages drawn from across those days were logged within 2.3 hours of their own moment.
+- Since Jan 1 each verdict in the log has a `basis`, "author", "recheck" or "house". We read "author" as the author's own run of the Lean checker, "house" as OpenGoat's own run, and "recheck" as
   a repeat run, from OpenGoat's settings (`verify.author_close`, `verify.author_recheck_bp` in https://opengoat.com/c/pnp/cause.json). The page says it's our reading.
 
 ## Numbers on the project page (joelisjoel.org/projects/pnp/)
@@ -44,6 +48,8 @@ The rope (live):
 - Block of dots, width: how many tasks that side settled in those hours.
 - A dot's place inside its block: results that passed the checker are packed first, from the middle out, then the accepted answers. Within each kind the order carries no data.
 - The two bars under "Two ways to count": each side's share of the same settled tasks, once for those that passed the checker and once for the accepted answers. The pale line is half each. Same colors as the dots.
+- The two bars under "New work, or signed off?": the tasks each side has settled since the pause, both on one scale. The filled part was done since the pause. The outlined part was finished before it and logged only now.
+- Time in the picture is when OpenGoat's log counted a task, not when the work was done.
 - Middle lane: the clock. With more than one day, a line marks midnight, Pacific time, and the numbers are the tasks each side settled that day. The latest day runs to the last time we read the log. The top block runs to the same moment, so it can cover a little more or less than the others; its width is still tasks per hour.
 - Dashed break across the time line: a run of a day or more in which neither side settled anything, left out of the scale. It's labeled with its first and last
   hours. Its height is layout only, and the hours in it don't count toward any block's height. Now there is one: Dec 29 to 31, while OpenGoat was paused.

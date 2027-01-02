@@ -7,6 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."; SITE=${1:?site repo}; shift
 [ -z "$(git -C "$SITE" status --porcelain)" ] || { echo "STOP: the site repo has other changes"; exit 1; }
 python3 pipeline/settled_log.py snapshots/settled_log.csv "${CACHE:?folder kept between runs}" | tail -5
+python3 -I pipeline/own_dates.py snapshots/settled_log.csv | tail -4
 python3 pipeline/build_tug_live.py snapshots/settled_log.csv "$SITE/projects/pnp/tug/live.json" "$@"
 python3 - "$SITE/_data/home.yml" "$(TZ=America/Los_Angeles date +%F)" <<'PY'
 import re, sys

@@ -30,9 +30,9 @@ def cuts(step):   # clock times every `step` hours, Pacific, from the first mome
     return x + [last]
 def spans(x): return [{'from': a, 'to': b, **count(a, b, b == last)} for a, b in zip(x, x[1:])]
 # Two kinds of empty hour are real: OpenGoat's pause (nothing settled from Dec 29, 2:51am until after midnight on Jan 1; its notices say so), and a quiet
-# hour since then in which the log we read has entries of other kinds. The page marks the pause as a break in the time line.
+# hour since then in which the log we read has entries of other kinds, or none at all while its entry numbers run straight on (so none is missing). The page marks the pause as a break in the time line.
 PAUSE = (1798542000, 1798790400); busy = {int(k) for k, v in M.get('log_hours', {}).items() if v}   # Dec 29, 3am, to Jan 1, 12am
-hourly = spans(cuts(1)); none = [b['from'] for b in hourly if not b['eq'] + b['ne']]; empty = [h for h in none if not PAUSE[0] <= h < PAUSE[1] and h not in busy]
+hourly = spans(cuts(1)); none = [b['from'] for b in hourly if not b['eq'] + b['ne']]; empty = [h for h in none if not PAUSE[0] <= h < PAUSE[1] and h not in busy and not any(a <= h and b >= h + 3600 for a, b in M.get('silent', []))]
 if empty: sys.exit(f'STOP: {len(empty)} hours with nothing settled on either side, the first at {datetime.fromtimestamp(empty[0], PT)}: is our copy of the log complete?')
 step = next(s for s in (1, 2, 3, 6, 12, 24) if len(cuts(s)) <= 49 or s == 24); bars = spans(cuts(step))
 mid, d = [first], datetime.fromtimestamp(first, PT)
@@ -44,9 +44,15 @@ name = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d')
 shown = json.load(open(out))['last'] if os.path.exists(out) else 0   # how far the published rope already went
 jumps = [f"{name(q['from'])} {k}: {q[k]:,} after {p[k]:,}" for p, q in zip(days, days[1:]) for k in ('eq', 'ne') if q['to'] > shown and q[k] > 5 * max(p[k], 1)]
 if jumps and not looked: sys.exit('STOP: more than 5 times the day before: ' + '; '.join(jumps))
+# since the pause: work done since, against work finished before it and only signed off now (own_dates.py gives each task its own date)
+made = {'new': {'eq': 0, 'ne': 0}, 'old': {'eq': 0, 'ne': 0}, 'undated': {'eq': 0, 'ne': 0}}
+for r in R:
+    if r['side'] in ('eq', 'ne') and int(r['at']) >= PAUSE[1]:
+        if not r['done']: sys.exit(f"STOP: {r['task']} has no date of its own: run own_dates.py first")
+        made['undated' if r['done'] == '0' else 'old' if int(r['done']) < PAUSE[0] else 'new'][r['side']] += 1
 h = collections.Counter(x for _, s, x in T if s != 'truth')
 if total['eqa'] + total['nea'] != h['answer']: sys.exit('STOP: the answers by side do not add up')
-L = {'first': first, 'last': last, 'step': step, 'settled': total, 'how': {x: h[x] for x in HOW}, 'bars': bars, 'days': days}
+L = {'first': first, 'last': last, 'step': step, 'settled': total, 'how': {x: h[x] for x in HOW}, 'since': made, 'bars': bars, 'days': days}
 def numbers(x, at='live'):
     if isinstance(x, dict): [numbers(v, f'{at}.{k}') for k, v in x.items()]
     elif isinstance(x, list): [numbers(v, f'{at}[]') for v in x]
@@ -56,5 +62,6 @@ pt = lambda s: datetime.fromtimestamp(s, PT).strftime('%a %b %-d, %-I:%M%p PT')
 print(f"log read: {pt(first)} to {pt(last)}; {len(bars)} bars of {step} hour{'s' if step > 1 else ''}\nsettled: Equal {total['eq']:,}, Not equal {total['ne']:,}, Truth {total['truth']:,}; {len(R) - len(T):,} on none of the three, left out")
 print('the two sides, how: ' + ', '.join(f"{L['how'][x]:,} {w}" for x, w in zip(HOW, ('proofs', 'refutations', 'accepted answers'))))
 print(f"passed the checker: Equal {total['eq'] - total['eqa']:,}, Not equal {total['ne'] - total['nea']:,}; accepted answers: Equal {total['eqa']:,}, Not equal {total['nea']:,}")
+print(f"since the pause, new work: Equal {made['new']['eq']:,}, Not equal {made['new']['ne']:,}; finished before it: Equal {made['old']['eq']:,}, Not equal {made['old']['ne']:,}; no date given: {sum(made['undated'].values()):,}")
 print('days: ' + '; '.join(f"{name(x['from'])} {x['eq']:,} / {x['ne']:,}" for x in days))
 print('OK: bars and days add up to the totals; no task twice; no empty hour' + (f' but the {sum(PAUSE[0] <= h < PAUSE[1] for h in none)} of the pause and {sum(h >= PAUSE[1] for h in none)} quiet ones the log covers' if none else '') + '; ' + (f'jumps looked at ({"; ".join(jumps)}): {looked}' if jumps else "no new day over 5 times the day before" if len(days) > 1 else 'one day only, so no day before to compare'))
