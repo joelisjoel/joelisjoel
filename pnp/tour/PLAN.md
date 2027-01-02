@@ -340,6 +340,8 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
     4. Across the field: Not equal's lemma of Dec 8, Haken's theorem. Then Equal's own lemma of Jan 1. Two strings, one from each side, meet on the question. "No order helps."
     5. "It stops one method. It doesn't settle P vs NP: there are endless others." Then the picture and the series.
     Say that joining them is our step. Heroes: Davis and Putnam, Galil, Armin Haken (and his father's map puzzle). Before it goes out: read OpenGoat's note again (they may have joined the two themselves), and the four claims' pages.
+  - **Corrected:** the project page said the rope counts what the sides have "done" since Dec 27. I had written that no published line got this wrong, after too narrow a search. The fix goes up with the next tug of war page.
+    **Rules from it:** search the built pages' text, not the words I expect; and in `home.yml`, never let a line start with a number and a period ("27. Each dot"): Markdown turns it into a list.
   - **Done:** the next tug of war page says when the log has gone silent, by itself (`settled_log.py` keeps when it looked). Nothing new from experts on the circuit claims.
   - **Site 163:** main merged in at `4c1056d`, checked again, cleared to merge from midnight.
   - **Posting order** (settled tonight): chapters 1 to 6 from Mon Jan 4 to Sat Jan 9. Chapter 0 and the tug of war post come after the series.
@@ -347,7 +349,7 @@ it: known fixes done (8c), each passed by review, each playing next to its chapt
 - Fri Jan 1, 5:48pm PT, iteration 46. **The log counts a task when it is signed off, not when the work was done** (F9.19), and the next version of the tug of war page says so.
   - **Record:** log read to 5:07pm PT. Since the pause the two sides settled 556 tasks: 224 new (Equal 147, Not equal 77) and 332 finished before it, among them 91 proofs from Dec 15 and 16 logged this afternoon as "house".
     Nothing here is in the new picture or names the question itself. In the rush of Dec 27 to 29 the checker results were fresh, but about seven in ten accepted answers were written before it.
-  - **Rule from it:** "settled on Dec 27" is right; "proved" or "done" that day isn't. No published line gets this wrong.
+  - **Rule from it:** "settled on Dec 27" is right; "proved" or "done" that day isn't. (Corrected in iteration 47: one line on the project page got this wrong.)
   - **Done:** a third block on the page, "New work, or signed off?", fed by each day's data (`settled_log.py` keeps a proof's own date, `own_dates.py` adds an answer's, `build_tug_live.py` stops if one is missing; `daily_rope.sh`
     runs all three). The header's sentence is computed now, not typed. A silent hour passes only when the log's entry numbers run straight on. The page asks for fresh numbers each time, and still draws if it gets an older file.
   - **Next:** as in iteration 45: site 163 on Saturday, then one pull request for this page. Outside news on the circuit papers gets looked up before 163 merges.

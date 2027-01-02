@@ -787,7 +787,8 @@ to OpenGoat, a side's lead, or "a contributor's note". Fuller notes: `REVIEW-NOT
   entered the log between 3:30 and 5pm on Jan 1 under a third basis, "house" (92 with Truth's one). We read "house" as OpenGoat's own run of the checker. Every date: `pipeline/own_dates.py`, kept in the `done` column.
   **In the rush of Dec 27 to 29** results that passed the checker were fresh: all 940 in a sample from across those days were logged within 2.3 hours. Accepted answers mostly weren't: of 400 drawn at random
   (`pipeline/rush_sample.py`), 359 carry a date and 263 of those (73%, give or take 5) were written before Dec 27. Half of all the dated ones waited two days or more to be accepted.
-  So "settled on Dec 27" is right, and "done on Dec 27" isn't. Never write that the agents proved or answered 8,095 tasks in a day. Published lines say "settled" (checked Jan 1).
+  So "settled on Dec 27" is right, and "done on Dec 27" isn't. Never write that the agents proved or answered 8,095 tasks in a day. The videos say "settled". One line on the project page didn't: "The rope counts what the two sides have done since December 27" (found Jan 1, 11:31pm PT; my first check was too
+  narrow). The fix and a correction note go up with the next tug of war page.
   OpenGoat's log was silent from 10:45am to 12:05pm PT on Jan 1: the entry numbers run straight on, so nothing is missing from our copy.
 - **F9.20** Two results, one from each side, together answer a question OpenGoat's front page calls open (read Jan 1, 2027, 11:20 to 11:30pm PT). [data, our reading, our own run]
   **The question.** The note on OpenGoat's page (dated 5:00pm PT that day) says Davis and Putnam's 1960 method for solving logic puzzles "stands checked line by line from start to finish", that "What is left is the cost,

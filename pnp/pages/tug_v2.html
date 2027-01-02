@@ -156,7 +156,7 @@ th.eq{color:var(--eq)}th.neq{color:var(--neq)}
   <p class="find" id="find">Two teams of AI agents, one trying to prove P = NP and the other P ≠ NP. The rope leans toward whichever has settled more tasks.</p>
   <p class="find"><a class="go" href="#view=cook-1971">Take the tour: 55 years of P vs NP in eight stops ›</a></p>
   <p class="asof"><a href="https://opengoat.com/pnp">OpenGoat</a>'s public log<span id="asof"></span></p>
-  <p class="fix"><b>Moving again.</b> OpenGoat's agents paused on Dec 29 and have been settling tasks again since early on Jan 1. <span id="old"></span></p>
+  <p class="fix"><b id="state">Moving again.</b> OpenGoat's agents paused on Dec 29 and went back to work early on Jan 1. <span id="old"></span></p>
   <p class="two" id="two" hidden><span>Each dot is a settled task:</span><span><i class="eq"></i><i class="neq"></i>passed the Lean checker</span><span><i class="eqa"></i><i class="neqa"></i>an answer OpenGoat accepted</span></p>
 </header>
 <div class="live" id="live"><canvas id="lv" role="img" aria-label="A rope between Equal and Not equal"></canvas></div>
@@ -697,8 +697,9 @@ fetch('live.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Err
   const none = { eq: 0, ne: 0 }, { new: fresh, old, undated } = d.since || { new: none, old: none, undated: none }, gone = undated.eq + undated.ne, all = fresh.eq + fresh.ne + old.eq + old.ne + gone, most = Math.max(fresh.eq + old.eq, fresh.ne + old.ne, 1);
   if (all) {
     // no entry of any kind for three hours or more when we last looked: say so, and don't call it a pause
-    const quiet = d.looked - d.last >= 10800 ? ` When we last looked, ${dayName(d.looked)}, ${hm(d.looked)} PT, its log had been silent since ${one(d.last, d.looked) ? '' : `${dayName(d.last)}, `}${hm(d.last)}.` : '';
-    $('#old').textContent = `Of the ${n(all)} the two sides have settled since, ${n(old.eq + old.ne)} were finished before the pause and only signed off now.${quiet}`;
+    const quiet = d.looked - d.last >= 10800;
+    if (quiet) $('#state').textContent = 'Quiet again.';
+    $('#old').textContent = (quiet ? `When we last looked, ${dayName(d.looked)}, ${hm(d.looked)} PT, its log had been silent since ${one(d.last, d.looked) ? '' : `${dayName(d.last)}, `}${hm(d.last)}. ` : '') + `Of the ${n(all)} tasks the two sides have settled since the pause, ${n(old.eq + old.ne)} were finished before it and only signed off now.`;
     $('#msay').textContent = `OpenGoat's log counts a task when it signs the result off, which can be weeks after the work. Since the pause, ${n(fresh.eq + fresh.ne)} of the two sides' ${n(all)} are new work.${gone ? ` ${n(gone)} more ${gone === 1 ? 'carries' : 'carry'} no date, so ${gone === 1 ? "it isn't" : "they aren't"} in the bars.` : ''}`;
     $('#new-old').innerHTML = [['Equal', fresh.eq, old.eq, 'eq'], ['Not equal', fresh.ne, old.ne, 'neq']].map(([t, x, y, k]) => `<dt>${t}</dt><dd><div class="bar one" aria-hidden="true" style="width:${100 * (x + y) / most}%"><span class="${k}" style="flex:${x} 0 0"></span><span class="${k} hollow" style="flex:${y} 0 0"></span></div><div class="nums plain"><b>new ${n(x)}</b><b>from before the pause ${n(y)}</b></div></dd>`).join('');
     $('#made').hidden = false;
