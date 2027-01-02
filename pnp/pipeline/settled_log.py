@@ -45,12 +45,16 @@ first, new, seen, n, last_at = at, [], {r[4] for r in rows}, 0, START * 1000
 J = OUT.replace('.csv', '.json')
 check, hours, basis, silent, prev = {}, collections.Counter(), collections.Counter(), [], None   # silent: stretches of 30 minutes or more with no entry at all, where the numbers run straight on, so nothing is missing from our copy. hours: how many entries the log itself has in each clock hour since the pause, so a quiet hour can be told from a gap in our copy; basis: how the proofs recorded since the pause were checked
 if rows and os.path.exists(J): was = json.load(open(J)); last_at = was['to'] * 1000; basis.update(was.get('checked_by', {})); hours.update({int(k): v for k, v in was.get('log_hours', {}).items()}); silent = was.get('silent', []); prev = was.get('last_entry')   # a quiet log doesn't move the end back (OpenGoat paused Dec 29)
+looked_before = was.get('looked') if rows and os.path.exists(J) else None
 while True:
     p = page(at); ev = [e for e in (p or {}).get('events', []) if e['n'] > at]   # a page can start before the entry asked for
     if not ev: break
     check.update({e['task']: e['body'].get('basis') for e in ev if e['type'] == 'verdict'})
     for e in ev:
         if prev and e['n'] == prev[0] + 1 and e['at'] // 1000 - prev[1] >= 1800: silent.append([prev[1], e['at'] // 1000])
+        if prev and looked_before:   # what the last run saw itself: when it looked, the log still ended at the entry we hold. OpenGoat skips some numbers, so a stretch can be quiet without the numbers running on (Jan 1, 5:07pm)
+            if looked_before - prev[1] >= 1800 and e['at'] // 1000 > looked_before: silent.append([prev[1], looked_before])
+            looked_before = None
         prev = [e['n'], e['at'] // 1000]
         if e['n'] > 3_761_451: hours[e['at'] // 3_600_000 * 3600] += 1
         b = e.get('body') if isinstance(e.get('body'), dict) else {}; t = (e.get('task') or '')[:12]
@@ -62,7 +66,7 @@ while True:
             if e['n'] > 3_761_451 and how != 'answer': b = check.get(e['task']); basis[b if b in ('author', 'recheck', 'house') else 'other'] += 1   # an accepted answer has no checker run to name
     n += 1; at = ev[-1]['n']; last_at = max([last_at] + [e['at'] for e in ev])
     if n % 50 == 0: print(f'{n} pages, log {at}, {len(new)} new', flush=True)
-end = at
+end = at; looked_now = int(time.time())   # the moment we reached the log's end, before any task page is asked for
 for t in (get('index.json') or {}).get('tasks', []): parent.setdefault(t['id'][:12], (t.get('direction') or t.get('parent') or '')[:12])
 asked = 0
 def side(t):   # climb to a side's root; ask OpenGoat for a task's page only when nothing we hold names its parent
@@ -79,7 +83,7 @@ for r in new: r[2] = side(r[4])
 json.dump(parent, open(P, 'w'))
 with open(OUT + '.part', 'w') as f: f.write('log,at,side,how,task,done\n' + ''.join(','.join(r) + '\n' for r in rows + new))
 os.replace(OUT + '.part', OUT); json.dump({'log': end}, open(C, 'w'))
-json.dump({'from': START, 'looked': int(time.time()), 'to': last_at // 1000, 'log': end, 'checked_by': dict(basis), 'silent': silent, 'last_entry': prev, 'log_hours': {str(k): hours[k] for k in sorted(hours)}}, open(OUT.replace('.csv', '.json'), 'w'))   # what this file covers
+json.dump({'from': START, 'looked': looked_now, 'to': last_at // 1000, 'log': end, 'checked_by': dict(basis), 'silent': silent, 'last_entry': prev, 'log_hours': {str(k): hours[k] for k in sorted(hours)}}, open(OUT.replace('.csv', '.json'), 'w'))   # what this file covers
 c = collections.Counter((r[2], r[3]) for r in rows + new)
 print(f'log {first} to {end}: {len(new)} newly settled, {len(rows) + len(new)} in all; {asked} task pages asked; since the pause, checked by {dict(basis)}')
 for s in ('eq', 'ne', 'truth', 'other'): print(s, {h: c[s, h] for h in ('proof', 'refutation', 'answer')})

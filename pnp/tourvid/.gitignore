@@ -23,3 +23,5 @@ data/*
 !data/d[0-9][0-9][0-9][0-9].json
 !data/d[0-9][0-9][0-9][0-9]b.json
 !data/rungs_1212b.json
+!data/viz_1212.json
+!data/djoin.json

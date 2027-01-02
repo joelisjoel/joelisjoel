@@ -1,0 +1,96 @@
+{
+ "day": "2027-01-04",
+ "record": "2026-12-12T12:56:59Z",
+ "ne": {
+  "id": "3f48daeb53dd",
+  "plain": "RES-PHP: pigeonhole floor for resolution, on the shape of RES-SOUND (clause = finite set of signed variables, derivation = list, resolvent = erase and union). Pigeon i in 0..n, hole j below n, variable i*n+j. Clauses: each pigeon sits somewhere; no two pigeons share a hole. Prove: for some constant c, every refuting derivation has at least 2^(n/c) lines.",
+  "at": "2026-12-08 06:21",
+  "r": 4909,
+  "under": "1e446bfdea06"
+ },
+ "same": {
+  "id": "4835b6acb859",
+  "plain": "RES-PHP-ON-DEFS (Defs/ProofComplexity; known: Haken 1985): carry the checked resolution pigeonhole floor 3f48daeb53dd, stated on raw numbered variables with oldest line first, onto our Defs: PHP (n+1) n and IsRefutation (newest line first). Rename variable (i,j) to i*n+j, reverse the list. Proof or certified split.",
+  "at": "2026-12-09 13:25",
+  "r": 4975,
+  "under": "1e446bfdea06"
+ },
+ "eq": {
+  "id": "c6bbad1276f5",
+  "plain": "Prove or refute: every clause that variable elimination produces from F, in any order of variables and dropping tautologies before each step, is derivable from F by resolution. On the record's IsDerivation. Route: induct on the list of variables; a clause of a stage is kept or is a resolvent of two of the stage before; derivations append. One Lean file.",
+  "at": "2027-01-01 05:13"
+ },
+ "right": {
+  "id": "ea963a394d60",
+  "plain": "Prove or refute: the Davis and Putnam procedure decides satisfiability over Fin n. One step drops the clauses holding a variable in both signs, then eliminates one variable by resolution. After a step for each of the n variables the formula is satisfiable exactly when the empty clause is absent. On the record's Clause and Satisfiable. The step after this morning's elimination row. One Lean file.",
+  "at": "2027-01-01 03:56"
+ },
+ "line": {
+  "id": "1e446bfdea06",
+  "name": "Proof complexity",
+  "open": 14,
+  "results": 320
+ },
+ "results": 19881,
+ "runs": [
+  {
+   "pigeons": 3,
+   "holes": 2,
+   "start": 9,
+   "written": 20
+  },
+  {
+   "pigeons": 4,
+   "holes": 3,
+   "start": 22,
+   "written": 70
+  },
+  {
+   "pigeons": 5,
+   "holes": 4,
+   "start": 45,
+   "written": 228
+  },
+  {
+   "pigeons": 6,
+   "holes": 5,
+   "start": 81,
+   "written": 709
+  },
+  {
+   "pigeons": 7,
+   "holes": 6,
+   "start": 133,
+   "written": 2126
+  },
+  {
+   "pigeons": 8,
+   "holes": 7,
+   "start": 204,
+   "written": 6166
+  },
+  {
+   "pigeons": 9,
+   "holes": 8,
+   "start": 297,
+   "written": 17332
+  },
+  {
+   "pigeons": 10,
+   "holes": 9,
+   "start": 415,
+   "written": 47339
+  },
+  {
+   "pigeons": 11,
+   "holes": 10,
+   "start": 561,
+   "written": 126014
+  }
+ ],
+ "quote": {
+  "text": "whether some order of removal keeps them few",
+  "at": "2027-01-01 17:00",
+  "where": "the note on OpenGoat's P vs NP page"
+ }
+}
